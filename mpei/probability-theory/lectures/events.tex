@@ -1,0 +1,817 @@
+\chapter{События}
+
+\section{Вероятностное пространство}
+
+Теория вероятностей --- раздел математики, в котором изучаются случайные явления или процессы, исходы которых невозможно предсказать заранее.
+
+При описании явления формируют набор \emph{всех возможных} и \emph{взаимоисключающих} исходов, которые можно наблюдать, их называют элементарными событиями.
+В результате наблюдения явления \emph{всегда} происходит \emph{ровно одно} элементарное событие. Все элементарные события объединяют в множество, которое
+обычно обозначают $\Omega$.
+
+Элементарные события можно объединять в множества, которые принято называть событиями.
+
+\begin{definition}
+    Подмножества $A \subseteq \Omega$ называются \term{событиями}.
+\end{definition}
+
+Для событий естественным образом определяется набор операций по типу теоретико-множественных, поскольку каждое событие является множеством,
+и у всех операций в теории вероятностей приняты свои наименования.
+
+\begin{center}
+    \begin{tabular}{|c|l|}
+        \hline
+        Обозначение                    & Наименование                   \\
+        \hline
+        $\Omega$                       & достоверное событие            \\
+        \hline
+        $\varnothing$                  & невозможное событие            \\
+        \hline
+        $A \subseteq \Omega$           & событие                        \\
+        \hline
+        $\overline{A}$                 & противоположное $A$ событие    \\
+        \hline
+        $A \cup B$, $A + B$            & сумма событий $A$ и $B$        \\
+        \hline
+        $A \setminus B$                & разность событий $A$ и $B$     \\
+        \hline
+        $A \cap B$, $A \cdot B$, $A B$ & произведение событий $A$ и $B$ \\
+        \hline
+        $A \cap B = \varnothing$       & $A$ и $B$ несовестные события  \\
+        \hline
+        $A \subseteq B$                & $A$ влечёт $B$                 \\
+        \hline
+        $A = B$                        & $A$ и $B$ равносильные события \\
+        \hline
+    \end{tabular}
+\end{center}
+
+Выделенные события и все события, порождаемые из них с помощью операций, объединяются в \emph{закмкнутую систему} событий --- алгебру. Наконец,
+для системы событий вводится числовая функция, которая \emph{согласованным образом} задаёт вероятности событий.
+
+Формальной основой описания случайных явлений является вероятностное пространство.
+
+\begin{definition}
+    \term{Вероятностное пространство} --- это тройка $\left( \Omega, \mathcal{A}, \mu \right)$, в которой
+    \begin{enumerate}
+        \item $\Omega$ --- множество элементарных событий,
+        \item $\mathcal{A}$ --- $\sigma$-алгебра событий,
+        \item $\mu$ --- вероятностная мера.
+    \end{enumerate}
+\end{definition}
+
+
+\begin{definition}
+    Система $\mathcal{A}$ подмножеств $\Omega$ называется \term{алгеброй}, если
+    \begin{enumerate}
+        \item $\varnothing \in \mathcal{A}$, $\Omega \in \mathcal{A}$;
+        \item если $A \in \mathcal{A}$, тогда $\overline{A} \in \mathcal{A}$;
+        \item если $A \in \mathcal{A}$ и $B \in \mathcal{A}$, тогда $A \cup B \in \mathcal{A}$ и $A \cap B \in \mathcal{A}$.
+    \end{enumerate}
+\end{definition}
+
+\begin{definition}
+    Система $\mathcal{A}$ подмножеств $\Omega$ называется \term{$\sigma$-алгеброй}, если
+    \begin{enumerate}
+        \item $\mathcal{A}$ --- алгебра,
+        \item если $A_n \in \mathcal{A}$, $n = 1, 2, \dots$, тогда $\bigcup \limits_{n=1}^\infty A_n \in \mathcal{A}$.
+    \end{enumerate}
+\end{definition}
+
+\begin{definition}
+    \term{Вероятностная мера} $\mu$ --- числовая функция, определённая для событий из $\mathcal{A}$, обладающая свойствами:
+    \begin{enumerate}
+        \item \term{неотрицательность}: $A \in \mathcal{A}$,
+              \[
+                  \mu(A) \ge 0,
+              \]
+        \item \term{нормировка}:
+              \[
+                  \mu(\Omega) = 1,
+              \]
+        \item \term{счётная аддитивность}: последовательность событий $A_n \in \mathcal{A}$, $n = 1, 2, \dots$,
+              \[
+                  A_i \cap A_j = \varnothing: \mu \left( \bigcup_{n=1}^\infty A_n \right) = \sum_{n=1}^\infty \mu(A_n) .
+              \]
+    \end{enumerate}
+\end{definition}
+
+\begin{statement}{свойства вероятностной меры}
+    Вероятностная мера $\mu$ обладает свойствами:
+    \begin{enumerate}
+        \item \term{конечная аддитивность}: конечный набор событий $A_1 \in \mathcal{A}$, $A_2 \in \mathcal{A}$, \dots, $A_k \in \mathcal{A}$,
+              \[
+                  A_i \cap A_j = \varnothing: \mu(A_1 \cup A_2 \cup \dots \cup A_k) = \mu(A_1) + \mu(A_2) + \dots + \mu(A_k),
+              \]
+        \item $\mu ( \overline{A} ) = 1 - \mu ( A )$,
+        \item $\mu ( \varnothing ) = 0$,
+        \item $A \subseteq B: \mu(B \setminus A) = \mu(B) - \mu(A)$,
+        \item $A \subseteq B: \mu(A) \le \mu(B)$,
+        \item $0 \le \mu(A) \le 1$,
+        \item $A_1 \in \mathcal{A}$, \dots, $A_n \in \mathcal{A}$:
+              \[
+                  \mu \left( \bigcup_{k=1}^n A_k \right) \le \sum_{k=1}^n \mu(A_k)
+              \]
+        \item \term{непрерывность}: последовательность событий $A_n \in \mathcal{A}$,
+              \[
+                  A_i \supseteq A_{i+1} \text{ и } \bigcap \limits_{n=1}^\infty A_n = \varnothing: \lim \limits_{n \rightarrow \infty} \mu(A_n) = 0 .
+              \]
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Дополним конечный набор событий последовательностью невозможных событий $A_n = \varnothing$, $n > k$, тогда
+              \begin{multline*}
+                  \mu(A_1 \cup A_2 \cup \dots A_{k-1} \cup A_k)
+                  = \mu \left( A_1 \cup A_2 \cup \dots \cup A_{k-1} \cup \bigcup_{n=k}^\infty A_n \right) = \\
+                  %
+                  = \mu \left( \bigcup_{n=1}^\infty A_n \right)
+                  = \sum_{n=1}^\infty \mu(A_n) = \\
+                  %
+                  = \mu(A_1) + \mu(A_2) + \dots + \mu(A_{k-1}) + \sum_{n=k}^\infty \mu(A_n)
+                  = \mu(A_1) + \mu(A_2) + \dots + \mu(A_{k-1}) + \mu \left( \bigcup_{n=k}^\infty A_n \right) = \\
+                  %
+                  = \mu(A_1) + \mu(A_2) + \dots + \mu(A_{k-1}) + \mu (A_k) .
+              \end{multline*}
+
+        \item Разложим достоверное событие:
+              \[
+                  \Omega = A \cup \overline{A},
+              \]
+              событие $A$ и $\overline{A}$ несовместны:
+              \[
+                  A \cap \overline{A} = \varnothing ,
+              \]
+              в силу конечной аддитивности вероятностной меры и условия нормировки:
+              \begin{gather*}
+                  \mu(\Omega)
+                  = \mu(A \cup \overline{A})
+                  = \mu(A) + \mu(\overline{A}) , \\
+                  %
+                  1 = \mu(A) + \mu(\overline{A}) , \\
+                  %
+                  1 - \mu(A) = \mu(\overline{A}) .
+              \end{gather*}
+
+        \item Пусть $A = \Omega$, тогда $\overline{A} = \varnothing$, тогда в силу условия нормировки:
+              \[
+                  \mu(\varnothing) = \mu(\overline{A}) = 1 - \mu(A) = 1 - \mu(\Omega) = 1 - 1 = 0
+              \]
+
+        \item Представим событие $B$ в виде суммы:
+              \[
+                  B = A + (B \setminus A) ,
+              \]
+              события $A$ и $B \setminus A$ несовместны:
+              \[
+                  A \cap (B \setminus A) = \varnothing,
+              \]
+              в силу конечной аддитивности вероятностной меры:
+              \begin{gather*}
+                  \mu(B)
+                  = \mu(A + (B \setminus A))
+                  = \mu(A) + \mu(B \setminus A) , \\
+                  %
+                  \mu(B) - \mu(A) = \mu(B \setminus A).
+              \end{gather*}
+
+        \item В силу неотрицательности вероятностной меры:
+              \[
+                  \mu(B) = \mu(A) + \mu(B \setminus A) \ge \mu(A) + 0 = \mu(A) .
+              \]
+
+        \item В силу вложенности
+              \begin{gather*}
+                  \varnothing \subseteq A \subseteq \Omega, \\
+                  0=\mu(\varnothing) \le \mu(A) \le \mu(\Omega)=1 , \\
+                  0 \le \mu(A) \le 1 .
+              \end{gather*}
+
+        \item Образуем события:
+              \begin{align*}
+                  B_1 & = A_1 ,                                         \\
+                  B_2 & = A_2 \setminus A_1 ,                           \\
+                  B_3 & = A_3 \setminus (A_1 \cup A_2 ) ,               \\
+                      & \dots ,                                         \\
+                  B_n & = A_n \setminus (A_1 \cup \dots \cup A_{n-1}) .
+              \end{align*}
+              Заметим, что
+              \[
+                  B_1 \cup B_2 = A_1 \cup \left( A_2 \setminus A_1 \right) = A_1 \cup A_2 .
+              \]
+              далее по индукции
+              \begin{multline*}
+                  B_1 \cup B_2 \cup \dots \cup B_{k-1} \cup B_k
+                  = \left ( B_1 \cup B_2 \cup \dots \cup B_{k-1} \right) \cup B_k = \\
+                  %
+                  = \left ( A_1 \cup A_2 \cup \dots \cup A_{k-1} \right) \cup \left ( A_k \setminus ( A_1 \cup \dots \cup A_{k-1}) \right )
+                  = A_1 \cup A_2 \cup \dots \cup A_{k-1} \cup A_k .
+              \end{multline*}
+              Таким образом,
+              \begin{gather*}
+                  A_1 \cup \dots \cup A_n = B_1 \cup \dots \cup B_n, \\
+                  \mu(A_1 \cup \dots \cup A_n) = \mu(B_1 \cup \dots \cup B_n) .
+              \end{gather*}
+
+              События $B_i$ и $B_j$ попарно несовместны, пусть для определённости $i < j$, тогда:
+              \begin{gather*}
+                  B_j = A_j \setminus ( A_1 \cup \dots \cup A_i \cup \dots \cup A_{j-1} ) \subseteq A_j \setminus A_i , \\
+                  B_j \cap A_i = \varnothing .
+              \end{gather*}
+              С другой стороны, событие $B_i$ получено вычитанием из $A_i$, поэтому:
+              \[
+                  B_i \subseteq A_i .
+              \]
+              Таким образом,
+              \[
+                  \begin{array}{c}
+                      B_i \subseteq A_i \\
+                      B_j \cap A_i = \varnothing
+                  \end{array}
+                  \Rightarrow
+                  B_i \cap B_j = \varnothing .
+              \]
+
+              Используя конечную аддитивность вероятностной меры для попарно несовместных событий $B_i$:
+              \[
+                  \mu(B_1 \cup B_1 \cup \dots \cup B_n)
+                  = \mu(B_1) + \mu(B_2) + \dots + \mu(B_n) .
+              \]
+              В силу вложенности
+              \[
+                  B_i \subseteq A_i \Rightarrow \mu(B_i) \le \mu(A_i) ,
+              \]
+              тогда
+              \[
+                  \mu(A_1 \cup \dots \cup A_n)
+                  = \mu(B_1) + \dots + \mu(B_n)
+                  \le \mu(A_1) + \dots + \mu(A_n) .
+              \]
+
+        \item Образуем события $B_i = A_i \setminus A_{i+1}$. Заметим, что события $B_i$ и $B_j$ несовместны, пусть $i < j$:
+              \[
+                  \begin{array}{r}
+                      A_{i+1} \supseteq A_j \Rightarrow B_i = A_i \setminus A_{i+1} \subseteq A_i \setminus A_j \\
+                      B_j = A_j \setminus A_{j+1} \subseteq A_j
+                  \end{array}
+                  \Rightarrow
+                  \begin{array}{c}
+                      B_i \cap A_j = \varnothing , \\
+                      B_i \cap B_j = \varnothing .
+                  \end{array} ,
+              \]
+              тогда в силу счетной аддитивности:
+              \[
+                  \mu\left( \bigcup_{i=k}^\infty B_i \right) = \sum_{i=k}^\infty \mu(B_i) .
+              \]
+
+              При любом $n$:
+              \[
+                  A_n = \bigcup_{i=n}^\infty B_i ,
+              \]
+              тогда
+              \[
+                  \mu(A_1)
+                  = \mu \left( \bigcup_{i=1}^\infty B_i \right)
+                  = \sum_{i=1}^\infty \mu(B_i)
+                  \le 1 ,
+              \]
+              то есть ряд из $\mu(B_i)$ сходится, тогда остаток ряда стремится к нулю:
+              \[
+                  \lim \limits_{n \rightarrow \infty} \mu(A_n)
+                  = \lim \limits_{n \rightarrow \infty} \mu \left( \bigcup_{i=n}^\infty B_i \right)
+                  = \lim \limits_{n \rightarrow \infty} \sum_{i=n}^\infty \mu(B_i)
+                  = 0 .
+              \]
+    \end{enumerate}
+\end{statement}
+
+\section{Формула сложения}
+
+\begin{statement}{}
+    Для любых событий $A_1$ и $A_2$:
+    \[
+        \mu(A_1 \cup A_2)
+        = \mu(A_1) + \mu(A_2) - \mu(A_1 \cap A_2).
+    \]
+    \proof
+    Разложим сумму событий:
+    \begin{align*}
+        A_1 \cup \left( A_2 \setminus A_1 \right) & = A_1 \cup A_2 , \\
+        A_1 \cap \left( A_2 \setminus A_1 \right) & = \varnothing .
+    \end{align*}
+    В силу конечной аддитивности вероятностной меры:
+    \[
+        \mu(A_1) + \mu(A_2 \setminus A_1) = \mu(A_1 \cup A_2).
+    \]
+    Разложим событие $A_2$:
+    \begin{align*}
+        \left( A_1 \cap A_2 \right) \cup \left( A_2 \setminus A_1 \right) & = A_2 ,         \\
+        \left( A_1 \cap A_2 \right) \cap \left( A_2 \setminus A_1 \right) & = \varnothing .
+    \end{align*}
+    Аналогично, в силу конечной аддитивности вероятностной меры:
+    \begin{gather*}
+        \mu(A_1 \cap A_2) + \mu(A_2 \setminus A_1) = \mu(A_2) , \\
+        \mu(A_2 \setminus A_1) = \mu(A_2) - \mu(A_1 \cap A_2) .
+    \end{gather*}
+    Подставляя в выражение для веростнояти суммы, получим:
+    \[
+        \mu(A_1) + \mu(A_2) - \mu(A_1 \cap A_2) = \mu(A_1 \cup A_2) .
+    \]
+\end{statement}
+
+Рассмотрим вероятность суммы трех событий:
+\begin{multline*}
+    \mu(A_1 \cup A_2 \cup A_3) = \\
+    %
+    = \mu(A_1) + \mu(A_2 \cup A_3) - \mu(A_1 \cap (A_2 \cup A_3))
+    = \mu(A_1) + \mu(A_2 \cup A_3) - \mu((A_1 \cap A_2) \cup (A_1 \cap A_3)) = \\
+    %
+    = \mu(A_1) + \mu(A_2) + \mu(A_3) - \mu(A_2 \cap A_3) - \mu(A_1 \cap A_2) - \mu(A_1 \cap A_3) + \mu(A_1 \cap A_2 \cap A_3).
+\end{multline*}
+
+\begin{statement}{формула сложения}
+    Для любых событий $A_k$, $k=1, \dots, n$:
+    \[
+        \begin{array}{ll}
+            \mu(A_1 \cup \dots \cup A_n) = & \sum \limits_{1 \le i_1 \le n} \mu(A_{i_1})                                                        \\
+                                           & - \sum \limits_{1 \le i_1 < i_2 \le n} \mu(A_{i_1} \cap A_{i_2})                                   \\
+                                           & + \sum \limits_{1 \le i_1 < i_2 < i_3 \le n} \mu(A_{i_1} \cap A_{i_2} \cap A_{i_3})                \\
+                                           & - \dots +                                                                                  \\
+                                           & + (-1)^n \sum \limits_{1 \le i_1 < \dots < i_{n-1} \le n} \mu(A_{i_1} \cap \dots \cap A_{i_{n-1}}) \\
+                                           & + (-1)^{n+1} \sum \limits_{1 \le i_1 < \dots < i_n \le n} \mu(A_{i_1} \cap \dots \cap A_{i_n}) .
+        \end{array}
+    \]
+    \proof
+    Формула верна для $n=2$ и $n=3$, при $n=3$ последняя сумма содержит одно слагаемое:
+    \[
+        \sum_{i_1 < i_2 < i_3} \mu(A_{i_1} \cap A_{i_2} \cap A_{i_3})
+        = \mu(A_1 \cap A_2 \cap A_3) .
+    \]
+    Докажем по индукции, предполагаем, что формула верна для $k$ событий ($k$ начинается с 3), рассмотрим вероятность суммы $k+1$ событий.
+    Используя формулу для вероятности двух событий, получим:
+    \begin{multline*}
+        \mu(A_1 \cup \dots \cup A_k \cup A_{k+1})
+        = \mu(A_1 \cup \dots \cup A_k) + \mu(A_{k+1}) - \mu((A_1 \cup \dots \cup A_k) \cap A_{k+1}) = \\
+        = \mu(A_1 \cup \dots \cup A_k) + \mu(A_{k+1}) - \mu((A_1 \cap A_{k+1}) \cup \dots \cup (A_k \cap A_{k+1})) .
+    \end{multline*}
+    Используем формулу для вероятности суммы $k$ событий в первом и последнем слагаемых:
+    \begin{gather*}
+        \mu(A_1 \cup \dots \cup A_k \cup A_{k+1}) = \\
+        %
+        = \begin{array}{ccc}
+            \sum \limits_{1 \le i_1 \le k} \mu(A_{i_1})                                                                                  & + \mu(A_{k+1}) &                                                                                                                                                                                  \\
+            - \sum \limits_{1 \le i_1 < i_2 \le k} \mu(A_{i_1} \cap A_{i_2})                                                             &                & - \sum \limits_{1 \le i_1 \le k} \mu(A_{i_1} \cap A_{k+1})                                                                                                                       \\
+            + \sum \limits_{1 \le i_1 < i_2 < i_3 \le k} \mu(A_{i_1} \cap A_{i_2} \cap A_{i_3})                                          &                & + \sum \limits_{1 \le i_1 < i_2 \le k} \mu(A_{i_1} \cap A_{i_2} \cap A_{k+1})                                                                                                    \\
+            \dots                                                                                                                        &                & \dots                                                                                                                                                                            \\
+            \underbrace{(-1)^{k+1} \sum \limits_{i_1 < \dots < i_k} \mu(A_{i_1} \cap \dots \cap A_{i_k})}_{\mu(A_1 \cup \dots \cup A_k)} &                & - (-1)^k \sum \limits_{1 \le i_1 < \dots < i_{k-1} \le k} \mu(A_{i_1} \cap \dots \cap A_{i_{k-1}} \cap A_{k+1})                                                                  \\
+                                                                                                                                         &                & \underbrace{- (-1)^{k+1} \sum \limits_{1 \le i_1 < \dots < i_k \le k} \mu(A_{i_1} \cap \dots \cap A_{i_k} \cap A_{k+1})}_{\mu((A_1 \cap A_{k+1}) \cup \dots (A_k \cup A_{k+1}))}
+        \end{array} = \\
+        %
+        =
+        \begin{array}{l}
+            \sum \limits_{1 \le i_1 \le k+1} \mu(A_{i_1})                                         \\
+            - \sum \limits_{1 \le i_1 < i_2 \le k+1} \mu(A_{i_1} \cap A_{i_2})                    \\
+            + \sum \limits_{1 \le i_1 < i_2 < i_3 \le k+1} \mu(A_{i_1} \cap A_{i_2} \cap A_{i_3}) \\
+            \dots                                                                                 \\
+            + (-1)^{k+1} \sum \limits_{i_1 < \dots < i_k} \mu(A_{i_1} \cap \dots \cap A_{i_k})    \\
+            + (-1)^{k+2} \sum \limits_{1 \le i_1 < \dots < i_k \le k} \mu(A_{i_1} \cap \dots \cap A_{i_k} \cap A_{k+1})
+        \end{array}
+    \end{gather*}
+\end{statement}
+
+\section{Определение вероятностной меры}
+
+Перейдём от свойств вероятностной меры к простым способам определения вероятностной меры $\mu$.
+
+Множество элементарных событий $\Omega$ может быть:
+\begin{enumerate}
+    \item конечным;
+    \item бесконечным, счётным;
+    \item бесконечным, несчётным.
+\end{enumerate}
+
+Если $\Omega$ конечное или бесконечное, счётное, то можно пронумеровать элементарные события и обозначать их $\omega_i$, где $i$ принадлежит конечному
+или счётному множеству номеров, и любое событие $A \in \mathcal{A}$ можно разложить в объединение множеств, состоящих из одного элементарного события:
+\[
+    A = \bigcup_{\omega_i \in A} \set{\omega_i} .
+\]
+Используя свойство конечной или счетной аддитивности вероятностной меры:
+\[
+    \mu(A)
+    = \mu \left( \bigcup_{\omega_i \in A} \set{\omega_i} \right)
+    = \sum_{\omega_i \in A} \mu ( \set{\omega_i} ).
+\]
+Таким образом, достаточно задать вероятностную меру $\mu$ для всех одноэлементных событий вида $\set{\omega_i}$ так, чтобы выполнялись аксиомы
+неотрицательности и нормировки
+\begin{gather*}
+    \forall \omega \in \Omega: \mu \left( \set{\omega} \right) \ge 0 , \\
+    \mu(\Omega) = \sum_{\omega \in \Omega} \mu(\omega) = 1 .
+\end{gather*}
+
+\subsection{Классическое определение вероятности}
+
+Пусть множество элементарных событий $\Omega$ является конечным:
+\[
+    \Omega = \set{\omega_1, \dots, \omega_n}.
+\]
+и вероятностная мера $\mu$ для всех множеств из одного элемента одинакова:
+\[
+    \mu(\set{\omega_1}) = \dots = \mu(\set{\omega_n}) = \frac{1}{n}.
+\]
+Такое определение вероятностной меры называется \term{классическим определением вероятности}.
+
+Пусть $A \in \mathcal{A}$, тогда:
+\[
+    A = \set{\omega_{i_1}, \dots, \omega_{i_k}}
+\]
+и вероятность события $A$:
+\[
+    \mu(A)
+    = \mu(\set{\omega_{i_1}}) + \dots + \mu(\set{\omega_{i_k}})
+    = \frac{1}{n} + \dots + \frac{1}{n}
+    = \frac{k}{n}
+    = \frac{\modulus{A}}{\modulus{\Omega}} .
+\]
+Таким образом, для подсчёта вероятности требуется вычислить два количества: $\modulus{A}$ и $\modulus{\Omega}$, которые вычисляются комбинаторными методами.
+
+\subsection{Геометрические вероятности}
+
+Если множество $\Omega$ бесконечное, несчётное и представляет собой область $n$-мерного пространства, то можно ввести геометрическую меру $mes(A)$,
+определённую для $\sigma$-алгебры $\mathcal{A}$ подобластей $\Omega$ так, чтобы геометрическая мера подобласти зависела только от размеров подобласти,
+но не от её расположения.
+
+Геометрическая мера $mes(A)$ порождает вероятностную меру:
+\[
+    A \in \mathcal{A} : \mu(A) = \frac{mes(A)}{mes(\Omega)} ,
+\]
+и определённая таким образом вероятностная мера $\mu(A)$ называется геометрической вероятностью.
+
+\section{Комбинаторика}
+
+Во многих задачах элементарное событие можно представить конечным набором объектов из некоторого множества $X$. При нумерации объектов можно считать, что
+множество $X$ состоит из чисел:
+\[
+    X = \set{1, 2, \dots, m}.
+\]
+
+Существует два типа наборов: упорядоченные и неупорядоченные, в которых можно разрешать или не разрешать повторение элементов.
+
+\begin{definition}
+    \term{Размещение без повторения из $m$ по $k$} --- упорядоченный набор $(x_1, \dots, x_k)$ элементов $X$, в котором элементы различны
+\end{definition}
+
+Количество всех размещений из $m$ по $k$ без повторения обозначается $A_m^k$:
+\[
+    A_m^k
+    = m (m-1) \dots (m-k+1))
+    = \frac{m!}{(m-k)!} ,
+\]
+поскольку элемент $x_1$ можно выбрать $m$ способами, элемент $x_2$ --- $m-1$ способами, потому что один элемент из множества $X$ уже нельзя использовать,
+чтобы не допустить повторения, и так далее до $x_k$.
+
+\begin{definition}
+    \term{Перестановка} --- размещение без повторения из $m$ по $m$.
+\end{definition}
+
+Количество всех перестановок:
+\[
+    A_m^m
+    = \frac{m!}{(m-m!)}
+    = \frac{m!}{0!}
+    = m!
+\]
+
+\begin{definition}
+    \term{Сочетание без повторения из $m$ по $k$} --- множество $\set{x_1, \dots, x_k}$ элементов $X$, в котором элементы различны.
+\end{definition}
+
+Количество всех сочетаний без повторения:
+\[
+    C_m^k
+    = \frac{A_m^k}{k!}
+    = \frac{m!}{k!(m-k)!},
+\]
+поскольку из одного сочетания можно сделать $k!$ размещений, различным образом переставляя элементы из сочетания, поэтому количество сочетаний в $k!$ раз
+меньше количества размещений, а всего размещений $A_m^k$.
+
+\begin{definition}
+    \term{Размещение с повторением из $m$ по $k$} --- упорядоченный набор $(x_1, \dots, x_k)$ элементов $X$, в котором элементы не обязательно различны.
+\end{definition}
+
+Количество всех размещений с повторением из $m$ по $k$ обозначим $\overline{A}_m^k$:
+\[
+    \overline{A}_m^k = m^k ,
+\]
+поскольку элемент $x_1$ можно выбрать $m$ способами, элемент $x_2$ --- $m$ способами, потому что разрешены повторения, и так далее до $x_k$.
+
+Вычислим количество $P(k_1, k_2, \dots, k_m)$ размещений с повторениями, в которых $k_1$ чисел 1, $k_2$ чисел 2, \dots, $k_m$ чисел $m$.
+Каждому размещению взаимооднозначно соответствует упорядоченный набор множеств:
+\[
+    (x_1, \dots, x_{k_1 + \dots + k_m}) \leftrightarrow \left( Y_1, \dots, Y_m \right) ,
+\]
+где $Y_i$ --- множество позиций числа $i$ в размещении. Например,
+\begin{gather*}
+    (1, 1, 3, 3, 1)
+    \leftrightarrow
+    \left( \underbrace{\set{1,2,5}}_{Y_1}, \underbrace{\varnothing}_{Y_2}, \underbrace{\set{3, 4}}_{Y_3} \right) ,
+    \\
+    \begin{array}{c}
+        k_1 = 3 \\
+        k_2 = 0 \\
+        k_3 = 2
+    \end{array}
+    .
+\end{gather*}
+Множество $Y_1$ является сочетанием без повторений из $k_1 + \dots + k_m$ позиций по $k_1$, $Y_2$ является сочетанием
+без повторения из оставшихся $k_2 + \dots + k_m$ позиций по $k_2$, и так далее, последнее множество $Y_m$ является сочетанием без повторений из
+$k_m$ позиций по $k_m$. Количество вариантов множества $Y_i$ равно количеству соответствующих сочетаний и равно
+$C_{k_i + \dots + k_m}^{k_i}$, а общее количество определяется произведением количеств вариантов для всех множеств $Y_i$:
+\begin{multline*}
+    P(k_1, k_2, \dots, k_m)
+    = C_{k_1 + \dots + k_m}^{k_1}
+    \cdot C_{k_2 + \dots + k_m}^{k_2}
+    \cdot \dots
+    \cdot C_{k_{m-1} + k_m}^{k_{m-1}}
+    \cdot C_{k_m}^{k_m} = \\
+    %
+    = \frac{(k_1 + \dots + k_m)!}{k_1!(k_2 + \dots + k_m)!}
+    \cdot \frac{(k_2 + \dots + k_m)!}{k_2!(k_3 + \dots + k_m)!}
+    \cdot \dots
+    \cdot \frac{(k_{m-1} + k_m)!}{k_{m-1}!k_m!}
+    \cdot \frac{k_m!}{k_m!0!} = \\
+    %
+    = \frac{(k_1 + \dots + k_m)!}{k_1!}
+    \cdot \frac{1}{k_2!}
+    \cdot \frac{1}{k_3!}
+    \cdot \dots
+    \cdot \frac{1}{k_{m-1}!}
+    \cdot \frac{1}{k_m!}
+    = \frac{(k_1 + \dots + k_m)!}{k_1!k_2! \dots k_{m-1}! \cdot k_m!}
+\end{multline*}
+
+\begin{definition}
+    \term{Сочетание с повторением из $m$ по $k$} --- множество $\set{x_1, \dots, x_k}$ элементов $X$, в котором элементы не обязательно различны.
+\end{definition}
+
+Каждому сочетанию с повторением можно взаимооднозначно сопоставить упорядоченный набор количеств:
+\[
+    \set{x_1, \dots, x_k} \leftrightarrow (p_1, \dots, p_m) ,
+\]
+в котором $p_i$ --- количество чисел $i$ из множества $X$ в сочетании. Например,
+\[
+    \set{1, 1, 1, 2, 2, 5, 5, 5, 5, 5}
+    \leftrightarrow
+    (3, 2, 0, 5) .
+\]
+Каждый набор количеств можно представить графически в виде точек и палочек,
+где количества точек равны $p_i$, а палочки разделяют группы точек. Например,
+\[
+    (3, 2, 0, 5)
+    \leftrightarrow
+    \begin{array}{ccccccccccccc}
+        \cdot   & \cdot   & \cdot   & |       & \cdot   & \cdot   & |       & |       & \cdot   & \cdot   & \cdot   & \cdot   & \cdot   \\
+        \square & \square & \square & \square & \square & \square & \square & \square & \square & \square & \square & \square & \square
+    \end{array}
+\]
+Количество точек равно $k$, поскольку в сочетании ровно $k$ элементов, а количество палочек равно $m-1$, поскольку в $X$ всего $m$ различных чисел.
+Можно считать, что имеется $k+m-1$ позиций $\square$, из которых $m-1$ позицию занимают палочки. Каждому графическому представлению соответствует
+сочетание без повторений позиций палочек из $k+m-1$ по $m-1$
+\[
+    \begin{array}{ccccccccccccc}
+        \cdot   & \cdot   & \cdot   & |       & \cdot   & \cdot   & |       & |       & \cdot   & \cdot   & \cdot   & \cdot   & \cdot   \\
+        \square & \square & \square & \square & \square & \square & \square & \square & \square & \square & \square & \square & \square \\
+        1       & 2       & 3       & 4       & 5       & 6       & 7       & 8       & 9       & 10      & 11      & 12      & 13
+    \end{array}
+    \leftrightarrow
+    \set{4, 7, 8} .
+\]
+Количество таких сочетаний равно $C_{k+m-1}^{m-1}$.
+
+Таким образом, количество сочетаний с повторениями из $m$ по $k$ элементов из $X$ обозначается $\overline{C}_m^k$:
+\[
+    \overline{C}_m^k
+    = C_{k+m-1}^{m-1} .
+\]
+
+\begin{center}
+    \begin{tabular}{|c|c|c|}
+        \hline
+                       & Размещение                                                                                    & Сочетание                                      \\
+        \hline
+        Без повторения & $A_m^k = \frac{m!}{(m-k)!}$                                                                   & $C_m^k = \frac{m!}{k!(m-k)!}$                  \\
+        \hline
+        С повторением  & $\overline{A}_m^k = m^k$, $P(k_1, \dots, k_m) = \frac{(k_1 + \dots + k_m)!}{k_1! \dots k_m!}$ & $\overline{C}_m^k = \frac{(k+m-1)!}{(m-1)!k!}$ \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\section{Условные вероятности}
+
+Пусть $\left( \Omega, \mathcal{A}, \mu \right)$ --- вероятностное пространство и $B \in \mathcal{A}$ --- событие, для которого $\mu(B) > 0$.
+
+Предположим, стало известно, что произошло событие $B$, значит, реализовалось элементарное событие $\omega \in B$, но какое именно не известно,
+а элементарные события $\omega \notin B$ не реализовались. Информация о том, что произошло событие $B$, уменьшает меру неопределённости, сокращает
+возможные элементарные события с множества $\Omega$ до множества $B$. Формально индуцируется мера $\mu_B(A)$:
+\begin{gather*}
+    \mu_B(A) = \frac{\mu(A \cap B)}{\mu(B)} .
+\end{gather*}
+
+Мера $\mu_B$ является вероятностной мерой, поскольку для неё выполняют все аксиомы:
+\begin{enumerate}
+    \item неотрицательность:
+          \[
+              A \in \mathcal{A}: A \cap B \in \mathcal{A}, \mu(A \cap B) \ge 0
+              \Rightarrow
+              \mu_B(A) = \frac{\mu(A \cap B)}{\mu(B)} \ge 0 ;
+          \]
+
+    \item нормировка:
+          \[
+              \mu_B(\Omega)
+              = \frac{\mu(\Omega \cap B)}{\mu(B)}
+              = \frac{\mu(B)}{\mu(B)}
+              = 1 ;
+          \]
+    \item счётная аддитивность: для последовательности попарно несовместных событий $A_n \in \mathcal{A}$,
+          \begin{gather*}
+              A_i \cap A_j = \varnothing \Rightarrow ( A_i \cap B ) \cap (A_j \cap B) = \varnothing , \\
+              %
+              \mu \left( \left( \bigcup_{i=1}^\infty A \right) \cap B \right)
+              = \mu \left( \bigcup_{i=1}^\infty ( A \cap B ) \right)
+              = \sum_{i=1}^\infty \mu (A \cap B ) \\
+              %
+              \mu_B \left( \bigcup_{i=1}^\infty A_i \right)
+              = \frac{\mu \left( \left( \bigcup_{i=1}^\infty A \right) \cap B \right)}{\mu(B)}
+              = \frac{\sum_{i=1}^\infty \mu (A \cap B )}{\mu(B)}
+              = \sum_{i=1}^\infty \frac{\mu (A \cap B )}{\mu(B)}
+              = \sum_{i=1}^\infty \mu_B(A) .
+          \end{gather*}
+\end{enumerate}
+
+Можно образовать новое вероятностное пространство $\left( \Omega, \mathcal{A}, \mu_B \right)$, в котором вычислять вероятности $\mu_B(A)$.
+
+\begin{definition}
+    Вероятность $\mu_B(A)$ называется \term{условной вероятностью события $A$ относительно события $B$}.
+\end{definition}
+Часто условные вероятности обозначают
+\[
+    \mu_B(A) = \mu(A | B) .
+\]
+
+\section{Формула умножения}
+
+В определении условной вероятности
+\[
+    \mu(A | B) = \frac{\mu(A \cap B)}{\mu(B)} ,
+\]
+выразим числитель в правой части:
+\[
+    \mu(A \cap B) = \mu(B) \cdot \mu(A | B).
+\]
+получим формулу вероятности произведения двух событий. Обобщим на случай произведения более двух событий.
+
+\begin{statement}{формула умножения}
+    Пусть события $A_1$, \dots, $A_n$ таковы, что $\mu(A_1 \cap \dots \cap A_m) > 0$, тогда:
+    \[
+        \mu(A_1 \cap \dots \cap A_n)
+        = \mu(A_1) \cdot \mu(A_2 | A_1) \cdot \mu(A_3 | A_1 \cap A_2) \cdot \dots \cdot \mu(A_n | A_1 \cap \dots \cap A_{n-1})
+    \]
+    \proof
+    Заметим, что для $m \le n$:
+    \begin{gather*}
+        A_1 \cap \dots \cap A_m \cap \dots \cap A_n \subseteq A_1 \cap \dots \cap A_m , \\
+        0 < \mu(A_1 \cap \dots \cap A_m \cap \dots \cap A_n) \le \mu(A_1 \cap \dots \cap A_m) ,
+    \end{gather*}
+    поэтому можно вычислять условные вероятности относительно событий $A_1 \cap \dots \cap A_m$ при любых $m \le n$.
+
+    Последовательно используем формулу для произведения двух событий:
+    \begin{multline*}
+        \mu(A_1 \cap \dots \cap A_n)
+        = \mu((A_1 \cap \dots A_{n-1}) \cap A_n) = \\
+        %
+        = \mu(A_1 \cap \dots \cap A_{n-1}) \cdot \mu (A_n | (A_1 \cap \dots \cap A_{n-1})) = \\
+        %
+        = \mu(A_1 \cap \dots \cap A_{n-2}) \cdot \mu(A_{n-1} | A_1 \cap \dots \cap A_{n-2}) \cdot \mu (A_n | (A_1 \cap \dots \cap A_{n-1})) = \\
+        %
+        \dots \\
+        %
+        = \mu(A_1) \cdot \mu(A_2 | A_1) \cdot \mu(A_3 | A_1 \cap A_2) \cdot \dots \cdot \mu(A_n | A_1 \cap \dots \cap A_{n-1}) .
+    \end{multline*}
+\end{statement}
+
+\section{Формула полной вероятности}
+
+\begin{definition}
+    Набор событий $A_1$, \dots, $A_n$ называется \term{полной группой событий}, если их объединение совпадает с $\Omega$ и они попарно несовместны:
+    \begin{enumerate}
+        \item $A_1 \cup \dots \cup A_n = \Omega$ ,
+        \item $i \neq j$: $A_i \cap A_j = \varnothing$.
+    \end{enumerate}
+\end{definition}
+
+\begin{statement}{формула полной вероятности}
+    Пусть $A$ --- событие и $A_1$, \dots, $A_n$ --- полная группа событий, в которой $\mu(A_i) > 0$, тогда:
+    \[
+        \mu(A)
+        = \sum_{i=1}^n \mu(A_i) \mu(A | A_i)
+    \]
+    \proof
+    Представим событие $A$ в виде суммы:
+    \begin{gather*}
+        A
+        = A \cap \Omega
+        = A \cap \left( A_1 \cup \dots \cup A_n \right)
+        = (A \cap A_1) \cup \dots \cup (A \cap A_n) .
+    \end{gather*}
+    События в сумме попарно несовместны, поскольку при $i \neq j$:
+    \begin{gather*}
+        A_i \cap A_j = \varnothing , \\
+        A \cap (A_i \cap A_j) = A \cap \varnothing , \\
+        (A \cap A_i) \cap (A \cap A_j) = \varnothing .
+    \end{gather*}
+    Используя аксиому аддитивности вероятностной меры и формулу умножения, получим:
+    \begin{multline*}
+        \mu(A)
+        = \mu((A \cap A_1) \cup \dots \cup (A \cap A_n))
+        = \mu(A \cap A_1) + \dots + \mu(A \cap A_n) = \\
+        %
+        = \mu(A_1) \mu(A | A_1) + \dots + \mu(A_n) \mu(A | A_n) .
+    \end{multline*}
+\end{statement}
+
+\section{Формула Байеса}
+
+\begin{statement}{формула Байеса}
+    Пусть $B$ --- событие с $\mu(B) > 0$, и $A_1$, \dots, $A_n$ --- полная группа событий, в которой $\mu(A_i) > 0$, тогда
+    \begin{gather*}
+        \mu(A_k | B)
+        = \frac{\mu(A_k) \mu(B | A_k)}{\sum \limits_{i=1}^k P(A_i) P(B | A_i)} , \\
+        k = 1, \dots, n.
+    \end{gather*}
+    \proof
+    Пусть $k$ фиксировано, вероятность произведения $A_k \cap B$ по формуле умножения можно представить двумя способами:
+    \[
+        \mu(B) \mu(A_k | B) = \mu(A \cap B) = \mu(A_k) \mu(B | A_k) .
+    \]
+    Выразим условную вероятность в правой части:
+    \[
+        \mu(A_k | B)
+        = \frac{\mu(A_k) \mu(B | A_k)}{\mu(B)} .
+    \]
+    Применим формулу полной вероятности:
+    \[
+        \mu(A_k | B)
+        = \frac{\mu(A_k) \mu(B | A_k)}{\sum \limits_{i=1}^n \mu(A_i) \mu(B | A_i)} .
+    \]
+\end{statement}
+
+\section{Независимость событий}
+
+\begin{definition}
+    События $A$ и $B$ называются \term{независимыми}, если:
+    \[
+        \mu(A \cap B) = \mu(A) \cdot \mu(B) .
+    \]
+\end{definition}
+
+\begin{statement}{}
+    Пусть $A$ и $B$ события и $\mu(B) > 0$.
+    \[
+        \left \{ A \text{ и } B \text{ независимы} \right \}
+        \Leftrightarrow
+        \left \{ \mu(A | B) = \mu(A) \right \}.
+    \]
+    \proof
+    \begin{enumerate}
+        \item
+              Пусть события $A$ и $B$ независимы. Поскольку $\mu(B) > 0$, то определена условная вероятность:
+              \[
+                  \mu(A | B)
+                  = \frac{\mu(A \cap B)}{\mu(B)}
+                  = \frac{\mu(A) \cdot \mu(B)}{\mu(B)}
+                  = \mu(A) .
+              \]
+
+        \item Пусть $\mu(A | B) = \mu(A)$. Из формулы умножения:
+              \[
+                  \mu(A \cap B)
+                  = \mu(B) \cdot \mu(A | B)
+                  = \mu(B) \cdot \mu(A) .
+              \]
+    \end{enumerate}
+\end{statement}
+
+\begin{definition}
+    События $A_1$, \dots, $A_n$ называются \term{независимыми в совокупности}, если:
+    \[
+        \mu(A_1 \cap \dots \cap A_n)
+        = \mu(A_1) \cdot \dots \cdot \mu(A_n) .
+    \]
+\end{definition}
+
+\begin{definition}
+    События $A_1$, \dots, $A_n$ называются \term{попарно независимыми}, если:
+    \[
+        \mu(A_1 \cap \dots \cap A_n)
+        = \mu(A_1) \cdot \dots \cdot \mu(A_n) .
+    \]
+\end{definition}
