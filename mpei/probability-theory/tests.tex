@@ -1,0 +1,133 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+
+\newcommand{\theme}[1]{\hfil \textbf{#1} \hfil}
+
+\begin{document}
+\title{Теория вероятностей: требования.}
+\author{Тигетов Давид Георгиевич}
+\maketitle
+
+\section{Контрольные мероприятия}
+
+Список контрольных мероприятий.
+
+\begin{center}
+    \begin{tabular}{|c|p{3cm}|p{4cm}|p{4cm}|}
+        \hline
+        Номер & Типовой расчёт     & Домашние задания & Контрольная работа \\
+        \hline
+        1     & 1 -- 7             & нет              & нет                \\
+        \hline
+        2     & 8 -- 15            & 1 -- 4           & есть               \\
+        \hline
+        3     & 16 -- 18, 21 -- 28 & 5 -- 8           & есть               \\
+        \hline
+        4     & 29, 30             & 9 -- 10          & есть               \\
+        \hline
+        5     & 19, 20, 31 -- 33   & 11               & есть               \\
+        \hline
+    \end{tabular}
+\end{center}
+
+Оценки за контрольные мероприятия:
+\begin{center}
+    \begin{tikzpicture}[->, every node/.style={draw,sloped,anchor=south}, every text node part/.style={align=center}]
+        \node [shape=ellipse] (start) at (0,0) {Сданы все задачи типового расчета,\\относящиеся к контрольному мероприятию?};
+        \node (D) at (-2,-2) {2};
+        \node [shape=ellipse] (tests) at (4,-3) {Контрольное мероприятие\\номер 1?};
+        \node (sum) at (0, -6) {Сумма баллов\\за домашние задания\\и контрольную работу.};
+        \node (A) at (6, -5) {5};
+
+        \path (start) edge node{нет} (D);
+        \path (start) edge node{да} (tests);
+        \path (tests) edge node{нет} (sum);
+        \path (tests) edge node{да} (A);
+    \end{tikzpicture}
+\end{center}
+
+Выполнение типового расчёта является обязательным условием получения положительной оценки за контрольное мероприятие.
+
+Провека домашних заданий выполняется путем проведения на каждом практическом занятии самостоятельной работы по решению задач по теме домашней работы.
+В рамках одного контрольного меропрятия за все домашние задания можно суммарно получить 1 балл оценки, который разделяется на количество домашних заданий.
+
+\begin{center}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Состав       & Время          & Баллы    \\
+        \hline
+        1 -- 3 задач & 10 -- 15 минут & 0.25 - 1 \\
+        \hline
+    \end{tabular}
+\end{center}
+
+Остальные 4 балла оценки формируются по результатам выполнения контрольной работы.
+
+\begin{center}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Состав                       & Время    & Баллы \\
+        \hline
+        1 -- 3 теоретических вопроса & 30 минут & 2     \\
+        \hline
+        1 -- 5 задач                 & 30 минут & 2     \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\section{Зачётная оценка}
+
+Зачётная составляющая оценки за освоение дисциплины выставляется:
+\begin{itemize}
+    \item автоматически за "добросовестность"{} по правилам БАРС,
+    \item по результатам письменного зачёта.
+\end{itemize}
+
+Письменный зачёт проводится по билетам.
+
+\begin{center}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Состав                     & Время    & Баллы \\
+        \hline
+        Вопрос (с доказательством) & 30 минут & 2     \\
+        \hline
+        Вопрос                     & 20 минут & 1.5   \\
+        \hline
+        Задача                     & 20 минут & 1.5   \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\subsection{Вопросы}
+
+\theme{События}
+
+\begin{enumerate}
+    \item Вероятностное пространство. Свойства вероятностной меры. Формула сложения.
+    \item Классическое определение вероятности и геометрические вероятности. Основные элементы комбинаторики: размещения и сочетания, подсчёт их количеств.
+    \item Условные вероятности. Независимость событий. Формулы умножения, полной вероятности и Байеса.
+\end{enumerate}
+
+\theme{Серии испытаний}
+
+\begin{enumerate}[resume]
+    \item Схема Бернулли и распределение Бернулли.
+\end{enumerate}
+
+\subsection{Задачи}
+
+\theme{События}
+
+\begin{enumerate}
+    \item Вычисление вероятностей событий.
+\end{enumerate}
+
+\end{document}
