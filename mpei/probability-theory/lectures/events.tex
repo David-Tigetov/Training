@@ -59,7 +59,6 @@
     \end{enumerate}
 \end{definition}
 
-
 \begin{definition}
     Система $\mathcal{A}$ подмножеств $\Omega$ называется \term{алгеброй}, если
     \begin{enumerate}
@@ -73,14 +72,29 @@
     Система $\mathcal{A}$ подмножеств $\Omega$ называется \term{$\sigma$-алгеброй}, если
     \begin{enumerate}
         \item $\mathcal{A}$ --- алгебра,
-        \item если $A_n \in \mathcal{A}$, $n = 1, 2, \dots$, тогда $\bigcup \limits_{n=1}^\infty A_n \in \mathcal{A}$.
+        \item если в последовательности $\sequence{A}{i}$ все $A_i \in \mathcal{A}$, тогда $\bigcup \limits_{i=1}^\infty A_i \in \mathcal{A}$.
     \end{enumerate}
 \end{definition}
+
+В целях сокращения записи, для того чтобы каждый раз не писать принадлежность $\mathcal{A}$, то есть вместо "событие $A \in \mathcal{A}$"{} писать просто
+"событие $A$"{}, примём что:
+
+\begin{center}
+    \fbox{
+        \begin{minipage}{9cm}
+            \center
+            далее все события принадлежат $\sigma$-алгебре $\mathcal{A}$.
+            \par
+        \end{minipage}
+    }
+\end{center}
+
+
 
 \begin{definition}
     \term{Вероятностная мера} $\mu$ --- числовая функция, определённая для событий из $\mathcal{A}$, обладающая свойствами:
     \begin{enumerate}
-        \item \term{неотрицательность}: $A \in \mathcal{A}$,
+        \item \term{неотрицательность}: для любого события $A$,
               \[
                   \mu(A) \ge 0,
               \]
@@ -88,50 +102,47 @@
               \[
                   \mu(\Omega) = 1,
               \]
-        \item \term{счётная аддитивность}: последовательность событий $A_n \in \mathcal{A}$, $n = 1, 2, \dots$,
+        \item \term{счётная аддитивность}: последовательность событий $\sequence{A}{i}$ попарно несовместных $A_i \cap A_j = \varnothing$, $i \neq j$
               \[
-                  A_i \cap A_j = \varnothing: \mu \left( \bigcup_{n=1}^\infty A_n \right) = \sum_{n=1}^\infty \mu(A_n) .
+                  \mu \left( \bigcup_{i=1}^\infty A_i \right) = \sum_{i=1}^\infty \mu(A_i)
               \]
     \end{enumerate}
 \end{definition}
 
+\begin{statement}{конечная аддитивность}
+    Пусть события $A_1$, $A_2$, \dots, $A_n$ попарно несовместны $A_i \cap A_j = \varnothing$, $i \neq j$,
+    тогда:
+    \[
+        A_i \cap A_j = \varnothing: \mu(A_1 \cup A_2 \cup \dots \cup A_k) = \mu(A_1) + \mu(A_2) + \dots + \mu(A_k),
+    \]
+    \proof
+    Дополним конечный набор событий последовательностью невозможных событий $A_i = \varnothing$, $i \ge n + 1$, тогда
+    \begin{multline*}
+        \mu(A_1 \cup A_2 \cup \dots A_{n-1} \cup A_n)
+        = \mu \left( A_1 \cup A_2 \cup \dots \cup A_{n-1} \cup \bigcup_{i=n}^\infty A_i \right) = \\
+        %
+        = \mu \left( \bigcup_{i=1}^\infty A_i \right)
+        = \sum_{i=1}^\infty \mu(A_i) = \\
+        %
+        = \mu(A_1) + \mu(A_2) + \dots + \mu(A_{n-1}) + \sum_{i=n}^\infty \mu(A_i)
+        = \mu(A_1) + \mu(A_2) + \dots + \mu(A_{n-1}) + \mu \left( \bigcup_{i=n}^\infty A_i \right) = \\
+        %
+        = \mu(A_1) + \mu(A_2) + \dots + \mu(A_{n-1}) + \mu (A_n) .
+    \end{multline*}
+\end{statement}
+
 \begin{statement}{свойства вероятностной меры}
-    Вероятностная мера $\mu$ обладает свойствами:
+    Пусть $A$, $B$, $A_1$, \dots, $A_n$ --- события. Вероятностная мера $\mu$ обладает свойствами:
     \begin{enumerate}
-        \item \term{конечная аддитивность}: конечный набор событий $A_1 \in \mathcal{A}$, $A_2 \in \mathcal{A}$, \dots, $A_k \in \mathcal{A}$,
-              \[
-                  A_i \cap A_j = \varnothing: \mu(A_1 \cup A_2 \cup \dots \cup A_k) = \mu(A_1) + \mu(A_2) + \dots + \mu(A_k),
-              \]
         \item $\mu ( \overline{A} ) = 1 - \mu ( A )$,
         \item $\mu ( \varnothing ) = 0$,
         \item $A \subseteq B: \mu(B \setminus A) = \mu(B) - \mu(A)$,
         \item $A \subseteq B: \mu(A) \le \mu(B)$,
         \item $0 \le \mu(A) \le 1$,
-        \item $A_1 \in \mathcal{A}$, \dots, $A_n \in \mathcal{A}$:
-              \[
-                  \mu \left( \bigcup_{k=1}^n A_k \right) \le \sum_{k=1}^n \mu(A_k)
-              \]
-        \item \term{непрерывность}: последовательность событий $A_n \in \mathcal{A}$,
-              \[
-                  A_i \supseteq A_{i+1} \text{ и } \bigcap \limits_{n=1}^\infty A_n = \varnothing: \lim \limits_{n \rightarrow \infty} \mu(A_n) = 0 .
-              \]
+        \item $\mu \left( \bigcup \limits_{k=1}^n A_k \right) \le \sum \limits_{k=1}^n \mu(A_k)$.
     \end{enumerate}
     \proof
     \begin{enumerate}
-        \item Дополним конечный набор событий последовательностью невозможных событий $A_n = \varnothing$, $n > k$, тогда
-              \begin{multline*}
-                  \mu(A_1 \cup A_2 \cup \dots A_{k-1} \cup A_k)
-                  = \mu \left( A_1 \cup A_2 \cup \dots \cup A_{k-1} \cup \bigcup_{n=k}^\infty A_n \right) = \\
-                  %
-                  = \mu \left( \bigcup_{n=1}^\infty A_n \right)
-                  = \sum_{n=1}^\infty \mu(A_n) = \\
-                  %
-                  = \mu(A_1) + \mu(A_2) + \dots + \mu(A_{k-1}) + \sum_{n=k}^\infty \mu(A_n)
-                  = \mu(A_1) + \mu(A_2) + \dots + \mu(A_{k-1}) + \mu \left( \bigcup_{n=k}^\infty A_n \right) = \\
-                  %
-                  = \mu(A_1) + \mu(A_2) + \dots + \mu(A_{k-1}) + \mu (A_k) .
-              \end{multline*}
-
         \item Разложим достоверное событие:
               \[
                   \Omega = A \cup \overline{A},
@@ -245,8 +256,71 @@
                   = \mu(B_1) + \dots + \mu(B_n)
                   \le \mu(A_1) + \dots + \mu(A_n) .
               \]
+    \end{enumerate}
+\end{statement}
 
-        \item Образуем события $B_i = A_i \setminus A_{i+1}$. Заметим, что события $B_i$ и $B_j$ несовместны, пусть $i < j$:
+\begin{statement}{непрерывность меры}
+    Пусть $\sequence{A}{i}$ --- последовательность вложенных событий, $A_i \supseteq A_{i+1}$, и $\bigcap \limits_{i=1}^\infty A_i = A$, тогда:
+    \[
+        \lim \limits_{n \rightarrow \infty} \mu(A_n) = \mu(A) .
+    \]
+    \proof
+    Образуем события $B_i = A_i \setminus A_{i+1}$.
+
+    \begin{enumerate}
+        \item Покажем, что
+              \[
+                  A_n = \bigcup \limits_{i=n}^\infty B_i \cup A ,
+              \]
+              доказав включения:
+              \begin{gather*}
+                  A_n \subseteq \bigcup \limits_{i=n}^\infty B_i \cup A , \\
+                  A_n \supseteq \bigcup \limits_{i=n}^\infty B_i \cup A .
+              \end{gather*}
+              Пусть $\omega \in A_n$, возможны два варианта:
+              \begin{enumerate}
+                  \item $\omega$ принадлежит конечному количеству множеств $A_i$, тогда найдется такой наибольший номер $m$ (причем $m \ge n$,
+                        поскольку $A_n$ уже содержит $\omega$), для которого:
+                        \[
+                            \left \{
+                            \begin{array}{l}
+                                \omega \in A_m , \\
+                                \omega \notin A_{m+1}
+                            \end{array}
+                            \right .
+                            \Rightarrow
+                            \omega \in A_m \setminus A_{m+1} = B_m
+                            \Rightarrow \omega \in \bigcup \limits_{i=n}^\infty B_i \text{, так как } m \ge n,
+                        \]
+                        значит
+                        \[
+                            \omega \in \bigcup \limits_{i=n}^\infty B_i \cup A .
+                        \]
+                  \item $\omega$ принадлежит бесконечному количеству множеств $A_i$, в этом случае $\omega \in A_m$ при любых $m$, действительно
+                        для любого $m$ всегда найдется номер $p \ge m$, для которого $\omega \in A_p$, но тогда в силу вложенности событий
+                        $A_{i+1} \subseteq A_i$ получится $\omega \in A_p \subseteq A_{p-1} \subseteq \dots \subseteq A_m$. Таким образом,
+                        \[
+                            \forall m: \omega \in A_m
+                            \Rightarrow
+                            \omega \in \bigcap \limits_{i=1}^\infty A_i = A .
+                        \]
+                        Значит и в этом случае,
+                        \[
+                            \omega \in \bigcup \limits_{i=n}^\infty B_i \cup A .
+                        \]
+              \end{enumerate}
+              Обратное включение доказывается совсем просто: заметим, что
+              \begin{gather*}
+                  \forall m \ge n: B_m = A_m \setminus A_{m+1} \subseteq A_m \subseteq A_{m-1} \subseteq \dots \subseteq A_n , \\
+                  A = \bigcap \limits_{i=1}^\infty A_i \subseteq A_n
+              \end{gather*}
+              Таким образом, действительно
+              \[
+                  A_n = \bigcup \limits_{i=n}^\infty B_i \cup A .
+              \]
+        \item Покажем теперь, что события в правой части несовместны.
+
+              События $B_i$ попарно несовместны, действительно, пусть $i < j$, тогда:
               \[
                   \begin{array}{r}
                       A_{i+1} \supseteq A_j \Rightarrow B_i = A_i \setminus A_{i+1} \subseteq A_i \setminus A_j \\
@@ -256,32 +330,41 @@
                   \begin{array}{c}
                       B_i \cap A_j = \varnothing , \\
                       B_i \cap B_j = \varnothing .
-                  \end{array} ,
+                  \end{array}
               \]
-              тогда в силу счетной аддитивности:
+              Любое из событий $B_i$ и $A$ тоже несовместны:
               \[
-                  \mu\left( \bigcup_{i=k}^\infty B_i \right) = \sum_{i=k}^\infty \mu(B_i) .
+                  A \subseteq A_{i+1} \Rightarrow B_i = A_i \setminus A_{i+1} \subseteq A_i \setminus A \Rightarrow B_i \cap A = \varnothing .
               \]
-
-              При любом $n$:
+        \item В силу попарной несовместности к счётному объединению в правой части применимо свойство счётной аддитивности вероятностной меры:
               \[
-                  A_n = \bigcup_{i=n}^\infty B_i ,
+                  \mu(A_n)
+                  = \mu \left( \bigcup \limits_{i=n}^\infty B_i \cup A \right)
+                  = \sum_{i=1}^\infty \mu (B_i) + \mu(A)
               \]
-              тогда
+              В частности, при $n=1$ получим:
               \[
-                  \mu(A_1)
+                  1 \ge \mu(A_1)
                   = \mu \left( \bigcup_{i=1}^\infty B_i \right)
                   = \sum_{i=1}^\infty \mu(B_i)
-                  \le 1 ,
               \]
               то есть ряд из $\mu(B_i)$ сходится, тогда остаток ряда стремится к нулю:
               \[
-                  \lim \limits_{n \rightarrow \infty} \mu(A_n)
-                  = \lim \limits_{n \rightarrow \infty} \mu \left( \bigcup_{i=n}^\infty B_i \right)
-                  = \lim \limits_{n \rightarrow \infty} \sum_{i=n}^\infty \mu(B_i)
+                  \lim \limits_{n \rightarrow \infty} \sum_{i=n}^\infty \mu(B_i)
                   = 0 .
               \]
+              Остаётся сделать предельный переход:
+              \begin{multline*}
+                  \lim \limits_{n \rightarrow \infty} \mu(A_n)
+                  = \lim \limits_{n \rightarrow \infty} \left( \sum_{i=n}^\infty \mu(B_i) + \mu(A) \right) = \\
+                  %
+                  = \lim \limits_{n \rightarrow \infty} \sum_{i=n}^\infty \mu(B_i) + \lim \limits_{n \rightarrow \infty} \mu(A)
+                  = 0 + \mu(A)
+                  = \mu(A) .
+              \end{multline*}
+
     \end{enumerate}
+
 \end{statement}
 
 \section{Формула сложения}
@@ -318,7 +401,7 @@
     \]
 \end{statement}
 
-Рассмотрим вероятность суммы трех событий:
+Рассмотрим вероятность суммы трех событий $A_1$, $A_2$, $A_3$:
 \begin{multline*}
     \mu(A_1 \cup A_2 \cup A_3) = \\
     %
@@ -329,13 +412,13 @@
 \end{multline*}
 
 \begin{statement}{формула сложения}
-    Для любых событий $A_k$, $k=1, \dots, n$:
+    Для любых событий $A_1$, \dots, $A_n$:
     \[
         \begin{array}{ll}
             \mu(A_1 \cup \dots \cup A_n) = & \sum \limits_{1 \le i_1 \le n} \mu(A_{i_1})                                                        \\
                                            & - \sum \limits_{1 \le i_1 < i_2 \le n} \mu(A_{i_1} \cap A_{i_2})                                   \\
                                            & + \sum \limits_{1 \le i_1 < i_2 < i_3 \le n} \mu(A_{i_1} \cap A_{i_2} \cap A_{i_3})                \\
-                                           & - \dots +                                                                                  \\
+                                           & - \dots +                                                                                          \\
                                            & + (-1)^n \sum \limits_{1 \le i_1 < \dots < i_{n-1} \le n} \mu(A_{i_1} \cap \dots \cap A_{i_{n-1}}) \\
                                            & + (-1)^{n+1} \sum \limits_{1 \le i_1 < \dots < i_n \le n} \mu(A_{i_1} \cap \dots \cap A_{i_n}) .
         \end{array}
@@ -390,7 +473,7 @@
 \end{enumerate}
 
 Если $\Omega$ конечное или бесконечное, счётное, то можно пронумеровать элементарные события и обозначать их $\omega_i$, где $i$ принадлежит конечному
-или счётному множеству номеров, и любое событие $A \in \mathcal{A}$ можно разложить в объединение множеств, состоящих из одного элементарного события:
+или счётному множеству номеров, и любое событие $A$ можно разложить в объединение множеств, состоящих из одного элементарного события:
 \[
     A = \bigcup_{\omega_i \in A} \set{\omega_i} .
 \]
@@ -419,7 +502,7 @@
 \]
 Такое определение вероятностной меры называется \term{классическим определением вероятности}.
 
-Пусть $A \in \mathcal{A}$, тогда:
+Пусть $A$ --- событие, тогда:
 \[
     A = \set{\omega_{i_1}, \dots, \omega_{i_k}}
 \]
@@ -441,7 +524,7 @@
 
 Геометрическая мера $mes(A)$ порождает вероятностную меру:
 \[
-    A \in \mathcal{A} : \mu(A) = \frac{mes(A)}{mes(\Omega)} ,
+    \mu(A) = \frac{mes(A)}{mes(\Omega)} ,
 \]
 и определённая таким образом вероятностная мера $\mu(A)$ называется геометрической вероятностью.
 
@@ -450,63 +533,63 @@
 Во многих задачах элементарное событие можно представить конечным набором объектов из некоторого множества $X$. При нумерации объектов можно считать, что
 множество $X$ состоит из чисел:
 \[
-    X = \set{1, 2, \dots, m}.
+    X = \set{1, 2, \dots, n}.
 \]
 
 Существует два типа наборов: упорядоченные и неупорядоченные, в которых можно разрешать или не разрешать повторение элементов.
 
 \begin{definition}
-    \term{Размещение без повторения из $m$ по $k$} --- упорядоченный набор $(x_1, \dots, x_k)$ элементов $X$, в котором элементы различны
+    \term{Размещение без повторения из $n$ по $k$} --- упорядоченный набор $(x_1, \dots, x_k)$ элементов $X$, в котором элементы различны
 \end{definition}
 
 Количество всех размещений из $m$ по $k$ без повторения обозначается $A_m^k$:
 \[
-    A_m^k
-    = m (m-1) \dots (m-k+1))
-    = \frac{m!}{(m-k)!} ,
+    A_n^k
+    = n (n-1) \dots (n-k+1))
+    = \frac{n!}{(n-k)!} ,
 \]
-поскольку элемент $x_1$ можно выбрать $m$ способами, элемент $x_2$ --- $m-1$ способами, потому что один элемент из множества $X$ уже нельзя использовать,
+поскольку элемент $x_1$ можно выбрать $n$ способами, элемент $x_2$ --- $n-1$ способами, потому что один элемент из множества $X$ уже нельзя использовать,
 чтобы не допустить повторения, и так далее до $x_k$.
 
 \begin{definition}
-    \term{Перестановка} --- размещение без повторения из $m$ по $m$.
+    \term{Перестановка} --- размещение без повторения из $n$ по $n$.
 \end{definition}
 
 Количество всех перестановок:
 \[
-    A_m^m
-    = \frac{m!}{(m-m!)}
-    = \frac{m!}{0!}
-    = m!
+    A_n^n
+    = \frac{n!}{(n-n!)}
+    = \frac{n!}{0!}
+    = n!
 \]
 
 \begin{definition}
-    \term{Сочетание без повторения из $m$ по $k$} --- множество $\set{x_1, \dots, x_k}$ элементов $X$, в котором элементы различны.
+    \term{Сочетание без повторения из $n$ по $k$} --- множество $\set{x_1, \dots, x_k}$ элементов $X$, в котором элементы различны.
 \end{definition}
 
 Количество всех сочетаний без повторения:
 \[
-    C_m^k
-    = \frac{A_m^k}{k!}
-    = \frac{m!}{k!(m-k)!},
+    C_n^k
+    = \frac{A_n^k}{k!}
+    = \frac{n!}{k!(n-k)!},
 \]
 поскольку из одного сочетания можно сделать $k!$ размещений, различным образом переставляя элементы из сочетания, поэтому количество сочетаний в $k!$ раз
-меньше количества размещений, а всего размещений $A_m^k$.
+меньше количества размещений, а всего размещений $A_n^k$.
 
 \begin{definition}
-    \term{Размещение с повторением из $m$ по $k$} --- упорядоченный набор $(x_1, \dots, x_k)$ элементов $X$, в котором элементы не обязательно различны.
+    \term{Размещение с повторением из $n$ по $k$} --- упорядоченный набор $(x_1, \dots, x_k)$ элементов $X$, в котором элементы не обязательно различны.
 \end{definition}
 
-Количество всех размещений с повторением из $m$ по $k$ обозначим $\overline{A}_m^k$:
+Количество всех размещений с повторением из $n$ по $k$ обозначим $\overline{A}_n^k$:
 \[
-    \overline{A}_m^k = m^k ,
+    \overline{A}_n^k = n^k ,
 \]
-поскольку элемент $x_1$ можно выбрать $m$ способами, элемент $x_2$ --- $m$ способами, потому что разрешены повторения, и так далее до $x_k$.
+поскольку элемент $x_1$ можно выбрать $n$ способами, элемент $x_2$ --- $n$ способами, потому что разрешены повторения, и так далее до $x_k$.
 
-Вычислим количество $P(k_1, k_2, \dots, k_m)$ размещений с повторениями, в которых $k_1$ чисел 1, $k_2$ чисел 2, \dots, $k_m$ чисел $m$.
+Вычислим количество $P(k_1, k_2, \dots, k_n)$ размещений с повторениями, в которых $k_1$ чисел 1, $k_2$ чисел 2, \dots, $k_n$ чисел $n$.
 Каждому размещению взаимооднозначно соответствует упорядоченный набор множеств:
 \[
-    (x_1, \dots, x_{k_1 + \dots + k_m}) \leftrightarrow \left( Y_1, \dots, Y_m \right) ,
+    (x_1, \dots, x_{k_1 + \dots + k_n}) \leftrightarrow \left( Y_1, \dots, Y_n \right) ,
 \]
 где $Y_i$ --- множество позиций числа $i$ в размещении. Например,
 \begin{gather*}
@@ -521,44 +604,44 @@
     \end{array}
     .
 \end{gather*}
-Множество $Y_1$ является сочетанием без повторений из $k_1 + \dots + k_m$ позиций по $k_1$, $Y_2$ является сочетанием
-без повторения из оставшихся $k_2 + \dots + k_m$ позиций по $k_2$, и так далее, последнее множество $Y_m$ является сочетанием без повторений из
-$k_m$ позиций по $k_m$. Количество вариантов множества $Y_i$ равно количеству соответствующих сочетаний и равно
-$C_{k_i + \dots + k_m}^{k_i}$, а общее количество определяется произведением количеств вариантов для всех множеств $Y_i$:
+Множество $Y_1$ является сочетанием без повторений из $k_1 + \dots + k_n$ позиций по $k_1$, $Y_2$ является сочетанием
+без повторения из оставшихся $k_2 + \dots + k_n$ позиций по $k_2$, и так далее, последнее множество $Y_n$ является сочетанием без повторений из
+$k_n$ позиций по $k_n$. Количество вариантов множества $Y_i$ равно количеству соответствующих сочетаний и равно
+$C_{k_i + \dots + k_n}^{k_i}$, а общее количество определяется произведением количеств вариантов для всех множеств $Y_i$:
 \begin{multline*}
-    P(k_1, k_2, \dots, k_m)
-    = C_{k_1 + \dots + k_m}^{k_1}
-    \cdot C_{k_2 + \dots + k_m}^{k_2}
+    P(k_1, k_2, \dots, k_n)
+    = C_{k_1 + \dots + k_n}^{k_1}
+    \cdot C_{k_2 + \dots + k_n}^{k_2}
     \cdot \dots
-    \cdot C_{k_{m-1} + k_m}^{k_{m-1}}
-    \cdot C_{k_m}^{k_m} = \\
+    \cdot C_{k_{n-1} + k_n}^{k_{n-1}}
+    \cdot C_{k_n}^{k_n} = \\
     %
-    = \frac{(k_1 + \dots + k_m)!}{k_1!(k_2 + \dots + k_m)!}
-    \cdot \frac{(k_2 + \dots + k_m)!}{k_2!(k_3 + \dots + k_m)!}
+    = \frac{(k_1 + \dots + k_n)!}{k_1!(k_2 + \dots + k_n)!}
+    \cdot \frac{(k_2 + \dots + k_n)!}{k_2!(k_3 + \dots + k_n)!}
     \cdot \dots
-    \cdot \frac{(k_{m-1} + k_m)!}{k_{m-1}!k_m!}
-    \cdot \frac{k_m!}{k_m!0!} = \\
+    \cdot \frac{(k_{n-1} + k_n)!}{k_{n-1}!k_n!}
+    \cdot \frac{k_n!}{k_n!0!} = \\
     %
-    = \frac{(k_1 + \dots + k_m)!}{k_1!}
+    = \frac{(k_1 + \dots + k_n)!}{k_1!}
     \cdot \frac{1}{k_2!}
     \cdot \frac{1}{k_3!}
     \cdot \dots
-    \cdot \frac{1}{k_{m-1}!}
-    \cdot \frac{1}{k_m!}
-    = \frac{(k_1 + \dots + k_m)!}{k_1!k_2! \dots k_{m-1}! \cdot k_m!}
+    \cdot \frac{1}{k_{n-1}!}
+    \cdot \frac{1}{k_n!}
+    = \frac{(k_1 + \dots + k_n)!}{k_1!k_2! \dots k_{n-1}! \cdot k_n!}
 \end{multline*}
 
 \begin{definition}
-    \term{Сочетание с повторением из $m$ по $k$} --- множество $\set{x_1, \dots, x_k}$ элементов $X$, в котором элементы не обязательно различны.
+    \term{Сочетание с повторением из $n$ по $k$} --- множество $\set{x_1, \dots, x_k}$ элементов $X$, в котором элементы не обязательно различны.
 \end{definition}
 
 Каждому сочетанию с повторением можно взаимооднозначно сопоставить упорядоченный набор количеств:
 \[
-    \set{x_1, \dots, x_k} \leftrightarrow (p_1, \dots, p_m) ,
+    \set{x_1, \dots, x_k} \leftrightarrow (p_1, \dots, p_n) ,
 \]
 в котором $p_i$ --- количество чисел $i$ из множества $X$ в сочетании. Например,
 \[
-    \set{1, 1, 1, 2, 2, 5, 5, 5, 5, 5}
+    \set{1, 1, 1, 2, 2, 4, 4, 4, 4, 4}
     \leftrightarrow
     (3, 2, 0, 5) .
 \]
@@ -572,9 +655,9 @@ $C_{k_i + \dots + k_m}^{k_i}$, а общее количество определ
         \square & \square & \square & \square & \square & \square & \square & \square & \square & \square & \square & \square & \square
     \end{array}
 \]
-Количество точек равно $k$, поскольку в сочетании ровно $k$ элементов, а количество палочек равно $m-1$, поскольку в $X$ всего $m$ различных чисел.
-Можно считать, что имеется $k+m-1$ позиций $\square$, из которых $m-1$ позицию занимают палочки. Каждому графическому представлению соответствует
-сочетание без повторений позиций палочек из $k+m-1$ по $m-1$
+Количество точек равно $k$, поскольку в сочетании ровно $k$ элементов, а количество палочек равно $n-1$, поскольку в $X$ всего $n$ различных чисел.
+Можно считать, что имеется $k+n-1$ позиций $\square$, из которых $n-1$ позицию занимают палочки. Каждому графическому представлению соответствует
+сочетание без повторений позиций палочек из $k+n-1$ по $n-1$
 \[
     \begin{array}{ccccccccccccc}
         \cdot   & \cdot   & \cdot   & |       & \cdot   & \cdot   & |       & |       & \cdot   & \cdot   & \cdot   & \cdot   & \cdot   \\
@@ -584,12 +667,12 @@ $C_{k_i + \dots + k_m}^{k_i}$, а общее количество определ
     \leftrightarrow
     \set{4, 7, 8} .
 \]
-Количество таких сочетаний равно $C_{k+m-1}^{m-1}$.
+Количество таких сочетаний равно $C_{k+n-1}^{n-1}$.
 
-Таким образом, количество сочетаний с повторениями из $m$ по $k$ элементов из $X$ обозначается $\overline{C}_m^k$:
+Таким образом, количество сочетаний с повторениями из $n$ по $k$ элементов из $X$ обозначается $\overline{C}_n^k$:
 \[
-    \overline{C}_m^k
-    = C_{k+m-1}^{m-1} .
+    \overline{C}_n^k
+    = C_{k+n-1}^{n-1} .
 \]
 
 \begin{center}
@@ -597,16 +680,16 @@ $C_{k_i + \dots + k_m}^{k_i}$, а общее количество определ
         \hline
                        & Размещение                                                                                    & Сочетание                                      \\
         \hline
-        Без повторения & $A_m^k = \frac{m!}{(m-k)!}$                                                                   & $C_m^k = \frac{m!}{k!(m-k)!}$                  \\
+        Без повторения & $A_n^k = \frac{n!}{(n-k)!}$                                                                   & $C_n^k = \frac{n!}{k!(n-k)!}$                  \\
         \hline
-        С повторением  & $\overline{A}_m^k = m^k$, $P(k_1, \dots, k_m) = \frac{(k_1 + \dots + k_m)!}{k_1! \dots k_m!}$ & $\overline{C}_m^k = \frac{(k+m-1)!}{(m-1)!k!}$ \\
+        С повторением  & $\overline{A}_n^k = n^k$, $P(k_1, \dots, k_n) = \frac{(k_1 + \dots + k_n)!}{k_1! \dots k_n!}$ & $\overline{C}_n^k = \frac{(k+n-1)!}{(n-1)!k!}$ \\
         \hline
     \end{tabular}
 \end{center}
 
 \section{Условные вероятности}
 
-Пусть $\left( \Omega, \mathcal{A}, \mu \right)$ --- вероятностное пространство и $B \in \mathcal{A}$ --- событие, для которого $\mu(B) > 0$.
+Пусть $B$ --- событие, для которого $\mu(B) > 0$.
 
 Предположим, стало известно, что произошло событие $B$, значит, реализовалось элементарное событие $\omega \in B$, но какое именно не известно,
 а элементарные события $\omega \notin B$ не реализовались. Информация о том, что произошло событие $B$, уменьшает меру неопределённости, сокращает
@@ -617,9 +700,9 @@ $C_{k_i + \dots + k_m}^{k_i}$, а общее количество определ
 
 Мера $\mu_B$ является вероятностной мерой, поскольку для неё выполняют все аксиомы:
 \begin{enumerate}
-    \item неотрицательность:
+    \item неотрицательность: для любого события $A$
           \[
-              A \in \mathcal{A}: A \cap B \in \mathcal{A}, \mu(A \cap B) \ge 0
+              \mu(A \cap B) \ge 0
               \Rightarrow
               \mu_B(A) = \frac{\mu(A \cap B)}{\mu(B)} \ge 0 ;
           \]
@@ -631,13 +714,13 @@ $C_{k_i + \dots + k_m}^{k_i}$, а общее количество определ
               = \frac{\mu(B)}{\mu(B)}
               = 1 ;
           \]
-    \item счётная аддитивность: для последовательности попарно несовместных событий $A_n \in \mathcal{A}$,
+    \item счётная аддитивность: для последовательности $\sequence{A}{i}$ попарно несовместных событий,
           \begin{gather*}
               A_i \cap A_j = \varnothing \Rightarrow ( A_i \cap B ) \cap (A_j \cap B) = \varnothing , \\
               %
               \mu \left( \left( \bigcup_{i=1}^\infty A \right) \cap B \right)
               = \mu \left( \bigcup_{i=1}^\infty ( A \cap B ) \right)
-              = \sum_{i=1}^\infty \mu (A \cap B ) \\
+              = \sum_{i=1}^\infty \mu (A \cap B ) , \\
               %
               \mu_B \left( \bigcup_{i=1}^\infty A_i \right)
               = \frac{\mu \left( \left( \bigcup_{i=1}^\infty A \right) \cap B \right)}{\mu(B)}
@@ -647,7 +730,8 @@ $C_{k_i + \dots + k_m}^{k_i}$, а общее количество определ
           \end{gather*}
 \end{enumerate}
 
-Можно образовать новое вероятностное пространство $\left( \Omega, \mathcal{A}, \mu_B \right)$, в котором вычислять вероятности $\mu_B(A)$.
+Таким образом, с вероятностной мерой $\mu_B(A)$ можно образовать новое вероятностное пространство $\left( \Omega, \mathcal{A}, \mu_B \right)$,
+в котором вычислять вероятности $\mu_B(A)$.
 
 \begin{definition}
     Вероятность $\mu_B(A)$ называется \term{условной вероятностью события $A$ относительно события $B$}.
@@ -801,17 +885,18 @@ $C_{k_i + \dots + k_m}^{k_i}$, а общее количество определ
 \end{statement}
 
 \begin{definition}
-    События $A_1$, \dots, $A_n$ называются \term{независимыми в совокупности}, если:
+    События $A_1$, \dots, $A_n$ называются \term{независимыми в совокупности}, если любого $k$, $1 \le k \le n$ и любого набора индексов
+    $1 \le i_1 < \dots < i_k \le k$:
     \[
-        \mu(A_1 \cap \dots \cap A_n)
-        = \mu(A_1) \cdot \dots \cdot \mu(A_n) .
+        \mu(A_{i_1} \cap \dots \cap A_{i_k})
+        = \mu(A_{i_1}) \cdot \dots \cdot \mu(A_{i_k}) .
     \]
 \end{definition}
 
 \begin{definition}
     События $A_1$, \dots, $A_n$ называются \term{попарно независимыми}, если:
-    \[
-        \mu(A_1 \cap \dots \cap A_n)
-        = \mu(A_1) \cdot \dots \cdot \mu(A_n) .
-    \]
+    \begin{gather*}
+        \mu(A_i \cap A_j) = \mu(A_i) \cdot \mu(A_j) , \\
+        i \neq j
+    \end{gather*}
 \end{definition}
