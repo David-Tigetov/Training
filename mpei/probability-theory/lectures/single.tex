@@ -1,0 +1,1756 @@
+\chapter{Случайные величины}
+
+\section{Борелевская алгебра}
+
+Рассмотрим на числовой прямой $\real$ систему интервалов:
+\[
+    \mathcal{I}
+    = \set{( -\infty, x): x \in \real} .
+\]
+
+\begin{definition}
+    Наименьшая $\sigma$-алгебра $\borelR$, содержащая систему $\mathcal{I}$, называется \term{борелевской алгеброй множеств числовой прямой}.
+\end{definition}
+
+\begin{definition}
+    Множество $B \in \borelR$ называется \term{борелевским множеством}.
+\end{definition}
+
+Борелевская алгебра оказывается весьма богатой и содержит, например:
+\begin{enumerate}
+    \item $(-\infty, b] = \bigcap \limits_{n=1}^\infty \left( -\infty, b + \frac{1}{n} \right)$
+    \item $[a, b) = (-\infty, b) \setminus ( - \infty, a)$,
+    \item $[a, b] = (-\infty, b] \setminus ( - \infty, a)$,
+    \item $(a, b) = (-\infty, b) \setminus ( - \infty, a]$,
+    \item $(a, b] = (-\infty, b] \setminus ( - \infty, a]$,
+    \item $\set{a} = (-\infty, a] \setminus ( - \infty, a)$
+\end{enumerate}
+
+\section{Распределение}
+
+\begin{definition}
+    Пару $(X, \mathcal{F})$, где $X$ --- множество и $\mathcal{F}$ --- $\sigma$-алгебра подмножеств $X$, называется \term{измеримым пространством}.
+\end{definition}
+
+\begin{definition}
+    Пусть $(X, \mathcal{F})$ и $(Y, \mathcal{G})$ --- измеримые пространства, функция $f: X \rightarrow Y$ называется
+    $\mathcal{F}/\mathcal{G}$-измеримой, если:
+    \[
+        \forall B \in \mathcal{G}: \set{x: f(x) \in B} \in \mathcal{F} .
+    \]
+    (прообраз любого множества из $\mathcal{G}$ содержится в $\mathcal{F}$).
+\end{definition}
+
+В вероятностном пространстве $(\Omega, \mathcal{A}, \mu )$, пара $(\Omega, \mathcal{A})$ образует измеримое пространство, построенная ранее пара
+$(\real, \borelR)$ тоже измеримое пространство.
+
+\begin{definition}
+    Числовая функция $\xi: \Omega \rightarrow \real$, которая является $\mathcal{A} / \borelR$-измеримой, называется \term{вещественной случайной величиной}.
+\end{definition}
+Случайная величина --- числовой результат эксперимента.
+
+Поскольку случайная величина $\xi$ является $\mathcal{A} / \borelR$-измеримой, то для каждого числового множества $B \in \borelR$
+найдётся событие прообраз $A \in \mathcal{A}$:
+\[
+    A = \set{\omega: \xi(\omega) \in B},
+\]
+для которого определена вероятность $\mu(A)$.
+
+Можно определить меру $\lambda$ для борелевских множеств, как соответствующую вероятность прообраза:
+\[
+    B \in \borelR : \lambda(B) = \mu(\set{\omega: \xi(\omega) \in B}) .
+\]
+
+Мера $\lambda$ является вероятностной мерой, действительно:
+\begin{enumerate}
+    \item $B \in \borelR: \lambda(B) \ge 0$.
+
+    \item Вся числовая ось является борелевским множеством, поскольку $\real = \bigcup \limits_{n=1}^\infty (-\infty, n) \in \borelR$. Прообразом
+          $\real$ является $\Omega$:
+          \[
+              \Omega = \set{\omega: \xi(\omega) \in \real} ,
+          \]
+          поэтому
+          \[
+              \lambda(\real) = \mu(\Omega) = 1 .
+          \]
+
+    \item Пусть $\sequence{B}{i}$ --- последовательность попарно непересекающихся борелевских множеств:
+          \begin{gather*}
+              B_i \in \borelR, \\
+              i \neq j: B_i \cap B_j = \varnothing .
+          \end{gather*}
+          Прообразы $A_i = \set{\omega: \xi(\omega) \in B_i}$ являются попарно несовместными событиями:
+          \begin{gather*}
+              A_i \in \mathcal{A},
+              i \neq j: A_i \cap A_j = \varnothing,
+          \end{gather*}
+          поскольку $\xi(\omega)$ является $\mathcal{A}/\borelR$-измеримой и однозначной функцией, то есть $\xi(\omega) \in B_i$ и $\xi(\omega) \in B_j$
+          одновременно невозможно, так как $B_i \cap B_j = \varnothing$.
+
+          Прообразом объединения является объединение прообразов:
+          \[
+              \set{\omega: \xi(\omega) \in \bigcup \limits_{i=1}^\infty B_i} = \bigcup \limits_{i=1}^\infty A_i
+          \]
+          действительно
+          \begin{gather*}
+              \xi(\omega) \in \bigcup \limits_{i=1}^\infty B_i
+              \Rightarrow \exists j: \xi(\omega) \in B_j
+              \Rightarrow \omega \in A_j
+              \Rightarrow \omega \in \bigcup \limits_{i=1}^\infty A_i , \\
+              %
+              \omega \in \bigcup \limits_{i=1}^\infty A_i
+              \Rightarrow \exists j : \omega \in A_j
+              \Rightarrow \xi(\omega) \in B_j
+              \Rightarrow \xi(\omega) \in \bigcup \limits_{i=1}^\infty B_i .
+          \end{gather*}
+
+          Мера объединения:
+          \[
+              \lambda \left( \bigcup \limits_{i=1}^\infty B_i \right)
+              = \mu \left( \set{ \omega: \xi(\omega) \in \bigcup \limits_{i=1}^\infty B_i } \right)
+              = \mu \left( \bigcup \limits_{i=1}^\infty A_i \right)
+              = \sum_{i=1}^\infty \mu ( A_i )
+              = \sum_{i=1}^\infty \lambda ( B_i )
+          \]
+\end{enumerate}
+
+Таким образом, мера $\lambda$ удовлетворяет всем свойствам вероятностной меры, поэтому $(\real, \borelR, \lambda)$ является вероятностным пространством.
+Случайная величина переносит вероятностную меру $\mu$ с алгебры событий $\mathcal{A}$ на вероятностную меру $\lambda$ алгебры борелевских множеств
+$\borelR$.
+
+\begin{definition}
+    Вероятностная мера $\lambda$ на измеримом пространстве $(\real, \borelR)$ называется \term{распределением вероятностей} случайной величины $\xi$.
+\end{definition}
+
+\section{Функция распределения}
+
+Поскольку система интервалов $\mathcal{I}$ содержится в борелевской алгебре $\borelR$, то определена мера $\lambda$ для интервалов из $\mathcal{I}$:
+\[
+    (-\infty, x) \in \mathcal{I}: \lambda(I) = \mu(\set{\omega: \xi(\omega) \in (-\infty, x)}) = \mu(\set{\omega: \xi(\omega) < x}).
+\]
+Правая часть зависит от $x$ и является функцией $x$.
+
+\begin{definition}
+    Функция $F(x) = \mu(\set{\omega: \xi(\omega) < x})$ называется \term{функцией распределения} случайной величины $\xi$.
+\end{definition}
+
+\begin{center}
+    \fbox{
+        \begin{minipage}{9cm}
+            Везде далее используется сокращённые записи:
+            \begin{gather*}
+                \xi \in B \leftrightarrow \set{\omega: \xi(\omega) \in B} , \\
+                \lim_{x \rightarrow a+0} F(x) \leftrightarrow F(a+0) , \\
+                \lim_{x \rightarrow a-0} F(x) \leftrightarrow F(a-0) , \\
+            \end{gather*}
+        \end{minipage}
+    }
+\end{center}
+
+\begin{statement}{вероятности промежутков}
+    Пусть $F(x)$ --- функция распределения случайной величины $\xi(\omega)$, тогда:
+    \begin{enumerate}
+        \item $\mu(\xi \le b) = F(b+0)$
+        \item $\mu(a \le \xi < b) = F(b) - F(a)$,
+        \item $\mu(a \le \xi \le b) = F(b+0) - F(a)$,
+        \item $\mu(a < \xi < b) = F(b) - F(a+0)$,
+        \item $\mu(a < \xi \le b) = F(b+0) - F(a+0)$,
+        \item $\mu(\xi = 1) = F(a+0) - F(a)$.
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+
+        \item Из равенства для числовых множеств
+              \[
+                  (-\infty, b] = \bigcap \limits_{n=1}^\infty \left( -\infty, b + \frac{1}{n} \right)
+              \]
+              следует равенство для событий
+              \[
+                  \xi \le b = \bigcap \limits_{n=1}^\infty \left( \xi < b + \frac{1}{n} \right) .
+              \]
+              В правой части события вложены
+              \[
+                  \left( \xi < b + \frac{1}{n+1} \right) \subseteq \left( \xi < b + \frac{1}{n} \right) ,
+              \]
+              поэтому можно воспользоваться свойством непрерывности вероятностной меры $\mu$:
+              \[
+                  \mu(\xi \le b)
+                  = \lim \limits_{n \rightarrow \infty} \mu \left( \xi < b + \frac{1}{n} \right)
+                  = \lim \limits_{n \rightarrow \infty} F \left( b + \frac{1}{n} \right)
+                  = F(b+0) .
+              \]
+              Существование предела $F(b+0)$ без доказательства.
+
+        \item Разложим промежуток:
+              \begin{gather*}
+                  (-\infty, b) = (-\infty, a) \cup [a, b) , \\
+                  \xi < b = (\xi < a) \cup (a \le \xi < b) .
+              \end{gather*}
+              События в правой части несовместны, используя конечную аддитивность вероятностной меры $\mu$, получим:
+              \begin{align*}
+                  \mu(\xi < b)       & = \mu(\xi < a) + \mu(a \le \xi < b) , \\
+                  F(b)               & = F(a) + \mu(a \le \xi < b) ,         \\
+                  \mu(a \le \xi < b) & = F(b) - F(a) .
+              \end{align*}
+
+        \item Аналогично
+              \begin{gather*}
+                  (-\infty, b] = (-\infty, a) \cup [a, b] , \\
+                  \xi \le b = (\xi < a) \cup (a \le \xi \le b) , \\
+                  \mu(\xi \le b) = \mu(\xi < a) + \mu(a \le \xi \le b) , \\
+                  F(b + 0) = F(a) + \mu(a \le \xi \le b) ,         \\
+                  \mu(a \le \xi \le b)  = F(b+0) - F(a) .
+              \end{gather*}
+        \item Аналогично
+              \begin{gather*}
+                  (-\infty, b) = (-\infty, a] \cup (a, b) , \\
+                  \xi < b = (\xi \le a) \cup (a < \xi < b) , \\
+                  \mu(\xi < b) = \mu(\xi \le a) + \mu(a < \xi < b) , \\
+                  F(b) = F(a+0) + \mu(a < \xi < b) ,         \\
+                  \mu(a < \xi < b)  = F(b) - F(a+0) .
+              \end{gather*}
+
+        \item Аналогично
+              \begin{gather*}
+                  (-\infty, b] = (-\infty, a] \cup (a, b] , \\
+                  \xi \le b = (\xi \le a) \cup (a < \xi \le b) , \\
+                  \mu(\xi \le b) = \mu(\xi \le a) + \mu(a < \xi \le b) , \\
+                  F(b+0) = F(a+0) + \mu(a < \xi \le b) ,         \\
+                  \mu(a < \xi \le b)  = F(b+0) - F(a+0) .
+              \end{gather*}
+        \item В силу уже доказанного в пункте 3:
+              \begin{gather*}
+                  \set{a} = [a, a], \\
+                  \mu(\xi = a) = F(a+0) - F(a) .
+              \end{gather*}
+    \end{enumerate}
+\end{statement}
+
+\begin{statement}{свойства функции распределения}
+    Пусть $F(x)$ --- функция распределения случайной величины $\xi(\omega)$, тогда:
+    \begin{enumerate}
+        \item $F(x)$ --- неубывающая, $a \le b: F(a) \le F(b)$,
+        \item непрерывность слева: $F(a-0) = F(a)$ .
+        \item $\lim \limits_{x \rightarrow -\infty} F(x) = 0$, $\lim \limits_{x \rightarrow +\infty} F(x) = 1$.
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Пусть $a \le b$, тогда
+              \begin{gather*}
+                  \xi(\omega) < a \Rightarrow \xi(\omega) < b \\
+                  (\xi < a) \subseteq (\xi < b) , \\
+                  \mu(\xi < a) \le \mu(\xi < b) , \\
+                  F(a) \le F(b) .
+              \end{gather*}
+
+        \item Рассмотрим последовательность вложенных промежутков $\sequence{B}{n}$, $B_n = \left[ a - \frac{1}{n}, a \right)$:
+              \[
+                  B_{n+1} = \left[ a - \frac{1}{n+1}, a \right) \subset \left[ a - \frac{1}{n}, a \right) = B_n.
+              \]
+              Заметим, что
+              \[
+                  \bigcap \limits_{n=1}^\infty B_n = \varnothing ,
+              \]
+              действительно, если предположить, что существует $x \in \bigcap \limits_{i=1}^\infty B_i$, то $x < a$, тогда найдётся $m$ такое, что
+              $x < a - \frac{1}{m}$, тогда $x \notin B_m$ откуда $x \notin \bigcap \limits_{i=1}^\infty B_i$, противоречие.
+
+              Мера $\lambda$ является вероятностной мерой, поэтому она является непрерывной, тогда
+              \[
+                  \lim_{n \rightarrow \infty} \lambda(B_n) = \lambda(\varnothing) = 0 .
+              \]
+              Используя вероятности для промежутков:
+              \[
+                  \lambda(B_n)
+                  = \mu(\xi \in B_n)
+                  = \mu \left(a - \frac{1}{n} \le \xi < a \right)
+                  = F(a) - F \left( a - \frac{1}{n} \right) ,
+              \]
+              тогда
+              \begin{gather*}
+                  \lim_{n \rightarrow \infty} \left( F(a) - F \left( a - \frac{1}{n} \right) \right) = 0 , \\
+                  F(a) = \lim_{n \rightarrow \infty} F \left( a - \frac{1}{n} \right) = F(a-0) .
+              \end{gather*}
+              Существование предела $F(a-0)$ без доказательства.
+
+        \item Рассмотрим последовательность вложенных промежутков $\sequence{C}{n}$, $C_n = [-n, n)$:
+              \[
+                  C_n = [-n, n) \subset [- (n+1), n+1) = C_{n+1} .
+              \]
+              Счетное объединение $C_n$ совпадает со всей числовой осью:
+              \[
+                  \bigcup_{n=1}^\infty C_n = \real ,
+              \]
+              поскольку для любого $x$ найдётся $m$, для которого $x \in C_m \subset \bigcup \limits_{n=1}^\infty C_n$.
+
+              В силу непрерывности вероятностной меры $\lambda$:
+              \[
+                  \lim_{n \rightarrow \infty} \lambda(C_n) = \lambda(\real) = 1 .
+              \]
+              Меры в левой части:
+              \[
+                  \lambda(C_n)
+                  = \mu(\xi \in C_n)
+                  = \mu(-n \le \xi n)
+                  = F(n) - F(-n).
+              \]
+              Таким образом,
+              \begin{gather*}
+                  \lim_{n \rightarrow \infty} \left( F(n) - F(-n) \right) = 1, \\
+                  \lim_{n \rightarrow \infty} F(n) - \lim_{n \rightarrow \infty} F(-n) = 1 ,
+              \end{gather*}
+              где пределы в правой части существуют, поскольку $F(n)$ неубывающая и ограниченная сверху последовательность, а $F(-n)$ невозрастающая
+              и ограниченная снизу последовательность. Ограниченность значения функции распределения следует из свойств вероятностной меры $\mu$:
+              \begin{gather*}
+                  0 \le \mu(\xi < x) \le 1 , \\
+                  0 \le F(x) \le 1 .
+              \end{gather*}
+              Также в силу ограниченности разность пределов может быть равна 1 только в одном случае, когда:
+              \begin{gather*}
+                  \lim_{n \rightarrow \infty} F(n) = 1, \\
+                  \lim_{n \rightarrow \infty} F(-n) = 0 ,
+              \end{gather*}
+              откуда
+              \begin{gather*}
+                  \lim_{x \rightarrow +\infty} F(x) = \lim_{n \rightarrow \infty} F(n) = 1, \\
+                  \lim_{x \rightarrow -\infty} F(x) = \lim_{n \rightarrow \infty} F(-n) = 0 .
+              \end{gather*}
+              Существование пределов в левой части без доказательства.
+    \end{enumerate}
+\end{statement}
+
+\section{Типы случайных величин}
+
+Функция распределения $F(x)$ непрерывна слева, но не обязательно непрерывна справа, поэтому функции распределения делятся на два типа:
+\begin{enumerate}
+    \item $F(x)$ имеет разрыв хотя бы в одной точке,
+    \item $F(x)$ непрерывна на всей числовой прямой.
+\end{enumerate}
+
+Поскольку $0 \le F(x) \le 1$, то у функции распределения $F(x)$ может быть не более одного разрыва величины $\left( \frac{1}{2} ; 1 \right]$, поскольку
+в силу неубывания функции распределения $F(x)$ после двух и более таких разрывов получится значение больше 1. Аналогично у функции распределения $F(x)$
+не может быть более двух разрывов величины $\left( \frac{1}{4} ; \frac{1}{2} \right]$, поскольку в случае трех и более таких разрывов получится значение
+больше 1. Рассуждая подобным образом, получим, что у функции распределения $F(x)$ не может быть более $2^n$ разрывов величины
+$\left( \frac{1}{2^{n+1}} ; \frac{1}{2^n} \right]$, поскольку при $2^n + 1$ таком разрыве получится значение больше 1.
+\begin{center}
+    \begin{tabular}{|c|c|}
+        \hline
+        Величина разрыва                                   & Количество \\
+        \hline
+        $\left( \frac{1}{2} ; 1 \right]$                   & $\le 1$    \\
+        $\left( \frac{1}{4} ; \frac{1}{2} \right]$         & $\le 2$    \\
+        \dots                                              & \dots      \\
+        $\left( \frac{1}{2^{n+1}} ; \frac{1}{2^n} \right]$ & $\le 2^n$  \\
+        \hline
+    \end{tabular}
+\end{center}
+
+Таким образом, все разрывы можно последовательно занумеровать, и значит количество разрывов конечно или счётно.
+
+\begin{definition}
+    Случайная величина называется \term{дискретной}, если её функция распределения является кусочно постоянной.
+\end{definition}
+
+Если $\xi$ дискретная случайная величина, то у её функции распределения $F(x)$ в силу требования $\lim \limits_{x \rightarrow +\infty} F(x) = 1$, будет
+по крайней мере один разрыв, а в общем случае разрывов будет не более, чем счётное количество. Пусть $x_i$ --- точки разрывов функции распределения
+$F(x)$, тогда величины разрывов определяют вероятности:
+\[
+    \mu(\xi = x_i) = F(x_i+0) - F(x_i) > 0,
+\]
+с которыми случайная величина $\xi$ принимает значения $x_i$, и других значений $y$, отличных от $x_i$, случайная величина не принимает, поскольку
+во всех точках, отличных от $x_i$:
+\begin{gather*}
+    \mu(\xi = y) = F(y+0) - F(x_i) = 0 , \\
+    y \neq x_i
+\end{gather*}
+
+Таким образом, дискретную случайную величину $\xi$ можно описать перечислением всех её значений $x_i$ и вероятностей $\mu(\xi = x_i)$,
+с которыми случайная величина $\xi$ их принимает.
+
+В $\sigma$-алгебре событий $\mathcal{A}$ прообразы образуют разбиение множества элементарных событий:
+\begin{gather*}
+    A_i = \set{\omega: \xi(\omega) = x_i} , \\
+    \Omega = \bigcup_i A_i , \\
+    i \neq j: A_i \cap A_j = \varnothing .
+\end{gather*}
+
+\begin{definition}
+    Случайная величина называется \term{непрерывной}, если её функция распределения непрерывна на всей числовой прямой.
+\end{definition}
+
+Если случайная величина $\xi$ является непрерывной, то:
+\[
+    \forall x \in \real: F(x+0) = F(x),
+\]
+тогда:
+\begin{gather*}
+    \mu( a \le \xi \le b)
+    = \mu( a < \xi \le b)
+    = \mu( a \le \xi < b)
+    = \mu( a < \xi < b)
+    = F(b) - F(a) ,
+    \\
+    \mu(\xi = a) = 0 .
+\end{gather*}
+
+\begin{definition}
+    Случайная величина называется \term{абсолютно непрерывной}, если для её функции распределения $F(x)$ найдётся неотрицательная функция $f(t)$:
+    \begin{gather*}
+        F(x) = \int \limits_{-\infty}^x f(t) dt , \\
+        f(t) \ge 0.
+    \end{gather*}
+    Функция $f(t)$ называется \term{плотностью вероятности}.
+\end{definition}
+
+Для плотности вероятности выполняется условие нормировки:
+\[
+    \int \limits_{-\infty}^{+\infty} f(t) dt
+    = \lim_{x \rightarrow +\infty} F(x)
+    = 1 .
+\]
+
+Кроме того, если $f(x)$ непрерывна в точке $x$, то в этой точке:
+\[
+    F^\prime(x) = f(x) .
+\]
+
+Если случайная величина $\xi$ является абсолютно непрерывной и существует плотность вероятности $f(x)$, тогда функция распределения $F(x)$ является
+непрерывной функцией, что следует из непрерывности интеграла по верхнему пределу интегрирования, тогда попадание случайной величины $\xi$ в
+простые промежутки может быть выражено через плотность вероятности:
+\[
+    F(b) - F(a) = \int \limits_a^b f(t) dt .
+\]
+
+\begin{definition}
+    Функция распределения называется \term{сингулярной}, если она непрерывна, но не имеет плотности вероятности.
+\end{definition}
+
+В общем случае случайная величина является величиной смешанного типа, но для всякой случайной величины её функция распределения $F(x)$ может быть
+представлена в виде:
+\begin{gather*}
+    F(x) = c_1 F_1(x) + c_2 F_2(x) + c_3 F_3(x), \\
+    c_i \ge 0, \\
+    c_1 + c_2 + c_3 = 1 .
+\end{gather*}
+где $F_1(x)$ --- кусочно-постоянная функция распределения, $F_2(x)$ --- функция распределения, имеющая плотность вероятности, и $F_3(x)$ --- сингулярная
+функция распределения.
+
+\section{Борелевские функции}
+
+\begin{definition}
+    Функция называется \term{борелевской}, если она является $\borelR/\borelR$-измеримой.
+\end{definition}
+
+Если $\xi(\omega)$ --- случайная величина, и $g(x)$ --- борелевская функция, тогда функция $\eta(\omega) = g(\xi(\omega))$ тоже является случайной
+величиной, то есть является $\mathcal{A}/\borelR$-измеримой. Действительно, если $B \in \mathcal{B}$ --- произвольное множество, тогда:
+\begin{gather*}
+    g^{-1}(B) = \set{x: g(x) \in B} \in \borelR, \\
+    %
+    B \in \borelR : \set{\omega: \eta(\omega) \in B}
+    = \set{\omega: g(\xi(\omega)) \in B)}
+    = \set{\omega: \xi(\omega) \in g^{-1}(B)} \in \mathcal{A} .
+\end{gather*}
+
+Для некоторых борелевских функций $g(x)$ существует математическое ожидание случайной величины $g(\xi(\omega))$:
+\[
+    \expectation{g(\xi(\omega))} = \int \limits_\Omega g(\xi(\omega)) d \mu(\omega) .
+\]
+
+К множеству борелевских функций относятся все непрерывные и кусочно-постоянные функции.
+
+\section{Преобразование}
+
+Пусть $\xi$ --- случайная величина и $g(x)$ --- борелевская функция, тогда $\eta = g(\xi)$ является случайной величиной. Пусть $F_\xi(x)$ --- функция
+распределения случайной величины $\xi$, $F_\eta(y)$ --- функция распределения случайной величины $\eta$, тогда по определению функции распределения:
+\[
+    F_\eta(y)
+    = \mu ( \eta < y )
+    = \mu ( g(\xi) < y)
+    = \int \limits_{g(\xi) < y} d \mu(\omega)
+    = \int \limits_{g(x) < y} d F_\xi(x) .
+\]
+
+\subsection{Дискретные величины}
+
+Если $\xi$ --- дискретная случайная величина, то принимает значения $\set{x_i}$ с вероятностями $\mu(\xi = x_i)$, функция распределения $F_\xi(x)$
+является кусочно-постоянной функцией с разрывами в точках $x_i$:
+\[
+    F_\xi(x_i + 0) - F_\xi(x) = \mu(\xi = x_i),
+\]
+тогда функция распределения:
+\[
+    F_\eta(y)
+    = \sum_{g(x_i) < y} \left( F_\xi(x_i + 0) - F_\xi(x) \right)
+    = \sum_{g(x_i) < y} \mu(\xi = x_i) ,
+\]
+и вероятность:
+\[
+    \mu(\eta = y)
+    = F_\eta(y+0) - F_\eta(y)
+    = \sum_{g(x_i) = y} \mu(\xi = x_i) ,
+\]
+где сумма в правой части равна нулю, если нет $x_i$ таких, что $g(x_i) = y$, и отлична от нуля, если такие $x_i$ есть.
+
+\subsection{Монотонное преобразование}
+
+Если $g(x)$ является монотонной, тогда существует обратная функция $g^{-1}(y)$.
+
+Если $g(x)$ возрастает, тогда:
+\[
+    g(x) < y \Leftrightarrow x < g^{-1}(y),
+\]
+интеграл преобразуется к виду:
+\begin{multline*}
+    F_\eta(y)
+    = \int \limits_{g(x) < y} d F_\xi(x)
+    = \int \limits_{- \infty}^{g^{-1}(y)} d F_\xi(x) = \\
+    %
+    = \lim \limits_{x \rightarrow g^{-1}(y) - 0} F_\xi(x) - \lim \limits_{x \rightarrow -\infty} F_\xi(x)
+    = F_\xi(g^{-1}(y)) - 0
+    = F_\xi(g^{-1}(y)) .
+\end{multline*}
+
+Если $g(x)$ убывает, тогда:
+\[
+    g(x) < y \Leftrightarrow x > g^{-1}(y),
+\]
+интеграл преобразуется к виду:
+\[
+    F_\eta(y)
+    = \int \limits_{g(x) < y} d F_\xi(x)
+    = \int \limits_{g^{-1}(y)}^{\infty} d F_\xi(x)
+    = \lim \limits_{x \rightarrow +\infty} F_\xi(x) - F_\xi(g^{-1}(y))
+    = 1 - F_\xi(g^{-1}(y)).
+\]
+
+В частности, если $g(x) = a x + b$, при $a \neq 0$, тогда $g^{-1}(y) = \frac{y - b}{a}$, тогда:
+\[
+    F_\eta(y)
+    = \left \{
+    \begin{array}{ll}
+        F_\xi \left( \frac{y - b}{a} \right) ,    & \text{ если } g(x) \text{ возрастает} , \\
+        1 - F_\xi \left( \frac{y - b}{a} \right), & \text{ если } g(x) \text{ убывает}
+    \end{array}
+    \right .
+    .
+\]
+Таким образом, линейные преобразования не изменяют вида распределения.
+
+\subsection{Абсолютно непрерывные величины}
+
+Если $\xi$ является абсолютно непрерывной случайной величиной, то у функции распределения $F_\xi(x)$ есть плотность вероятности $f_\xi(x)$. Пусть
+функция плотности $f_\xi(x)$ является непрерывной на всей числовой оси, тогда существует производная:
+\[
+    F^\prime(x) = f(x) .
+\]
+Пусть $g(x)$ является монотонной и непрерывно дифференцируемой, тогда и обратная функция $g^{-1}(y)$ тоже является непрерывной дифференцируемой и
+существует производная от функции распределения $F_\eta(y)$.
+
+Если $g(x)$ возрастает, тогда:
+\begin{multline*}
+    (F_\eta(y))^\prime
+    = \left( F_\xi(g^{-1}(y)) \right)^\prime
+    = F_\xi^\prime(g^{-1}(y)) \left( g^{-1}(y) \right)^\prime = \\
+    %
+    = f_\xi(g^{-1}(y)) \underbrace{\left( g^{-1}(y) \right)^\prime}_{> 0}
+    = f_\xi(g^{-1}(y)) \modulus{\left( g^{-1}(y) \right)^\prime} ,
+\end{multline*}
+поскольку $g^{-1}(y)$ возрастающая функция и $\left( g^{-1}(y) \right)^\prime > 0$.
+
+Если $g(x)$ убывает, тогда:
+\begin{multline*}
+    (F_\eta(y))^\prime
+    = \left( 1 - F_\xi(g^{-1}(y)) \right)^\prime
+    = - F_\xi^\prime(g^{-1}(y)) \left( g^{-1}(y)\right)^\prime = \\
+    %
+    = - f_\xi(g^{-1}(y)) \underbrace{\left( g^{-1}(y)\right)^\prime}_{< 0}
+    = f_\xi(g^{-1}(y)) \modulus{\left( g^{-1}(y)\right)^\prime} ,
+\end{multline*}
+поскольку $g^{-1}(y)$ тоже функция убывающая, и следовательно $\left( g^{-1}(y)\right)^\prime < 0$.
+
+Таким образом, в случае возрастания и убывания функции $g(x)$ получим одинаковые выражения для функции плотности вероятности $f_\eta(y)$
+случайной величины $\eta$:
+\[
+    f_\eta(y)
+    = (F_\eta(y))^\prime
+    = f_\xi(g^{-1}(y)) \modulus{\left( g^{-1}(y)\right)^\prime} .
+\]
+
+\section{Интеграл Лебега}
+
+Пусть $\xi$ --- дисретная случайная величина, тогда $\xi$ принимает конечный или счётный набор значений $\set{x_i}$ и прообразы:
+\[
+    A_i = \set{\omega: \xi(\omega) = x_i} \in \mathcal{A} ,
+\]
+принадлежат $\sigma$-алгебре $\mathcal{A}$ множеств, для которых определена вероятностная мера $\mu$.
+
+Случайная величина $\xi$ интегрируема по множеству $\Omega$ относительно меры $\mu$, если сходится ряд:
+\[
+    \sum_{i=1}^\infty \modulus{x_i} \mu(A_i) < \infty.
+\]
+Если ряд сходится, то интегралом Лебега случайной величины $\xi$ по множеству $\Omega$ относительно меры $\mu$ будет ряд:
+\[
+    \int \limits_\Omega \xi(\omega) d \mu(\omega) = \sum_{i=1}^\infty x_i \mu(A_i) .
+\]
+
+Пусть $\xi$ --- произвольная случайная величина. Величина $\xi$ является интегрируемой на $\Omega$, если существует последовательность $\sequence{\xi}{n}$
+дискретных случайных величин $\xi_n$, которые являются интегрируемыми и сходятся к $\xi$ равномерно на $\Omega$. Интегралом Лебега случайной величины
+$\xi$ на множестве $\Omega$ относительно меры $\mu$ является предел:
+\[
+    \int \limits_\Omega \xi(\omega) d \mu(\omega) = \lim \limits_{n \rightarrow \infty} \int \limits_\Omega \xi_n(\omega) d \mu(\omega) .
+\]
+
+Можно показать, что предел в правой части существет для любой равномерно сходящейся последовательности $\sequence{\xi}{n}$, что величина предела
+не зависит от выбора самых случайных величин $\sequence{\xi}{n}$ и что определение интеграла для произвольной случайной величины не противоречит определению
+интеграла для дискретной случайной величины.
+
+Интегрируемость случайной величины $\xi$ на произвольном множестве $A \in \mathcal{A}$ получается с помощью индикаторной функции множества $A$:
+\[
+    I[A](\omega)
+    = \left \{
+    \begin{array}{ll}
+        1 , & \omega \in A ,    \\
+        0,  & \omega \notin A .
+    \end{array}
+    \right .
+\]
+
+Случайная величина $\xi$ интегрируема на $A$ относительно меры $\mu$, если на $\Omega$ относительно $\mu$ интегрируема случайная величина $\xi \cdot I[A]$.
+Соответствующим интегралом Лебега случайной величины $\xi$ на $A$ относительно меры $\mu$ является интеграл:
+\[
+    \int \limits_A \xi(\omega) d \mu(\omega) = \int \limits_\Omega \xi(\omega) I[A](\omega) d \mu(\omega) .
+\]
+
+\section{Вычисление}
+
+Если $\xi$ --- дискретная случайная величина, то значение интеграла Лебега вычисляется как сумма ряда.
+
+Если $\xi$ --- случайная величина, которая не является дискретной, то рассмотрим последовательность дискретных случайных величин $\sequence{\xi}{n}$:
+\[
+    \xi_n(\omega)
+    = \sum_{k=-n 2^n}^{- 1} \frac{k+1}{2^n} I\left[ \frac{k}{2^n} \le \xi < \frac{k+1}{2^n} \right](\omega) +
+    \sum_{k=0}^{n 2^n - 1} \frac{k}{2^n} I\left[ \frac{k}{2^n} \le \xi < \frac{k+1}{2^n} \right](\omega) ,
+\]
+которая сходится к $\xi$ равномерно на $\Omega$.
+
+Интеграл Лебега от случайной величины $\xi$ на $\Omega$ относительно меры $\mu$:
+\begin{multline*}
+    \int \limits_\Omega \xi_n(\omega) d \mu(\omega)
+    = \sum_{k=-n 2^n}^{- 1} \frac{k+1}{2^n} \mu \left(\frac{k}{2^n} \le \xi < \frac{k+1}{2^n} \right) +
+    \sum_{k=0}^{n 2^n - 1} \frac{k}{2^n} \mu \left(\frac{k}{2^n} \le \xi < \frac{k+1}{2^n} \right) = \\
+    %
+    = \sum_{k=-n 2^n}^{- 1} \frac{k+1}{2^n} \lambda \left( \left[ \frac{k}{2^n}; \frac{k+1}{2^n} \right) \right) +
+    \sum_{k=0}^{n 2^n - 1} \frac{k}{2^n} \lambda \left( \left[ \frac{k}{2^n}; \frac{k+1}{2^n} \right) \right) = \\
+    %
+    = \sum_{k=-n 2^n}^{- 1} \frac{k+1}{2^n} \left( F \left( \frac{k+1}{2^n} \right) - F \left( \frac{k}{2^n} \right) \right) +
+    \sum_{k=0}^{n 2^n - 1} \frac{k}{2^n} \left( F \left( \frac{k+1}{2^n} \right) - F \left( \frac{k}{2^n} \right) \right) .
+\end{multline*}
+При переходе к пределу получим последовательно интеграл Лебега относительно меры $\lambda(x)$ (интеграл Лебега--Стилтьеса) и интеграл
+Римана--Стилтьеса по интегрирующей функции распределения $F(x)$:
+\[
+    \lim \limits_{n \rightarrow \infty} \int \limits_\Omega \xi_n(\omega) d \mu(\omega)
+    = \int \limits_{-\infty}^{\infty} x d \lambda(x)
+    = \int \limits_{-\infty}^{\infty} x d F(x) .
+\]
+
+Если $\xi$ является дисректной случайной величиной, тогда функция распределения $F(x)$ является кусочно-постоянной, имеет разрывы в точках $x_i$,
+тогда интеграл Римана--Стилтьеса:
+\[
+    \int \limits_{-\infty}^{\infty} x d F(x)
+    = \sum_i x_i (F(x_i + 0) - F(x_i)) .
+\]
+Если $\xi$ является абсолютно непрерывной случайной величиной, тогда для функции распределения $F(x)$ существует плотность вероятности $f(x)$ и
+интеграл Римана--Стилтьеса преобразуется далее в интеграл Римана:
+\[
+    \int \limits_{-\infty}^{\infty} x d F(x)
+    = \int \limits_{-\infty}^{\infty} x f(x) dx .
+\]
+
+\section{Математическое ожидание}
+
+\begin{definition}
+    Интеграл Лебега от случайной величины $\xi$ на множестве $\Omega$ относительно меры $\mu$ называется \term{математическим ожиданием}:
+    \[
+        \expectation{\xi} = \int \limits_\Omega \xi(\omega) d \mu(\omega) .
+    \]
+\end{definition}
+
+Математическое ожидание --- среднее значение случайной величины (с учётом распределения вероятностей).
+
+\begin{statement}{свойства математического ожидания}
+    \begin{enumerate}
+        \item \term{Однородность}: если $\expectation{\xi} < \infty$, тогда
+              \[
+                  \expectation{a \xi} = a \expectation{\xi},
+              \]
+              для произвольной постоянной $a$.
+        \item \term{Аддитивность}: если $\expectation{\xi} < \infty$, $\expectation{\eta} < \infty$ и $\expectation{\xi} + \expectation{\eta} < \infty$, тогда
+              \[
+                  \expectation{\xi + \eta} = \expectation{\xi} + \expectation{\eta} .
+              \]
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Если $\xi(\omega)$ является дискретной случайной величиной, тогда она принимает не более чем счетное количество значений $\set{x_i}$
+              на множествах $A_i = \set{\omega: \xi(\omega) = x_i}$, тогда случайная величина $a \xi(\omega)$ принимает не более чем счётное количество
+              значений $\set{a x_i}$
+              на тех же множествах.
+
+              Поскольку существует $\expectation{\xi}$, то
+              \[
+                  \sum_i \modulus{x_i} \mu(A_i) < \infty
+              \]
+              тогда сходится и ряд:
+              \[
+                  \sum_i \modulus{a x_i} \mu(A_i)
+                  = \modulus{a} \sum_i \modulus{x_i} \mu(A_i)
+                  < \infty ,
+              \]
+              тогда существует математическое ожидание $\expectation{a \xi}$ и оно равно:
+              \[
+                  \expectation{a \xi}
+                  = \sum_i a x_i \mu(A_i)
+                  = a \sum_i x_i \mu(A_i)
+                  = a \expectation{\xi} .
+              \]
+
+              Если $\xi$ является произвольной случайной величиной, то найдётся последовательность $\sequence{\xi}{n}$ дискретных случайных
+              величин, которая равномерно сходится к $\xi$, тогда последовательность $\sequence{a \xi}{n}$ дискретных случайных величин
+              равномерно сходится к $a \xi$. Математическое ожидание:
+              \[
+                  \expectation{a \xi}
+                  = \lim \limits_{n \rightarrow \infty} \int \limits_\Omega a \xi_n(\omega) d \mu(\omega)
+                  = a \lim \limits_{n \rightarrow \infty} \int \limits_\Omega \xi_n(\omega) d \mu(\omega)
+                  = a \int \limits_\Omega \xi(\omega) d \mu(\omega)
+                  = a \expectation{\xi} .
+              \]
+
+        \item Если $\xi(\omega)$ является дискретной случайной величиной, тогда она принимает не более чем счетное количество значений $\set{x_i}$
+              на множествах $A_i = \set{\omega: \xi(\omega) = x_i}$, аналогично, случайная величина $\eta(\omega)$ принимает не более чем счетное
+              количество значений $\set{y_j}$ на множествах $B_j = \set{\omega: \eta(\omega) = y_j}$, тогда случайная величина $\xi(\omega) + \eta(\omega)$
+              принимает не более чем счётное количество значений $x_i + y_j$ на множествах $A_i B_j$.
+
+              Поскольку существуют $\expectation{\xi}$ и $\expectation{\eta}$:
+              \begin{gather*}
+                  \sum_i \modulus{x_i} \mu(A_i) < \infty , \\
+                  \sum_j \modulus{y_j} \mu(B_j) < \infty ,
+              \end{gather*}
+              тогда:
+              \begin{multline*}
+                  \sum_i \sum_j \modulus{x_i + y_j} \mu(A_i B_j)
+                  \le \sum_i \sum_j ( \modulus{x_i} + \modulus{y_j} ) \mu(A_i B_j) \le \\
+                  %
+                  \le \sum_i \sum_j \modulus{x_i} \mu(A_i B_j) + \sum_i \sum_j \modulus{y_j} \mu(A_i B_j) = \\
+                  %
+                  = \sum_i \modulus{x_i} \sum_j \mu(A_i B_j) + \sum_j \modulus{y_j} \sum_i \mu(A_i B_j) .
+              \end{multline*}
+              Поскольку мера $\mu$ является счётно аддитивной и прообразы $A_i$ и $B_j$ образуют разбиения множества $\Omega$:
+              \begin{gather*}
+                  \sum_j \mu(A_i B_j)
+                  = \mu \left(\bigcup_j A_i B_j \right)
+                  = \mu \left(A_i \bigcup_j B_j \right)
+                  = \mu ( A_i \Omega )
+                  = \mu ( A_i ) , \\
+                  %
+                  \sum_i \mu(A_i B_j)
+                  = \mu \left(\bigcup_i A_i B_j \right)
+                  = \mu \left(B_j \bigcup_i A_i \right)
+                  = \mu (B_j \Omega)
+                  = \mu (B_j) ,
+              \end{gather*}
+              тогда:
+              \[
+                  \sum_i \sum_j \modulus{x_i + y_j} \mu(A_i B_j)
+                  \le \sum_i \modulus{x_i} \mu(A_i) + \sum_j \modulus{y_j} \mu(B_j)
+                  < \infty .
+              \]
+              Таким образом, существует математическое ожидание $\expectation{\xi + \eta}$ и оно равно сумме ряда:
+              \begin{multline*}
+                  \sum_i \sum_j (x_i + y_j) \mu(A_i B_j)
+                  = \sum_i x_i \sum_j \mu(A_i B_j) + \sum_j y_j \sum_i \mu(A_i B_j) = \\
+                  %
+                  = \sum_i x_i \mu(A_i) + \sum_j y_j \mu(B_j)
+                  = \expectation{\xi} + \expectation{\eta} .
+              \end{multline*}
+
+              Если $\xi$ и $\eta$ являются произвольными случайными величинами, то существует последовательность $\sequence{\xi}{n}$,
+              равномерно сходящаяся к $\xi$, и последовательность $\sequence{\eta}{n}$, равномерно сходящаяся к $\eta$, тогда
+              последовательность $\left\{\xi_n + \eta_n \right\}_{n=1}^\infty$ равномерно сходится к сумме $\xi + \eta$. Поскольку существует
+              математическое ожидание $\expectation{\xi + \eta}$:
+              \begin{multline*}
+                  \expectation{\xi + \eta}
+                  = \lim_{n \rightarrow \infty} \int \limits_\Omega (\xi_n(\omega) + \eta_n(\omega)) d \mu(\omega) = \\
+                  %
+                  = \lim_{n \rightarrow \infty} \left( \int \limits_\Omega \xi_n(\omega) d \mu(\omega) + \int \limits_\Omega \eta_n(\omega) d \mu(\omega) \right) = \\
+                  %
+                  = \lim_{n \rightarrow \infty} \int \limits_\Omega \xi_n(\omega) d \mu(\omega) + \lim_{n \rightarrow \infty} \int \limits_\Omega \eta_n(\omega) d \mu(\omega)
+                  = \int \limits_\Omega \xi(\omega) d \mu(\omega) + \int \limits_\Omega \eta(\omega) d \mu(\omega) = \\
+                  %
+                  = \expectation{\xi} + \expectation{\eta} .
+              \end{multline*}
+    \end{enumerate}
+\end{statement}
+
+Таким образом, математическое ожидание является линейным оператором.
+
+\section{Дисперсия}
+
+\begin{definition}
+    Интеграл Лебега от случайной величины $(\xi - \expectation{\xi})^2$ на множестве $\Omega$ относительно меры $\mu$ называется
+    \term{дисперсией}:
+    \[
+        \variance{\xi}
+        = \expectation{(\xi - \expectation{\xi})^2}
+        = \int \limits_\Omega (\xi(\omega) - \expectation{\xi})^2 d \mu(\omega) .
+    \]
+\end{definition}
+
+Дисперсия --- степень "разброса"{} случайной величины относительно среднего (с учётом распределения вероятностей).
+
+\begin{statement}{свойства дисперсии}
+    Если $\expectation{\xi^2} < \infty$, тогда для произвольной постоянной $a$:
+    \begin{enumerate}
+        \item $\variance{a \xi} = a^2 \variance{\xi}$,
+        \item $\variance{\xi + a} = \variance{\xi}$ .
+    \end{enumerate}
+    \proof
+    В силу свойства линейности математического ожидания:
+    \begin{multline*}
+        \variance{a \xi}
+        = \expectation{(a \xi - \expectation{a \xi})^2}
+        = \expectation{(a \xi - a \expectation{\xi})^2} = \\
+        %
+        = \expectation{a^2 (\xi - \expectation{\xi})^2}
+        = a^2 \expectation{(\xi - \expectation{\xi})^2}
+        = a^2 \variance{\xi} .
+    \end{multline*}
+
+    Аналогично,
+    \[
+        \variance{\xi + a}
+        = \expectation{(\xi + a - \expectation{\xi + a})^2}
+        = \expectation{(\xi + a - \expectation{\xi} - a)^2}
+        = \expectation{(\xi - \expectation{\xi})^2}
+        = \variance{\xi} .
+    \]
+\end{statement}
+
+\begin{statement}{}
+    Пусть $\expectation{\xi^2} < \infty$, тогда:
+    \[
+        \variance{\xi} = \expectation{\xi^2} - ( \expectation{\xi} )^2.
+    \]
+    \proof
+    Используя свойство линейности математического ожидания, получим:
+    \begin{multline*}
+        \variance{\xi}
+        = \expectation{(\xi - \expectation{\xi})^2}
+        = \expectation{\xi^2 - 2 \xi \cdot \expectation{\xi} + (\expectation{\xi})^2}
+        = \expectation{\xi^2} - 2 \expectation{\xi \cdot \expectation{\xi}} + \expectation{(\expectation{\xi})^2} = \\
+        %
+        = \expectation{\xi^2} - 2 \expectation{\xi} \expectation{\xi} + (\expectation{\xi})^2
+        = \expectation{\xi^2} - 2 (\expectation{\xi})^2 + (\expectation{\xi})^2
+        = \expectation{\xi^2} - (\expectation{\xi})^2 .
+    \end{multline*}
+\end{statement}
+
+\section{Моменты}
+
+\begin{definition}
+    Интеграл Лебега от случайной величины $\xi^k$ на множестве $\Omega$ относительно меры $\mu$ называется
+    \term{начальным моментом порядка $k$}:
+    \[
+        \expectation{\xi^k} = \int \limits_\Omega \xi^k(\omega) d \mu(\omega) .
+    \]
+\end{definition}
+
+\begin{definition}
+    Интеграл Лебега от случайной величины $\modulus{\xi^k}$ на множестве $\Omega$ относительно меры $\mu$ называется
+    \term{абсолютным моментом порядка $k$}:
+    \[
+        \expectation{\modulus{\xi}^k} = \int \limits_\Omega \modulus{\xi(\omega)}^k d \mu(\omega) .
+    \]
+\end{definition}
+
+\begin{definition}
+    Интеграл Лебега от случайной величины $(\xi - \expectation{\xi})^k$ на множестве $\Omega$ относительно меры $\mu$ называется
+    \term{центральным моментом порядка $k$}:
+    \[
+        \expectation{(\xi - \expectation{\xi})^k} = \int \limits_\Omega (\xi(\omega) - \expectation{\xi})^k d \mu(\omega) .
+    \]
+\end{definition}
+
+\section{Неравенства}
+
+\begin{statement}{неравенства Чебышева}
+    \begin{enumerate}
+        \item Для случайной величины $\xi \ge 0$ и числа $\varepsilon > 0$:
+              \[
+                  \mu(\xi \ge \varepsilon) \le \frac{\expectation{\xi}}{\varepsilon} .
+              \]
+        \item Для любой случайной величины $\xi$ и числа $\varepsilon > 0$:
+              \begin{gather*}
+                  \mu(\xi \ge \varepsilon) \le \frac{\expectation{\xi^2}}{\varepsilon^2} , \\
+                  \mu(\modulus{\xi - \expectation{\xi}} \ge \varepsilon) \le \frac{\variance{\xi}}{\varepsilon^2} .
+              \end{gather*}
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Утверждение следует из неравенств:
+              \begin{gather*}
+                  \expectation{\xi}
+                  = \int \limits_\Omega \xi d \mu(\omega)
+                  \ge \int \limits_{\xi \ge \varepsilon} \xi d \mu(\omega)
+                  \ge \int \limits_{\xi \ge \varepsilon} \varepsilon d \mu(\omega)
+                  \ge \varepsilon \int \limits_{\xi \ge \varepsilon} d \mu(\omega)
+                  = \varepsilon \mu(\xi \ge \varepsilon) , \\
+                  %
+                  \frac{\expectation{\xi}}{\varepsilon} \ge \mu(\xi \ge \varepsilon)
+              \end{gather*}
+
+        \item В силу вложенности событий:
+              \[
+                  \mu(\xi \ge \varepsilon)
+                  \le \mu((\xi \ge \varepsilon) \cup (\xi \le -\varepsilon))
+                  = \mu(\modulus{\xi} \ge \varepsilon)
+                  = \mu(\xi^2 \ge \varepsilon^2)
+                  \le \frac{\expectation{\xi^2}}{\varepsilon^2} ,
+              \]
+              где использовалось неравенство из пункта 1 для неотрицательной величины $\xi^2$.
+
+              Аналогично,
+              \[
+                  \mu(\modulus{\xi - \expectation{\xi}} \ge \varepsilon)
+                  = \mu((\xi - \expectation{\xi})^2 \ge \varepsilon^2)
+                  \le \frac{\expectation{(\xi - \expectation{\xi})^2}}{\varepsilon^2}
+                  = \frac{\variance{\xi}}{\varepsilon^2} ,
+              \]
+              где использовалось неравенство из пункта 1 для неотрицательной величины $(\xi - \expectation{\xi})^2$.
+    \end{enumerate}
+\end{statement}
+
+\begin{statement}{неравенство Иенсена}
+    Если $\expectation{\xi} < \infty$ и $g(x)$ борелевская, вогнутая функция, тогда:
+    \[
+        \expectation{g(\xi)} \ge g(\expectation{\xi}) .
+    \]
+    \proof
+    Поскольку $g(x)$ является вогнутой, то через точку $(\expectation{\xi}, g(\expectation{\xi}))$ можно провести прямую с таким угловым коэффициентом $a$, что график функции
+    $g(x)$ будет проходить выше прямой:
+    \[
+        g(x) \ge g(\expectation{\xi}) + a (x - \expectation{\xi}).
+    \]
+    Поскольку $x$ --- произвольное значение, то неравенство выполяется для всех значений $\xi$:
+    \[
+        g(\xi) \ge g(\expectation{\xi}) + a (\xi - \expectation{\xi}).
+    \]
+    Вычисляя математическое ожидание от левой и правой частей, получим:
+    \[
+        \expectation{g(\xi)}
+        \ge \expectation{g(\expectation{\xi}) + a (\xi - \expectation{\xi})}
+        = g(\expectation{\xi}) + a (\expectation{\xi} - \expectation{\xi})
+        = g(\expectation{\xi}) .
+    \]
+\end{statement}
+
+\begin{statement}{неравенство Ляпунова}
+    Если $t > s > 0$, тогда:
+    \[
+        ( \expectation{\modulus{\xi}^t} )^\frac{1}{t} \ge ( \expectation{\modulus{\xi}^s} )^\frac{1}{s} .
+    \]
+    \proof
+    Функция $g(x) = \modulus{x}^\frac{t}{s}$ является вогнутой, поскольку $\frac{t}{s} > 1$, тогда применяя неравенство Иенсена к величине
+    $\modulus{\xi}^s$, получим:
+    \begin{align*}
+        \expectation{g(\modulus{\xi}^s)}            & \ge g(\expectation{\modulus{\xi}^s}) ,                    \\
+        \expectation{(\modulus{\xi}^s)^\frac{t}{s}} & \ge \modulus{\expectation{\modulus{\xi}^s}}^\frac{t}{s} , \\
+        \expectation{\modulus{\xi}^t}               & \ge \modulus{\expectation{\modulus{\xi}^s}}^\frac{t}{s} , \\
+        (\expectation{\modulus{\xi}^t})^\frac{1}{t} & \ge (\expectation{\modulus{\xi}^s})^\frac{1}{s} .
+    \end{align*}
+\end{statement}
+
+Из неравенства Ляпунова следует цепочка неравенств:
+\[
+    \expectation{\modulus{\xi}}
+    \le \expectation{\modulus{\xi}^2}^\frac{1}{2}
+    \le \dots
+    \le \expectation{\modulus{\xi}^n}^\frac{1}{n} .
+\]
+
+Таким образом, если существует абсолютный момент $\expectation{\modulus{\xi}^n}$ порядка $n$, тогда существуют и все моменты абсолютные моменты
+$\expectation{\modulus{\xi}^k}$ предшествующих порядков $k < n$:
+\[
+    \expectation{\modulus{\xi}^k} \le ( \expectation{\modulus{\xi}^n} )^\frac{k}{n} < \infty .
+\]
+
+\section{Характеристические функции}
+
+В комплексной плоскости $\mathbb{C}$ рассмотрим систему:
+\[
+    \mathcal{I}
+    = \set{(-\infty,x) \times (-\infty,y): x, y \in \real} .
+\]
+
+\begin{definition}
+    Наименьшая $\sigma$-алгебра $\borelC$, содержащая систему $I$, называется \term{борелевской алгеброй множеств комплексной плоскости}.
+\end{definition}
+
+\begin{definition}
+    Числовая функция $\zeta: \Omega \rightarrow \complex$, которая является $\mathcal{A} / \borelC$-измеримой, называется \term{комплексной случайной величиной}.
+\end{definition}
+
+Комплексную величину $\zeta$ можно представить в виде суммы:
+\[
+    \zeta = \xi + i \eta,
+\]
+где $\xi$ и $\eta$ --- вещественные случайные величины.
+
+\begin{definition}
+    Для комплексной случайной величины $\zeta = \xi + i \eta$ сумма:
+    \begin{gather*}
+        \expectation{\zeta} = \expectation{\xi} + i \expectation{\eta}
+    \end{gather*}
+    называется \term{математическим ожиданием}.
+\end{definition}
+Будем считать, что математическое ожидание величины $\zeta = \xi + i \eta$ существует, если одновременно существуют $\expectation{\xi}$ и $\expectation{\eta}$.
+
+\begin{definition}
+    Для вещественной случайной величины $\xi$ комплексная функция вещественного переменного $t \in \real$:
+    \[
+        \varphi(t) = \expectation{e^{i t \xi}}
+    \]
+    называется \term{характеристической функцией}.
+\end{definition}
+
+\begin{statement}{свойства характеристических функций}
+    Пусть $\xi$ --- вещественная случайная величина и $\varphi(t)$ её характеристическая функция.
+    \begin{enumerate}
+        \item $\varphi(0) = 1$,
+        \item $\modulus{\varphi(t)} \le 1$,
+        \item $\varphi(-t) = \conjugation{\varphi(t)}$,
+        \item $\varphi(t)$ равномерно непрерывна на $R$,
+        \item Если $\expectation{\modulus{\xi}^n} < \infty$, тогда для $k \le n$:
+              \begin{gather*}
+                  \varphi^{(k)}(t) = \left( \expectation{e^{i t \xi}} \right)^{(k)} = \expectation{\left( e^{i t \xi} \right)^{(k)}} = \expectation{(i\xi)^k e^{i t \xi}} , \\
+                  \expectation{\xi^k} = \frac{\varphi^{(k)}(0)}{i^k} .
+              \end{gather*}
+
+        \item Если $\expectation{\modulus{\xi}^n} < \infty$, тогда для любого $s \in \real$:
+              \begin{gather*}
+                  \varphi(t) = \sum_{k=0}^n \frac{(i(t-s))^k}{k!} \varphi^{(k)}(s) + \frac{(it)^n}{n!} r(t-s) , \\
+                  \modulus{r(t-s)} \le 3 \expectation{\modulus{\xi}^n},
+              \end{gather*}
+              и при $s=0$
+              \begin{gather*}
+                  \varphi(t) = \sum_{k=0}^n \frac{(it)^k}{k!} \expectation{\xi^k} + \frac{(it)^n}{n!} r(t) .
+              \end{gather*}
+        \item Если $\frac{\expectation{\modulus{\xi}^n}}{n!} < \frac{1}{C^n}$ при $n \rightarrow \infty$, тогда для любого $s \in \real$ и
+              $t \in (s-C; s+C)$:
+              \[
+                  \varphi(t) = \sum_{k=0}^\infty \frac{(i(t-s))^k}{k!} \varphi^{(k)}(s) ,
+              \]
+              при $s = 0$, $t \in (-C, C)$:
+              \[
+                  \varphi(t) = \sum_{k=0}^\infty \frac{(it)^k}{k!} \expectation{\xi^k} .
+              \]
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Из определения характеристической функции:
+              \[
+                  \varphi(0)
+                  = \expectation{e^{i 0 \xi}}
+                  = \expectation{1}
+                  = \int \limits_\Omega 1 d \mu(\omega)
+                  = \mu(\Omega)
+                  = 1 .
+              \]
+        \item Из определения характеристической функции:
+              \[
+                  \modulus{\varphi(t)}
+                  = \modulus{\expectation{e^{i t \xi}}}
+                  \le \expectation{\modulus{e^{i t \xi}}}
+                  = \expectation{1}
+                  = 1 .
+              \]
+        \item Из определения характеристической функции:
+              \begin{multline*}
+                  \varphi(- t)
+                  = \expectation{e^{- i t \xi}}
+                  = \expectation{\conjugation{e^{i t \xi}}}
+                  = \expectation{\conjugation{\cos t \xi + i \sin t \xi}}
+                  = \expectation{\cos t \xi - i \sin t \xi} = \\
+                  %
+                  = \expectation{\cos t \xi} - i \expectation{\sin t \xi}
+                  = \conjugation{\expectation{\cos t \xi} + i \expectation{\sin t \xi}}
+                  = \conjugation{\expectation{e^{i t \xi}}}
+                  = \conjugation{\varphi(t)} .
+              \end{multline*}
+        \item Рассмотрим модуль приращения функции:
+              \begin{multline*}
+                  \modulus{\varphi(t + \Delta t) - \varphi(t)}
+                  = \modulus{\expectation{e^{i (t + \Delta t) \xi}} - \expectation{e^{i t \xi}}}
+                  = \modulus{\expectation{e^{i (t + \Delta t) \xi} - e^{i t \xi}}} = \\
+                  %
+                  = \modulus{\expectation{e^{i t \xi} \left(e^{i \Delta t \xi} - 1 \right)}}
+                  \le \expectation{\modulus{e^{i t \xi} \left(e^{i \Delta t \xi} - 1 \right)}}
+                  = \expectation{\modulus{e^{i t \xi}} \modulus{e^{i \Delta t \xi} - 1}}
+                  = \expectation{\modulus{e^{i \Delta t \xi} - 1}}
+              \end{multline*}
+              Оценим модуль:
+              \begin{multline*}
+                  \modulus{e^{i \Delta t \xi} - 1}
+                  = \modulus{\cos \Delta t \xi - 1 + i \sin \Delta t \xi}
+                  = \sqrt{(\cos \Delta t \xi - 1)^2 + \sin^2 \Delta t \xi} = \\
+                  %
+                  = \sqrt{2 - 2 \cos \Delta t \xi}
+                  = \sqrt{4 \sin^2 \frac{\Delta t \xi}{2}}
+                  = 2 \modulus{\sin \frac{\Delta t \xi}{2}}
+                  \le 2 \min \left\{ \modulus{\frac{\Delta t \xi}{2}}, 1 \right\}
+                  = \min \left\{ \modulus{\Delta t \xi}, 2 \right\} .
+              \end{multline*}
+              Таким образом,
+              \[
+                  \modulus{\varphi(t + \Delta t) - \varphi(t)}
+                  \le \expectation{\modulus{e^{i \Delta t \xi} - 1}}
+                  \le \expectation{\min \left\{ \modulus{\Delta t \xi}, 2 \right\}} .
+              \]
+              Для произвольной постоянной $C > 0$ справедливо:
+              \begin{multline*}
+                  \expectation{\min \left\{ \modulus{\Delta t \xi}, 2 \right\}}
+                  = \int \limits_\Omega \min \left\{ \modulus{\Delta t \xi}, 2 \right\} d \mu(\omega) = \\
+                  %             
+                  = \int \limits_{\modulus{\xi} \le C} \min \left\{ \modulus{\Delta t \xi}, 2 \right\} d \mu(\omega) + \int \limits_{\modulus{\xi} > C} \min \left\{ \modulus{\Delta t \xi}, 2 \right\} d \mu(\omega) \le \\
+                  %
+                  \le \int \limits_{\modulus{\xi} \le C} \modulus{\Delta t \xi} d \mu(\omega) + \int \limits_{\modulus{\xi} > C} 2 d \mu(\omega) = \\
+                  \le \modulus{\Delta t} C \mu(\modulus{\xi} \le C) + 2 \mu(\modulus{\xi} > C)
+                  \le \modulus{\Delta t} C + 2 \mu(\modulus{\xi} > C).
+              \end{multline*}
+              Таким образом,
+              \[
+                  \modulus{\varphi(t + \Delta t) - \varphi(t)}
+                  \le \modulus{\Delta t} C + 2 \mu(\modulus{\xi} > C)
+              \]
+              Выразим вероятность в правой части через функцию распределения $F(x)$:
+              \begin{multline*}
+                  \mu(\modulus{\xi} > C)
+                  = \mu((\xi < -C) \cup (\xi > C))
+                  = \mu(\xi < -C) + \mu(\xi > C) = \\
+                  %
+                  = F(-C) + (1 - F(C+0))
+                  \ge F(-C) + 1 - F(C)
+              \end{multline*}
+              и предел:
+              \begin{multline*}
+                  \lim_{C \rightarrow \infty} \mu(\modulus{\xi} > C)
+                  \ge \lim_{C \rightarrow \infty} (F(-C) + 1 - F(C)) = \\
+                  %
+                  = \lim_{C \rightarrow \infty} F(-C) + 1 - \lim_{C \rightarrow \infty} F(C)
+                  = 0 + 1 - 1
+                  = 0 ,
+              \end{multline*}
+              поэтому для произвольного $\varepsilon > 0$ можно подобрать $C(\varepsilon)$ так, чтобы:
+              \[
+                  \mu(\modulus{\xi} > C(\varepsilon)) \le \frac{\varepsilon}{2}
+              \]
+              и взять $\delta = \frac{\varepsilon}{2 C(\varepsilon)}$, тогда при $\modulus{\Delta t} < \delta$:
+              \[
+                  \modulus{\varphi(t + \Delta t) - \varphi(t)}
+                  \le \delta C + \frac{\varepsilon}{2}
+                  = \frac{\varepsilon}{2 C(\varepsilon)} C(\varepsilon) + \frac{\varepsilon}{2}
+                  = \varepsilon .
+              \]
+              Заметим, что неравенство выполняется для любого $t$, и $\delta$ не зависит от $t$, поэтому непрерывность является равномерной.
+
+        \item Из неравенства Ляпунова при всех $k \le n$:
+              \[
+                  \expectation{\modulus{\xi}^k} \le (\expectation{\modulus{\xi}^n})^\frac{k}{n} < \infty .
+              \]
+
+              Утверждение докажем по индукции, при $k = 0$ формулы справедливы:
+              \begin{gather*}
+                  \varphi^{(0)}(t)
+                  = \varphi(t)
+                  = \expectation{e^{i t \xi}}
+                  = \expectation{(i \xi)^0 e^{i t \xi}} , \\
+                  %
+                  \expectation{\xi^0}
+                  = \expectation{1}
+                  = 1
+                  = \varphi(0)
+                  = \frac{\varphi(0)}{i^0}
+                  = \frac{\varphi^{(0)}(0)}{i^0} .
+              \end{gather*}
+              Считая, что для $k$ равенства выполняются, рассмотрим производную порядка $k+1$:
+              \begin{multline*}
+                  \varphi^{(k+1)}(t)
+                  = \lim \limits_{\Delta t \rightarrow 0} \frac{\varphi^{(k)}(t + \Delta t) - \varphi^{(k)}(t)}{\Delta t}
+                  = \lim \limits_{\Delta t \rightarrow 0} \frac{\expectation{(i \xi)^k e^{i (t + \Delta t) \xi}} - \expectation{(i \xi)^k e^{i t \xi}}}{\Delta t} = \\
+                  %
+                  = \lim \limits_{\Delta t \rightarrow 0} \frac{\expectation{(i \xi)^k e^{i (t + \Delta t) \xi} - (i \xi)^k e^{i t \xi}}}{\Delta t}
+                  = \lim \limits_{\Delta t \rightarrow 0} \frac{\expectation{(i \xi)^k e^{i t \xi} \left( e^{i \Delta t \xi} - 1\right)}}{\Delta t} = \\
+                  %
+                  = \lim \limits_{\Delta t \rightarrow 0} \expectation{\frac{(i \xi)^k e^{i t \xi} \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}} ,
+              \end{multline*}
+              где
+              \begin{multline*}
+                  \modulus{\frac{(i \xi)^k e^{i t \xi} \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}}
+                  = \modulus{i}^k \modulus{\xi}^k \modulus{e^{i t \xi}} \frac{\modulus{e^{i \Delta t \xi} - 1}}{\modulus{\Delta t}} = \\
+                  %
+                  = \modulus{\xi}^k \frac{2 \modulus{\sin \frac{\Delta t \xi}{2}}}{\modulus{\Delta t}}
+                  \le \modulus{\xi}^k \frac{2 \modulus{\frac{\Delta t \xi}{2}}}{\modulus{\Delta t}}
+                  \le \modulus{\xi}^k \modulus{\xi}
+                  = \modulus{\xi}^{k+1}.
+              \end{multline*}
+              Поскольку $\expectation{\modulus{\xi}^{k+1}} < \infty$, то в силу теоремы \ref{functions:major:limit} существует предел:
+              \begin{multline*}
+                  \lim \limits_{\Delta t \rightarrow 0} \expectation{\frac{(i \xi)^k e^{i t \xi} \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}}
+                  = \expectation{\lim \limits_{\Delta t \rightarrow 0} \frac{(i \xi)^k e^{i t \xi} \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}} = \\
+                  %
+                  = \expectation{(i \xi)^k e^{i t \xi} \lim \limits_{\Delta t \rightarrow 0} \frac{ \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}}
+                  = \expectation{(i \xi)^k e^{i t \xi} \lim \limits_{\Delta t \rightarrow 0} \frac{ \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}} = \\
+                  %
+                  = \expectation{(i \xi)^k e^{i t \xi} \left(e^{i t \xi}\right)_{t=0}^\prime}
+                  = \expectation{(i \xi)^k e^{i t \xi} i \xi}.
+              \end{multline*}
+              Таким образом, производная:
+              \[
+                  \varphi^{k+1}(t)
+                  = \expectation{(i \xi)^{k+1} e^{i t \xi}}.
+              \]
+              Значение в нуле:
+              \begin{gather*}
+                  \varphi^{(k+1)}(0)
+                  = \expectation{(i \xi)^{k+1} e^{i 0 \xi}}
+                  = \expectation{(i \xi)^{k+1}}
+                  = i^{k+1} \expectation{\xi^{k+1}} , \\
+                  %
+                  \expectation{\xi^{k+1}} = \frac{\varphi^{(k+1)}(0)}{i^{k+1}} .
+              \end{gather*}
+
+        \item Пусть $s$ и $t$ --- произвольные действительные числа. Характеристическая функция:
+              \[
+                  \varphi(t)
+                  = \expectation{e^{i t \xi}}
+                  = \expectation{e^{i (s + (t-s) \xi}}
+                  = \expectation{e^{i s \xi} e^{i (t-s) \xi}}
+              \]
+              Представим второй множитель по формуле Эйлера:
+              \[
+                  e^{i (t-s) \xi}
+                  = \cos (t-s) \xi + i \sin (t-s) \xi
+              \]
+              и разложим тригонометрические функции в ряд Тейлора в нуле с остаточным членом в форме Лагранжа. Для косинуса:
+              \begin{multline*}
+                  \cos (t-s) \xi = \\
+                  %
+                  = 1 - \frac{((t-s) \xi)^2}{2!} + \frac{((t-s) \xi)^4}{4!} - \dots + \frac{((t-s) \xi)^n}{n!} (\cos(\theta_1 (t-s) \xi))^{(n)} = \\
+                  %
+                  = 1 + i^2 \frac{((t-s) \xi)^2}{2!} + i^4 \frac{((t-s) \xi)^4}{4!} + \dots + \frac{((t-s) \xi)^n}{n!} i^n \modulus{\varepsilon_1} ,
+              \end{multline*}
+              где
+              \begin{gather*}
+                  \theta_1 \in (0; 1) , \\
+                  (\cos(\theta_1 (t-s) \xi))^{(n)} = i^n \modulus{(\cos(\theta_1 (t-s) \xi))^{(n)}} , \\
+                  \varepsilon_1 = \cos(\theta_1 (t-s) \xi))^{(n)} , \\
+                  \modulus{\varepsilon_1} = \modulus{(\cos(\theta_1 (t-s) \xi))^{(n)}} \le 1 .
+              \end{gather*}
+              Для синуса:
+              \begin{multline*}
+                  i \sin (t-s) \xi = \\
+                  %
+                  = i (t-s) \xi - i \frac{((t-s) \xi)^3}{3!} + i \frac{((t-s) \xi)^5}{5!} - \dots + \frac{((t-s) \xi)^n}{(n)!} (\sin(\theta_2 (t-s) \xi))^{(n)} = \\
+                  %
+                  = i (t-s) \xi + i^3 \frac{((t-s) \xi)^3}{3!} + i^5 \frac{((t-s) \xi)^5}{5!} + \dots + \frac{((t-s) \xi)^n}{(n)!} i^n \modulus{\varepsilon_2} ,
+              \end{multline*}
+              где
+              \begin{gather*}
+                  \theta_2 \in (0; 1) , \\
+                  (\sin(\theta_2 (t-s) \xi))^{(n)} = i^n \modulus{(\sin(\theta_2 (t-s) \xi))^{(n)}} , \\
+                  \varepsilon_2 = \sin(\theta_2 (t-s) \xi))^{(n)} , \\
+                  \modulus{\varepsilon_2} = \modulus{(\sin(\theta_2 (t-s) \xi))^{(n)}} \le 1 .
+              \end{gather*}
+              тогда
+              \begin{multline*}
+                  e^{i (t-s) \xi}
+                  = \sum_{k=0}^{n-1} \frac{(i (t-s) \xi)^k}{k!} + \frac{(i (t-s) \xi)^n}{n!} (\modulus{\varepsilon_1} + \modulus{\varepsilon_2}) = \\
+                  %
+                  = \sum_{k=0}^{n-1} \frac{(i (t-s) \xi)^k}{k!} + \frac{(i (t-s) \xi)^n}{n!} + \frac{(i (t-s) \xi)^n}{n!} (\modulus{\varepsilon_1} + \modulus{\varepsilon_2} - 1) = \\
+                  %
+                  = \sum_{k=0}^{n} \frac{(i (t-s) \xi)^k}{k!} + \frac{(i (t-s) \xi)^n}{n!} (\modulus{\varepsilon_1} + \modulus{\varepsilon_2} - 1) = \\
+                  %
+                  = \sum_{k=0}^{n} \frac{(i (t-s))^k}{k!} \xi^k + \frac{(i (t-s))^n}{n!} \xi^n (\modulus{\varepsilon_1} + \modulus{\varepsilon_2} - 1) = \\
+                  %
+                  = \sum_{k=0}^{n} \frac{(i (t-s))^k}{k!} \xi^k + \frac{(i (t-s))^n}{n!} \xi^n \varepsilon,
+              \end{multline*}
+              где
+              \begin{gather*}
+                  \varepsilon = \modulus{\varepsilon_1} + \modulus{\varepsilon_2} - 1 , \\
+                  \modulus{\varepsilon} \le \modulus{\varepsilon_1} + \modulus{\varepsilon_2} + 1 = 3 .
+              \end{gather*}
+              Характеристическая функция:
+              \begin{multline*}
+                  \varphi(t)
+                  = \expectation{e^{i s \xi} \left( \sum_{k=0}^{n} \frac{(i (t-s))^k}{k!} \xi^k + \frac{(i (t-s))^n}{n!} \xi^n \varepsilon \right)} = \\
+                  %
+                  = \expectation{\sum_{k=0}^{n} \frac{(t-s)^k}{k!} i^k \xi^k e^{i s \xi} + \frac{(i(t-s))^n}{n!} \xi^n e^{i s \xi} \varepsilon} = \\
+                  %
+                  = \sum_{k=0}^{n} \frac{(t-s)^k}{k!} \expectation{(i \xi)^k e^{i t \xi}} + \frac{(i(t-s))^n}{n!} \expectation{\xi^n e^{i s \xi} \varepsilon} = \\
+                  %
+                  = \sum_{k=0}^{n} \frac{(t-s)^k}{k!} \varphi^{(k)}(s) + \frac{(i(t-s))^n}{n!} r(t-s),
+              \end{multline*}
+              где $\expectation{(i \xi)^k e^{i t \xi}}$ существуют и равны $\varphi^{(k)}(s)$, поскольку $\expectation{\modulus{\xi}^n} < \infty$,
+              и остаток:
+              \begin{gather*}
+                  r(t-s)
+                  = \expectation{\xi^n e^{i s \xi} \varepsilon} , \\
+                  %
+                  \modulus{r(t-s)}
+                  = \modulus{\expectation{\xi^n e^{i s \xi} \varepsilon}}
+                  \le \expectation{\modulus{\xi^n e^{i s \xi} \varepsilon}}
+                  = \expectation{\modulus{\xi}^n \modulus{e^{i s \xi}} \modulus{\varepsilon}}
+                  \le \expectation{\modulus{\xi}^n 3}
+                  = 3 \expectation{\modulus{\xi}^n} .
+              \end{gather*}
+              При $s = 0$ значения производных $\varphi^{(k)}(0) = i^k \expectation{\xi^k}$, поэтому:
+              \[
+                  \varphi(t)
+                  = \sum_{k=0}^{n} \frac{(it)^k}{k!} \expectation{\xi^k} + \frac{(it)^n}{n!} r(t) .
+              \]
+
+        \item В представлении характеристической функции
+              \[
+                  \varphi(t)
+                  = \sum_{k=0}^{n} \frac{(t-s)^k}{k!} \varphi^{(k)}(s) + \frac{(i(t-s))^n}{n!} r(t-s) .
+              \]
+              необходимо перейти к пределу по $n$ в правой части, для этого нужно доказать существование конечного предела сумм первого слагаемого и
+              равенства нулю предела второго слагаемого.
+
+              Все абсолютные моменты существуют, поскольку, начиная с некоторого $m$:
+              \[
+                  \forall k \ge m: \frac{\expectation{\modulus{\xi}^k}}{k!} < \frac{1}{C^k} \Rightarrow \expectation{\modulus{\xi}^k} < \frac{k!}{C^k} < \infty,
+              \]
+              и в силу неравенства Ляпунова:
+              \[
+                  \forall k < m: \expectation{\modulus{\xi}^k} \le \expectation{\modulus{\xi}^m}^\frac{k}{m} < \infty.
+              \]
+
+              По признаку Коши сходимости ряда из модулей необходимо рассмотреть предел:
+              \[
+                  \lim \limits_{k \rightarrow \infty} \sqrt[k]{\modulus{\frac{(i (t-s))^k}{k!} \varphi^{(k)}(s)}}
+                  = \lim \limits_{k \rightarrow \infty} \sqrt[k]{\frac{\modulus{t-s}^k}{k!} \modulus{\varphi^{(k)}(s)}} ,
+              \]
+              где
+              \[
+                  \modulus{\varphi^{(k)}(s)}
+                  = \modulus{\expectation{(i\xi)^k e^{i t \xi}}}
+                  \le \expectation{\modulus{(i\xi)^k e^{i t \xi}}}
+                  = \expectation{\modulus{\xi}^k \modulus{e^{i t \xi}}}
+                  = \expectation{\modulus{\xi}^k} ,
+              \]
+              тогда
+              \[
+                  \lim \limits_{k \rightarrow \infty} \sqrt[k]{\modulus{\frac{(i (t-s))^k}{k!} \varphi^{(k)}(s)}}
+                  \le \lim \limits_{k \rightarrow \infty} \sqrt[k]{\frac{\modulus{t-s}^k}{k!} \expectation{\modulus{\xi}^k}}
+                  = \modulus{t-s} \lim \limits_{k \rightarrow \infty} \sqrt[k]{\frac{\expectation{\modulus{\xi}^k}}{k!}} .
+              \]
+              В силу убывания отношения:
+              \[
+                  \frac{\expectation{\modulus{\xi}^k}}{k!} < \frac{1}{C^k}
+                  \Rightarrow
+                  \sqrt[k]{\frac{\expectation{\modulus{\xi}^k}}{k!}} < \frac{1}{C}
+                  \Rightarrow
+                  \lim \limits_{k \rightarrow \infty} \sqrt[k]{\frac{\expectation{\modulus{\xi}^k}}{k!}} \le \frac{1}{C} ,
+              \]
+              тогда
+              \[
+                  \lim \limits_{k \rightarrow \infty} \sqrt[k]{\modulus{\frac{(i (t-s))^k}{k!} \varphi^{(k)}(s)}}
+                  \le \modulus{t-s} \frac{1}{C}
+              \]
+              и при $t \in (s-C, s+C)$ модуль $\modulus{t-s} < C$:
+              \[
+                  \lim \limits_{k \rightarrow \infty} \sqrt[k]{\modulus{\frac{(i t)^k}{k!} \expectation{\xi^k}}}
+                  \le \frac{\modulus{t-s}}{C}
+                  < 1 ,
+              \]
+              откуда ряд из модулей сходится по признаку сходимости Коши, а исходный ряд сходится по признаку о мажорируемом ряде:
+              \[
+                  \lim \limits_{n \rightarrow \infty} \modulus{\sum_{k=0}^n \frac{(i t)^k}{k!} \expectation{\modulus{\xi}^k}}
+                  \le \lim \limits_{n \rightarrow \infty} \sum_{k=0}^n \modulus{\frac{(i t)^k}{k!} \expectation{\modulus{\xi}^k}}
+                  < \infty .
+              \]
+              Таким образом, при $t \in (s-C, s+C)$:
+              \begin{multline*}
+                  \varphi(t)
+                  = \lim \limits_{n \rightarrow \infty} \left( \sum_{k=0}^{n} \frac{(t-s)^k}{k!} \varphi^{(k)}(s) + \frac{(i(t-s))^n}{n!} r(t-s) \right) = \\
+                  %
+                  = \sum_{k=0}^\infty \frac{(t-s)^k}{k!} \varphi^{(k)}(s) + \lim \limits_{n \rightarrow \infty} \frac{(i (t-s))^n}{n!} r(t-s).
+              \end{multline*}
+              Для $n \ge m$:
+              \begin{multline*}
+                  \modulus{\frac{(i (t-s))^n}{n!} r(t-s)}
+                  = \frac{\modulus{t-s}^n}{n!} \modulus{r(t-s)} \le \\
+                  %
+                  \le \frac{\modulus{t-s}^n}{n!} 3 \expectation{\modulus{\xi}^n}
+                  = 3 \modulus{t-s}^n \frac{\expectation{\modulus{\xi}^n}}{n!}
+                  < 3 \modulus{t-s}^n \frac{1}{C^n},
+              \end{multline*}
+              тогда при $t \in (s-C, s+C)$:
+              \begin{gather*}
+                  \lim \limits_{n \rightarrow \infty} \modulus{\frac{(i (t-s))^n}{n!} r(t-s)}
+                  \le 3  \lim \limits_{n \rightarrow \infty} \frac{\modulus{t-s}^n}{C^n}
+                  = 0 , \\
+                  %
+                  \lim \limits_{n \rightarrow \infty} \frac{(i t)^n}{n!} r(t-s)
+                  = 0 .
+              \end{gather*}
+              Таким образом, при $t \in (s-C, s+C)$:
+              \[
+                  \varphi(t)
+                  = \sum_{k=0}^\infty \frac{(t-s)^k}{k!} \varphi^{(k)}(s) .
+              \]
+              В частности при $s=0$ и $t \in (-C, C)$:
+              \[
+                  \varphi(t)
+                  = \sum_{k=0}^\infty \frac{(t-s)^k}{k!} \varphi^{(k)}(0) ,
+                  = \sum_{k=0}^\infty \frac{(t-s)^k}{k!} i^k \expectation{\xi^k}
+                  = \sum_{k=0}^\infty \frac{(i(t-s))^k}{k!} \expectation{\xi^k} .
+              \]
+    \end{enumerate}
+\end{statement}
+
+Если случайная величина $\xi$ является абсолютно непрерывной, то у функции распределения $F(x)$ случайной величины $\xi$ есть плотность вероятности $f(x)$,
+тогда:
+\[
+    \varphi(t)
+    = \expectation{e^{i t \xi}}
+    = \int \limits_{-\infty}^\infty e^{i t x} dF(x)
+    = \int \limits_{-\infty}^\infty e^{i t x} f(x) dx
+\]
+характеристическая функция $\varphi(t)$ является преобразованием Фурье плотности вероятности $f(x)$, что позволяет по заданной характеристической
+функции $\varphi(t)$ обратным преобразованием Фурье восстановить плотность вероятности $f(x)$ и по ней восстановить функцию распределения $F(x)$.
+
+\begin{statement}{обращение}
+    Пусть $\xi$ --- случайная величина, $F(x)$ --- функция распределения $\xi$ и $\varphi(t)$--- характеристическая функция $\xi$.
+    \begin{enumerate}
+        \item Если $F(x)$ непрерывна в точках
+              $a$ и $b$, $a < b$, тогда
+              \[
+                  F(b) - F(a)
+                  = \lim \limits_{c \rightarrow + \infty} \frac{1}{2 \pi} \int \limits_{-c}^c \frac{e^{-ita} - e^{-itb}}{it} \varphi(t) dt .
+              \]
+
+        \item Если $\int \limits_{-\infty}^{\infty} \modulus{\varphi(t)} dt = D < \infty$, то у функции распределения $F(x)$ есть плотность $f(x)$:
+              \[
+                  f(x)
+                  = \frac{1}{2 \pi} \int \limits_{-\infty}^\infty e^{-itx} \varphi(t) dt .
+              \]
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Рассмотрим функцию $\Phi(c)$:
+              \begin{multline*}
+                  \Phi(c)
+                  = \frac{1}{2 \pi} \int \limits_{-c}^c \frac{e^{-ita} - e^{-itb}}{it} \varphi(t) dt
+                  = \frac{1}{2 \pi} \int \limits_{-c}^c \frac{e^{-ita} - e^{-itb}}{it} \expectation{e^{it\xi}} dt = \\
+                  %
+                  = \frac{1}{2 \pi} \int \limits_{-c}^c \frac{e^{-ita} - e^{-itb}}{it} \int \limits_{-\infty}^\infty e^{itx} d F(x) dt
+                  = \frac{1}{2 \pi} \int \limits_{-c}^c \int \limits_{-\infty}^\infty \frac{e^{-ita} - e^{-itb}}{it} e^{itx} d F(x) dt ,
+              \end{multline*}
+              где
+              \begin{multline*}
+                  \modulus{\frac{e^{-ita} - e^{-itb}}{it} e^{itx}}
+                  \le \modulus{\frac{e^{-ita} - e^{-itb}}{it}} \modulus{e^{itx}}
+                  = \modulus{\frac{e^{-ita} - e^{-itb}}{it}} = \\
+                  %
+                  = \modulus{\int \limits_a^b e^{-ity} dy}
+                  \le \int \limits_a^b \modulus{e^{-ity}} dy
+                  = \int \limits_a^b 1 dy
+                  = b - a ,
+              \end{multline*}
+              поэтому
+              \begin{multline*}
+                  \modulus{\int \limits_{-c}^c \int \limits_{-\infty}^\infty \frac{e^{-ita} - e^{-itb}}{it} e^{itx} dF(x) dt}
+                  \le \int \limits_{-c}^c \int \limits_{-\infty}^\infty \modulus{\frac{e^{-ita} - e^{-itb}}{it} e^{itx}} dF(x) dt = \\
+                  %
+                  = \int \limits_{-c}^c \int \limits_{-\infty}^\infty (b-a) dF(x) dt
+                  = (b-a) \int \limits_{-c}^c \int \limits_{-\infty}^\infty dF(x) dt
+                  = (b-a) \int \limits_{-c}^c 1 dt
+                  = (b-a) 2 c .
+              \end{multline*}
+              Функция $\frac{e^{-ita} - e^{-itb}}{it} e^{itx}$ интегрируема в полосе $(x,t) \in (-\infty, \infty) \times (-c, c)$ и по теореме
+              Фубини один и тот же кратный интеграл равен двум повторным с разным порядком интегрирования:
+              \[
+                  \Phi(c)
+                  = \frac{1}{2 \pi} \int \limits_{-c}^c \int \limits_{-\infty}^\infty \frac{e^{-ita} - e^{-itb}}{it} e^{itx} dF(x) dt
+                  = \int \limits_{-\infty}^\infty \frac{1}{2 \pi} \int \limits_{-c}^c \frac{e^{-ita} - e^{-itb}}{it} e^{itx} dt dF(x),
+              \]
+              где внутренний интеграл:
+              \begin{multline*}
+                  \Psi(x;c)
+                  = \frac{1}{2 \pi} \int \limits_{-c}^c \frac{e^{-ita} - e^{-itb}}{it} e^{itx} dt
+                  = \frac{1}{2 \pi} \int \limits_{-c}^c \frac{e^{-ita + itx} - e^{-itb + itx}}{it} dt = \\
+                  %
+                  = \frac{1}{2 \pi} \int \limits_{-c}^c \frac{e^{it(x-a)} - e^{it(x-b)}}{it} = \\
+                  %
+                  = \frac{1}{2 \pi} \int \limits_{-c}^c \frac{\cos t(x-a) + i \sin t(x-a) - (\cos t(x-b) + i \sin t(x-b))}{it} dt = \\
+                  %
+                  = \frac{1}{2 \pi} \int \limits_{-c}^c \left( \frac{\cos t(x-a) - \cos t(x-b)}{it} + \frac{i \sin t(x-a) - i \sin t(x-b)}{it} \right) dt = \\
+                  %
+                  = \frac{1}{2 \pi} \int \limits_{-c}^c \left( -i \frac{\cos t(x-a) - \cos t(x-b)}{t} + \frac{\sin t(x-a) - \sin t(x-b)}{t} \right) dt ,
+              \end{multline*}
+              где первое слагаемое является нечётной функцией $t$, поэтому интеграл от первого слагаемого равен нулю:
+              \begin{multline*}
+                  \Psi(x;c)
+                  = \frac{1}{2 \pi} \int \limits_{-c}^c \frac{\sin t(x-a) - \sin t(x-b)}{t} dt = \\
+                  %
+                  = \frac{1}{2 \pi} \left( \int \limits_{-c}^c \frac{\sin t(x-a)}{t} dt - \int \limits_{-c}^c \frac{\sin t(x-b)}{t} dt \right) = \\
+                  %
+                  = \frac{1}{2 \pi} \left( \int \limits_{-c(x-a)}^{c(x-a)} \frac{\sin u}{u} du - \int \limits_{-c(x-b)}^{c(x-b)} \frac{\sin u)}{u} du \right) = \\
+                  %
+                  = \frac{1}{2 \pi} \left( 2 \int \limits_0^{c(x-a)} \frac{\sin u}{u} du - 2 \int \limits_0^{c(x-b)} \frac{\sin u)}{u} du \right) = \\
+                  %
+                  = \frac{1}{\pi} \left( \int \limits_0^{c(x-a)} \frac{\sin u}{u} du - \int \limits_0^{c(x-b)} \frac{\sin u}{u} dt \right) .
+              \end{multline*}
+              Предел
+              \[
+                  \lim \limits_{y \rightarrow + \infty} \int \limits_0^y \frac{\sin u}{u} du
+                  = \int \limits_0^{+\infty} \frac{\sin u}{u} du
+                  = \frac{\pi}{2}
+              \]
+              является интегралом Дирихле, а в случае отрицательного верхнего предела в результате замены переменной интегрирования $u$ на $-u$, получим:
+              \[
+                  \lim \limits_{y \rightarrow + \infty} \int \limits_0^{-y} \frac{\sin u}{u} du
+                  = \lim \limits_{y \rightarrow + \infty} \int \limits_0^y \frac{\sin (-u)}{-u} (-du)
+                  = \lim \limits_{y \rightarrow + \infty} \left( - \int \limits_0^y \frac{\sin u}{u} du \right)
+                  = - \frac{\pi}{2} .
+              \]
+              Таким образом, существует предел
+              \[
+                  \Psi(x)
+                  = \lim \limits_{c \rightarrow + \infty} \Psi(x; c)
+                  = \left \{
+                  \begin{array}{ll}
+                      \frac{1}{\pi} \left( - \frac{\pi}{2} - \left( - \frac{\pi}{2} \right) \right) & x < a ,     \\
+                      \frac{1}{\pi} \left( 0 - \left( - \frac{\pi}{2} \right) \right)               & x = a ,     \\
+                      \frac{1}{\pi} \left( \frac{\pi}{2} - \left( - \frac{\pi}{2} \right) \right)   & a < x < b , \\
+                      \frac{1}{\pi} \left( \frac{\pi}{2} - 0 \right)                                & x = b ,     \\
+                      \frac{1}{\pi} \left( \frac{\pi}{2} - \frac{\pi}{2} \right)                    & b < x .
+                  \end{array}
+                  \right .
+                  = \left \{
+                  \begin{array}{ll}
+                      0           & x < a ,     \\
+                      \frac{1}{2} & x = a ,     \\
+                      1           & a < x < b , \\
+                      \frac{1}{2} & x = b ,     \\
+                      0           & b < x .
+                  \end{array}
+                  \right .
+              \]
+              Кроме того, можно показать, что найдётся постоянная $C>0$ такая, что для всех $y > 0$:
+              \[
+                  \modulus{\int \limits_0^y \frac{\sin u}{u} du} < C
+              \]
+              поэтому функция $\Psi(x;c)$ ограничена
+              \[
+                  \modulus{\Psi(x;c)} < C,
+              \]
+              постоянная $C$ итегрируема:
+              \[
+                  \int \limits_{-\infty}^\infty C dF(x)
+                  = C \int \limits_{-\infty}^\infty dF(x)
+                  = C
+              \]
+              отсюда по теореме \ref{functions:major:limit} функции $\Psi(x;c)$ интегрируемы, предельная функция $\Psi(x)$ тоже интегрируема
+              и предел интеграла функций $\Psi(x;c)$ равен интегралу от предельной функции $\Psi(x)$:
+              \begin{multline*}
+                  \lim_{c \rightarrow +\infty} \Phi(c)
+                  = \lim_{c \rightarrow +\infty} \int \limits_{-\infty}^\infty \Psi(x;c) dF(x)
+                  = \int \limits_{-\infty}^\infty \lim_{c \rightarrow +\infty} \Psi(x;c) dF(x)
+                  = \int \limits_{-\infty}^\infty \Psi(x) dF(x) = \\
+                  %
+                  = \frac{1}{2} (F(a+0) - F(a-0)) + 1 (F(b-0) - F(a+0)) + \frac{1}{2} (F(b+0) - F(b-0)) = \\
+                  %
+                  = - \frac{1}{2}(F(a+0) + F(a-0)) + \frac{1}{2} (F(b+0) + F(b-0)) = \\
+                  = - \frac{1}{2}(F(a+0) + F(a)) + \frac{1}{2} (F(b+0) + F(b)) .
+              \end{multline*}
+              Если в точках $a$ и $b$ функция распределения $F(x)$ является непрерывной, тогда пределы справа равны значениям функции:
+              \begin{gather*}
+                  F(a+0) = F(a), \\
+                  F(b+0) = F(b),
+              \end{gather*}
+              тогда
+              \[
+                  \lim_{c \rightarrow +\infty} \Phi(c)
+                  = - \frac{1}{2} 2 F(a) + \frac{1}{2} 2 F(b)
+                  = F(b) - F(a) .
+              \]
+
+        \item Можно показать, что функция $f(x)$ является непрерывной на $\real$, поэтому $f(x)$ является интегрируемой функцией:
+              \[
+                  \int \limits_a^b f(x) dx
+                  = \frac{1}{2 \pi} \int \limits_a^b \int \limits_{-\infty}^\infty e^{-itx} \varphi(t) dt dx,
+              \]
+              где
+              \[
+                  \int \limits_a^b \int \limits_{-\infty}^\infty \modulus{e^{-itx} \varphi(t)} dt dx
+                  = \int \limits_a^b \int \limits_{-\infty}^\infty \modulus{\varphi(t)} dt dx
+                  = \int \limits_a^b D dx
+                  = (b-a) D ,
+              \]
+              поэтому функция $e^{-itx} \varphi(t)$ является интегрируемой в полосе $(x,t) \in (a, b) \times (-\infty, \infty)$ и к ней применима теорема
+              Фубини и можно поменять порядок интегрирования:
+              \begin{multline*}
+                  \int \limits_a^b f(x) dx
+                  = \frac{1}{2 \pi} \int \limits_{-\infty}^\infty \int \limits_a^b e^{-itx} \varphi(t) dx dt
+                  = \frac{1}{2 \pi} \int \limits_{-\infty}^\infty \varphi(t) \int \limits_a^b e^{-itx} dx dt = \\
+                  %
+                  = \frac{1}{2 \pi} \int \limits_{-\infty}^\infty \varphi(t) \frac{e^{-itb} - e^{-ita}}{-it} dt
+                  = \frac{1}{2 \pi} \int \limits_{-\infty}^\infty \frac{e^{-ita} - e^{-itb}}{it} \varphi(t) dt
+                  = F(b) - F(a) ,
+              \end{multline*}
+              если в точках $a$ и $b$ функция распределения $F(x)$ является непрерывной. Переходя к пределу получим:
+              \begin{gather*}
+                  \lim_{a \rightarrow -\infty } \int \limits_a^b f(x) dx = F(b) - \lim_{a \rightarrow -\infty} F(a) , \\
+                  \int \limits_{-\infty}^b f(x) dx = F(b) - 0 .
+              \end{gather*}
+    \end{enumerate}
+\end{statement}
+
+\begin{statement}{единственность}
+    Если у случайных величин $\xi$ и $\eta$ с функциями распределения $F(x)$ и $G(x)$ одинаковая характеристическая функция:
+    \[
+        \expectation{e^{i t \xi}} = \varphi(t) = \expectation{e^{i t \eta}},
+    \]
+    тогда
+    \[
+        F(x) = G(x),
+    \]
+    в точках непрерывности функций $F(x)$ и $G(x)$.
+    \proof
+    Из утверждения об обращении следует, что в точках непрерывности $a$ и $b$, $a < b$, функций $F(x)$ и $G(x)$:
+    \begin{gather*}
+        F(b) - F(a)
+        = \lim_{c \rightarrow  +\infty} \int \limits_{-c}^c \frac{e^{-ita} - e^{-itb}}{it} \varphi(t) dt
+        = G(b) - G(a), \\
+        %
+        F(b) - F(a) = G(b) - G(a) .
+    \end{gather*}
+    В последнем равенстве необходимо перейти к пределу по $a \rightarrow -\infty$ по точкам непрерывности функций $F(x)$ и $G(x)$, такой переход
+    возможет, поскольку у функций распределения $F(x)$ и $G(x)$ не более чем счетное количество точек разрыва:
+    \begin{gather*}
+        \lim_{a \rightarrow -\infty} \left( F(b) - F(a) \right)
+        = \lim_{a \rightarrow -\infty} \left( G(b) - G(a) \right) , \\
+        %
+        F(b) - \lim_{a \rightarrow -\infty} F(a) = G(b) - \lim_{a \rightarrow -\infty} G(a)
+        F(b) = G(b) .
+    \end{gather*}
+\end{statement}
+
+Для функции вещественного аргумента $\varphi(t)$ и действительного вектора $x = (x_1, \dots, x_n) \in \real^n$ можно определить матрицу $\Phi(\varphi, x)$,
+состоящую из значений $g(x_i - x_j)$:
+\begin{gather*}
+    \matrixelement{\Phi(\varphi, x)}{ij} = \varphi(x_i - x_j) , \\
+    %
+    \Phi(\varphi, t)
+    = \begin{pmatrix}
+        \varphi(x_1 - x_1) & \varphi(x_1 - x_2) & \dots  & \varphi(x_1 - x_n) \\
+        \varphi(x_2 - x_1) & \varphi(x_2 - x_2) & \dots  & \varphi(x_2 - x_n) \\
+        \vdots             & \vdots             & \ddots & \vdots             \\
+        \varphi(x_n - x_1) & \varphi(x_n - x_2) & \dots  & \varphi(x_n - x_n)
+    \end{pmatrix} .
+\end{gather*}
+
+\begin{definition}
+    Функция $\varphi(t)$ называется неотрицательно-определённой, если для любого вещественного вектора $x \in \real^n$ и любого комплексного вектора
+    $z \in \complex^n$ квадратичная форма:
+    \[
+        z^* \Phi(\varphi; x) z \ge 0 .
+    \]
+\end{definition}
+
+\begin{statement}{теорема Бохнера -- Хинчина}
+    \[
+        \left \{ \varphi(t) \text{ - характеристическая функция} \right \}
+        \Leftrightarrow
+        \left \{
+        \begin{array}{c}
+            \varphi(t) \text{ непрерывна на } \real, \\
+            \varphi(0) = 1 ,                         \\
+            \varphi(t) \text{ неотрицательно-определённая}
+        \end{array}
+        \right \}
+        .
+    \]
+    \proof
+    Докажем необходимость. Пусть $\varphi(t)$ -- характеристическая функция некоторой случайной величины $\xi$, тогда $\varphi(t)$ является
+    непрерывной на $\real$ и $\varphi(0) = 0$, как установлено ранее в утверждении о свойствах характеристических функций. Покажем, что $\varphi(t)$
+    является неотрицательно-определённой пусть $x \in \real^n$ и $z \in \complex^n$ --- произвольные векторы:
+    \begin{multline*}
+        z^* \Phi(\varphi; x) z
+        = \sum_{i=1}^n \sum_{j=1}^n \overline{z_i} \varphi(x_i - x_j) z_j
+        = \sum_{i=1}^n \sum_{j=1}^n \overline{z_i} \expectation{e^{i (x_i - x_j) \xi}} z_j
+        = \expectation{\sum_{i=1}^n \sum_{j=1}^n \overline{z_i} e^{i x_i \xi} e^{- i x_j \xi} z_j} = \\
+        %
+        = \expectation{\sum_{i=1}^n \sum_{j=1}^n \overline{z_i} e^{i x_i \xi} \overline{\left( \overline{z_j} e^{i x_j \xi} \right)}}
+        = \expectation{\left( \overline{z_1} e^{i x_1 \xi} + \dots + \overline{z_n} e^{i x_n \xi} \right) \left( \overline{\overline{z_1} e^{i x_1 \xi}} + \dots + \overline{\overline{z_n} e^{i x_n \xi}} \right)} = \\
+        %
+        = \expectation{\left( \overline{z_1} e^{i x_1 \xi} + \dots + \overline{z_n} e^{i x_n \xi} \right) \overline{\left( \overline{z_1} e^{i x_1 \xi} + \dots + \overline{z_n} e^{i x_n \xi} \right)}} = \\
+        = \expectation{\modulus{\overline{z_1} e^{i x_1 \xi} + \dots + \overline{z_n} e^{i x_n \xi}}^2}
+        \ge 0,
+    \end{multline*}
+    поскольку
+    \[
+        \modulus{\overline{z_1} e^{i x_1 \xi} + \dots + \overline{z_n} e^{i x_n \xi}}^2 \ge 0 .
+    \]
+
+    Достаточность без доказательства.
+\end{statement}
+
+\begin{statement}{определение функции распределения начальными моментами}
+    Пусть $\xi$ является случайной величиной, для которой $\frac{\expectation{\modulus{\xi}^n}}{n!} < \frac{1}{C^n}$ при $n \rightarrow \infty$, тогда
+    последовательность начальных моментов $\expectation{\xi^k}$, $k \ge 1$, однозначным образом определяет функцию распределения $F(x)$
+    случайной величины $\xi$ во всех точках непрерывности $F(x)$.
+    \proof
+    Из утверждения о свойствах характеристических функций следует, что для $t \in (-C, C)$ справедливо представление для характеристической функции:
+    \[
+        \varphi(t) = \sum_{k=0}^\infty \frac{(i t)^k}{k!} \expectation{\xi^k} .
+    \]
+    Таким образом, характеристическая функция $\varphi(t)$ однозначно определяется последовательностью моментов $\expectation{\xi^k}$ внутри
+    интервала $(-C, C)$.
+
+    Возьмем точку $s \in \left[ -\frac{C}{2}; \frac{C}{2} \right]$, тогда значения всех производных $\varphi^{(k)}(s)$, $k \ge 1$, определяется
+    значениями $\varphi(t)$, при $t \in (-C, C)$, которые однозначно определяется последовательностью моментов $\expectation{\xi^k}$, тогда
+    и значения производных $\varphi^{(k)}(s)$ однозначно определяется последовательностью моментов $\expectation{\xi^k}$.
+
+    Из утверждения о свойствах характеристических функций для $t \in (s-C, s+C)$ справделиво представление характеристической функции:
+    \[
+        \varphi(t)
+        = \sum_{k=0}^\infty \frac{(t-s)^k}{k!} \varphi^{(k)}(s) .
+    \]
+    Таким образом, значения $\varphi(t)$ однозначно определяется последовательностью моментов $\expectation{\xi^k}$ уже для
+    $t \in \left( -\frac{3}{2} C, \frac{3}{2} C \right)$, поскольку $t \in (s-C, s+C)$ и $s \in \left[ -\frac{C}{2}; \frac{C}{2} \right]$.
+    Продолжая подобным образом, придём к выводу, что характеристическая функция $\varphi(t)$ однозначно определяется последовательностью
+    моментов $\expectation{\xi^k}$ для любого $t \in \real$.
+
+    Далее используя утверждение об обращении характеристической функции, получим:
+    \[
+        F(b)
+        = \lim_{a \rightarrow -\infty} F(b) - F(a)
+        = \lim_{a \rightarrow -\infty} \lim_{c \rightarrow +\infty} \int \limits_{-c}^c \frac{e^{-i t a} - e^{-i t b}}{it} \varphi(t) dt .
+    \]
+    Откуда следует, что $F(x)$ однозначно определяется последовательностью моментов $\expectation{\xi^k}$ во всех точках непрерывности $F(x)$.
+\end{statement}
+
+Если $\xi$ --- случайная величина с характеристической функцией $\varphi_\xi(t)$, и $\eta = a \xi + b$, где $a, b \in \real$, тогда характеристическая функция
+$\varphi_\eta(t)$ величины $\eta$:
+\[
+    \varphi_\eta(t)
+    = \expectation{e^{i \eta t}}
+    = \expectation{e^{i (a \xi + b) t}}
+    = \expectation{e^{i a t \xi + i b t}}
+    = \expectation{e^{i a t \xi}e^{i b t}}
+    = \expectation{e^{i a t \xi}} e^{i b t}
+    = \varphi_\xi(a t) e^{i b t} .
+\]

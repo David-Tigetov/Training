@@ -1,0 +1,264 @@
+\chapter{Случайные векторы}
+
+\section{$L^2(\Omega, \mathcal{A}, \mu)$}
+
+Пусть $L^2(\Omega, \mathcal{A}, \mu)$ обозначает множество всех случайных величин с конечным вторым абсолютным моментом:
+\[
+    \expectation{\modulus{\xi}^2} < \infty \Rightarrow \xi \in L^2(\Omega, \mathcal{A}, \mu) .
+\]
+Для краткости будем использовать обозначение $L^2$.
+
+Определим операцию сложения случайных величин из $L^2$ как обычную операцию сложения двух функций и операцию умножения случайны величин из $L^2$
+на действительное число.
+
+Для любых случайных величин $\xi$ и $\eta$:
+\begin{gather*}
+    \modulus{\xi - \eta}^2
+    = (\xi - \eta) \overline{(\xi - \eta)}
+    = (\xi - \eta) (\overline{\xi} - \overline{\eta})
+    = \xi \overline{\xi} - \xi \overline{\eta} - \eta \overline{\xi} + \eta \overline{\eta}
+    = \modulus{\xi}^2 - \xi \overline{\eta} - \eta \overline{\xi} + \modulus{\eta}^2 , \\
+    %
+    0 \le \modulus{\xi - \eta} , \\
+    \xi \overline{\eta} + \eta \overline{\xi} \le \modulus{\xi}^2 + \modulus{\eta}^2 .
+\end{gather*}
+
+тогда:
+\begin{multline*}
+    \modulus{\xi + \eta}^2
+    = (\xi + \eta) \overline{\xi + \eta}
+    = (\xi + \eta) {\overline{\xi} + \overline{\eta}}
+    = \xi \overline{\xi} + \xi \overline{\eta} + \eta \overline{\xi} + \eta \overline{\eta} = \\
+    %
+    = \modulus{\xi}^2 + \xi \overline{\eta} + \eta \overline{\xi} + \modulus{\eta}^2
+    \le \modulus{\xi}^2 + \modulus{\xi}^2 + \modulus{\eta}^2 + \modulus{\eta}^2
+    = 2 \modulus{\xi}^2 + 2 \modulus{\eta}^2 .
+\end{multline*}
+
+Пусть $\xi \in L^2$ и $\eta \in L^2$, тогда:
+\[
+    \expectation{(\xi + \eta)^2}
+    \le 2 \expectation{\xi^2} + 2 \expectation{\eta^2}
+    < \infty ,
+\]
+и если $\alpha \in \complex$ --- произвольное число, тогда
+\[
+    \expectation{\modulus{\alpha \xi}^2}
+    = \expectation{\modulus{\alpha}^2 \modulus{\xi}^2}
+    = \modulus{\alpha}^2 \expectation{\modulus{\xi}^2}
+    < 0
+\]
+Таким образом, множество $L^2$ закмнуто относительно операции сложения и умножения на число.
+
+В силу определения операций, для любых случайных величин $\xi \in L^2$, $\eta \in L^2$, $\zeta \in L^2$ и чисел $\alpha \in R$, $\beta \in R$:
+\begin{enumerate}
+    \item $\xi + (\eta + \zeta) = (\xi + \eta) + \zeta$,
+    \item $\exists 0 \in L^2: \xi + 0 = 0 + \xi = \xi$,
+    \item $\exists -\xi \in L^2: \xi + (-\xi) = (-\xi) + \xi = 0$,
+    \item $\xi + \eta = \eta + \xi$,
+    \item $\alpha (\xi + \eta) = \alpha \xi + \alpha \eta$,
+    \item $(\alpha + \beta) \xi = \alpha \xi + \beta \xi$,
+    \item $\alpha (\beta \xi) = (\alpha \beta) \xi$,
+    \item $1 \cdot \xi = \xi$.
+\end{enumerate}
+Таким образом, $L^2$ является линейным пространством.
+
+Определим операцию произведения $(\cdot, \cdot): L^2 \times L^2 \rightarrow \complex$:
+\[
+    (\xi, \eta) = \expectation{\xi \overline{\eta}} .
+\]
+Для произвольных $\xi \in L^2$, $\eta \in L^2$, $\zeta \in L^2$ и $\alpha \in R$ введенная операция обладает свойствами:
+\begin{enumerate}
+    \item $(\xi, \xi) = \expectation{\xi \overline{\xi}} = \expectation{\modulus{\xi}^2} \ge 0$, поскольку $\modulus{\xi}^2 \ge 0$,
+    \item $(\xi, \xi) = 0 \Leftrightarrow \expectation{\modulus{\xi}^2} = 0 \Leftrightarrow \modulus{\xi}^2 = 0 \Leftrightarrow \xi = 0$,
+    \item $(\xi + \eta, \zeta) = \expectation{(\xi + \eta) \overline{\zeta}} = \expectation{(\xi \overline{\zeta} + \eta \overline{\zeta}} = \expectation{\xi \overline{\zeta}} + \expectation{\eta \overline{\zeta}} = (\xi, \zeta) + (\eta, \zeta)$,
+    \item $(\alpha \xi, \eta) = \expectation{\alpha \xi \overline{\eta}} = \alpha \expectation{\xi \overline{\eta}} = \alpha (\xi, \eta)$,
+    \item $(\xi, \eta) = \expectation{\xi \overline{\eta}} = \expectation{\overline{\eta} \xi} = \expectation{\overline{\eta \overline{\xi}}} = \overline{\expectation{\eta \overline{\xi}}} = \overline{(\eta, \xi)}$.
+\end{enumerate}
+Таким образом, произведение $(\cdot, \cdot)$ является скалярным произведением в пространстве $L^2$ и пространство $L^2$ является унитарным.
+
+Скалярное произведение является полуторалинейной формой. В силу свойств 3 и 4 скалярное произведение линейно по первому аргументу,
+а в силу свойства 5 и по второму:
+\begin{gather*}
+    (\xi, \eta + \zeta) = \overline{(\eta + \zeta, \xi)} = \overline{(\eta, \xi)} + \overline{(\zeta, \xi)} = (\xi, \eta) + (\xi, \zeta) , \\
+    (\xi, \alpha \eta) = \overline{(\alpha \eta, \xi)} = \overline{\alpha (\eta, \xi)} = \overline{\alpha} \overline{(\eta, \xi)} = \overline{\alpha} (\xi, \eta).
+\end{gather*}
+
+Для скалярного произведения выполняется неравенство Коши--Буняковского:
+\[
+    \modulus{(\xi, \eta)}^2 \le (\xi,\xi) \cdot (\eta,\eta) .
+\]
+Действительно, представим скалярное произведение через модуль и аргумент $(\xi, \eta) = \modulus{(\xi, \eta)} e^{i \varphi}$, тогда при любом
+действительном $\alpha \in \real$:
+\begin{multline*}
+    (\alpha \xi + e^{i \varphi} \eta, \alpha \xi + e^{i \varphi} \eta) = \\
+    %
+    = (\alpha \xi, \alpha \xi) + (\alpha \xi, e^{i \varphi} \eta) + (e^{i \varphi} \eta, \alpha \xi) + (e^{i \varphi} \eta, e^{i \varphi} \eta) = \\
+    %
+    = \alpha \overline{\alpha} (\xi, \xi) + \alpha \overline{e^{i \varphi}} (\xi, \eta) + e^{i \varphi} \overline{\alpha} (\eta, \xi) + e^{i \varphi} \overline{e^{i \varphi}} (\eta, \eta) = \\
+    %
+    = \alpha^2 (\xi, \xi) + \alpha e^{-i \varphi} (\xi, \eta) + \alpha e^{i \varphi} \overline{(\xi, \eta)} + e^{i \varphi} e^{-i \varphi} (\eta, \eta) = \\
+    %
+    = \alpha^2 (\xi, \xi) + \alpha e^{-i \varphi} \modulus{(\xi, \eta)} e^{i \varphi} + \alpha e^{i \varphi} \modulus{(\xi, \eta)} e^{-i \varphi} + (\eta, \eta) = \\
+    %
+    = \alpha^2 (\xi, \xi) + \alpha \modulus{(\xi, \eta)} + \alpha \modulus{(\xi, \eta)} + (\eta, \eta) = \\
+    %
+    = \alpha^2 (\xi, \xi) + 2 \alpha \modulus{(\xi, \eta)} + (\eta, \eta) .
+\end{multline*}
+По свойству 5 скалярного произведения:
+
+\begin{gather*}
+    (\alpha \xi + e^{i \varphi} \eta, \alpha \xi + e^{i \varphi} \eta) \ge 0 , \\
+    \alpha^2 (\xi, \xi) + 2 \alpha \modulus{(\xi, \eta)} + (\eta, \eta) \ge 0 .
+\end{gather*}
+Левая часть является параболой по $\alpha$, которая проходит не ниже оси абсцисс, поэтому не может иметь двух действительных корней,
+поэтому дискриминат не положительный:
+\begin{gather*}
+    \modulus{(\xi, \eta)}^2 - (\xi, \xi) (\eta, \eta) \le 0 , \\
+    \modulus{(\xi, \eta)}^2 \le (\xi, \xi) (\eta, \eta).
+\end{gather*}
+
+Поскольку для любой величины $\xi \in L^2$ произведение $(\xi, \xi) \ge 0$, то можно определить операцию
+\[
+    \norm{\xi} = \sqrt{(\xi, \xi)} .
+\]
+Свойства операции:
+\begin{enumerate}
+    \item $\norm{\xi} = \sqrt{(\xi, \xi)} \ge 0$,
+    \item $\norm{\xi} = 0 \Leftrightarrow (\xi, \xi) = 0 \Leftrightarrow \xi = 0$,
+    \item $\norm{\alpha \xi} = \sqrt{(\alpha \xi, \alpha \xi)} = \sqrt{\alpha^2 (\xi, \xi)} = \modulus{\alpha} \sqrt{(\xi, \xi)} = \modulus{\alpha} \norm{\xi}$,
+    \item $\norm{\xi + \eta} \le \norm{\xi} + \norm{\eta}$:
+          \begin{multline*}
+              \norm{\xi + \eta}^2 = (\xi + \eta, \xi + \eta)
+              = (\xi, \xi) + (\xi, \eta) + (\eta, \xi) + (\eta, \eta) = \\
+              %
+              = \norm{\xi} + (\xi, \eta) + \overline{(\xi, \eta)} + \norm{\eta} = \\
+              %
+              = \norm{\xi} + 2 \realpart{(\xi, \eta)} + \norm{\eta}
+              \le \norm{\xi} + 2 \modulus{(\xi, \eta)} + \norm{\eta} \le \\
+              %
+              \le \norm{\xi} + 2 \norm{\xi} \norm{\eta} + \norm{\eta}
+              = (\norm{\xi} + \norm{\eta})^2 ,
+          \end{multline*}
+          где $\realpart{\cdot}$ обозначает действительную часть и использовалось доказанное ранее неравенство Коши--Буняковского. Поскольку левая и
+          правая части неотрицательны, то, извлекая корень, получим:
+          \[
+              \norm{\xi + \eta} \le \norm{\xi} + \norm{\eta} .
+          \]
+\end{enumerate}
+Таким образом, операция $\norm{\cdot}$ является нормой в пространстве $L^2$.
+
+\section{Ковариация и корреляция}
+
+\begin{definition}
+    \term{Ковариацией} случайных величин $\xi \in L^2$ и $\eta \in L^2$ называется математическое ожидание:
+    \[
+        \covariance{\xi}{\eta} = \expectation{(\xi - \expectation{\xi}) (\eta - \expectation{\eta})} .
+    \]
+\end{definition}
+
+\section{Независимость}
+
+\begin{definition}
+    $\sigma$-алгебры $\mathcal{A}_i \subseteq \mathcal{A}$, $i=1, \dots, m$, называются \term{независимыми}, если для любых событий $A_i \in \mathcal{A}_i$
+    \[
+        \mu(A_1 \cap \dots \cap A_m) = \mu(A_1) \cdot \dots \cdot \mu(A_m) .
+    \]
+\end{definition}
+
+\begin{definition}
+    Для системы $S \subseteq \mathcal{A}$ наименьшая $\sigma$-алгебра $\mathcal{A}(S)$, содержащая $S$, называется \term{$\sigma$-алгеброй,
+        порождённой системой $S$}.
+\end{definition}
+
+Рассмотрим систему всех прообразов случайной величины:
+\[
+    \xi^{-1}(\mathcal{B}(R)) = \set{\xi^{-1}(B): B \in \mathcal{B}(R)}.
+\]
+
+\begin{definition}
+    $\sigma$-алгебра $\mathcal{A}(\xi)$, порождённая системой прообразов $\xi^{-1}(\mathcal{B}(R))$, называется \term{$\sigma$-алгеброй, порожденной $\xi$}.
+\end{definition}
+
+Заметим, что $\sigma$-алгебра $\mathcal{A}(\xi)$ состоит из всех возможных событий, которые можно наблюдать через значения случайной величины $\xi$.
+
+Поскольку любая случайная величина $\xi$ по определению является $\mathcal{A}/\mathcal{B}(R)$-измеримой, то есть для каждого борелевского множества
+$B \in \mathcal{B}$ прообраз $\xi^{-1}(B) \in \mathcal{A}$, то и система всех прообразов $\xi^{-1}(\mathcal{B}(R)) \subseteq \mathcal{A}$, и поскольку
+$\mathcal{A}$ является $\sigma$-алгеброй, то
+\[
+    \mathcal{A}(\xi) \subseteq \mathcal{A} .
+\]
+Примечательно, что в некоторых случаях $\mathcal{A}(\xi) \neq \mathcal{A}$ и это означает, что не все события из $\mathcal{A}$ можно наблюдать
+с помощь значений случайной величины $\xi$.
+
+\begin{definition}
+    Случайные величины $\xi_1$, \dots, $\xi_m$ называются \term{независимыми}, если независимыми являются порождённые $\sigma$-алгебры
+    $\mathcal{A}(\xi_1)$, \dots, $\mathcal{A}(\xi_m)$.
+\end{definition}
+
+Пусть случайные величины $\xi_1$, \dots, $\xi_m$ независимы и $B_1$, \dots, $B_m$ --- произвольные борелевские множества, тогда прообразы
+\begin{gather*}
+    \xi_i^{-1}(B_i) \in \mathcal{A}(\xi_i) ,
+\end{gather*}
+тогда вероятность:
+\begin{multline*}
+    \mu(\xi_1 \in B_1, \dots, \xi_m \in B_m)
+    = \mu(\xi_1^{-1}(B_1) \cap \dots \cap \xi_m^{-1}(B_m)) = \\
+    %
+    = \mu(\xi_1^{-1}(B_1)) \dots \mu(\xi_m^{-1}(B_m))
+    = \mu(\xi_1 \in B_1) \dots \mu(\xi_m \in B_m) .
+\end{multline*}
+
+\begin{statement}{мультипликативное свойство математического ожидания}
+    Пусть случайные величины $\xi_1$, \dots, $\xi_m$ с конечными математическими ожиданиями, $\expectation{\xi_i} < \infty$, являются независимыми, тогда:
+    \[
+        \expectation{\xi_1 \dots \xi_m} = \expectation{\xi_1} \dots \expectation{\xi_m} .
+    \]
+    \proof
+    Если все случайные величины $\xi_i$ являются дискретными, то они принимают конечное или счётное множество значений $\set{x_{ij}}$
+    на множествах $A_{ij} = \set{\omega: \xi_i(\omega) = x_{ij}}$, тогда случайная величина произведения $\xi_1 \dots \xi_m$ тоже является
+    дискретной и принимает конечное или счётное множество значений $x_{1{i_1}} \dots x_{m{i_m}}$ на множествах $A_{1{i_1}} \cap \dots \cap A_{m{i_m}}$.
+
+    Случайные величины $\xi_i$ независимы, поэтому $\sigma$-алгебры $\mathcal{A}(\xi_i)$ являются независимыми, поэтому для множеств
+    $A_{ij} \in \mathcal{A}(\xi_i)$:
+    \[
+        \mu(A_{1{i_1}} \cap \dots \cap A_{m{i_m}}) = \mu(A_{1{i_1}}) \dots \mu(A_{m{i_m}}) .
+    \]
+
+    Рассмотрим ряд, составленный из абсолютных значений произведения случайных величин:
+    \begin{multline*}
+        \sum_{i_1, \dots, i_n} \modulus{x_{1{i_1}} \dots x_{n{i_n}}} \mu(A_{1{i_1}} \cap \dots \cap A_{n{i_n}})
+        = \sum_{i_1, \dots, i_n} \modulus{x_{1{i_1}}} \dots \modulus{x_{n{i_n}}} \mu(A_{1{i_1}}) \dots \mu(A_{n{i_n}}) = \\
+        %
+        = \left(\sum_{i_1} \modulus{x_{1{i_1}}} \mu(A_{1{i_1}}) \right) \dots \left( \sum_{i_n} \modulus{x_{n{i_n}}} \mu(A_{n{i_n}}) \right)
+        < \infty,
+    \end{multline*}
+    поскольку каждый множитель является конечным в силу существования математических ожиданий $\expectation{\xi}$:
+    \[
+        \left(\sum_{i_j} \modulus{x_{j{i_j}}} \mu(A_{j{i_j}}) \right) < \infty .
+    \]
+    Таким образом, существует математическое ожидание произведения случайных величин:
+    \begin{multline*}
+        \expectation{\xi_1 \dots \xi_n}
+        = \sum_{i_1, \dots, i_n} x_{1{i_1}} \dots x_{n{i_n}} \mu(A_{1{i_1}} \cap \dots \cap A_{n{i_n}}) = \\
+        %
+        = \left(\sum_{i_1} x_{1{i_1}} \mu(A_{1{i_1}}) \right) \dots \left( \sum_{i_n} x_{n{i_n}} \mu(A_{n{i_n}}) \right)
+        = \expectation{\xi_1} \dots \expectation{\xi_n} .
+    \end{multline*}
+
+    Если случайные величины $\xi_i$ являются произвольными, то существуют последовательности $\set{\xi_{in}}_{n=1}^\infty$ дискретных случайных величин,
+    которые равномерно сходятся к случайным величинам $\xi_i$, тогда последовательность произведений $\set{\xi_{1n} \dots \xi_{mn}}_{n=1}^\infty$
+    равномерно сходится к $\xi_1 \dots \xi_m$.
+
+    Математическое ожидание:
+    \begin{multline*}
+        \expectation{\xi_1 \dots \xi_m}
+        = \lim \limits_{n \rightarrow \infty} \int \limits_{\Omega} \xi_{1n}(\omega) \dots \xi_{mn}(\omega) d \mu(\omega)
+        = \lim \limits_{n \rightarrow \infty} \expectation{\xi_{1n} \dots \xi_{mn}} = \\
+        %
+        = \lim \limits_{n \rightarrow \infty} \left( \expectation{\xi_{1n}} \dots \expectation{\xi_{mn}} \right)
+        = \left( \lim \limits_{n \rightarrow \infty} \expectation{\xi_{1n}} \right) \dots \left( \lim \limits_{n \rightarrow \infty} \expectation{\xi_{mn}} \right) = \\
+        %
+        = \expectation{\xi_1} \dots \expectation{\xi_{m}} .
+    \end{multline*}
+\end{statement}

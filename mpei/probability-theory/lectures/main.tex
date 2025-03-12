@@ -8,9 +8,20 @@
 \usepackage{amssymb}
 \usepackage{xcolor}
 
-\newcommand{\sequence}[2]{\left \{ #1_{#2}\right \}_{#2=1}^\infty}
+\newcommand{\borelC}{\mathcal{B}(\complex)}
+\newcommand{\borelR}{\mathcal{B}(\real)}
+\newcommand{\complex}{\mathbb{C}}
+\newcommand{\conjugation}[1]{\overline{#1}}
+\newcommand{\expectation}[1]{\mathtt{M} \left[ #1 \right]}
+\newcommand{\covariance}[2]{\mathtt{cov} \left( #1, #2 \right)}
+\newcommand{\matrixelement}[2]{\left \{ #1 \right \}_{#2}}
 \newcommand{\modulus}[1]{\left | #1 \right |}
+\newcommand{\norm}[1]{\left \| #1 \right \|}
+\newcommand{\real}{\mathbb{R}}
+\newcommand{\realpart}[1]{\mathtt{Re} \left\{ #1 \right\}}
+\newcommand{\sequence}[2]{\left \{ #1_{#2}\right \}_{#2=1}^\infty}
 \newcommand{\set}[1]{\left \{ #1 \right \} }
+\newcommand{\variance}[1]{\mathtt{D} \left[ #1 \right]}
 
 \newcommand{\term}[1]{\textit{#1}}
 \newcommand{\proof}{\par \textbf{Доказательство.} \par}
@@ -26,6 +37,16 @@
     }
     {\par $\diamond$ \par}
 
+\newenvironment{theorem}[1]{
+    \textbf{Теорема.}
+    \ifx&#1&
+    \else
+        (#1)%
+    \fi
+    \par
+    }
+    {\par $\diamond$ \par}
+
 \begin{document}
 \title{Теория вероятностей: лекции.}
 \author{Тигетов Давид Георгиевич}
@@ -33,7 +54,12 @@
 
 \tableofcontents
 
+\include{schedule}
 \include{events}
 \include{series}
+\include{single}
+\include{multiple}
+\include{sequence}
+\include{functions}
 
 \end{document}
