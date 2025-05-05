@@ -1,0 +1,425 @@
+\chapter{Мартингалы с дискретным временем}
+
+Пусть $\left( \Omega, \mathcal{F}, \mu \right)$ --- вероятностное пространство, $\sequence{\xi}{n}$ --- последовательность случайных величин
+и $\sequence{\mathcal{F}}{n}$ --- последовательность вложенных $\sigma$-алгебр:
+\[
+    \mathcal{F}_1 \subseteq \mathcal{F}_2 \subseteq \dots \subseteq \mathcal{F} .
+\]
+
+\begin{definition}
+    Стохастическая последовательность $(\xi_n, \mathcal{F}_n)$ --- это последовательность пар $\left\{ (\xi_n, \mathcal{F}_n) \right\}_{n=1}^\infty$, в которой
+    $\xi_n$ является $\mathcal{F}_n$-измеримой.
+\end{definition}
+
+\begin{definition}
+    Мартингал $(\xi_n, \mathcal{F}_n)$ --- это стохастическая последовательность, в которой при всех $n$
+    \begin{gather*}
+        \expectation{\modulus{\xi_n}} < \infty, \\
+        \cexpectation{\xi_{n+1}}{\mathcal{F}_n} \eqalmost \xi_n .
+    \end{gather*}
+\end{definition}
+
+\begin{statement}{проекции мартингала}
+    Пусть $(\xi_n, \mathcal{F}_n)$ --- мартингал, тогда:
+    \[
+        \forall m \ge n: \cexpectation{\xi_m}{\mathcal{F}_n} \eqalmost \xi_n .
+    \]
+    \proof
+    Если $m = n$, тогда равенство выполняется, поскольку $\xi_n$ является $\mathcal{F}_n$-измеримой случайной величиной:
+    \[
+        \cexpectation{\xi_n}{\mathcal{F}_n}
+        \eqalmost \xi_n .
+    \]
+    Если $m = n+1$, то равенство следует из определения мартингала:
+    \[
+        \cexpectation{\xi_{n+1}}{\mathcal{F}_n}
+        \eqalmost \xi_n .
+    \]
+
+    Далее по индукции, предположим, что равенство выполняется при некотором $m \ge n+1$. Из определения мартингала следует, что
+    \[
+        \cexpectation{\xi_{m+1}}{\mathcal{F}_{m}} \eqalmost \xi_m ,
+    \]
+    тогда в силу вложенности
+    \[
+        \mathcal{F}_n \subseteq \mathcal{F}_{m} ,
+    \]
+    используя свойства условного математического ожидания, получим:
+    \[
+        \cexpectation{\xi_{m+1}}{\mathcal{F}_n}
+        \eqalmost \cexpectation{\cexpectation{\xi_{m+1}}{\mathcal{F}_m}}{\mathcal{F}_n}
+        \eqalmost \cexpectation{\xi_m}{\mathcal{F}_n}
+        \eqalmost \xi_n .
+    \]
+\end{statement}
+
+\begin{definition}
+    Марковский момент $\tau(\omega)$ относительно последовательности $\sequence{\mathcal{F}}{n}$ --- это случайная величина, которая
+    \begin{gather*}
+        \tau \in \ordinal, \\
+        (\tau(\omega) = n) \in \mathcal{F}_n .
+    \end{gather*}
+\end{definition}
+Из определения следует, что определить наступило событие $(\tau = n)$ или не наступило, можно по событиям $\sigma$-алгебры $\mathcal{F}_n$.
+
+Определим функцию $\xi_\tau$:
+\[
+    \xi_\tau(\omega)
+    = \sum_{n=1}^\infty \xi_n(\omega) I[\tau = n](\omega),
+\]
+где $I[\tau = n](\omega)$ --- индикаторная функция события $(\tau = n)$:
+\[
+    I[\tau = n](\omega)
+    = \left\{
+    \begin{array}{ll}
+        1, & \omega \in (\tau = n),    \\
+        0  & \omega \notin (\tau = n).
+    \end{array}
+    \right .
+\]
+Функция $\xi_\tau$ принимает значение одной из величин последовательности $\sequence{\xi}{n}$, причём выбор величины является "случайным"{} и определяется случайной
+величиной $\tau$:
+\[
+    \xi_\tau(\omega)
+    = \left\{
+    \begin{array}{ll}
+        \xi_1(\omega), & \omega \in (\tau = 1), \\
+        \xi_2(\omega), & \omega \in (\tau = 2), \\
+        \dots          &
+    \end{array}
+    \right .
+\]
+
+Покажем, что функция $\xi_\tau(\omega)$ является случаной величиной, то есть является $\mathcal{F}$-измеримой. Заметим, что для любого борелевского множества
+$B \in \borel{\complex}$:
+\[
+    \set{\omega: \xi_\tau(\omega) \in B}
+    = \bigcup \limits_{n=1}^\infty \set{\omega: \xi_n(\omega) \in B} \cap \set{\omega: \tau(\omega) = n} \in \mathcal{F}
+\]
+потому что $\xi_n$ и $\tau$ являются случайным величинами, являются $\mathcal{F}$-измеримыми:
+\begin{gather*}
+    \set{\omega: \xi_n(\omega) \in B} \in \mathcal{F} , \\
+    \set{\omega: \tau(\omega) = n} \in \mathcal{F},
+\end{gather*}
+их пересечение принадлежит $\mathcal{F}$
+\[
+    \set{\omega: \xi_n(\omega) \in B} \cap \set{\omega: \tau(\omega) = n} \in \mathcal{F},
+\]
+и счётное объединение тоже принадлежит $\mathcal{F}$.
+
+\begin{statement}{значение мартингала в марковском моменте}
+    Пусть $(\xi_n, \mathcal{F}_n)$ --- мартингал, $\tau$ --- марковский момент относительно $\sequence{\mathcal{F}}{n}$ и
+    \[
+        \xi_\tau(\omega)
+        = \sum_{n=1}^\infty \xi_n(\omega) I[\tau = n](\omega).
+    \]
+    Если
+    \begin{gather*}
+        \forall n: \expectation{\modulus{\xi_n}} < \infty , \\
+        \lim \limits_{m \rightarrow \infty} \int \limits_{\tau \ge m} \modulus{\xi_m} d \mu = 0
+    \end{gather*}
+    тогда для любого $n$:
+    \[
+        \cexpectation{\xi_\tau}{\mathcal{F}_n \cap (\tau \ge n)} \eqalmost \xi_n ,
+    \]
+    где $\mathcal{F}_n \cap (\tau \ge n)$ обозначает $\sigma$-алгебру множеств $\mathcal{F}_n$ пересечённых с $(\tau \ge n)$.
+    \proof
+    Достаточно показать, что для всякого $A \in \mathcal{F}_n$ выполняется равенство:
+    \[
+        \int \limits_{A \cap (\tau \ge n)} \xi_\tau d \mu
+        = \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu .
+    \]
+    Разложим правую часть в силу аддитивности интеграла Лебега:
+    \[
+        \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu
+        = \int \limits_{A \cap (\tau = n)} \xi_n d \mu + \int \limits_{A \cap (\tau \ge n+1)} \xi_n d \mu .
+    \]
+    На множестве в первом интеграле случайные величины $\xi_\tau$ и $\xi_n$ совпадают:
+    \[
+        \omega \in A \cap (\tau = n): \xi_\tau(\omega) = \xi_n(\omega),
+    \]
+    тогда заменив $\xi_n$ на $\xi_\tau$ получим:
+    \[
+        \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu
+        = \int \limits_{A \cap (\tau = n)} \xi_\tau d \mu + \int \limits_{A \cap (\tau \ge n+1)} \xi_n d \mu .
+    \]
+
+    Поскольку $\tau$ является марковским моментом и в силу вложенности $\sigma$-алгебр
+    $\mathcal{F}_1 \subseteq \mathcal{F}_2 \subseteq \dots \subseteq \mathcal{F}_n$:
+    \begin{align*}
+        (\tau = 1) \in \mathcal{F}_1       & \subseteq \mathcal{F}_n , \\
+        (\tau = 2) \in \mathcal{F}_2       & \subseteq \mathcal{F}_n , \\
+        \dots                                                          \\
+        (\tau = n-1) \in \mathcal{F}_{n-1} & \subseteq \mathcal{F}_n , \\
+        (\tau = n)                         & \in \mathcal{F}_n ,
+    \end{align*}
+    тогда
+    \[
+        \tau \le n = \bigcup \limits_{k=1}^n (\tau = k) \in \mathcal{F}_n,
+    \]
+    тогда противоположное событие:
+    \[
+        \tau \ge n+1 = \overline{\tau \le n} \in \mathcal{F}_n ,
+    \]
+    поскольку $\mathcal{F}_n$ является алгеброй и для любого множества $A \in \mathcal{F}_n$ пересечение:
+    \[
+        A \cap (\tau \ge n+1) \in \mathcal{F}_n .
+    \]
+    Поскольку $(\xi_n, \mathcal{F}_n)$ является мартингалом, то:
+    \[
+        \cexpectation{\xi_{n+1}}{\mathcal{F}_n} \eqalmost \xi_n ,
+    \]
+    и в силу определения условного математического ожидания для всех множеств из $\mathcal{F}_n$ в том числе и для $A \cap (\tau \ge n+1)$ должно выполняться
+    равенство:
+    \[
+        \int \limits_{A \cap (\tau \ge n+1)} \xi_{n+1} d \mu = \int \limits_{A \cap (\tau \ge n+1)} \xi_n d \mu ,
+    \]
+    тогда во втором интеграле можно заменить $\xi_n$ на $\xi_{n+1}$:
+    \[
+        \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu
+        = \int \limits_{A \cap (\tau = n)} \xi_\tau d \mu + \int \limits_{A \cap (\tau \ge n+1)} \xi_{n+1} d \mu .
+    \]
+
+    Повторяя аналогичным образом рассуждения для второго интеграла получим:
+    \begin{multline*}
+        \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu = \\
+        %
+        = \int \limits_{A \cap (\tau = n)} \xi_\tau d \mu
+        + \int \limits_{A \cap (\tau = n+1)} \xi_{n+1} d \mu
+        + \int \limits_{A \cap (\tau \ge n+2)} \xi_{n+1} d \mu = \\
+        %
+        = \int \limits_{A \cap (\tau = n)} \xi_\tau d \mu
+        + \int \limits_{A \cap (\tau = n+1)} \xi_\tau d \mu
+        + \int \limits_{A \cap (\tau \ge n+2)} \xi_{n+2} d \mu = \\
+        %
+        = \int \limits_{A \cap (n \le \tau \le n+1)} \xi_\tau d \mu
+        + \int \limits_{A \cap (\tau \ge n+2)} \xi_{n+2} d \mu.
+    \end{multline*}
+    Продолжая подобным образом, для произвольного $m > n$ получим:
+    \[
+        \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu
+        = \int \limits_{A \cap (n \le \tau \le m-1)} \xi_\tau d \mu
+        + \int \limits_{A \cap (\tau \ge m)} \xi_m d \mu .
+    \]
+    Второй интеграл в правой части уменьшается до нуля с ростом $m$, поскольку:
+    \begin{gather*}
+        \modulus{\int \limits_{A \cap (\tau \ge m)} \xi_{m} d \mu}
+        \le \int \limits_{A \cap (\tau \ge m)} \modulus{\xi_{m}} d \mu
+        \le \int \limits_{\tau \ge m} \modulus{\xi_{m}} d \mu , \\
+        %
+        \lim \limits_{m \rightarrow \infty} \modulus{\int \limits_{A \cap (\tau \ge m)} \xi_{m}} d \mu
+        \le \lim \limits_{m \rightarrow \infty} \modulus{\int \limits_{(\tau \ge m)} \xi_{m}} d \mu
+        = 0 .
+    \end{gather*}
+    Таким образом, переходя к пределу, получим:
+    \[
+        \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu
+        = \lim \limits_{m \rightarrow \infty} \int \limits_{A \cap (n \le \tau \le m-1)} \xi_\tau d \mu
+        + \lim \limits_{m \rightarrow \infty} \int \limits_{A \cap (\tau \ge m)} \xi_m d \mu
+        = \int \limits_{A \cap (\tau \ge n)} \xi_\tau d \mu .
+    \]
+\end{statement}
+
+\begin{statement}{тождество Вальда}
+    Пусть в последовательности $\sequence{\xi}{n}$ случайные величины $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$ и $\tau$ ---
+    марковский момент относительно последовательности $\sequence{\mathcal{A}}{n}$, образованной $\sigma$-алгебрами
+    $\mathcal{A}_n = \mathcal{A}(\xi_1, \dots, \xi_n)$, порождаемых $\xi_1$, \dots, $\xi_n$, конечный с вероятностью единица:
+    \[
+        \mu(\tau < \infty) = 1.
+    \]
+
+    Если $\xi_n \in L^1$ и $\expectation{\xi_n} = \expectation{\xi_1}$, тогда:
+    \[
+        \expectation{\sum_{k=1}^\tau \xi_k} = \expectation{\tau} \expectation{\xi_1}.
+    \]
+
+    Если $\xi_n \in L^2$ и $\expectation{\xi_n} = \expectation{\xi_1}$, $\variance{\xi_n} = \variance{\xi_1}$, тогда:
+    \[
+        \expectation{\left( \sum_{k=1}^\tau \xi_k - \tau \expectation{\xi_1} \right)^2} = \expectation{\tau} \variance{\xi_1} .
+    \]
+    \proof
+    \begin{enumerate}
+        \item Определим последовательность $\sequence{s}{n}$:
+              \[
+                  s_n = \sum_{k=1}^n \xi_k - n \cdot \expectation{\xi_1}
+              \]
+              и вычислим условные математические ожидания:
+              \begin{multline*}
+                  \cexpectation{s_{n+1}}{\mathcal{A}_n}
+                  = \cexpectation{\sum_{k=1}^{n+1} \xi_k - (n+1) \cdot \expectation{\xi_1}}{\mathcal{A}_n} = \\
+                  %
+                  = \sum_{k=1}^n \cexpectation{\xi_k}{\mathcal{A}_n} + \cexpectation{\xi_{n+1}}{\mathcal{A}_n} - (n+1) \cdot \expectation{\xi_1} .
+              \end{multline*}
+              Поскольку $\mathcal{A}_n = \mathcal{A}(\xi_1, \dots, \xi_n)$, то случайные величины $\xi_k$ при $k \le n$ являются $\mathcal{A}_n$-измеримыми, тогда
+              условные математические ожидания совпадают с исходными величинами:
+              \[
+                  k \le n: \cexpectation{\xi_k}{\mathcal{A}_n} \eqalmost \xi_k .
+              \]
+              В силу независимости $\xi_1$, \dots, $\xi_n$, $\xi_{n+1}$ случайная величина $\xi_{n+1}$ и $\sigma$-алгебра $\mathcal{A}_n$ являются независимыми, поэтому
+              условное математическое ожидание совпадает с безусловным:
+              \[
+                  \cexpectation{\xi_{n+1}}{\mathcal{A}_n}
+                  \eqalmost \expectation{\xi_{n+1}}
+                  = \expectation{\xi_1} ,
+              \]
+              где последнее равенство следует из одинакового распределения всех величин $\xi_k$.
+              Таким образом,
+              \[
+                  \cexpectation{s_{n+1}}{\mathcal{A}_n}
+                  \eqalmost \sum_{k=1}^n \xi_k + \expectation{\xi_1} - (n+1) \cdot \expectation{\xi_1}
+                  = \sum_{k=1}^n \xi_k - n \cdot \expectation{\xi_1}
+                  = s_n
+              \]
+              и стохастическая последовательность $(s_n, \mathcal{A}_n)$ является мартингалом.
+
+              Определим случайную величину суммы в марковский момент $\tau$:
+              \[
+                  s_\tau
+                  = \sum_{k=1}^\infty s_k I[\tau = k]
+                  = \sum_{k=1}^\tau \xi_k - \tau \expectation{\xi_1}.
+              \]
+
+              Условие $\mu(\tau < \infty) = 1$ означает, что существует $N < \infty$, для которого
+              \[
+                  \mu(\tau \le N) = 1,
+              \]
+              откуда следует, что:
+              \begin{gather*}
+                  \expectation{\tau}
+                  = \sum_{k=1}^\infty k \mu(\tau = k)
+                  = \sum_{k=1}^N k \mu(\tau = k)
+                  \le \sum_{k=1}^N N \mu(\tau = k)
+                  = N \cdot \sum_{k=1}^N \mu(\tau = k)
+                  = N \cdot 1 , \\
+                  %
+                  \expectation{\tau} \le N < \infty .
+              \end{gather*}
+              Кроме того
+              \begin{gather*}
+                  m \ge N: \tau \ge m = \varnothing
+                  \Rightarrow
+                  \int \limits_{\tau \ge m} \modulus{s_m} d \mu = 0 ,
+              \end{gather*}
+              и предел:
+              \[
+                  \lim \limits_{m \rightarrow \infty} \int \limits_{\tau \ge m} \modulus{s_m} = 0 .
+              \]
+              Применяя утверждение о значении мартингала в марковский момент для $n=1$, получим:
+              \[
+                  \cexpectation{s_\tau}{\mathcal{F}_1 \cap (\tau \ge 1)} = s_1 ,
+              \]
+              где
+              \begin{gather*}
+                  \tau \ge 1 = \Omega , \\
+                  \mathcal{F}_1 \cap (\tau \ge 1) = \mathcal{F}_1 ,
+              \end{gather*}
+              тогда
+              \[
+                  \cexpectation{s_\tau}{\mathcal{F}_1} = s_1 ,
+              \]
+              и математическое ожидание
+              \begin{gather*}
+                  \expectation{s_\tau}
+                  = \expectation{\cexpectation{s_\tau}{\mathcal{F}_1}}
+                  = \expectation{s_1}
+                  = \expectation{\xi_1 - \expectation{\xi_1}}
+                  = 0 , \\
+                  %
+                  \expectation{\sum_{k=1}^\tau \xi_k - \tau \expectation{\xi_1}} = 0 , \\
+                  %
+                  \expectation{\sum_{k=1}^\tau \xi_k} - \expectation{\tau} \expectation{\xi_1} = 0 , \\
+                  %
+                  \expectation{\sum_{k=1}^\tau \xi_k} = \expectation{\tau} \expectation{\xi_1} .
+              \end{gather*}
+        \item Определим последовательность случайных величин $\sequence{d}{n}$:
+              \[
+                  d_n = s_n^2 - n \variance{\xi_1} ,
+              \]
+              для которых условные математические ожидания:
+              \[
+                  \cexpectation{d_{n+1}}{\mathcal{A}_n}
+                  = \cexpectation{s_{n+1}^2 - (n+1) \variance{\xi_1}}{\mathcal{A}_n}
+                  = \cexpectation{s_{n+1}^2}{\mathcal{A}_n} - (n+1) \variance{\xi_1} ,
+              \]
+              где
+              \begin{multline*}
+                  s_{n+1}^2
+                  = \left( \sum_{k=1}^{n+1} \xi_k - (n+1) \expectation{\xi_1} \right)^2
+                  = \left( \sum_{k=1}^n \xi_k + \xi_{n+1} - n \expectation{\xi_1} - \expectation{\xi_1} \right)^2 = \\
+                  %
+                  = \left( \sum_{k=1}^n \xi_k - n \expectation{\xi_1} + \xi_{n+1} - \expectation{\xi_1} \right)^2 = \\
+                  %
+                  = \left( \sum_{k=1}^n \xi_k - n \expectation{\xi_1} \right)^2
+                  + 2 \left( \sum_{k=1}^n \xi_k - n \expectation{\xi_1} \right) (\xi_{n+1} - \expectation{\xi_1})
+                  + (\xi_{n+1} - \expectation{\xi_1})^2 .
+              \end{multline*}
+              Поскольку $\xi_k$ при $1 \le k \le n$ являются $\mathcal{A}_n$-измеримыми, тогда сумма $\sum_{k=1}^n \xi_k$ является $\mathcal{A}_n$-измеримой,
+              разность $\sum_{k=1}^n \xi_k - n \expectation{\xi_1}$ является $\mathcal{A}_n$-измеримой и квадрат разности
+              $\left( \sum_{k=1}^n \xi_k - n \expectation{\xi_1} \right)^2$ тоже является $\mathcal{A}_n$-измеримым, тогда в силу свойств условного математического ожидания:
+              \begin{gather*}
+                  \cexpectation{\left( \sum_{k=1}^n \xi_k - n \expectation{\xi_1} \right)^2}{\mathcal{A}_n}
+                  \eqalmost \left( \sum_{k=1}^n \xi_k - n \expectation{\xi_1} \right)^2 , \\
+                  %
+                  \cexpectation{2 \left( \sum_{k=1}^n \xi_k - n \expectation{\xi_1} \right) (\xi_{n+1} - \expectation{\xi_1})}{\mathcal{A}_n}
+                  \eqalmost 2 \left( \sum_{k=1}^n \xi_k - n \expectation{\xi_1} \right) \left( \cexpectation{\xi_{n+1}}{\mathcal{A}_n} - \expectation{\xi_1} \right)
+              \end{gather*}
+              Поскольку $\xi_{n+1}$ и $\xi_1$, \dots, $\xi_n$ независимы, тогда условные математические ожидания совпадают с безусловными:
+              \begin{gather*}
+                  \cexpectation{\xi_{n+1}}{\mathcal{A}_n}
+                  \eqalmost \expectation{\xi_{n+1}} \\
+                  %
+                  \cexpectation{(\xi_{n+1} - \expectation{\xi_1})^2}{\mathcal{A}_n}
+                  \eqalmost \expectation{(\xi_{n+1} - \expectation{\xi_1})^2}
+                  = \expectation{(\xi_{n+1} - \expectation{\xi_{n+1}})^2}
+                  = \variance{\xi_{n+1}}
+              \end{gather*}
+              Таким образом,
+              \begin{multline*}
+                  \cexpectation{d_{n+1}}{\mathcal{A}_n} \eqalmost \\
+                  %
+                  \eqalmost \left( \sum_{k=1}^n \xi_k - n \expectation{\xi_1} \right)^2
+                  + 2 \left( \sum_{k=1}^n \xi_k - n \expectation{\xi_1} \right) (\expectation{\xi_{n+1}} - \expectation{\xi_1})
+                  + \variance{\xi_{n+1}} - (n+1) \variance{\xi_1} = \\
+                  %
+                  = s_n^2 + 2 s_n (\expectation{\xi_1} - \expectation{\xi_1}) + \variance{\xi_1} - (n+1) \variance{\xi_1}
+                  = s_n^2 - n \variance{\xi_1}
+                  = d_n
+              \end{multline*}
+              и стохастическая последовательность $(d_n, \mathcal{A}_n)$ является мартингалом.
+
+              Определим случайную величину
+              \[
+                  d_\tau
+                  = \sum_{k=1}^\infty d_k I[\tau = k]
+                  = \sum_{k=1}^\infty (s_k^2 - k \variance{\xi_1}) I[\tau = k]
+                  = s_\tau^2 - \tau \variance{\xi_1}
+              \]
+
+              В силу конечности марковского момента $\tau$, как и в пункте 1:
+              \[
+                  \lim \limits_{m \rightarrow \infty} \int \limits_{\tau \ge m} \modulus{s_m^2 - m \variance{\xi_1}} = 0 ,
+              \]
+              тогда применяя утверждение о значении мартингала в марковский момент при $n=1$, получим:
+              \[
+                \cexpectation{d_\tau}{\mathcal{A}_1} = d_1 ,
+              \]
+              откуда
+              \begin{multline*}
+                  \expectation{d_\tau}
+                  = \expectation{\cexpectation{d_\tau}{\mathcal{A}_1}}
+                  = \expectation{d_1} = \\
+                  %
+                  = \expectation{s_1^2 - \variance{\xi_1}}
+                  = \expectation{(\xi_1 - \expectation{\xi_1})^2} - \variance{\xi_1}
+                  = \variance{\xi_1} - \variance{\xi_1}
+                  = 0 ,
+              \end{multline*}
+              тогда
+              \begin{gather*}
+                  \expectation{s_\tau^2 - \tau \variance{\xi_1}} = 0 , \\
+                  \expectation{s_\tau^2} - \expectation{\tau} \variance{\xi_1} = 0 , \\
+                  \expectation{s_\tau^2} = \expectation{\tau} \variance{\xi_1} , \\
+                  \expectation{\left( \sum_{k=1}^\tau \xi_k - \tau \expectation{\xi_1} \right)^2} = \expectation{\tau} \variance{\xi_1} .
+              \end{gather*}
+    \end{enumerate}
+\end{statement}

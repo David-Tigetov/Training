@@ -9,11 +9,11 @@
 \]
 
 \begin{definition}
-    Наименьшая $\sigma$-алгебра $\borelR$, содержащая систему $\mathcal{I}$, называется \term{борелевской алгеброй множеств числовой прямой}.
+    Наименьшая $\sigma$-алгебра $\borel{\real}$, содержащая систему $\mathcal{I}$, называется \term{борелевской алгеброй множеств числовой прямой}.
 \end{definition}
 
 \begin{definition}
-    Множество $B \in \borelR$ называется \term{борелевским множеством}.
+    Множество $B \in \borel{\real}$ называется \term{борелевским множеством}.
 \end{definition}
 
 Борелевская алгебра оказывается весьма богатой и содержит, например:
@@ -42,14 +42,14 @@
 \end{definition}
 
 В вероятностном пространстве $(\Omega, \mathcal{A}, \mu )$, пара $(\Omega, \mathcal{A})$ образует измеримое пространство, построенная ранее пара
-$(\real, \borelR)$ тоже измеримое пространство.
+$(\real, \borel{\real})$ тоже измеримое пространство.
 
 \begin{definition}
-    Числовая функция $\xi: \Omega \rightarrow \real$, которая является $\mathcal{A} / \borelR$-измеримой, называется \term{вещественной случайной величиной}.
+    Числовая функция $\xi: \Omega \rightarrow \real$, которая является $\mathcal{A} / \borel{\real}$-измеримой, называется \term{вещественной случайной величиной}.
 \end{definition}
 Случайная величина --- числовой результат эксперимента.
 
-Поскольку случайная величина $\xi$ является $\mathcal{A} / \borelR$-измеримой, то для каждого числового множества $B \in \borelR$
+Поскольку случайная величина $\xi$ является $\mathcal{A} / \borel{\real}$-измеримой, то для каждого числового множества $B \in \borel{\real}$
 найдётся событие прообраз $A \in \mathcal{A}$:
 \[
     A = \set{\omega: \xi(\omega) \in B},
@@ -58,14 +58,14 @@ $(\real, \borelR)$ тоже измеримое пространство.
 
 Можно определить меру $\lambda$ для борелевских множеств, как соответствующую вероятность прообраза:
 \[
-    B \in \borelR : \lambda(B) = \mu(\set{\omega: \xi(\omega) \in B}) .
+    B \in \borel{\real} : \lambda(B) = \mu(\set{\omega: \xi(\omega) \in B}) .
 \]
 
 Мера $\lambda$ является вероятностной мерой, действительно:
 \begin{enumerate}
-    \item $B \in \borelR: \lambda(B) \ge 0$.
+    \item $B \in \borel{\real}: \lambda(B) \ge 0$.
 
-    \item Вся числовая ось является борелевским множеством, поскольку $\real = \bigcup \limits_{n=1}^\infty (-\infty, n) \in \borelR$. Прообразом
+    \item Вся числовая ось является борелевским множеством, поскольку $\real = \bigcup \limits_{n=1}^\infty (-\infty, n) \in \borel{\real}$. Прообразом
           $\real$ является $\Omega$:
           \[
               \Omega = \set{\omega: \xi(\omega) \in \real} ,
@@ -77,7 +77,7 @@ $(\real, \borelR)$ тоже измеримое пространство.
 
     \item Пусть $\sequence{B}{i}$ --- последовательность попарно непересекающихся борелевских множеств:
           \begin{gather*}
-              B_i \in \borelR, \\
+              B_i \in \borel{\real}, \\
               i \neq j: B_i \cap B_j = \varnothing .
           \end{gather*}
           Прообразы $A_i = \set{\omega: \xi(\omega) \in B_i}$ являются попарно несовместными событиями:
@@ -85,7 +85,7 @@ $(\real, \borelR)$ тоже измеримое пространство.
               A_i \in \mathcal{A},
               i \neq j: A_i \cap A_j = \varnothing,
           \end{gather*}
-          поскольку $\xi(\omega)$ является $\mathcal{A}/\borelR$-измеримой и однозначной функцией, то есть $\xi(\omega) \in B_i$ и $\xi(\omega) \in B_j$
+          поскольку $\xi(\omega)$ является $\mathcal{A}/\borel{\real}$-измеримой и однозначной функцией, то есть $\xi(\omega) \in B_i$ и $\xi(\omega) \in B_j$
           одновременно невозможно, так как $B_i \cap B_j = \varnothing$.
 
           Прообразом объединения является объединение прообразов:
@@ -115,17 +115,17 @@ $(\real, \borelR)$ тоже измеримое пространство.
           \]
 \end{enumerate}
 
-Таким образом, мера $\lambda$ удовлетворяет всем свойствам вероятностной меры, поэтому $(\real, \borelR, \lambda)$ является вероятностным пространством.
+Таким образом, мера $\lambda$ удовлетворяет всем свойствам вероятностной меры, поэтому $(\real, \borel{\real}, \lambda)$ является вероятностным пространством.
 Случайная величина переносит вероятностную меру $\mu$ с алгебры событий $\mathcal{A}$ на вероятностную меру $\lambda$ алгебры борелевских множеств
-$\borelR$.
+$\borel{\real}$.
 
 \begin{definition}
-    Вероятностная мера $\lambda$ на измеримом пространстве $(\real, \borelR)$ называется \term{распределением вероятностей} случайной величины $\xi$.
+    Вероятностная мера $\lambda$ на измеримом пространстве $(\real, \borel{\real})$ называется \term{распределением вероятностей} случайной величины $\xi$.
 \end{definition}
 
 \section{Функция распределения}
 
-Поскольку система интервалов $\mathcal{I}$ содержится в борелевской алгебре $\borelR$, то определена мера $\lambda$ для интервалов из $\mathcal{I}$:
+Поскольку система интервалов $\mathcal{I}$ содержится в борелевской алгебре $\borel{\real}$, то определена мера $\lambda$ для интервалов из $\mathcal{I}$:
 \[
     (-\infty, x) \in \mathcal{I}: \lambda(I) = \mu(\set{\omega: \xi(\omega) \in (-\infty, x)}) = \mu(\set{\omega: \xi(\omega) < x}).
 \]
@@ -438,23 +438,18 @@ $F(x)$, тогда величины разрывов определяют вер
 \section{Борелевские функции}
 
 \begin{definition}
-    Функция называется \term{борелевской}, если она является $\borelR/\borelR$-измеримой.
+    Функция называется \term{борелевской}, если она является $\borel{\real}/\borel{\real}$-измеримой.
 \end{definition}
 
 Если $\xi(\omega)$ --- случайная величина, и $g(x)$ --- борелевская функция, тогда функция $\eta(\omega) = g(\xi(\omega))$ тоже является случайной
-величиной, то есть является $\mathcal{A}/\borelR$-измеримой. Действительно, если $B \in \mathcal{B}$ --- произвольное множество, тогда:
+величиной, то есть является $\mathcal{A}/\borel{\real}$-измеримой. Действительно, если $B \in \mathcal{B}$ --- произвольное множество, тогда:
 \begin{gather*}
-    g^{-1}(B) = \set{x: g(x) \in B} \in \borelR, \\
+    g^{-1}(B) = \set{x: g(x) \in B} \in \borel{\real}, \\
     %
-    B \in \borelR : \set{\omega: \eta(\omega) \in B}
+    B \in \borel{\real} : \set{\omega: \eta(\omega) \in B}
     = \set{\omega: g(\xi(\omega)) \in B)}
     = \set{\omega: \xi(\omega) \in g^{-1}(B)} \in \mathcal{A} .
 \end{gather*}
-
-Для некоторых борелевских функций $g(x)$ существует математическое ожидание случайной величины $g(\xi(\omega))$:
-\[
-    \expectation{g(\xi(\omega))} = \int \limits_\Omega g(\xi(\omega)) d \mu(\omega) .
-\]
 
 К множеству борелевских функций относятся все непрерывные и кусочно-постоянные функции.
 
@@ -475,12 +470,12 @@ $F(x)$, тогда величины разрывов определяют вер
 Если $\xi$ --- дискретная случайная величина, то принимает значения $\set{x_i}$ с вероятностями $\mu(\xi = x_i)$, функция распределения $F_\xi(x)$
 является кусочно-постоянной функцией с разрывами в точках $x_i$:
 \[
-    F_\xi(x_i + 0) - F_\xi(x) = \mu(\xi = x_i),
+    F_\xi(x_i + 0) - F_\xi(x_i) = \mu(\xi = x_i),
 \]
 тогда функция распределения:
 \[
     F_\eta(y)
-    = \sum_{g(x_i) < y} \left( F_\xi(x_i + 0) - F_\xi(x) \right)
+    = \sum_{g(x_i) < y} \left( F_\xi(x_i + 0) - F_\xi(x_i) \right)
     = \sum_{g(x_i) < y} \mu(\xi = x_i) ,
 \]
 и вероятность:
@@ -888,9 +883,9 @@ $\xi$ на множестве $\Omega$ относительно меры $\mu$ �
               \[
                   \mu(\xi \ge \varepsilon) \le \frac{\expectation{\xi}}{\varepsilon} .
               \]
-        \item Для любой случайной величины $\xi$ и числа $\varepsilon > 0$:
+        \item Для любой случайной величины $\xi$ и чисел $p \ge 1$, $\varepsilon > 0$:
               \begin{gather*}
-                  \mu(\xi \ge \varepsilon) \le \frac{\expectation{\xi^2}}{\varepsilon^2} , \\
+                  \mu(\modulus{\xi} \ge \varepsilon) \le \frac{\expectation{\modulus{\xi}^p}}{\varepsilon^p} , \\
                   \mu(\modulus{\xi - \expectation{\xi}} \ge \varepsilon) \le \frac{\variance{\xi}}{\varepsilon^2} .
               \end{gather*}
     \end{enumerate}
@@ -908,24 +903,20 @@ $\xi$ на множестве $\Omega$ относительно меры $\mu$ �
                   \frac{\expectation{\xi}}{\varepsilon} \ge \mu(\xi \ge \varepsilon)
               \end{gather*}
 
-        \item В силу вложенности событий:
+        \item Используя неравенство из пункта 1 для произвольного $\varepsilon > 0$ и неотрицательной величины $\modulus{\xi}^p$, получим:
               \[
-                  \mu(\xi \ge \varepsilon)
-                  \le \mu((\xi \ge \varepsilon) \cup (\xi \le -\varepsilon))
-                  = \mu(\modulus{\xi} \ge \varepsilon)
-                  = \mu(\xi^2 \ge \varepsilon^2)
-                  \le \frac{\expectation{\xi^2}}{\varepsilon^2} ,
+                  \mu(\modulus{\xi} \ge \varepsilon)
+                  = \mu(\modulus{\xi}^p \ge \varepsilon^p)
+                  \le \frac{\expectation{\modulus{\xi}^p}}{\varepsilon^p} ,
               \]
-              где использовалось неравенство из пункта 1 для неотрицательной величины $\xi^2$.
+              где использовалось неравенство из пункта 1 для неотрицательной величины $\modulus{\xi}^p$.
 
-              Аналогично,
+              В частном случае, для неотрицательной величины $\modulus{\xi - \expectation{\xi}}$ и $p=2$, получим:
               \[
                   \mu(\modulus{\xi - \expectation{\xi}} \ge \varepsilon)
-                  = \mu((\xi - \expectation{\xi})^2 \ge \varepsilon^2)
                   \le \frac{\expectation{(\xi - \expectation{\xi})^2}}{\varepsilon^2}
-                  = \frac{\variance{\xi}}{\varepsilon^2} ,
+                  = \frac{\variance{\xi}}{\varepsilon^2} .
               \]
-              где использовалось неравенство из пункта 1 для неотрицательной величины $(\xi - \expectation{\xi})^2$.
     \end{enumerate}
 \end{statement}
 
@@ -992,11 +983,11 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
 \]
 
 \begin{definition}
-    Наименьшая $\sigma$-алгебра $\borelC$, содержащая систему $I$, называется \term{борелевской алгеброй множеств комплексной плоскости}.
+    Наименьшая $\sigma$-алгебра $\borel{\complex}$, содержащая систему $I$, называется \term{борелевской алгеброй множеств комплексной плоскости}.
 \end{definition}
 
 \begin{definition}
-    Числовая функция $\zeta: \Omega \rightarrow \complex$, которая является $\mathcal{A} / \borelC$-измеримой, называется \term{комплексной случайной величиной}.
+    Числовая функция $\zeta: \Omega \rightarrow \complex$, которая является $\mathcal{A} / \borel{\complex}$-измеримой, называется \term{комплексной случайной величиной}.
 \end{definition}
 
 Комплексную величину $\zeta$ можно представить в виде суммы:
@@ -1032,26 +1023,27 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
         \item Если $\expectation{\modulus{\xi}^n} < \infty$, тогда для $k \le n$:
               \begin{gather*}
                   \varphi^{(k)}(t) = \left( \expectation{e^{i t \xi}} \right)^{(k)} = \expectation{\left( e^{i t \xi} \right)^{(k)}} = \expectation{(i\xi)^k e^{i t \xi}} , \\
-                  \expectation{\xi^k} = \frac{\varphi^{(k)}(0)}{i^k} .
+                  \varphi^{(k)}(0) = i^k \expectation{\xi^k}.
               \end{gather*}
 
         \item Если $\expectation{\modulus{\xi}^n} < \infty$, тогда для любого $s \in \real$:
               \begin{gather*}
-                  \varphi(t) = \sum_{k=0}^n \frac{(i(t-s))^k}{k!} \varphi^{(k)}(s) + \frac{(it)^n}{n!} r(t-s) , \\
-                  \modulus{r(t-s)} \le 3 \expectation{\modulus{\xi}^n},
+                  \varphi(t) = \sum_{k=0}^n \frac{(t-s)^k}{k!} \varphi^{(k)}(s) + \frac{(t-s)^n}{n!} r(t-s) , \\
+                  \modulus{r(t-s)} \le 3 \expectation{\modulus{\xi}^n}, \\
+                  \lim \limits_{t \rightarrow s} r(t-s) = 0 ,
               \end{gather*}
               и при $s=0$
-              \begin{gather*}
-                  \varphi(t) = \sum_{k=0}^n \frac{(it)^k}{k!} \expectation{\xi^k} + \frac{(it)^n}{n!} r(t) .
-              \end{gather*}
+              \begin{equation}\label{single:characteristic:zero_sum}
+                  \varphi(t) = \sum_{k=0}^n \frac{t^k}{k!} i^k \expectation{\xi^k} + \frac{t^n}{n!} r(t) .
+              \end{equation}
         \item Если $\frac{\expectation{\modulus{\xi}^n}}{n!} < \frac{1}{C^n}$ при $n \rightarrow \infty$, тогда для любого $s \in \real$ и
               $t \in (s-C; s+C)$:
               \[
-                  \varphi(t) = \sum_{k=0}^\infty \frac{(i(t-s))^k}{k!} \varphi^{(k)}(s) ,
+                  \varphi(t) = \sum_{k=0}^\infty \frac{(t-s)^k}{k!} \varphi^{(k)}(s) ,
               \]
               при $s = 0$, $t \in (-C, C)$:
               \[
-                  \varphi(t) = \sum_{k=0}^\infty \frac{(it)^k}{k!} \expectation{\xi^k} .
+                  \varphi(t) = \sum_{k=0}^\infty \frac{t^k}{k!} i^k \expectation{\xi^k} .
               \]
     \end{enumerate}
     \proof
@@ -1232,7 +1224,7 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
               \[
                   \varphi(t)
                   = \expectation{e^{i t \xi}}
-                  = \expectation{e^{i (s + (t-s) \xi}}
+                  = \expectation{e^{i (s + (t-s)) \xi}}
                   = \expectation{e^{i s \xi} e^{i (t-s) \xi}}
               \]
               Представим второй множитель по формуле Эйлера:
@@ -1293,21 +1285,21 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
                   \varphi(t)
                   = \expectation{e^{i s \xi} \left( \sum_{k=0}^{n} \frac{(i (t-s))^k}{k!} \xi^k + \frac{(i (t-s))^n}{n!} \xi^n \varepsilon \right)} = \\
                   %
-                  = \expectation{\sum_{k=0}^{n} \frac{(t-s)^k}{k!} i^k \xi^k e^{i s \xi} + \frac{(i(t-s))^n}{n!} \xi^n e^{i s \xi} \varepsilon} = \\
+                  = \expectation{\sum_{k=0}^{n} \frac{(t-s)^k}{k!} i^k \xi^k e^{i s \xi} + \frac{(t-s)^n}{n!} i^n \xi^n e^{i s \xi} \varepsilon} = \\
                   %
-                  = \sum_{k=0}^{n} \frac{(t-s)^k}{k!} \expectation{(i \xi)^k e^{i t \xi}} + \frac{(i(t-s))^n}{n!} \expectation{\xi^n e^{i s \xi} \varepsilon} = \\
+                  = \sum_{k=0}^{n} \frac{(t-s)^k}{k!} \expectation{(i \xi)^k e^{i t \xi}} + \frac{(t-s)^n}{n!} \expectation{i^n \xi^n e^{i s \xi} \varepsilon} = \\
                   %
-                  = \sum_{k=0}^{n} \frac{(t-s)^k}{k!} \varphi^{(k)}(s) + \frac{(i(t-s))^n}{n!} r(t-s),
+                  = \sum_{k=0}^{n} \frac{(t-s)^k}{k!} \varphi^{(k)}(s) + \frac{(t-s)^n}{n!} r(t-s),
               \end{multline*}
               где $\expectation{(i \xi)^k e^{i t \xi}}$ существуют и равны $\varphi^{(k)}(s)$, поскольку $\expectation{\modulus{\xi}^n} < \infty$,
               и остаток:
               \begin{gather*}
                   r(t-s)
-                  = \expectation{\xi^n e^{i s \xi} \varepsilon} , \\
+                  = \expectation{i^n \xi^n e^{i s \xi} \varepsilon} , \\
                   %
                   \modulus{r(t-s)}
-                  = \modulus{\expectation{\xi^n e^{i s \xi} \varepsilon}}
-                  \le \expectation{\modulus{\xi^n e^{i s \xi} \varepsilon}}
+                  = \modulus{\expectation{i^n \xi^n e^{i s \xi} \varepsilon}}
+                  \le \expectation{\modulus{i^n \xi^n e^{i s \xi} \varepsilon}}
                   = \expectation{\modulus{\xi}^n \modulus{e^{i s \xi}} \modulus{\varepsilon}}
                   \le \expectation{\modulus{\xi}^n 3}
                   = 3 \expectation{\modulus{\xi}^n} .
@@ -1315,13 +1307,13 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
               При $s = 0$ значения производных $\varphi^{(k)}(0) = i^k \expectation{\xi^k}$, поэтому:
               \[
                   \varphi(t)
-                  = \sum_{k=0}^{n} \frac{(it)^k}{k!} \expectation{\xi^k} + \frac{(it)^n}{n!} r(t) .
+                  = \sum_{k=0}^{n} \frac{t^k}{k!} i^k \expectation{\xi^k} + \frac{t^n}{n!} r(t) .
               \]
 
         \item В представлении характеристической функции
               \[
                   \varphi(t)
-                  = \sum_{k=0}^{n} \frac{(t-s)^k}{k!} \varphi^{(k)}(s) + \frac{(i(t-s))^n}{n!} r(t-s) .
+                  = \sum_{k=0}^{n} \frac{(t-s)^k}{k!} \varphi^{(k)}(s) + \frac{(t-s)^n}{n!} r(t-s) .
               \]
               необходимо перейти к пределу по $n$ в правой части, для этого нужно доказать существование конечного предела сумм первого слагаемого и
               равенства нулю предела второго слагаемого.
@@ -1337,7 +1329,7 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
 
               По признаку Коши сходимости ряда из модулей необходимо рассмотреть предел:
               \[
-                  \lim \limits_{k \rightarrow \infty} \sqrt[k]{\modulus{\frac{(i (t-s))^k}{k!} \varphi^{(k)}(s)}}
+                  \lim \limits_{k \rightarrow \infty} \sqrt[k]{\modulus{\frac{(t-s)^k}{k!} \varphi^{(k)}(s)}}
                   = \lim \limits_{k \rightarrow \infty} \sqrt[k]{\frac{\modulus{t-s}^k}{k!} \modulus{\varphi^{(k)}(s)}} ,
               \]
               где
@@ -1350,7 +1342,7 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
               \]
               тогда
               \[
-                  \lim \limits_{k \rightarrow \infty} \sqrt[k]{\modulus{\frac{(i (t-s))^k}{k!} \varphi^{(k)}(s)}}
+                  \lim \limits_{k \rightarrow \infty} \sqrt[k]{\modulus{\frac{(t-s)^k}{k!} \varphi^{(k)}(s)}}
                   \le \lim \limits_{k \rightarrow \infty} \sqrt[k]{\frac{\modulus{t-s}^k}{k!} \expectation{\modulus{\xi}^k}}
                   = \modulus{t-s} \lim \limits_{k \rightarrow \infty} \sqrt[k]{\frac{\expectation{\modulus{\xi}^k}}{k!}} .
               \]
@@ -1364,31 +1356,31 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
               \]
               тогда
               \[
-                  \lim \limits_{k \rightarrow \infty} \sqrt[k]{\modulus{\frac{(i (t-s))^k}{k!} \varphi^{(k)}(s)}}
+                  \lim \limits_{k \rightarrow \infty} \sqrt[k]{\modulus{\frac{(t-s)^k}{k!} \varphi^{(k)}(s)}}
                   \le \modulus{t-s} \frac{1}{C}
               \]
               и при $t \in (s-C, s+C)$ модуль $\modulus{t-s} < C$:
               \[
-                  \lim \limits_{k \rightarrow \infty} \sqrt[k]{\modulus{\frac{(i t)^k}{k!} \expectation{\xi^k}}}
-                  \le \frac{\modulus{t-s}}{C}
+                \lim \limits_{k \rightarrow \infty} \sqrt[k]{\modulus{\frac{(t-s)^k}{k!} \varphi^{(k)}(s)}}
+                \le \frac{\modulus{t-s}}{C}
                   < 1 ,
               \]
               откуда ряд из модулей сходится по признаку сходимости Коши, а исходный ряд сходится по признаку о мажорируемом ряде:
               \[
-                  \lim \limits_{n \rightarrow \infty} \modulus{\sum_{k=0}^n \frac{(i t)^k}{k!} \expectation{\modulus{\xi}^k}}
-                  \le \lim \limits_{n \rightarrow \infty} \sum_{k=0}^n \modulus{\frac{(i t)^k}{k!} \expectation{\modulus{\xi}^k}}
+                  \lim \limits_{n \rightarrow \infty} \modulus{\sum_{k=0}^n \frac{(t-s)^k}{k!} \varphi^{(k)}(s)}
+                  \le \lim \limits_{n \rightarrow \infty} \sum_{k=0}^n \modulus{\frac{(t-s)^k}{k!} \varphi^{(k)}(s)}
                   < \infty .
               \]
               Таким образом, при $t \in (s-C, s+C)$:
               \begin{multline*}
                   \varphi(t)
-                  = \lim \limits_{n \rightarrow \infty} \left( \sum_{k=0}^{n} \frac{(t-s)^k}{k!} \varphi^{(k)}(s) + \frac{(i(t-s))^n}{n!} r(t-s) \right) = \\
+                  = \lim \limits_{n \rightarrow \infty} \left( \sum_{k=0}^{n} \frac{(t-s)^k}{k!} \varphi^{(k)}(s) + \frac{(t-s)^n}{n!} r(t-s) \right) = \\
                   %
-                  = \sum_{k=0}^\infty \frac{(t-s)^k}{k!} \varphi^{(k)}(s) + \lim \limits_{n \rightarrow \infty} \frac{(i (t-s))^n}{n!} r(t-s).
+                  = \sum_{k=0}^\infty \frac{(t-s)^k}{k!} \varphi^{(k)}(s) + \lim \limits_{n \rightarrow \infty} \frac{(t-s)^n}{n!} r(t-s).
               \end{multline*}
               Для $n \ge m$:
               \begin{multline*}
-                  \modulus{\frac{(i (t-s))^n}{n!} r(t-s)}
+                  \modulus{\frac{(t-s)^n}{n!} r(t-s)}
                   = \frac{\modulus{t-s}^n}{n!} \modulus{r(t-s)} \le \\
                   %
                   \le \frac{\modulus{t-s}^n}{n!} 3 \expectation{\modulus{\xi}^n}
@@ -1397,11 +1389,11 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
               \end{multline*}
               тогда при $t \in (s-C, s+C)$:
               \begin{gather*}
-                  \lim \limits_{n \rightarrow \infty} \modulus{\frac{(i (t-s))^n}{n!} r(t-s)}
+                  \lim \limits_{n \rightarrow \infty} \modulus{\frac{(t-s)^n}{n!} r(t-s)}
                   \le 3  \lim \limits_{n \rightarrow \infty} \frac{\modulus{t-s}^n}{C^n}
                   = 0 , \\
                   %
-                  \lim \limits_{n \rightarrow \infty} \frac{(i t)^n}{n!} r(t-s)
+                  \lim \limits_{n \rightarrow \infty} \frac{(t-s)^n}{n!} r(t-s)
                   = 0 .
               \end{gather*}
               Таким образом, при $t \in (s-C, s+C)$:
@@ -1412,23 +1404,22 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
               В частности при $s=0$ и $t \in (-C, C)$:
               \[
                   \varphi(t)
-                  = \sum_{k=0}^\infty \frac{(t-s)^k}{k!} \varphi^{(k)}(0) ,
-                  = \sum_{k=0}^\infty \frac{(t-s)^k}{k!} i^k \expectation{\xi^k}
-                  = \sum_{k=0}^\infty \frac{(i(t-s))^k}{k!} \expectation{\xi^k} .
+                  = \sum_{k=0}^\infty \frac{(t-s)^k}{k!} \varphi^{(k)}(0)
+                  = \sum_{k=0}^\infty \frac{(t-s)^k}{k!} i^k \expectation{\xi^k}.
               \]
     \end{enumerate}
 \end{statement}
 
 Если случайная величина $\xi$ является абсолютно непрерывной, то у функции распределения $F(x)$ случайной величины $\xi$ есть плотность вероятности $f(x)$,
-тогда:
+тогда характеристическая функция:
 \[
     \varphi(t)
     = \expectation{e^{i t \xi}}
     = \int \limits_{-\infty}^\infty e^{i t x} dF(x)
     = \int \limits_{-\infty}^\infty e^{i t x} f(x) dx
 \]
-характеристическая функция $\varphi(t)$ является преобразованием Фурье плотности вероятности $f(x)$, что позволяет по заданной характеристической
-функции $\varphi(t)$ обратным преобразованием Фурье восстановить плотность вероятности $f(x)$ и по ней восстановить функцию распределения $F(x)$.
+является преобразованием Фурье плотности вероятности $f(x)$, что позволяет по заданной характеристической функции $\varphi(t)$ обратным преобразованием
+Фурье восстановить плотность вероятности $f(x)$ и по ней восстановить функцию распределения $F(x)$.
 
 \begin{statement}{обращение}
     Пусть $\xi$ --- случайная величина, $F(x)$ --- функция распределения $\xi$ и $\varphi(t)$--- характеристическая функция $\xi$.
@@ -1643,17 +1634,17 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
         \lim_{a \rightarrow -\infty} \left( F(b) - F(a) \right)
         = \lim_{a \rightarrow -\infty} \left( G(b) - G(a) \right) , \\
         %
-        F(b) - \lim_{a \rightarrow -\infty} F(a) = G(b) - \lim_{a \rightarrow -\infty} G(a)
+        F(b) = F(b) - \lim_{a \rightarrow -\infty} F(a) = G(b) - \lim_{a \rightarrow -\infty} G(a)
         F(b) = G(b) .
     \end{gather*}
 \end{statement}
 
-Для функции вещественного аргумента $\varphi(t)$ и действительного вектора $x = (x_1, \dots, x_n) \in \real^n$ можно определить матрицу $\Phi(\varphi, x)$,
-состоящую из значений $g(x_i - x_j)$:
+Для функции вещественного аргумента $\varphi(t)$ и действительного вектора $x = (x_1, \dots, x_n) \in \real[n]$ можно определить матрицу $\Phi(\varphi, x)$,
+состоящую из значений $\varphi(x_i - x_j)$:
 \begin{gather*}
     \matrixelement{\Phi(\varphi, x)}{ij} = \varphi(x_i - x_j) , \\
     %
-    \Phi(\varphi, t)
+    \Phi(\varphi, x)
     = \begin{pmatrix}
         \varphi(x_1 - x_1) & \varphi(x_1 - x_2) & \dots  & \varphi(x_1 - x_n) \\
         \varphi(x_2 - x_1) & \varphi(x_2 - x_2) & \dots  & \varphi(x_2 - x_n) \\
@@ -1663,8 +1654,8 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
 \end{gather*}
 
 \begin{definition}
-    Функция $\varphi(t)$ называется неотрицательно-определённой, если для любого вещественного вектора $x \in \real^n$ и любого комплексного вектора
-    $z \in \complex^n$ квадратичная форма:
+    Функция $\varphi(t)$ называется неотрицательно-определённой, если для любого вещественного вектора $x \in \real[n]$ и любого комплексного вектора
+    $z \in \complex[n]$ квадратичная форма:
     \[
         z^* \Phi(\varphi; x) z \ge 0 .
     \]
@@ -1686,7 +1677,7 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
     \proof
     Докажем необходимость. Пусть $\varphi(t)$ -- характеристическая функция некоторой случайной величины $\xi$, тогда $\varphi(t)$ является
     непрерывной на $\real$ и $\varphi(0) = 0$, как установлено ранее в утверждении о свойствах характеристических функций. Покажем, что $\varphi(t)$
-    является неотрицательно-определённой пусть $x \in \real^n$ и $z \in \complex^n$ --- произвольные векторы:
+    является неотрицательно-определённой пусть $x \in \real[n]$ и $z \in \complex[n]$ --- произвольные векторы:
     \begin{multline*}
         z^* \Phi(\varphi; x) z
         = \sum_{i=1}^n \sum_{j=1}^n \overline{z_i} \varphi(x_i - x_j) z_j
@@ -1745,7 +1736,7 @@ $\expectation{\modulus{\xi}^k}$ предшествующих порядков $k
 
 Если $\xi$ --- случайная величина с характеристической функцией $\varphi_\xi(t)$, и $\eta = a \xi + b$, где $a, b \in \real$, тогда характеристическая функция
 $\varphi_\eta(t)$ величины $\eta$:
-\[
+\begin{equation}\label{single:characteristic:linear}
     \varphi_\eta(t)
     = \expectation{e^{i \eta t}}
     = \expectation{e^{i (a \xi + b) t}}
@@ -1753,4 +1744,4 @@ $\varphi_\eta(t)$ величины $\eta$:
     = \expectation{e^{i a t \xi}e^{i b t}}
     = \expectation{e^{i a t \xi}} e^{i b t}
     = \varphi_\xi(a t) e^{i b t} .
-\]
+\end{equation}

@@ -1,8 +1,250 @@
 \chapter{Случайные векторы}
 
+\section{Определения}
+
+Пусть $\real$ --- множество вещественных чисел, $\real[n] = \real \times \dots \times \real$ --- множество $n$-мерных вещественных векторов.
+Система множеств $I_{\real}$ образована интервалами:
+\[
+    I_{\real} = \set{(-\infty, x): x \in \real}.
+\]
+Система множеств:
+\[
+    I_{\real[n]} = I_{\real} \times \dots \times I_{\real}.
+\]
+
+Обозначим $\borel{\real[n]}$ наименьшую $\sigma$-алгебру, содержащую систему множеств $I_{\real[n]}$.
+
+\begin{definition}
+    $n$-мерный случайный вектор --- это $\mathcal{A}/\borel{\real[n]}$-измеримая функция $\xi: \Omega \rightarrow \real[n]$.
+\end{definition}
+
+Случайный вектор порождает вероятностную меру $\lambda$, определённую для множеств из $\borel{\real[n]}$:
+\[
+    B \in \borel{\real[n]}: \lambda(B) = \mu(\xi^{-1}(B))
+\]
+и образуется вероятностное пространство $(\real[n], \borel{\real[n]}, \lambda)$.
+
+\begin{definition}
+    Функция распределения $F(x_1, \dots, x_n)$ случайного вектора $\xi = (\xi_1, \dots, \xi_n)$ --- это функция, значения которой равны вероятности:
+    \[
+        F(x_1, \dots, x_n) = \mu(\xi_1 < x_1, \dots, \xi_n < x_n).
+    \]
+\end{definition}
+
+\begin{statement}{свойства функции распределения}
+    Пусть $F(x_1, \dots, x_n)$ --- функция распределения, тогда:
+    \begin{enumerate}
+        \item $F(x_1, \dots, x_n)$ неубывающая по каждому аргументу,
+              \[
+                  a \le b: F(x_1, \dots, x_{k-1}, a, x_{k+1}, \dots, x_n) \le F(x_1, \dots, x_{k-1}, b, x_{k+1}, \dots, x_n) ,
+              \]
+        \item $F(x_1, \dots, x_n)$ непрерывна слева по каждому аргументу:
+              \[
+                  F(x_1, \dots, x_{k-1}, a - 0, x_{k+1}, \dots, x_n) = F(x_1, \dots, x_{k-1}, a, x_{k+1}, \dots, x_n),
+              \]
+        \item $\lim \limits_{x_1, \dots, x_n \rightarrow +\infty} F(x_1, \dots, x_n) = 1$,
+        \item $\lim \limits_{x_k \rightarrow -\infty} F(x_1, \dots, x_{k-1}, x_k, x_{k+1}, \dots, x_n) = 0$ .
+    \end{enumerate}
+\end{statement}
+
+\begin{definition}
+    Случайный вектор $\xi = (\xi_1, \dots, \xi_n)$ называется \term{дискретным}, если его функция распределения $F(x_1, \dots, x_n)$ является кусочно постоянной.
+\end{definition}
+
+\begin{definition}
+    Случайный вектор $\xi = (\xi_1, \dots, \xi_n)$ называется \term{непрерывным}, если его функция распределения $F(x_1, \dots, x_n)$ является непрерывной в $\real[n]$.
+\end{definition}
+
+\begin{definition}
+    Случайный вектор $\xi = (\xi_1, \dots, \xi_n)$ называется \term{абсолютно непрерывным}, если для его функции распределения $F(x_1, \dots, x_n)$ существует
+    неотрицательная функция $f(t_1, \dots, t_n)$:
+    \[
+        F(x_1, \dots, x_n)
+        = \int \limits_{-\infty}^{x_1} \dots \int \limits_{-\infty}^{x_n} f(t_1, \dots, t_n) dt_1 \dots dt_n .
+    \]
+    Функция $f(t_1, \dots, t_n)$ называется \term{плотностью вероятности}.
+\end{definition}
+
+Для функции плотности вероятности выполняется условие нормировки:
+\[
+    \int \limits_{-\infty}^\infty \dots \int \limits_{-\infty}^\infty f(t_1, \dots, t_n) dt_1 \dots dt_n
+    = \lim \limits_{x_1, \dots, x_n \rightarrow +\infty} F(x_1, \dots, x_n)
+    = 1 .
+\]
+
+Если функция плотности вероятности $f(t_1, \dots, t_n)$ является непрерывной в точке $(x_1, \dots, x_n)$, тогда существует производная:
+\[
+    \frac{\partial^n}{\partial x_1 \dots \partial x_n} F(x_1, \dots, x_n) = f(x_1, \dots, x_n) .
+\]
+
+\section{Преобразование}
+
+Если $\xi$ является случайным $n$-мерным вектором и $g(x)$ является $\borel{\real[n]}/\borel{\real[n]}$-измеримой функцией, то результат преобразования
+$g(\xi)$ является случайным $m$-мерным вектором:
+\[
+    \eta = g(\xi)
+    \rightarrow
+    \left \{
+    \begin{array}{c}
+        \eta_1 = g_1(\xi_1, \dots, x_n) \\
+        \dots                           \\
+        \eta_m = g_m(\xi_1, \dots, x_n)
+    \end{array}
+    \right .
+\]
+
+Функция распределения $F_\eta(y)$ для вектора $y = (y_1, \dots, y_m)$ случайного вектора $\eta$:
+\[
+    F_\eta(y)
+    = \mu(\eta < y)
+    = \mu(g(\xi) < y) ,
+\]
+где каждое неравенство для векторов обозначают сокращённую запись системы неравенств:
+\[
+    \eta < y
+    \rightarrow
+    \left \{
+    \begin{array}{c}
+        \eta_1 < y_1 , \\
+        \dots          \\
+        \eta_n < y_m
+    \end{array}
+    \right .
+    \;
+    %
+    g(\xi) < y
+    \rightarrow
+    \left \{
+    \begin{array}{c}
+        g_1(\xi_1, \dots, \xi_n) < y_1 , \\
+        \dots                            \\
+        g_m(\xi_1, \dots, \xi_n) < y_m
+    \end{array}
+    \right .
+\]
+
+Если $\xi$ является дискретным вектором, тогда $\eta$ также является дискретным вектором:
+\[
+    \mu(\eta = y)
+    = \sum_{g(x) = y} \mu(\xi = x) .
+\]
+
+Если $\xi$ является абсолютно непрерывным случайным вектором, тогда существует функция плотности $f(x)$:
+\[
+    F_\eta(y)
+    = \int \limits_{g(x) < y} f(x) dx ,
+\]
+где $x = (x_1, \dots, x_n)$, $dx = dx_1 \dots dx_n$.
+
+\section{Математическое ожидание}
+
+\begin{definition}
+    Математическое ожидание случайного вектора $\xi = (\xi_1, \dots, \xi_n)$ --- это вектор математических ожиданий компонент случайного вектора:
+    \[
+        \expectation{\xi}
+        = \begin{pmatrix}
+            \expectation{\xi_1} \\
+            \vdots              \\
+            \expectation{\xi_n}
+        \end{pmatrix} .
+    \]
+\end{definition}
+
+Аналогично, можно собрать матрицу случайных величин:
+\[
+    \Psi
+    = \begin{pmatrix}
+        \xi_{11} & \dots  & \xi_{1m} \\
+        \vdots   & \ddots & \vdots   \\
+        \xi_{n1} & \dots  & \xi_{nm}
+    \end{pmatrix}
+\]
+и определить операцию математического ожидания от матрицы случайных величин:
+\[
+    \expectation{\Psi}
+    = \begin{pmatrix}
+        \expectation{\xi_{11}} & \dots  & \expectation{\xi_{1m}} \\
+        \vdots                 & \ddots & \vdots                 \\
+        \expectation{\xi_{n1}} & \dots  & \expectation{\xi_{nm}}
+    \end{pmatrix} .
+\]
+
+\begin{statement}{свойства математического ожидания}
+    \begin{enumerate}
+        \item Если $\Psi$ --- вектор или матрица случайных величин размера $n \times m$, $A$ и $B$ --- матрицы, тогда:
+              \[
+                  \expectation{A \Psi B} = A \expectation{\Psi} B.
+              \]
+        \item $\Psi$ и $\Phi$ --- векторы или матрицы случайных величин, тогда:
+              \[
+                  \expectation{\Psi + \Phi}
+                  = \expectation{\Psi} + \expectation{\Phi} .
+              \]
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item В силу линейности математического ожидания:
+              \begin{multline*}
+                  \expectation{A \Psi B}
+                  = \expectation{
+                      \begin{pmatrix}
+                                & \vdots                                                    &       \\
+                          \dots & \matrixelement{A}{i\cdot} \Psi \matrixelement{B}{\cdot j} & \dots \\
+                                & \vdots                                                    &
+                      \end{pmatrix}
+                  } = \\
+                  %
+                  = \expectation{
+                      \begin{pmatrix}
+                                & \vdots                                                                                                         &       \\
+                          \dots & \sum \limits_{p=1}^n \sum \limits_{q=1}^m \matrixelement{A}{ip} \matrixelement{\Psi}{pq} \matrixelement{B}{qj} & \dots \\
+                                & \vdots                                                                                                         &
+                      \end{pmatrix}
+                  } = \\
+                  %
+                  = \begin{pmatrix}
+                            & \vdots                                                                                                                       &       \\
+                      \dots & \sum \limits_{p=1}^n \sum \limits_{q=1}^m \matrixelement{A}{ip} \matrixelement{\expectation{\Psi}}{pq} \matrixelement{B}{qj} & \dots \\
+                            & \vdots                                                                                                                       &
+                  \end{pmatrix}
+                  = \\
+                  %
+                  = \begin{pmatrix}
+                            & \vdots                                                                  &       \\
+                      \dots & \matrixelement{A}{i\cdot} \expectation{\Psi} \matrixelement{B}{\cdot j} & \dots \\
+                            & \vdots                                                                  &
+                  \end{pmatrix}
+                  = A \expectation{\Psi} B .
+              \end{multline*}
+        \item В силу аддитивности математического ожидания:
+              \begin{multline*}
+                  \expectation{\Psi + \Phi}
+                  = \expectation{
+                      \begin{pmatrix}
+                                & \vdots                                              &       \\
+                          \dots & \matrixelement{\Psi}{ij} + \matrixelement{\Phi}{ij} & \dots \\
+                                & \vdots                                              &
+                      \end{pmatrix}
+                  }
+                  = \begin{pmatrix}
+                            & \vdots                                                            &       \\
+                      \dots & \expectation{\matrixelement{\Psi}{ij} + \matrixelement{\Phi}{ij}} & \dots \\
+                            & \vdots                                                            &
+                  \end{pmatrix} = \\
+                  %
+                  = \begin{pmatrix}
+                            & \vdots                                                                          &       \\
+                      \dots & \expectation{\matrixelement{\Psi}{ij}} + \expectation{\matrixelement{\Phi}{ij}} & \dots \\
+                            & \vdots                                                                          &
+                  \end{pmatrix}
+                  = \expectation{\Psi} + \expectation{\Phi}.
+              \end{multline*}
+    \end{enumerate}
+\end{statement}
+
 \section{$L^2(\Omega, \mathcal{A}, \mu)$}
 
-Пусть $L^2(\Omega, \mathcal{A}, \mu)$ обозначает множество всех случайных величин с конечным вторым абсолютным моментом:
+Пусть $L^2(\Omega, \mathcal{A}, \mu)$ обозначает множество всех комплексных случайных величин с конечным вторым абсолютным моментом:
 \[
     \expectation{\modulus{\xi}^2} < \infty \Rightarrow \xi \in L^2(\Omega, \mathcal{A}, \mu) .
 \]
@@ -19,7 +261,10 @@
     = \xi \overline{\xi} - \xi \overline{\eta} - \eta \overline{\xi} + \eta \overline{\eta}
     = \modulus{\xi}^2 - \xi \overline{\eta} - \eta \overline{\xi} + \modulus{\eta}^2 , \\
     %
-    0 \le \modulus{\xi - \eta} , \\
+    0 \le \modulus{\xi - \eta}^2 , \\
+    %
+    0 \le \modulus{\xi}^2 - \xi \overline{\eta} - \eta \overline{\xi} + \modulus{\eta}^2 , \\
+    %
     \xi \overline{\eta} + \eta \overline{\xi} \le \modulus{\xi}^2 + \modulus{\eta}^2 .
 \end{gather*}
 
@@ -37,8 +282,8 @@
 
 Пусть $\xi \in L^2$ и $\eta \in L^2$, тогда:
 \[
-    \expectation{(\xi + \eta)^2}
-    \le 2 \expectation{\xi^2} + 2 \expectation{\eta^2}
+    \expectation{\modulus{\xi + \eta}^2}
+    \le 2 \expectation{\modulus{\xi}^2} + 2 \expectation{\modulus{\eta}^2}
     < \infty ,
 \]
 и если $\alpha \in \complex$ --- произвольное число, тогда
@@ -77,46 +322,137 @@
 \end{enumerate}
 Таким образом, произведение $(\cdot, \cdot)$ является скалярным произведением в пространстве $L^2$ и пространство $L^2$ является унитарным.
 
-Скалярное произведение является полуторалинейной формой. В силу свойств 3 и 4 скалярное произведение линейно по первому аргументу,
-а в силу свойства 5 и по второму:
-\begin{gather*}
-    (\xi, \eta + \zeta) = \overline{(\eta + \zeta, \xi)} = \overline{(\eta, \xi)} + \overline{(\zeta, \xi)} = (\xi, \eta) + (\xi, \zeta) , \\
-    (\xi, \alpha \eta) = \overline{(\alpha \eta, \xi)} = \overline{\alpha (\eta, \xi)} = \overline{\alpha} \overline{(\eta, \xi)} = \overline{\alpha} (\xi, \eta).
-\end{gather*}
+\begin{statement}{свойства скалярного произведения}
+    \begin{enumerate}
+        \item \term{полуторалинейность}, если $\xi \in L^2$, $\eta \in L^2$, $\zeta \in L^2$, $\alpha \in \complex$, тогда:
+              \begin{gather*}
+                  (\xi, \eta + \zeta) = (\xi, \eta) + (\xi, \zeta), \\
+                  (\xi, \alpha \eta) = \overline{\alpha} (\xi, \eta) .
+              \end{gather*}
+        \item \term{неравенство Коши--Буняковского--Шварца}, если $\xi \in L^2$, $\eta \in L^2$, тогда:
+              \[
+                  \modulus{(\xi, \eta)}^2 \le (\xi,\xi) \cdot (\eta,\eta) , \\
+              \]
+        \item линейная зависимость, если $\xi \in L^2$, $\eta \in L^2$
+              \[
+                  \modulus{(\xi, \eta)}^2 = (\xi,\xi) \cdot (\eta,\eta)
+                  \Leftrightarrow
+                  \alpha_1 \xi + \alpha_2 \eta = 0 ,
+              \]
+              где $\alpha_1 \neq 0$, $\alpha_2 \neq 0$.
+    \end{enumerate}
 
-Для скалярного произведения выполняется неравенство Коши--Буняковского:
-\[
-    \modulus{(\xi, \eta)}^2 \le (\xi,\xi) \cdot (\eta,\eta) .
-\]
-Действительно, представим скалярное произведение через модуль и аргумент $(\xi, \eta) = \modulus{(\xi, \eta)} e^{i \varphi}$, тогда при любом
-действительном $\alpha \in \real$:
-\begin{multline*}
-    (\alpha \xi + e^{i \varphi} \eta, \alpha \xi + e^{i \varphi} \eta) = \\
-    %
-    = (\alpha \xi, \alpha \xi) + (\alpha \xi, e^{i \varphi} \eta) + (e^{i \varphi} \eta, \alpha \xi) + (e^{i \varphi} \eta, e^{i \varphi} \eta) = \\
-    %
-    = \alpha \overline{\alpha} (\xi, \xi) + \alpha \overline{e^{i \varphi}} (\xi, \eta) + e^{i \varphi} \overline{\alpha} (\eta, \xi) + e^{i \varphi} \overline{e^{i \varphi}} (\eta, \eta) = \\
-    %
-    = \alpha^2 (\xi, \xi) + \alpha e^{-i \varphi} (\xi, \eta) + \alpha e^{i \varphi} \overline{(\xi, \eta)} + e^{i \varphi} e^{-i \varphi} (\eta, \eta) = \\
-    %
-    = \alpha^2 (\xi, \xi) + \alpha e^{-i \varphi} \modulus{(\xi, \eta)} e^{i \varphi} + \alpha e^{i \varphi} \modulus{(\xi, \eta)} e^{-i \varphi} + (\eta, \eta) = \\
-    %
-    = \alpha^2 (\xi, \xi) + \alpha \modulus{(\xi, \eta)} + \alpha \modulus{(\xi, \eta)} + (\eta, \eta) = \\
-    %
-    = \alpha^2 (\xi, \xi) + 2 \alpha \modulus{(\xi, \eta)} + (\eta, \eta) .
-\end{multline*}
-По свойству 5 скалярного произведения:
+    \proof
+    \begin{enumerate}
+        \item Последовательно применяя свойства 5 и 3 скалярного произведения, получим
+              \[
+                  (\xi, \eta + \zeta) = \overline{(\eta + \zeta, \xi)} = \overline{(\eta, \xi)} + \overline{(\zeta, \xi)} = (\xi, \eta) + (\xi, \zeta) .
+              \]
+              Применяя свойства 5 и 4 скалярного произведения, получим:
+              \[
+                  (\xi, \alpha \eta) = \overline{(\alpha \eta, \xi)} = \overline{\alpha (\eta, \xi)} = \overline{\alpha} \overline{(\eta, \xi)} = \overline{\alpha} (\xi, \eta).
+              \]
+        \item Представим скалярное произведение через модуль и аргумент $(\xi, \eta) = \modulus{(\xi, \eta)} e^{i \varphi}$, тогда при любом
+              действительном $\alpha \in \real$:
+              \begin{multline*}
+                  (\alpha \xi + e^{i \varphi} \eta, \alpha \xi + e^{i \varphi} \eta) = \\
+                  %
+                  = (\alpha \xi, \alpha \xi) + (\alpha \xi, e^{i \varphi} \eta) + (e^{i \varphi} \eta, \alpha \xi) + (e^{i \varphi} \eta, e^{i \varphi} \eta) = \\
+                  %
+                  = \alpha \overline{\alpha} (\xi, \xi) + \alpha \overline{e^{i \varphi}} (\xi, \eta) + e^{i \varphi} \overline{\alpha} (\eta, \xi) + e^{i \varphi} \overline{e^{i \varphi}} (\eta, \eta) = \\
+                  %
+                  = \alpha^2 (\xi, \xi) + \alpha e^{-i \varphi} (\xi, \eta) + \alpha e^{i \varphi} \overline{(\xi, \eta)} + e^{i \varphi} e^{-i \varphi} (\eta, \eta) = \\
+                  %
+                  = \alpha^2 (\xi, \xi) + \alpha e^{-i \varphi} \modulus{(\xi, \eta)} e^{i \varphi} + \alpha e^{i \varphi} \modulus{(\xi, \eta)} e^{-i \varphi} + (\eta, \eta) = \\
+                  %
+                  = \alpha^2 (\xi, \xi) + \alpha \modulus{(\xi, \eta)} + \alpha \modulus{(\xi, \eta)} + (\eta, \eta) = \\
+                  %
+                  = \alpha^2 (\xi, \xi) + 2 \alpha \modulus{(\xi, \eta)} + (\eta, \eta) .
+              \end{multline*}
+              По свойству 1 скалярного произведения:
+              \begin{gather*}
+                  (\alpha \xi + e^{i \varphi} \eta, \alpha \xi + e^{i \varphi} \eta) \ge 0 , \\
+                  \alpha^2 (\xi, \xi) + 2 \alpha \modulus{(\xi, \eta)} + (\eta, \eta) \ge 0 .
+              \end{gather*}
+              Левая часть является параболой по $\alpha$, которая проходит не ниже оси абсцисс, поэтому не может иметь двух действительных корней,
+              поэтому дискриминат не положительный:
+              \begin{gather*}
+                  \modulus{(\xi, \eta)}^2 - (\xi, \xi) (\eta, \eta) \le 0 , \\
+                  \modulus{(\xi, \eta)}^2 \le (\xi, \xi) (\eta, \eta).
+              \end{gather*}
+        \item
+              \begin{enumerate}
+                  \item Необходимость. В предыдущем пункте установлена связь между скалярным произведением и параболой по $\alpha \in \real$:
+                        \[
+                            (\alpha \xi + e^{i \varphi} \eta, \alpha \xi + e^{i \varphi} \eta) = \alpha^2 (\xi, \xi) + 2 \alpha \modulus{(\xi, \eta)} + (\eta, \eta) .
+                        \]
+                        Пусть в неравенстве Коши--Буняковского--Шварца достигается равенство:
+                        \[
+                            \modulus{(\xi, \eta)}^2 = (\xi, \xi) (\eta, \eta)
+                        \]
+                        тогда существует вещественный корень:
+                        \[
+                            \alpha_1
+                            = \frac{- \modulus{(\xi, \eta)} \pm \sqrt{\modulus{(\xi, \eta)}^2 - (\xi, \xi) (\eta, \eta)}}{(\xi, \xi)}
+                            = - \frac{\modulus{(\xi, \eta)}}{(\xi, \xi)} ,
+                        \]
+                        при котором парабола достигает нуля:
+                        \begin{gather*}
+                            (\alpha_1 \xi + e^{i \varphi} \eta, \alpha_1 \xi + e^{i \varphi} \eta) = \alpha_1^2 (\xi, \xi) + 2 \alpha_1 \modulus{(\xi, \eta)} + (\eta, \eta)  = 0 , \\
+                            %
+                            (\alpha_1 \xi + e^{i \varphi} \eta, \alpha_1 \xi + e^{i \varphi} \eta) = 0 , \\
+                            %
+                            \alpha_1 \xi + e^{i \varphi} \eta = 0
+                        \end{gather*}
+                        в соответствии со свойством 2 скалярного произведения. Остаётся положить $\alpha_2 = e^{i \varphi}$.
 
-\begin{gather*}
-    (\alpha \xi + e^{i \varphi} \eta, \alpha \xi + e^{i \varphi} \eta) \ge 0 , \\
-    \alpha^2 (\xi, \xi) + 2 \alpha \modulus{(\xi, \eta)} + (\eta, \eta) \ge 0 .
-\end{gather*}
-Левая часть является параболой по $\alpha$, которая проходит не ниже оси абсцисс, поэтому не может иметь двух действительных корней,
-поэтому дискриминат не положительный:
-\begin{gather*}
-    \modulus{(\xi, \eta)}^2 - (\xi, \xi) (\eta, \eta) \le 0 , \\
-    \modulus{(\xi, \eta)}^2 \le (\xi, \xi) (\eta, \eta).
-\end{gather*}
+                  \item Достаточность. Пусть существуют постоянные $\alpha_1$ и $\alpha_2$, при которых:
+                        \[
+                            \alpha_1 \xi + \alpha_2 \eta = 0 ,
+                        \]
+                        тогда по свойству 2 скалярного произведения:
+                        \[
+                            (\alpha_1 \xi + \alpha_2 \eta, \alpha_1 \xi + \alpha_2 \eta) = 0 .
+                        \]
+                        Преобразуем выражение в левой части:
+                        \begin{multline*}
+                            (\alpha_1 \xi + \alpha_2 \eta, \alpha_1 \xi + \alpha_2 \eta)
+                            = \alpha_1 \overline{\alpha_1} (\xi, \xi) + \alpha_1 \overline{\alpha_2} (\xi, \eta) + \overline{\alpha_1} \alpha_2 (\eta, \xi) + \alpha_2 \overline{\alpha_2} (\eta, \eta) = \\
+                            %
+                            = \modulus{\alpha_1}^2 (\xi, \xi) + \alpha_1 \overline{\alpha_2} (\xi, \eta) + \overline{\alpha_1 \overline{\alpha_2} (\xi, \eta)} + \modulus{\alpha_2}^2 (\eta, \eta) = \\
+                            %
+                            = \modulus{\alpha_1}^2 (\xi, \xi) + 2 \realpart{\alpha_1 \overline{\alpha_2} (\xi, \eta)} + \modulus{\alpha_2}^2 (\eta, \eta) \ge \\
+                            %
+                            \ge \modulus{\alpha_1}^2 (\xi, \xi) - 2 \modulus{\alpha_1 \overline{\alpha_2} (\xi, \eta)} + \modulus{\alpha_2}^2 (\eta, \eta) = \\
+                            %
+                            = \modulus{\alpha_1}^2 (\xi, \xi) - 2 \modulus{\alpha_1} \modulus{\alpha_2} \modulus{(\xi, \eta)} + \modulus{\alpha_2}^2 (\eta, \eta) ,
+                        \end{multline*}
+                        где $\realpart{\cdot}$ обозначает действительную часть комплексного числа. Таким образом,
+                        \[
+                            0
+                            = (\alpha_1 \xi + \alpha_2 \eta, \alpha_1 \xi + \alpha_2 \eta)
+                            \ge \modulus{\alpha_1}^2 (\xi, \xi) - 2 \modulus{\alpha_1} \modulus{\alpha_2} \modulus{(\xi, \eta)} + \modulus{\alpha_2}^2 (\eta, \eta) .
+                        \]
+                        Рассматривая правую часть как параболу от $\modulus{\alpha_1}$, получим, что существует значение $\modulus{\alpha_1}$, при котором
+                        парабола неположительна, поэтому есть вещественный корень, поэтому определитель должен быть неотрицательным:
+                        \begin{gather*}
+                            \modulus{\alpha_2}^2 \modulus{(\xi, \eta)}^2 - (\xi, \xi) \modulus{\alpha_2}^2 (\eta, \eta) \ge 0 , \\
+                            \modulus{\alpha_2}^2 \left( \modulus{(\xi, \eta)}^2 - (\xi, \xi) (\eta, \eta) \right) \ge 0 , \\
+                            \modulus{(\xi, \eta)}^2 - (\xi, \xi) (\eta, \eta) \ge 0 , \\
+                            \modulus{(\xi, \eta)}^2 \ge (\xi, \xi) (\eta, \eta) .
+                        \end{gather*}
+                        Добавляя неравенство Коши--Буняковского--Шварца, получим:
+                        \begin{gather*}
+                            \modulus{(\xi, \eta)}^2 \ge (\xi, \xi) (\eta, \eta) , \\
+                            \modulus{(\xi, \eta)}^2 \le (\xi, \xi) (\eta, \eta) .
+                        \end{gather*}
+                        Одновременное выполнение неравенств возможно только в том случае, когда:
+                        \[
+                            \modulus{(\xi, \eta)}^2 = (\xi, \xi) (\eta, \eta) .
+                        \]
+              \end{enumerate}
+    \end{enumerate}
+\end{statement}
 
 Поскольку для любой величины $\xi \in L^2$ произведение $(\xi, \xi) \ge 0$, то можно определить операцию
 \[
@@ -140,7 +476,7 @@
               \le \norm{\xi} + 2 \norm{\xi} \norm{\eta} + \norm{\eta}
               = (\norm{\xi} + \norm{\eta})^2 ,
           \end{multline*}
-          где $\realpart{\cdot}$ обозначает действительную часть и использовалось доказанное ранее неравенство Коши--Буняковского. Поскольку левая и
+          где $\realpart{\cdot}$ обозначает действительную часть и использовалось доказанное ранее неравенство Коши--Буняковского--Шварца. Поскольку левая и
           правая части неотрицательны, то, извлекая корень, получим:
           \[
               \norm{\xi + \eta} \le \norm{\xi} + \norm{\eta} .
@@ -148,14 +484,1106 @@
 \end{enumerate}
 Таким образом, операция $\norm{\cdot}$ является нормой в пространстве $L^2$.
 
+Для величин $\xi \in L^2$:
+\[
+    \norm{\xi}^2
+    = (\xi, \xi)
+    = \expectation{\xi \overline{\xi}}
+    = \expectation{\modulus{\xi}^2},
+\]
+тогда квадрат нормы центрированной величины
+\[
+    \norm{\xi - \expectation{\xi}}^2
+    = \expectation{\modulus{\xi - \expectation{\xi}}^2}
+    = \variance{\xi}
+\]
+является дисперсией, а норма центрированной величины
+\[
+    \norm{\xi - \expectation{\xi}}
+    = \sqrt{\variance{\xi}}
+\]
+является среднквадратическим отклонением.
+
 \section{Ковариация и корреляция}
 
+В пространстве $L^2$ выделим множества случайных величин с нулевым математическим ожиданием $L_0^2 = \set{\xi: \expectation{\xi} = 0}$, которое замкнуто
+относительно операций сложения случайных величин и умножения на число:
+\begin{gather*}
+    \xi_0 \in L_0^2, \eta_0 \in L_0^2: \expectation{\xi_0 + \eta_0} = \expectation{\xi_0} + \expectation{\eta_0} = 0 \Rightarrow \xi_0 + \eta_0 \in L_0^2 , \\
+    %
+    \xi_0 \in L_0^2, \alpha \in \complex: \expectation{\alpha \xi_0} = \alpha \expectation{\xi_0} = 0 \Rightarrow \alpha \xi_0 \in L_0^2,
+\end{gather*}
+поэтому $L_0^2$ является линейным подпространством в $L^2$.
+
+Каждая случайная величина представима в виде суммы:
+\begin{gather*}
+    \xi \in L^2: \xi = \expectation{\xi} + (\xi - \expectation{\xi}) = \expectation{\xi} + \xi_0 , \\
+    \xi_0 = \xi - \expectation{\xi} \in L_0^2 ,
+\end{gather*}
+поэтому множества случайных величин с фиксированным математическим ожиданием $S_a = \set{\xi: \expectation{\xi} = a}$ являются линейными многообразиями:
+\[
+    S_a = a + L_0^2.
+\]
+
+Множества $S_a$ образуют классы эквивалентности фактор-пространства $L^2/L_0^2$, то есть всё пространство $L^2$ расслаивается на классы случайных величин
+"параллельные"{} $L_0^2$.
+
 \begin{definition}
-    \term{Ковариацией} случайных величин $\xi \in L^2$ и $\eta \in L^2$ называется математическое ожидание:
+    \term{Ковариация случайных величин $\xi \in L^2$ и $\eta \in L^2$} --- это математическое ожидание произведения центрированных случайных величин:
     \[
-        \covariance{\xi}{\eta} = \expectation{(\xi - \expectation{\xi}) (\eta - \expectation{\eta})} .
+        \covariance{\xi}{\eta} = \expectation{(\xi - \expectation{\xi}) \overline{(\eta - \expectation{\eta})}}
     \]
 \end{definition}
+
+Из определения следует альтернативный способ вычисления ковариации:
+\begin{multline*}
+    \covariance{\xi}{\eta}
+    = \expectation{(\xi - \expectation{\xi}) \overline{\eta - \expectation{\eta}}}
+    = \expectation{(\xi - \expectation{\xi}) (\overline{\eta} - \overline{\expectation{\eta}}} = \\
+    %
+    = \expectation{\xi \overline{\eta} - \xi \overline{\expectation{\eta}} + \expectation{\xi} \overline{\eta} - \expectation{\xi} \overline{\expectation{\eta}}} = \\
+    %
+    = \expectation{\xi \overline{\eta}} - \expectation{\xi} \overline{\expectation{\eta}} + \expectation{\xi} \expectation{\overline{\eta}} - \expectation{\xi} \overline{\expectation{\eta}} = \\
+    %
+    = \expectation{\xi \overline{\eta}} - \expectation{\xi} \overline{\expectation{\eta}} + \expectation{\xi} \overline{\expectation{\eta}} - \expectation{\xi} \overline{\expectation{\eta}}
+    = \expectation{\xi \overline{\eta}} - \expectation{\xi} \overline{\expectation{\eta}} .
+\end{multline*}
+
+Ковариация является скалярным произведением центрированных величин:
+\[
+    \covariance{\xi}{\eta}
+    = (\xi - \expectation{\xi}, \eta - \expectation{\eta}) ,
+\]
+откуда
+\[
+    \covariance{\xi}{\xi}
+    = (\xi - \expectation{\xi}, \xi - \expectation{\xi})
+    = \norm{\xi - \expectation{\xi}}^2
+    = \variance{\xi} .
+\]
+
+\begin{statement}{свойства ковариации}
+    Если $\xi \in L^2$, $\eta \in L^2$:
+    \begin{enumerate}
+        \item $\alpha_1 \in \complex$, $\beta_1 \in \complex$, $\alpha_2 \in \complex$, $\beta_2 \in \complex$:
+              \[
+                  \covariance{\alpha_1 \xi + \beta_1}{\alpha_2 \eta + \beta_2}
+                  = \alpha_1 \overline{\alpha_2} \covariance{\xi}{\eta} ,
+              \]
+        \item $\covariance{\xi}{\eta} = \overline{\covariance{\eta}{\xi}}$ ,
+        \item $\modulus{\covariance{\xi}{\eta}}^2 \le \variance{\xi} \variance{\eta},$
+        \item $\modulus{\covariance{\xi}{\eta}}^2 = \variance{\xi} \variance{\eta} \Leftrightarrow \alpha_1 \xi + \alpha_2 \eta + \alpha_3 = 0.$
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Используя свойство линейности математического ожидания, получим:
+              \begin{multline*}
+                  \covariance{\alpha_1 \xi + \beta_1}{\alpha_2 \eta + \beta_2}
+                  = (\alpha_1 \xi + \beta_1 - \expectation{\alpha_1 \xi + \beta_1}, \alpha_2 \eta + \beta_2 - \expectation{\alpha_2 \eta + \beta_2}) = \\
+                  %
+                  = (\alpha_1 \xi - \alpha_1 \expectation{\xi} + \beta_1 - \beta_1, \alpha_2 \eta - \alpha_2 \expectation{\eta} + \beta_2 - \beta_2) = \\
+                  %
+                  = (\alpha_1 (\xi - \expectation{\xi}), \alpha_2 (\eta - \expectation{\eta}))
+                  = \alpha_1 \overline{\alpha_2} (\xi - \expectation{\xi}, \eta - \expectation{\eta})
+                  = \alpha_1 \overline{\alpha_2} \covariance{\xi}{\eta}.
+              \end{multline*}
+
+        \item Используя свойства скалярного произведения, получим:
+              \[
+                  \covariance{\xi}{\eta}
+                  = (\xi - \expectation{\xi}, \eta - \expectation{\eta})
+                  = \overline{(\eta - \expectation{\eta}, \xi - \expectation{\xi})}
+                  = \overline{\covariance{\eta}{\xi}} .
+              \]
+        \item Используя представление ковариации как скалярного произведения и неравенство Коши--Буняковского--Шварца, получим:
+              \[
+                  \modulus{\covariance{\xi}{\eta}}^2
+                  = \modulus{(\xi - \expectation{\xi}, \eta - \expectation{\eta})}^2
+                  \le \norm{\xi - \expectation{\xi}}^2 \norm{\eta - \expectation{\eta}}^2
+                  = \variance{\xi} \variance{\eta} .
+              \]
+
+        \item Из свойства линейной зависимости для скалярного произведения следует:
+              \begin{multline*}
+                  \modulus{\covariance{\xi}{\eta}}^2 = \variance{\xi} \variance{\eta} \Leftrightarrow \\
+                  %
+                  \Leftrightarrow \modulus{(\xi - \expectation{\xi}, \eta - \expectation{\eta})}^2 = \norm{\xi - \expectation{\xi}}^2 \norm{\eta - \expectation{\eta}}^2 \Leftrightarrow \\
+                  %
+                  \Leftrightarrow \alpha_1 (\xi - \expectation{\xi}) + \alpha_2 (\eta - \expectation{\eta}) = 0 \Leftrightarrow \\
+                  %
+                  \Leftrightarrow \alpha_1 \xi + \alpha_2 \eta - \left( \alpha_1 \expectation{\xi} + \alpha_2 \expectation{\eta} \right) = 0 ,
+              \end{multline*}
+              где $\alpha_3 = - \left( \alpha_1 \expectation{\xi} + \alpha_2 \expectation{\eta} \right)$ .
+    \end{enumerate}
+\end{statement}
+
+Согласно пункту 2 доказанного утверждения
+\[
+    \modulus{\covariance{\xi}{\eta}}^2 \le \variance{\xi} \variance{\eta},
+\]
+откуда следует, что ковариация может изменяться в достаточно больших пределах и не является информативной, зато информативной является нормированная ковариация.
+
+\begin{definition}
+    \term{Коэффициент корреляции} случайных величин $\xi \in L^2$ и $\eta \in L^2$ --- это нормированная ковариация:
+    \[
+        \rho(\xi, \eta)
+        = \frac{\covariance{\xi}{\eta}}{\sqrt{\variance{\xi} \variance{\eta}}}
+    \]
+\end{definition}
+
+\begin{statement}{свойства коэффициента корреляции}
+    Пусть $\xi \in L^2$ и $\eta \in L^2$.
+    \begin{enumerate}
+        \item для $\alpha_1 \in \complex$, $\beta_1 \in \complex$, $\alpha_2 \in \complex$, $\beta_2 \in \complex$:
+              \begin{gather*}
+                  \rho(\alpha_1 \xi + \beta_1, \alpha_2 \eta + \beta_2) = \frac{\alpha_1}{\modulus{\alpha_1}} \frac{\overline{\alpha_2}}{\modulus{\alpha_2}} \rho(\xi, \eta) , \\
+                  \modulus{\rho(\alpha_1 \xi + \beta_1, \alpha_2 \eta + \beta_2)} = \modulus{\rho(\xi, \eta)},
+              \end{gather*}
+        \item $\rho(\xi, \eta) = \overline{\rho(\eta, \xi)}$,
+        \item $\modulus{\rho(\xi, \eta)} \le 1$,
+        \item $\modulus{\rho(\xi, \eta)} = 1 \Leftrightarrow \alpha_1 \xi + \alpha_2 \eta + \alpha_3 = 0$,
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Из свойств ковариации и дисперсии:
+              \begin{multline*}
+                  \rho(\alpha_1 \xi + \beta_1, \alpha_2 \eta + \beta_2)
+                  = \frac{\covariance{\alpha_1 \xi + \beta_1}{\alpha_2 \eta + \beta_2}}{\sqrt{\variance{\alpha_1 \xi + \beta_1} \variance{\alpha_2 \eta + \beta_2}}} = \\
+                  %
+                  = \frac{\alpha_1 \overline{\alpha}_2 \covariance{\xi}{\eta}}{\sqrt{\modulus{\alpha_1}^2 \variance{\xi} \modulus{\alpha_2}^2 \variance{\eta}}}
+                  = \frac{\alpha_1}{\modulus{\alpha_1}} \frac{\overline{\alpha_2}}{\modulus{\alpha_2}} \frac{\covariance{\xi}{\eta}}{\sqrt{\variance{\xi} \variance{\eta}}} = \\
+                  = \frac{\alpha_1}{\modulus{\alpha_1}} \rho(\xi, \eta) .
+              \end{multline*}
+              Откуда
+              \[
+                  \modulus{\rho(\alpha_1 \xi + \beta_1, \alpha_2 \eta + \beta_2)}
+                  = \modulus{\frac{\alpha_1}{\modulus{\alpha_1}} \frac{\overline{\alpha_2}}{\modulus{\alpha_2}} \rho(\xi, \eta)}
+                  = \modulus{\frac{\alpha_1}{\modulus{\alpha_1}}} \modulus{\frac{\overline{\alpha_2}}{\modulus{\alpha_2}}} \modulus{\rho(\xi, \eta)}
+                  = \modulus{\rho(\xi, \eta)} .
+              \]
+        \item Из свойства ковариации:
+              \[
+                  \rho(\xi, \eta)
+                  = \frac{\covariance{\xi}{\eta}}{\sqrt{\variance{\xi} \variance{\eta}}}
+                  = \frac{\overline{\covariance{\eta}{\xi}}}{\sqrt{\variance{\eta} \variance{\xi}}}
+                  = \overline{\rho(\eta, \xi)} .
+              \]
+        \item Из свойств ковариации:
+              \begin{gather*}
+                  \modulus{\covariance{\xi}{\eta}}^2 \le \variance{\xi} \variance{\eta}, \\
+                  \frac{\modulus{\covariance{\xi}{\eta}}^2}{\variance{\xi} \variance{\eta}} \le 1 , \\
+                  \frac{\modulus{\covariance{\xi}{\eta}}}{\sqrt{\variance{\xi} \variance{\eta}}} \le 1 .
+                  \modulus{\rho(\xi, \eta)} \le 1
+              \end{gather*}
+
+        \item Из свойств ковариации:
+              \[
+                  \modulus{\rho(\xi, \eta)} = 1
+                  \Leftrightarrow \frac{\modulus{\covariance{\xi}{\eta}}}{\sqrt{\variance{\xi} \variance{\eta}}} = 1
+                  \Leftrightarrow \modulus{\covariance{\xi}{\eta}}^2 = \variance{\xi} \variance{\eta}
+                  \Leftrightarrow \alpha_1 \xi + \alpha_2 \eta + \alpha_3 = 0 .
+              \]
+    \end{enumerate}
+\end{statement}
+
+\section{Ковариационная матрица}
+
+\begin{definition}
+    Ковариационная матрица случайных векторов $\xi$ и $\eta$ --- это матрица ковариаций компонент векторов:
+    \[
+        \covariance{\xi}{\eta}
+        = \expectation{(\xi - \expectation{\xi}) (\eta - \expectation{\eta})^*} ,
+    \]
+    где $(\cdot)^*$ обозначает операцию сопряжения (транспонирование и комплексное сопряжение).
+\end{definition}
+В развёрнутом виде:
+\begin{multline*}
+    \covariance{\xi}{\eta}
+    = \expectation{
+        \begin{pmatrix}
+                  & \vdots                                                                   &       \\
+            \dots & (\xi_i - \expectation{\xi_i}) \overline{(\eta_j - \expectation{\eta_j})} & \dots \\
+                  & \vdots                                                                   &
+        \end{pmatrix}
+    } = \\
+    %
+    = \begin{pmatrix}
+              & \vdots                                                                                 &       \\
+        \dots & \expectation{(\xi_i - \expectation{\xi_i}) \overline{(\eta_j - \expectation{\eta_j})}} & \dots \\
+              & \vdots                                                                                 &
+    \end{pmatrix}
+    = \begin{pmatrix}
+              & \vdots                     &       \\
+        \dots & \covariance{\xi_i}{\eta_j} & \dots \\
+              & \vdots                     &
+    \end{pmatrix} .
+\end{multline*}
+
+\begin{statement}{свойства ковариационной матрицы}
+    \begin{enumerate}
+        \item Если $\xi$ и $\eta$ --- случайные векторы, $A_1$ и $A_2$ --- произвольные матрицы и $b_1$ и $b_2$ --- произвольные векторы, тогда:
+              \[
+                  \covariance{A_1 \xi + b_1}{A_2 \eta + b_2} = A_1 \covariance{\xi}{\eta} A_2^* .
+              \]
+        \item Ковариационная матрица случайного вектора $\xi$ является эрмитовой (самосопряжённой):
+              \[
+                  [\covariance{\xi}{\xi}]^* = \covariance{\xi}{\xi}.
+              \]
+        \item Ковариационная матрица случайного вектора $\xi$ неотрицательно определена:
+              \[
+                  \covariance{\xi}{\xi} \ge 0.
+              \]
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Используя свойства математического ожидания, получим:
+              \begin{multline*}
+                  \covariance{A_1 \xi + b_1}{A_2 \eta + b_2}
+                  = \expectation{(A_1 \xi + b_1 - \expectation{A_1 \xi + b_1}) (A_2 \eta + b_2 - \expectation{A_2 \xi + b_2})^*} = \\
+                  %
+                  = \expectation{(A_1 \xi + b_1 - A_1 \expectation{\xi} - b_1) (A_2 \eta + b_2 - A_2 \expectation{\xi} + b_2)^*} = \\
+                  %
+                  = \expectation{(A_1 \xi - A_1 \expectation{\xi}) (A_2 \eta - A_2 \expectation{\xi})^*}
+                  = \expectation{A_1 (\xi -\expectation{\xi}) (\eta - \expectation{\xi})^* A_2^*} = \\
+                  %
+                  = A_1 \expectation{(\xi -\expectation{\xi}) (\eta - \expectation{\xi})^* } A_2^*
+                  = A_1 \covariance{\xi}{\eta} A_2^* .
+              \end{multline*}
+
+        \item При сопряжении ковариационной матрицы необходимо выполнить транспонирование и поэлементное комплексное сопряжение, которое возвращает исходное
+              порядок аргументов ковариаций:
+              \begin{multline*}
+                  [\covariance{\xi}{\xi}]^*
+                  = \begin{pmatrix}
+                       &                           &  &                           &   & \\
+                       &                           &  & \covariance{\xi_j}{\xi_i} &     \\
+                       & \covariance{\xi_i}{\xi_j} &  &                           &     \\
+                       &                           &  &                           &   &
+                  \end{pmatrix}^* = \\
+                  %
+                  = \begin{pmatrix}
+                       &                                      &  &                                      &   & \\
+                       &                                      &  & \overline{\covariance{\xi_i}{\xi_j}} &     \\
+                       & \overline{\covariance{\xi_j}{\xi_i}} &  &                                      &     \\
+                       &                                      &  &                                      &   &
+                  \end{pmatrix}
+                  = \begin{pmatrix}
+                       &                           &  &                           &   & \\
+                       &                           &  & \covariance{\xi_j}{\xi_i} &     \\
+                       & \covariance{\xi_i}{\xi_j} &  &                           &     \\
+                       &                           &  &                           &   &
+                  \end{pmatrix} = \\
+                  %
+                  = \covariance{\xi}{\xi} .
+              \end{multline*}
+
+        \item Пусть $\xi = (\xi_1, \dots, \xi_n)$ и $z = (z_1, \dots, z_n) \in \complex[n]$ --- произвольный комплексный вектор--строка, рассмотрим квадратичную форму, к которой применим свойство из пункта 1,
+              считая, что $z$ является матрицей:
+              \[
+                  z \covariance{\xi}{\xi} z^*
+                  = \covariance{z \xi}{z \xi}
+                  = \variance{z \xi}
+                  \ge 0,
+              \]
+              где $z \xi$ является случайной величиной, представляющей собой линейную комбинацию
+              \[
+                  z \xi = z_1 \xi_1 + \dots + z_n \xi_n .
+              \]
+    \end{enumerate}
+\end{statement}
+
+Заметим, что при докательстве пункта 3 была получена формула для вычисления дисперсии линейной комбинации:
+\[
+    \variance{z_1 \xi_1 + \dots + z_n \xi_n}
+    = z \covariance{\xi}{\xi} z^* .
+\]
+
+\section{Оптимизация на линейном подпространстве}
+
+Пусть $L$ --- унитарное пространство с нормой, которая порождается скалярным произведением, и $S \subseteq L$ --- линейное подпространство.
+Необходимо для элемента $\xi \in L$ найти элемент $\widehat{\xi} \in S$ с минимальным отклонением от величины $\xi$:
+\[
+    \widehat{\xi} = \arg \min \limits_{\zeta \in S} \norm{\xi - \zeta}^2 .
+\]
+
+Пусть $\xi_S$ является ортогональной проекцией $\xi$ на $S$, то есть:
+\begin{enumerate}
+    \item проекция $\xi_S \in S$ ,
+    \item перпендикуляр $\xi - \xi_S \perp S$:
+          \[
+              \forall \psi \in S: (\xi - \xi_S, \psi) = 0 .
+          \]
+\end{enumerate}
+
+Преобразуем отклонение:
+\begin{multline*}
+    \norm{\xi - \zeta}^2
+    = \norm{\xi - \xi_S + \xi_S - \zeta}^2
+    = ((\xi - \xi_S) + (\xi_S - \zeta), (\xi - \xi_S) + (\xi_S - \zeta)) = \\
+    %
+    = (\xi - \xi_S, \xi - \xi_S) + (\xi - \xi_S, \xi_S - \zeta) + (\xi_S - \zeta, \xi - \xi_S) + (\xi_S - \zeta, \xi_S - \zeta)
+\end{multline*}
+Поскольку проекция $\xi_S \in S$ и $\zeta \in S$, a $S$ --- линейное подпространство, то
+\[
+    \xi_S - \zeta \in S ,
+\]
+тогда в силу ортогональности перпендикуляра $\xi - \xi_S \perp S$ второе и третье слагаемые равны нулю:
+\begin{gather*}
+    (\xi - \xi_S, \xi_S - \zeta) = 0 , \\
+    (\xi_S - \zeta, \xi - \xi_S) = 0 ,
+\end{gather*}
+тогда
+\[
+    \norm{\xi - \zeta}^2
+    = (\xi - \xi_S, \xi - \xi_S) + (\xi_S - \zeta, \xi_S - \zeta)
+    = \norm{\xi - \xi_S}^2 + \norm{\xi_S - \zeta}^2 ,
+\]
+что является обобщением теоремы Пифагора. В таком виде задача оптимизации становится очевидной: первое слагаемое не зависит от $\zeta$ и на его величину
+невозможно никак повлиять, а второе слагамое неотрицательно и его можно уменьшить до минимального нулевого значения, если в качестве при $\zeta$ взять
+проекцию $\xi_S$. Таким образом, оптимальный выбор $\widehat{\xi}$ совпадает с проекцией $\xi_S$:
+\[
+    \widehat{\xi} = \xi_S.
+\]
+
+\section{Оптимизация в $L^2$}
+
+В линейном пространстве $L^2$ отклонение:
+\[
+    \norm{\xi - \zeta}^2
+    = (\xi - \zeta, \xi - \zeta)
+    = \expectation{(\xi - \zeta) \overline{(\xi - \zeta)}}
+    = \expectation{\modulus{\xi - \zeta}^2} .
+\]
+Условие ортогональной проекции:
+\begin{gather*}
+    (\xi - \widehat{\xi}, \psi) = 0 , \\
+    \expectation{(\xi - \widehat{\xi}) \overline{\psi}} = 0 .
+\end{gather*}
+
+\section{Постоянная регрессия}
+
+Пусть $\xi \in L^2$ --- произвольная случайная величина, необходимо оценить случайную величину $\xi$ постоянной $\widehat{z}$, имеющей наименьшее
+среднеквадратическое отклонение:
+\[
+    \widehat{z} = \arg \min \limits_{z \in S} \expectation{\modulus{\xi - z}^2} ,
+\]
+где $S$ --- множество постоянных.
+
+Оптимальной оценкой $\widehat{z}$ является ортогональная проекция $\xi$ на $S$ такая, что для всех постоянных $z \in S$:
+\[
+    \expectation{(\xi - \widehat{z}) \overline{z}}
+    = \expectation{(\xi - \widehat{z})} \overline{z}
+    = (\expectation{\xi} - \widehat{z}) \overline{z}
+    = 0 .
+\]
+Поскольку в общем случае $\overline{z} \neq 0$, то равенство выполняется только в том случае, когда:
+\[
+    \widehat{z} = \expectation{\xi}.
+\]
+Итак, математическое ожидание --- это постоянная, для которой среднеквадратическое отклонение достигает наименьшего значения, которое равно:
+\[
+    \expectation{\modulus{\xi - \widehat{z}}^2}
+    = \expectation{\modulus{\xi - \expectation{\xi}}^2}
+    = \variance{\xi}
+\]
+дисперсии случайной величины $\xi$.
+
+\section{Линейная регрессия}
+
+Пусть $\xi \in L^2$ и $\eta_1 \in L^2$, \dots, $\eta_n \in L^2$ --- произвольные случайные величины. Величина $\xi$ не наблюдаема, а величины $\eta_i$ наблюдаемы,
+и требуется построить оптимальную линейную оценку $\widehat{\xi}$, для которой среднеквадратическое отклонение достигает наименьшего значения:
+\[
+    \widehat{\xi}
+    = \arg \min \limits_{\zeta \in S} \expectation{\modulus{\xi - \zeta}^2},
+\]
+на множестве $S$ --- линейном многообразии случайный величин, представляющих линейную комбинацию величин $\eta_i$ и постоянную:
+\[
+    S = \set{\alpha_1 \eta_1 + \dots + \alpha_n \eta_n + \beta: \alpha_i \in \complex, \beta \in \complex}.
+\]
+
+Обозначим вектор--столбец случайных величин $\eta = (\eta_1, \dots, \eta_n)$, вектор строку коэффициентов $\alpha = (\alpha_1, \dots, \alpha_n)$ и для
+случайной величины $\zeta \in S$:
+\[
+    \zeta = \alpha \eta + \beta
+\]
+
+\begin{multline*}
+    \expectation{(\xi - \widehat{\xi}) \overline{\zeta}}
+    = \expectation{(\xi - \widehat{\xi}) \overline{(\alpha \eta + \beta)}}
+    = \expectation{(\xi - \widehat{\xi}) \overline{\alpha \eta}} + \expectation{(\xi - \widehat{\xi}) \overline{\beta}} = \\
+    %
+    = \expectation{(\xi - \widehat{\xi}) \sum_{i=1}^n \overline{\alpha}_i \overline{\eta}_i} + \expectation{(\xi - \widehat{\xi}) \overline{\beta}}
+    = \sum_{i=1}^n \overline{\alpha}_i \expectation{(\xi - \widehat{\xi}) \overline{\eta}_i} + \expectation{(\xi - \widehat{\xi})} \overline{\beta}
+    = 0 .
+\end{multline*}
+Равенство будет выполнятся при всех $\alpha$ и $\beta$, если $\widehat{\xi}$ удовлеворяет системе:
+\[
+    \left \{
+    \begin{array}{l}
+        \expectation{(\xi - \widehat{\xi}) \overline{\eta_1}} = 0 \\
+        \dots                                                     \\
+        \expectation{(\xi - \widehat{\xi}) \overline{\eta_n}} = 0 \\
+        \expectation{(\xi - \widehat{\xi})} = 0
+    \end{array}
+    \right .
+\]
+Преобразуем левые части в первых $n$ уравнениях, используя последнее уравнение:
+\begin{multline*}
+    \expectation{(\xi - \widehat{\xi}) \overline{\eta_i}}
+    = \expectation{(\xi - \widehat{\xi}) \overline{\eta_i}} - 0 \cdot \overline{\expectation{\eta_i}}
+    = \expectation{(\xi - \widehat{\xi}) \overline{\eta_i}} - \expectation{(\xi - \widehat{\xi})} \cdot \overline{\expectation{\eta_i}} = \\
+    %
+    = \expectation{(\xi - \widehat{\xi}) \overline{\eta_i}} - \expectation{(\xi - \widehat{\xi}) \cdot \overline{\expectation{\eta_i}}}
+    = \expectation{(\xi - \widehat{\xi}) \overline{\eta_i} - (\xi - \widehat{\xi}) \cdot \overline{\expectation{\eta_i}}} = \\
+    %
+    = \expectation{(\xi - \widehat{\xi}) (\overline{\eta_i} - \overline{\expectation{\eta_i}})}
+    = \expectation{(\xi - \widehat{\xi}) \overline{(\eta_i - \expectation{\eta_i})}} .
+\end{multline*}
+Таким образом, система уравнений для $\widehat{\xi}$ преобразуется к виду:
+\[
+    \left \{
+    \begin{array}{l}
+        \expectation{(\xi - \widehat{\xi}) \overline{(\eta_1 - \expectation{\eta_1})}} = 0 \\
+        \dots                                                                              \\
+        \expectation{(\xi - \widehat{\xi}) \overline{(\eta_n - \expectation{\eta_n})}} = 0 \\
+        \expectation{(\xi - \widehat{\xi})} = 0
+    \end{array}
+    \right .
+\]
+Поскольку $\widehat{\xi} \in S$, то найдутся вектор--строка $\widehat{\alpha} = (\widehat{\alpha}_1, \dots, \widehat{\alpha}_n)$ и число $\widehat{\beta}$ такие, что:
+\[
+    \widehat{\xi} = \widehat{\alpha} \eta + \widehat{\beta} ,
+\]
+тогда преобразуя последнее уравнение получим:
+\begin{gather*}
+    \expectation{\xi - \widehat{\xi}}
+    = \expectation{\xi - (\widehat{\alpha} \eta + \widehat{\beta})}
+    = \expectation{\xi} - \widehat{\alpha} \expectation{\eta} + \widehat{\beta} = 0 , \\
+    %
+    \widehat{\beta}
+    = - (\expectation{\xi} - \widehat{\alpha} \expectation{\eta})
+    = - \expectation{\xi - \widehat{\alpha} \eta},
+\end{gather*}
+тогда оценка
+\[
+    \widehat{\xi}
+    = \widehat{\alpha} \eta - \expectation{\xi - \widehat{\alpha} \eta}.
+\]
+Подставляя полученное выражение для оценки в левые части $n$ уравнений системы, получим:
+\begin{multline*}
+    \expectation{(\xi - \widehat{\alpha} \eta - \expectation{\xi - \widehat{\alpha} \eta})) \overline{(\eta_i - \expectation{\eta_i})}}
+    = \covariance{\xi - \widehat{\alpha} \eta}{\eta_i} = \\
+    %
+    = \covariance{\xi}{\eta_i} - \covariance{\widehat{\alpha} \eta}{\eta_i}
+    = \covariance{\xi}{\eta_i} - \widehat{\alpha} \covariance{\eta}{\eta_i}.
+\end{multline*}
+Таким образом, первые $n$ уравнений преобразуются к виду:
+\begin{gather*}
+    \covariance{\xi}{\eta_i} - \widehat{\alpha} \covariance{\eta}{\eta_i} = 0 , \\
+    %
+    \widehat{\alpha} \covariance{\eta}{\eta_i} = \covariance{\xi}{\eta_i} , \\
+    %
+    \begin{pmatrix}
+        \widehat{\alpha}_1 & \dots & \widehat{\alpha}_n
+    \end{pmatrix}
+    \begin{pmatrix}
+        \covariance{\eta_1}{\eta_i} \\
+        \vdots                      \\
+        \covariance{\eta_n}{\eta_i}
+    \end{pmatrix}
+    = \covariance{\xi}{\eta_i}
+\end{gather*}
+тогда, записывая все $n$ уравнений по столбцам получим одно матричное уравнение:
+\begin{gather*}
+    \begin{pmatrix}
+        \widehat{\alpha}_1 & \dots & \widehat{\alpha}_n
+    \end{pmatrix}
+    \begin{pmatrix}
+        \covariance{\eta_1}{\eta_1} & \dots  & \covariance{\eta_1}{\eta_n} \\
+        \vdots                      & \ddots & \vdots                      \\
+        \covariance{\eta_n}{\eta_1} & \dots  & \covariance{\eta_n}{\eta_n}
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        (\covariance{\xi}{\eta_1} & \dots & \covariance{\xi}{\eta_n}
+    \end{pmatrix} , \\
+    %
+    \widehat{\alpha} \covariance{\eta}{\eta} = \covariance{\xi}{\eta} .
+\end{gather*}
+Если ковариационная матрица вектора $\eta$ невырождена:
+\[
+    \determinant{\covariance{\eta}{\eta}} \neq 0 ,
+\]
+тогда существует обратная матрица и вектор $\widehat{\alpha}$ можно выразить в явном виде:
+\[
+    \widehat{\alpha} = \covariance{\xi}{\eta} \left[ \covariance{\eta}{\eta} \right]^{-1} ,
+\]
+тогда оптимальная оценка имеет вид:
+\[
+    \widehat{\xi} = \expectation{\xi} + \covariance{\xi}{\eta} \left[ \covariance{\eta}{\eta} \right]^{-1} (\eta - \expectation{\eta}) .
+\]
+
+Отклонение для оптимальной оценки:
+\begin{multline*}
+    \norm{\xi - \widehat{\xi}}^2
+    = \expectation{\modulus{\xi - \widehat{\xi}}^2}
+    = (\xi - \widehat{\xi}, \xi - \widehat{\xi}) = \\
+    %
+    = (\xi - \expectation{\xi} - \widehat{\alpha} (\eta - \expectation{\eta}), \xi - \expectation{\xi} - \widehat{\alpha} (\eta - \expectation{\eta})) = \\
+    %
+    \shoveleft{
+        = (\xi - \expectation{\xi}, \xi - \expectation{\xi})
+        + (\xi - \expectation{\xi}, \eta - \expectation{\eta}) (- \widehat{\alpha}^* )
+        + } \\
+    \shoveright{
+        + (-\widehat{\alpha}) (\eta - \expectation{\eta}, \xi - \expectation{\xi})
+        + (- \widehat{\alpha}) (\eta - \expectation{\eta}), \eta - \expectation{\eta}) (- \widehat{\alpha}^*)
+        = } \\
+    %
+    = \covariance{\xi}{\xi} - \covariance{\xi}{\eta} \widehat{\alpha}^* - \widehat{\alpha} \covariance{\eta}{\xi} + \widehat{\alpha} \covariance{\eta}{\eta} \widehat{\alpha}^* = \\
+    %
+    \shoveleft{
+        = \covariance{\xi}{\xi}
+        - \covariance{\xi}{\eta} \left( \left[ \covariance{\eta}{\eta} \right]^{-1} \right)^* \covariance{\xi}{\eta}^*
+        - \covariance{\xi}{\eta} \left[ \covariance{\eta}{\eta} \right]^{-1} \covariance{\eta}{\xi}
+        + }\\
+    \shoveright{
+        + \covariance{\xi}{\eta} \left[ \covariance{\eta}{\eta} \right]^{-1} \covariance{\eta}{\eta} \left( \left[ \covariance{\eta}{\eta} \right]^{-1} \right)^* \covariance{\xi}{\eta}^*
+        = } \\
+    %
+    \shoveleft{
+        = \covariance{\xi}{\xi}
+        - \covariance{\xi}{\eta} \left( \left[ \covariance{\eta}{\eta} \right]^{-1} \right)^* \covariance{\xi}{\eta}^*
+        - \covariance{\xi}{\eta} \left[ \covariance{\eta}{\eta} \right]^{-1} \covariance{\eta}{\xi}
+        + }\\
+    \shoveright{
+        + \covariance{\xi}{\eta} \left( \left[ \covariance{\eta}{\eta} \right]^{-1} \right)^* \covariance{\xi}{\eta}^*
+        = } \\
+    %
+    = \covariance{\xi}{\xi} - \covariance{\xi}{\eta} \left[ \covariance{\eta}{\eta} \right]^{-1} \covariance{\eta}{\xi} .
+\end{multline*}
+
+\section{Векторная линейная регрессия}
+
+Для вектора величин $\psi = (\xi_1, \dots, \xi_m)$, независимо строятся оптимальные оценки каждой компоненты:
+\[
+    \begin{pmatrix}
+        \widehat{\xi}_1 \\
+        \vdots          \\
+        \widehat{\xi}_m
+    \end{pmatrix}
+    = \begin{pmatrix}
+        \expectation{\xi_1} \\
+        \vdots              \\
+        \expectation{\xi_m}
+    \end{pmatrix}
+    +
+    \begin{pmatrix}
+        \covariance{\xi_1}{\eta} \\
+        \vdots                   \\
+        \covariance{\xi_m}{\eta}
+    \end{pmatrix}
+    \left[ \covariance{\eta}{\eta} \right]^{-1} (\eta - \expectation{\eta})
+\]
+или в матричном виде:
+\[
+    \widehat{\psi} = \expectation{\psi} + \covariance{\psi}{\eta} \left[ \covariance{\eta}{\eta}\right]^{-1} (\eta - \expectation{\eta}) .
+\]
+
+\section{$L^1(\Omega, \mathcal{A}, \mu)$}
+
+Пусть $L^1(\Omega, \mathcal{A}, \mu)$ обозначает множество всех случайных величин с конечным первым абсолютным моментом:
+\[
+    L^1(\Omega, \mathcal{A}, \mu) = \set{\xi: \expectation{\modulus{\xi}} < \infty}.
+\]
+Примем краткое обозначение $L^1$ для $L^1(\Omega, \mathcal{A}, \mu)$.
+
+Если $\xi \in L^1$, $\eta \in L^1$ и $\alpha \in L^1$, тогда:
+\begin{gather*}
+    \expectation{\modulus{\xi + \eta}}
+    \le \expectation{\modulus{\xi} + \modulus{\eta}}
+    \le \expectation{\modulus{\xi}} + \expectation{\modulus{\eta}} < \infty , \\
+    %
+    \expectation{\modulus{\alpha \xi}}
+    = \expectation{\modulus{\alpha} \modulus{\xi}}
+    = \modulus{\alpha} \expectation{\modulus{\xi}} < \infty ,
+\end{gather*}
+поэтому множество $L^1$ закмнуто относительно сложения случайных величин и умножения на число. Кроме того, для $L^1$ выполняются все аксиомы 1--8 линейного
+пространства.
+
+Если $\xi \in L^2$, то из неравенства Ляпунова:
+\[
+    \expectation{\modulus{\xi}} \le \expectation{\modulus{\xi}^2}^\frac{1}{2} < \infty
+\]
+откуда
+\[
+    \xi \in L^1,
+\]
+поэтому
+\[
+    L^2 \subseteq L^1.
+\]
+
+\section{Условное математическое ожидание относительно $\sigma$-алгебры}
+
+\begin{definition}
+    \term{Условное математическое ожидание} $\cexpectation{\xi}{\mathcal{F}}(\omega)$ случайной величины $\xi$ относительно $\sigma$-алгебры $\mathcal{F}$ ---
+    это случайная величина такая, что:
+    \begin{enumerate}
+        \item $\cexpectation{\xi}{\mathcal{F}}$ является $\mathcal{F}/\borel{\complex}$-измеримой,
+        \item для любого события $A \in \mathcal{F}$:
+              \[
+                  \int \limits_A \cexpectation{\xi}{\mathcal{F}} d \mu = \int \limits_A \xi d \mu .
+              \]
+    \end{enumerate}
+\end{definition}
+
+Таким образом, условное математическое ожидание $\cexpectation{\xi}{\mathcal{F}}$ сохраняет среднее значение величины $\xi$ для всех событий $A \in \mathcal{F}$.
+
+\begin{statement}{свойства математического ожидания}
+    Пусть случайные величины $\xi \in L^1$ и $\eta \in L^1$ и $\mathcal{F}$ и $\mathcal{G}$ являются $\sigma$-алгебрами.
+    \begin{enumerate}
+        \item Если $\mathcal{F} = \set{\varnothing, \Omega}$: $\cexpectation{\xi}{\mathcal{F}} = \expectation{\xi}$.
+        \item $\expectation{\cexpectation{\xi}{\mathcal{F}}} = \expectation{\xi}$.
+        \item Если $\xi$ является $\mathcal{F}/\borel{\complex}$-измеримой: $\cexpectation{\xi}{\mathcal{F}} = \xi$.
+        \item Если $\mathcal{G} \subseteq \mathcal{F}$: $\cexpectation{\cexpectation{\xi}{\mathcal{G}}}{\mathcal{F}} = \cexpectation{\xi}{\mathcal{G}}$.
+        \item Если $\mathcal{G} \subseteq \mathcal{F}$: $\cexpectation{\cexpectation{\xi}{\mathcal{F}}}{\mathcal{G}} = \cexpectation{\xi}{\mathcal{G}}$.
+        \item $\cexpectation{\xi + \eta}{\mathcal{F}} = \cexpectation{\xi}{\mathcal{F}} + \cexpectation{\eta}{\mathcal{F}}$.
+        \item Если $\xi$ является $\mathcal{F}/\borel{\complex}$-измеримой: $\cexpectation{\xi \eta}{\mathcal{F}} = \xi \cdot \cexpectation{\eta}{\mathcal{F}}$.
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item В пункте 2 определения условного математического ожидания возьмем $A = \Omega$:
+              \begin{gather*}
+                  \int \limits_\Omega \cexpectation{\xi}{\mathcal{F}} d \mu = \int \limits_\Omega \xi d \mu , \\
+                  \expectation{\cexpectation{\xi}{\mathcal{F}}} = \expectation{\xi} .
+              \end{gather*}
+
+        \item Проверим два пункта определения условного математического ожидания: случайная величина $\xi$ является $\mathcal{F}/\borel{\complex}$-измеримой,
+              поэтому удовлетворяет пункту 1 определения, а пункт 2 определения превращается в тождество
+              \[
+                  \int \limits_\Omega \xi d \mu = \int \limits_\Omega \xi d \mu ,
+              \]
+              поэтому $\xi$ является условным математическим ожиданием.
+
+        \item Условные математические ожидания $\cexpectation{\xi}{\mathcal{F}}$ и $\cexpectation{\eta}{\mathcal{F}}$ являются
+              $\mathcal{F}/\borel{\complex}$-измеримыми, поэтому сумма $\cexpectation{\xi}{\mathcal{F}} + \cexpectation{\eta}{\mathcal{F}}$ является
+              $\mathcal{F}/\borel{\complex}$-измеримой случайной величиной и в силу свойств аддитивности интеграла Лебега:
+              \begin{multline*}
+                  \int \limits_A \left( \cexpectation{\xi}{\mathcal{F}} + \cexpectation{\eta}{\mathcal{F}} \right) d \mu
+                  = \int \limits_A \cexpectation{\xi}{\mathcal{F}} d \mu + \int \limits_A \cexpectation{\eta}{\mathcal{F}} d \mu = \\
+                  %
+                  = \int \limits_A \xi d \mu + \int \limits_A \eta d \mu
+                  = \int \limits_A \left( \xi + \eta \right) d \mu .
+              \end{multline*}
+              Таким образом, сумма $\cexpectation{\xi}{\mathcal{F}} + \cexpectation{\eta}{\mathcal{F}}$ является условным математическим ожиданием суммы $\xi + \eta$.
+
+        \item Если $\xi$ является дискретной случайной величиной и принимает значения $\sequence{x}{n}$ на множествах $\sequence{A}{n}$, тогда
+              $A_i \in \mathcal{F}$, поскольку $\xi$ является $\mathcal{F}/\borel{\complex}$-измеримой, и для любого события $A \in \mathcal{F}$:
+              \begin{multline*}
+                  \int \limits_A \cexpectation{\xi \eta}{\mathcal{F}} d \mu
+                  = \int \limits_A \xi \eta d \mu
+                  = \sum_{n=1}^\infty \int \limits_{A \cap A_i} \xi \eta d \mu = \\
+                  %
+                  = \sum_{n=1}^\infty \int \limits_{A \cap A_i} x_i \eta d \mu
+                  = \sum_{n=1}^\infty x_i \int \limits_{A \cap A_i} \eta d \mu
+                  = \sum_{n=1}^\infty x_i \int \limits_{A \cap A_i} \cexpectation{\eta}{\mathcal{F}} d \mu = \\
+                  %
+                  = \sum_{n=1}^\infty \int \limits_{A \cap A_i} x_i \cexpectation{\eta}{\mathcal{F}} d \mu
+                  = \sum_{n=1}^\infty \int \limits_{A \cap A_i} \xi \cexpectation{\eta}{\mathcal{F}} d \mu
+                  = \int \limits_A \xi \cexpectation{\eta}{\mathcal{F}} d \mu .
+              \end{multline*}
+
+              Если $\xi$ является произвольной интегрирумой случайной величиной, то существует последовательность $\sequence{\xi}{n}$ случайных величин, равномерно сходящаяся
+              к случайной величине $\xi$, для которой при всяком $A \in \mathcal{F}$:
+              \[
+                  \int \limits_A \xi d \mu
+                  = \lim \limits_{n \rightarrow \infty} \int \limits_A \xi_i d \mu,
+              \]
+              тогда последовательность из произведений $\xi_n \eta$ сходится равномерно к произведению $\xi \eta$ и при всяком $A \in \mathcal{F}$:
+              \[
+                  \int \limits_A \xi \eta d \mu
+                  = \lim \limits_{n \rightarrow \infty} \int \limits_A \xi_i \eta d \mu ,
+              \]
+              тогда для условного математического ожидания при всяком $A \in \mathcal{F}$:
+              \[
+                  \int \limits_A \cexpectation{\xi \eta}{\mathcal{F}} d \mu
+                  = \int \limits_A \xi \eta d \mu
+                  = \lim \limits_{n \rightarrow \infty} \int \limits_A \xi_i \eta d \mu
+                  = \lim \limits_{n \rightarrow \infty} \int \limits_A \xi_i \cexpectation{\eta}{\mathcal{F}} d \mu
+                  = \int \limits_A \xi \cexpectation{\eta}{\mathcal{F}} d \mu ,
+              \]
+              поскольку последовательность $\xi_n \cexpectation{\eta}{\mathcal{F}}$ равномерно сходится к $\xi \cexpectation{\eta}{\mathcal{F}}$.
+    \end{enumerate}
+\end{statement}
+
+Поскольку в общем случае $\mathcal{F} \subset \mathcal{A}$, то случайная величина $\xi$ является $\mathcal{A}/\borel{\complex}$-измеримой, но не обязательно
+является $\mathcal{F}/\borel{\complex}$-измеримой, поэтому условное математическое ожидание $\cexpectation{\xi}{\mathcal{F}}$ можно рассматривать как проекцию
+случайной величины $\xi$ на множество всех $\mathcal{F}/\borel{\complex}$-измеримых функций.
+
+\section{Нелинейная регрессия}
+
+Пусть $\xi \in L^2$ --- произвольная случайная величина и $\mathcal{F}$ --- $\sigma$-алгебра наблюдаемых событий. Необходимо построить оценку $\widehat{\xi}$
+случайной величины $\xi$ оптимальную в смысле среднеквадратического отклонения:
+\[
+    \widehat{\xi}
+    = \arg \min \limits_{\zeta \in S} \expectation{\modulus{\xi - \zeta}^2},
+\]
+где $S$ --- множество всех случайных величин, которые являются $\mathcal{F}/\borel{\complex}$-измеримыми:
+\[
+    S = \set{\zeta: \zeta \text{ является } \mathcal{F}/\borel{\complex} \text{-измеримой}} .
+\]
+Множество $S$ --- это множество всех случайных величин, которые можно определить, располагая набором наблюдаемых событий $\mathcal{F}$. Множество $S$
+является линейным подпространством, поскольку сумма измеримых функций является измеримой функцией:
+\[
+    \begin{array}{c}
+        \zeta_1 \in S , \\
+        \zeta_2 \in S
+    \end{array}
+    \Rightarrow
+    \zeta_1 + \zeta_2 \in S
+\]
+и при умножении на число тоже получается измеримая функция:
+\[
+    \begin{array}{c}
+        \zeta_1 \in S , \\
+        \alpha \in \complex
+    \end{array}
+    \Rightarrow
+    \alpha \zeta \in S .
+\]
+
+Поскольку $S$ --- линейное подпространство пространства всех $\mathcal{A}/\borel{\complex}$-измеримых случайных величин, то оптимальной оценкой $\widehat{\xi}$
+является ортогональная проекция.
+
+\begin{statement}{ортогональность условного математического ожидания}
+    Пусть случайная величина $\xi \in L^1$ и $\mathcal{F}$ является $\sigma$-алгеброй, тогда для любой $\mathcal{F}/\borel{\complex}$-измеримой случайной
+    величины $\zeta$:
+    \[
+        (\xi - \cexpectation{\xi}{\mathcal{F}}, \zeta) = 0 .
+    \]
+    \proof
+    Используя свойства условного математического ожидания о сохранении среднего значения, вынесения $\mathcal{\eta}/\borel{\complex}$-измеримый множителей
+    из под знака условного математического ожидания и аддитивности условного математического ожидания, получим
+    \begin{multline*}
+        (\xi - \cexpectation{\xi}{\mathcal{F}}, \zeta)
+        = \expectation{(\xi - \cexpectation{\xi}{\mathcal{F}}) \cdot \zeta} = \\
+        %
+        = \expectation{\cexpectation{(\xi - \cexpectation{\xi}{\mathcal{F}}) \cdot \zeta}{\mathcal{F}}}
+        = \expectation{\cexpectation{(\xi - \cexpectation{\xi}{\mathcal{F}})}{\mathcal{F}} \cdot \zeta} = \\
+        %
+        = \expectation{(\cexpectation{\xi}{\mathcal{F}} - \cexpectation{\xi}{\mathcal{F}}) \cdot \zeta}
+        = \expectation{0 \cdot \zeta}
+        = 0 .
+    \end{multline*}
+\end{statement}
+
+Таким образом,
+\begin{enumerate}
+    \item $\cexpectation{\xi}{\mathcal{F}} \in S$,
+    \item $\forall \zeta \in S: (\xi - \cexpectation{\xi}{\mathcal{F}}, \zeta) = \expectation{(\xi - \cexpectation{\xi}{\mathcal{F}}) \overline{\zeta}} = 0$,
+\end{enumerate}
+поэтому оптимальной оценкой является условное математическое ожидание:
+\[
+    \widehat{\xi} = \cexpectation{\xi}{\mathcal{F}} .
+\]
+
+\section{Условная дисперсия}
+
+\begin{definition}
+    \term{Условная дисперсия случайной величины $\xi$ относительно $\sigma$-алгебры $\mathcal{F}$} --- это условное математическое ожидание величины
+    $\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2$ относительно $\sigma$-алгебры $\mathcal{F}$:
+    \[
+        \cvariance{\xi}{\mathcal{F}} = \cexpectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2}{\mathcal{F}} .
+    \]
+\end{definition}
+
+\begin{statement}{разложение дисперсии}
+    Пусть случайная величина $\xi \in L^2$ и $\mathcal{F}$ является $\sigma$-алгеброй, тогда:
+    \[
+        \variance{\xi} = \expectation{\cvariance{\xi}{\mathcal{F}}} + \variance{\cexpectation{\xi}{\mathcal{F}}} .
+    \]
+    \proof
+    Представим дисперсию с помощью нормы:
+    \[
+        \variance{\xi}
+        = \norm{\xi - \expectation{\xi}}^2
+    \]
+    а норму с помощью скалярных произведений:
+    \begin{multline*}
+        \norm{\xi - \expectation{\xi}}^2
+        = (\xi - \expectation{\xi}, \xi - \expectation{\xi}) = \\
+        %
+        = (\xi - \cexpectation{\xi}{\mathcal{F}} + \cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}, \xi - \cexpectation{\xi}{\mathcal{F}} + \cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}) = \\
+        %
+        \shoveleft{
+            = (\xi - \cexpectation{\xi}{\mathcal{F}}, \xi - \cexpectation{\xi}{\mathcal{F}})
+            + (\xi - \cexpectation{\xi}{\mathcal{F}}, \cexpectation{\xi}{\mathcal{F}} - \expectation{\xi})
+            + } \\
+        + (\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}, \xi - \cexpectation{\xi}{\mathcal{F}})
+        + (\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}, \cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}) .
+    \end{multline*}
+    Поскольку $\cexpectation{\xi}{\mathcal{F}}$ и $\expectation{\xi}$ являются $\mathcal{F}/\borel{\complex}$-измеримыми случайными величинами, то
+    разность $\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}$ тоже является $\mathcal{F}/\borel{\complex}$-измеримой случайной величиной, и тогда по свойству
+    ортогональности условного математического ожидания:
+    \begin{gather*}
+        (\xi - \cexpectation{\xi}{\mathcal{F}}, \cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}) = 0 , \\
+        (\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}, \xi - \cexpectation{\xi}{\mathcal{F}}) = 0 .
+    \end{gather*}
+    Таким образом,
+    \begin{gather*}
+        \norm{\xi - \expectation{\xi}}^2
+        = (\xi - \cexpectation{\xi}{\mathcal{F}}, \xi - \cexpectation{\xi}{\mathcal{F}})
+        + (\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}, \cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}) , \\
+        %
+        \norm{\xi - \expectation{\xi}}^2
+        = \norm{\xi - \cexpectation{\xi}{\mathcal{F}}}^2 + \norm{\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}}^2 .
+    \end{gather*}
+    Представляя нормы через математические ожидания, получим:
+    \[
+        \variance{\xi}
+        = \expectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2} + \expectation{\modulus{\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}}^2} ,
+    \]
+    где согласно свойствам условного математического ожидания:
+    \begin{gather*}
+        \expectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2} = \expectation{\cexpectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2}{\mathcal{F}}} , \\
+        \expectation{\cexpectation{\xi}{\mathcal{F}}} = \expectation{\xi} ,
+    \end{gather*}
+    тогда
+    \begin{gather*}
+        \variance{\xi}
+        = \expectation{\cexpectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2}{\mathcal{F}}} + \expectation{\modulus{\cexpectation{\xi}{\mathcal{F}} - \expectation{\cexpectation{\xi}{\mathcal{F}}}}^2} , \\
+        %
+        \variance{\xi}
+        = \expectation{\cvariance{\xi}{\mathcal{F}}} + \variance{\cexpectation{\xi}{\mathcal{F}}} .
+    \end{gather*}
+\end{statement}
+
+\section{Коэффициент детерминации}
+
+В задаче нелинейной регрессии оптимальной оценкой является условное математическое ожидание $\cexpectation{\xi}{\mathcal{F}}$, а величина отклонения
+для условного математического ожидания $\cexpectation{\xi}{\mathcal{F}}$:
+\[
+    \expectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2}
+    = \expectation{\cexpectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2}{\mathcal{F}}}
+    = \expectation{\cvariance{\xi}{\mathcal{F}}}
+\]
+совпадает с математическим ожиданием условной дисперсии. Согласно разложению дисперсии:
+\[
+    \variance{\xi}
+    = \expectation{\cvariance{\xi}{\mathcal{F}}} + \variance{\cexpectation{\xi}{\mathcal{F}}} .
+\]
+Поскольку в правой части слагаемые неотрицательные, то:
+\[
+    0 \le \expectation{\cvariance{\xi}{\mathcal{F}}} \le \variance{\xi}
+\]
+и математическое ожидание условной дисперсии может меняться в пределах дисперсии исходной величины $\xi$, поэтому необходимо использовать относительные величины:
+\begin{gather*}
+    0 \le \expectation{\cvariance{\xi}{\mathcal{F}}} \le \variance{\xi} , \\
+    0 \le \frac{\expectation{\cvariance{\xi}{\mathcal{F}}}}{\variance{\xi}} \le 1 , \\
+    -1 \le - \frac{\expectation{\cvariance{\xi}{\mathcal{F}}}}{\variance{\xi}} \le 0 , \\
+    0 \le 1 - \frac{\expectation{\cvariance{\xi}{\mathcal{F}}}}{\variance{\xi}} \le 1 .
+\end{gather*}
+
+\begin{definition}
+    \term{Коэффициент детерминации $R^2$} --- показатель качества регрессионной оценки, определяемый выражением:
+    \[
+        R^2 = 1 - \frac{\expectation{\cvariance{\xi}{\mathcal{F}}}}{\variance{\xi}} .
+    \]
+\end{definition}
+
+У хорошей оценки отклонение --- математическое ожидание условной дисперсии --- является величиной близкой к 0, поэтому коэффициент детерминации является
+величиной близкой к 1, и наборот, у плохой оценки отклонение является величиной близкой к 1, а коэффициент детерминации близок к 0.
+
+\section{Условное математическое ожидание относительно разбиения}
+
+Принятое определение условного математического ожидания $\cexpectation{\xi}{\mathcal{F}}$ перечисляет требования, которым должна удовлетворять эта случайная величина,
+но не указывает способ её вычисления. Наиболее просто условное математическое ожидание вычисляется в тех случаях, когда $\sigma$-алгебра $\mathcal{F}$
+порождается разбиением.
+
+Пусть $\sigma$-алгебра $\mathcal{F}$ порождается системой множеств $\sequence{D}{i}$ ненулевой меры, образующих разбиение $\Omega$:
+\begin{gather*}
+    D_i \in \mathcal{F} , \\
+    \mu(D_i) > 0, \\
+    \Omega = \bigcup \limits_i D_i , \\
+    i \neq j: D_i \cap D_j = \varnothing
+\end{gather*}
+и любое событие $D \in \mathcal{F}$ образовано некоторыми множествами $D_i$:
+\[
+    D \in \mathcal{F}: D = \bigcup_k D_{i_k} .
+\]
+
+Пусть $\xi \in L^1$ --- произвольная случайная величина. Условное математическое ожидание $\cexpectation{\xi}{\mathcal{F}}$ является
+$\mathcal{F}/\borel{\complex}$-измеримой функцией, поэтому на множествах разбиения $D_i$ принимает одно постоянное значение (в противном случае
+условное математическое ожидание $\cexpectation{\xi}{\mathcal{F}}$ не будет $\mathcal{F}/\borel{\complex}$-измеримой функцией), которое обозначим
+$\cexpectation{\xi}{D_i}$:
+\[
+    \omega \in D_i: \cexpectation{\xi}{\mathcal{F}}(\omega) = \cexpectation{\xi}{D_i},
+\]
+тогда значения $\cexpectation{\xi}{D_i}$ определяются из условия сохранения среднего значения:
+\[
+    \int \limits_{D_i} \xi d \mu
+    = \int \limits_{D_i} \cexpectation{\xi}{\mathcal{F}} d \mu
+    = \int \limits_{D_i} \cexpectation{\xi}{D_i} d \mu
+    = \cexpectation{\xi}{D_i} \int \limits_{D_i} d \mu
+    = \cexpectation{\xi}{D_i} \mu(D_i) ,
+\]
+откуда значения условного математического ожидания на множествах $D_i$:
+\[
+    \cexpectation{\xi}{D_i}
+    = \frac{1}{\mu(D_i)} \int \limits_{D_i} \xi d \mu .
+\]
+
+Если наоборот, известны значения $\cexpectation{\xi}{D_i}$ условного математического ожидания, тогда:
+\begin{multline*}
+    \expectation{\xi}
+    = \int \limits_\Omega \xi d \mu
+    = \sum_{i=1}^\infty \int \limits_{D_i} \xi d \mu
+    = \sum_{i=1}^\infty \int \limits_{D_i} \cexpectation{\xi}{\mathcal{F}} d \mu = \\
+    %
+    = \sum_{i=1}^\infty \int \limits_{D_i} \cexpectation{\xi}{D_i} d \mu
+    = \sum_{i=1}^\infty \cexpectation{\xi}{D_i} \int \limits_{D_i} d \mu
+    = \sum_{i=1}^\infty \cexpectation{\xi}{D_i} \mu(D_i)
+\end{multline*}
+является аналогом формулы полной вероятности.
+
+\section{Условная вероятность события относительно \\ $\sigma$-алгебры}
+
+С каждым событием $A \in \mathcal{A}$ связана индикаторная функция $I[A](\omega)$:
+\[
+    I[A](\omega)
+    = \left \{
+    \begin{array}{ll}
+        1, & \omega \in A    \\
+        0, & \omega \notin A
+    \end{array}
+    \right .
+    .
+\]
+
+\begin{definition}
+    \term{Условная вероятность события $A$ относительно $\sigma$-алгебры $\mathcal{F}$} --- это условное математическое ожидание индикаторной функции $I[A]$
+    события $A$:
+    \[
+        \cprobability{A}{\mathcal{F}} = \cexpectation{I[A]}{\mathcal{F}}
+    \]
+\end{definition}
+
+Если $\mathcal{F}$ порождается разбиением $\sequence{D}{i}$ и $\cprobability{A}{D_i}$ обозначает значение условной вероятности $\cprobability{A}{\mathcal{F}}$
+на множестве $D_i$, тогда значения:
+\[
+    \cprobability{A}{D_i}
+    = \frac{1}{\mu(D_i)} \int \limits_{D_i} I[A] d \mu
+    = \frac{1}{\mu(D_i)} \int \limits_{A \cap D_i} 1 d \mu
+    = \frac{1}{\mu(D_i)} \mu (A \cap D_i)
+    = \mu(A | D_i)
+\]
+равны условным вероятностям.
+
+\section{Условное математическое ожидание дискретной величины относительно разбиения}
+
+Пусть $\xi \in L^1$ является дискретной случайной величиной и принимает значения $x_k$ на множествах $(\xi = x_k)$, тогда её можно представить с помощью индикаторных
+функций:
+\[
+    \xi = \sum_k x_k I[\xi = x_k] .
+\]
+
+Значения $\cexpectation{\xi}{D_i}$ условного математического ожидания $\xi$ относительно $\sigma$-албегры $\mathcal{F}$, порождаемой разбиением $D_i$:
+\begin{multline*}
+    \cexpectation{\xi}{D_i}
+    = \frac{1}{\mu(D_i)} \int \limits_{D_i} \xi d \mu
+    = \frac{1}{\mu(D_i)} \int \limits_{D_i} \sum_k x_k I[\xi = x_k] d \mu = \\
+    %
+    = \frac{1}{\mu(D_i)} \sum_k x_k \int \limits_{D_i} I[\xi = x_k] d \mu
+    = \sum_k x_k \frac{1}{\mu(D_i)} \int \limits_{D_i} I[\xi = x_k] d \mu
+    = \sum_k x_k \cprobability{\xi = x_k}{D_i} .
+\end{multline*}
+Таким образом,
+\[
+    \omega \in D_i: \cexpectation{\xi}{\mathcal{F}}(\omega) = \sum_k x_k \cprobability{\xi = x_k}{\mathcal{F}}(\omega) ,
+\]
+и поскольку $\bigcup \limits_i D_i = \Omega$, то равенство справедливо при всех $\omega \in \Omega$:
+\[
+    \cexpectation{\xi}{\mathcal{F}} = \sum_k x_k \cprobability{\xi = x_k}{\mathcal{F}} .
+\]
+
+\section{Условное математическое ожидание относительно случайного вектора}
+
+\begin{definition}
+    \term{$\sigma$-алгебра, порождённая системой $G \subseteq \mathcal{A}$}, --- это наименьшая $\sigma$-алгебра $\mathcal{A}(G)$, содержащая $S$.
+\end{definition}
+
+Пусть $\eta = (\eta_1, \dots, \eta_n)$ --- случайный вектор, составленный из величин $\eta_i$, и
+\[
+    \eta^{-1}(\borel{\complex[n]})
+    = \set{\eta^{-1}(B): B \in \borel{\complex[n]}}
+\]
+является системой прообразов всех борелевских множеств из борелевской алгебры $\borel{\complex[n]}$.
+
+\begin{definition}
+    \term{$\sigma$-алгебра $\mathcal{A}(\eta)$, порожденная $\eta$}, --- это $\sigma$-алгебра, порождённая системой прообразов $\eta^{-1}(\borel{\complex[n]})$.
+\end{definition}
+
+\begin{definition}
+    \term{Условное математическое ожидание $\cexpectation{\xi}{\eta}$ случайной величины $\xi$ относительно случайного вектора $\eta$} --- это условное математическое ожидание
+    $\cexpectation{\xi}{\mathcal{A(\eta)}}$ случайной величины $\xi$ относительно $\sigma$-алгебры $\mathcal{A}(\eta)$, порождённой случайным вектором $\eta$:
+    \[
+        \cexpectation{\xi}{\eta} = \cexpectation{\xi}{\mathcal{A(\eta)}} .
+    \]
+\end{definition}
+
+\subsection{Регрессия}
+
+Заметим, что $\sigma$-алгебра $\mathcal{A}(\eta)$ состоит из всех возможных событий, которые можно наблюдать с помощью случайных величин $\eta$.
+
+Поскольку случайная величина $\eta$ по определению является $\mathcal{A}/\borel{\complex[n]}$-измеримой, то есть для каждого борелевского множества
+$B \in \borel{\complex[n]}$ прообраз $\eta^{-1}(B) \in \mathcal{A}$, то и система всех прообразов $\xi^{-1}(\borel{\complex[n]}) \subseteq \mathcal{A}$,
+и поскольку $\mathcal{A}$ является $\sigma$-алгеброй, то
+\[
+    \mathcal{A}(\eta) \subseteq \mathcal{A} .
+\]
+Примечательно, что в некоторых случаях $\mathcal{A}(\eta) \neq \mathcal{A}$ и это означает, что не все события из $\mathcal{A}$ можно наблюдать
+с помощь значений случайной величины $\eta$, и не каждая случайная величина $\xi$, которая является $\mathcal{A}/\borel{\complex}$-измеримой, будет и
+$\mathcal{A}(\eta)/\borel{\complex}$-измеримой, но если случайная величина является $\mathcal{A}(\eta)/\borel{\complex}$-измеримой, то её можно некоторым образом
+выразить с помощью случайных величин $\eta_1$, \dots, $\eta_n$.
+
+В задаче линейной регрессии условное математическое ожидание $\cexpectation{\xi}{\eta}$ является оптимальной оценкой среди всех
+$\mathcal{A}(\eta)/\borel{\complex}$-измеримых случайных величин.
+
+\subsection{Дискретные величины}
+
+Пусть $\xi$ является случайной величиной, принимающей значения $\sequence{x}{i}$, и случайный вектор $\eta$ тоже является дискретным и принимает значения
+$\sequence{y}{i}$. Определим систему множеств $\sequence{D}{i}$ положительной меры $\mu(D_i) > 0$:
+\[
+    D_i = \set{\omega: \eta(\omega) = y_i}.
+\]
+Система множеств $D_i$ образует разбиение, и значение условного математического ожидания $\xi$ относительно $\eta$ на множестве $\eta = y_i$:
+\[
+    \cexpectation{\xi}{\eta = y_i}
+    = \sum_k x_k \cprobability{\xi = x_k}{\eta = y_i} ,
+\]
+где в правой части условные вероятности $\cprobability{\xi = x}{\eta = y}$ образуют условное распределение $\xi$ относительно $\eta$.
+
+\subsection{Абсолютно непрерывные величины}
+
+Пусть $\xi$ и $\eta$ являются абсолютно непрерывными случайными величинами и $f_{\xi,\eta}(x,y)$ является функцией плотности вероятности объединённого случайного вектора
+$(\xi, \eta)$ и $f_\eta(y)$ является маргинальной плотностью вероятности случайной величины $\eta$. Определим условную плотность вероятности выражением:
+\[
+    f_{\xi|\eta}(x|y)
+    = \left \{
+    \begin{array}{cl}
+        \frac{f_{\xi,\eta}(x,y)}{f_\eta(y)}, & f_\eta(y) > 0,  \\
+        0,                                   & f_\eta(y) = 0 .
+    \end{array}
+    \right.
+    ,
+\]
+тогда значения условного математического ожидания $\xi$ относительно $\eta$ определяются выражением:
+\[
+    \cexpectation{\xi}{\eta = y}
+    = \int \limits_{- \infty}^{\infty} x f_{\xi|\eta}(x,y) dx .
+\]
+
 
 \section{Независимость}
 
@@ -165,31 +1593,6 @@
         \mu(A_1 \cap \dots \cap A_m) = \mu(A_1) \cdot \dots \cdot \mu(A_m) .
     \]
 \end{definition}
-
-\begin{definition}
-    Для системы $S \subseteq \mathcal{A}$ наименьшая $\sigma$-алгебра $\mathcal{A}(S)$, содержащая $S$, называется \term{$\sigma$-алгеброй,
-        порождённой системой $S$}.
-\end{definition}
-
-Рассмотрим систему всех прообразов случайной величины:
-\[
-    \xi^{-1}(\mathcal{B}(R)) = \set{\xi^{-1}(B): B \in \mathcal{B}(R)}.
-\]
-
-\begin{definition}
-    $\sigma$-алгебра $\mathcal{A}(\xi)$, порождённая системой прообразов $\xi^{-1}(\mathcal{B}(R))$, называется \term{$\sigma$-алгеброй, порожденной $\xi$}.
-\end{definition}
-
-Заметим, что $\sigma$-алгебра $\mathcal{A}(\xi)$ состоит из всех возможных событий, которые можно наблюдать через значения случайной величины $\xi$.
-
-Поскольку любая случайная величина $\xi$ по определению является $\mathcal{A}/\mathcal{B}(R)$-измеримой, то есть для каждого борелевского множества
-$B \in \mathcal{B}$ прообраз $\xi^{-1}(B) \in \mathcal{A}$, то и система всех прообразов $\xi^{-1}(\mathcal{B}(R)) \subseteq \mathcal{A}$, и поскольку
-$\mathcal{A}$ является $\sigma$-алгеброй, то
-\[
-    \mathcal{A}(\xi) \subseteq \mathcal{A} .
-\]
-Примечательно, что в некоторых случаях $\mathcal{A}(\xi) \neq \mathcal{A}$ и это означает, что не все события из $\mathcal{A}$ можно наблюдать
-с помощь значений случайной величины $\xi$.
 
 \begin{definition}
     Случайные величины $\xi_1$, \dots, $\xi_m$ называются \term{независимыми}, если независимыми являются порождённые $\sigma$-алгебры
@@ -209,8 +1612,41 @@ $\mathcal{A}$ является $\sigma$-алгеброй, то
     = \mu(\xi_1 \in B_1) \dots \mu(\xi_m \in B_m) .
 \end{multline*}
 
+Если все случайные величины $\xi_i$ являются вещественными, $x_i \in \real$ и $B_i = (-\infty, x_i)$, тогда отсюда следует, что функция распределения
+случайного вектора $\xi = (\xi_1, \dots, \xi_n)$:
+\begin{multline*}
+    F_\xi(x_1, \dots, x_n)
+    = \mu(\xi_1 < x_1, \dots, \xi_n < x_n) = \\
+    %
+    = \mu(\xi_1 \in B_1, \dots, \xi_n \in B_n)
+    = \mu(\xi_1 \in B_1) \dots \mu(\xi_n \in B_n) = \\
+    %
+    = \mu(\xi_1 < x_1) \dots \mu(\xi_n < x_n)
+    = F_{\xi_1}(x_1) \dots F_{\xi_n}(x_n).
+\end{multline*}
+является произведением функций распределения $F_{\xi_i}(x)$ случайных величин $\xi_i$.
+
+Если $\xi_i$ --- дискретные случайные величины, тогда:
+\[
+    \mu(\xi_1 = k_1, \dots, \xi_n = k_n)
+    = \mu(\xi_1 = k_1) \dots \mu(\xi_n = k_n).
+\]
+Если $\xi_i$ --- абсолютно непрерывные случайные величины, то существуют функции плотности вероятностей $f_{\xi_i}(t)$:
+\[
+    F_\xi(x_1, \dots, x_n)
+    = F_{\xi_1}(x_1) \dots F_{\xi_n}(x_n)
+    = \int \limits_{-\infty}^{x_1} f_{\xi_1}(t) dt \dots \int \limits_{-\infty}^{x_n} f_{\xi_n}(t) dt .
+\]
+Если все функции плотности вероятности $f_{\xi_i}(t)$ являются непрерывными, тогда существует производная и в результате дифференцирования функция
+плотности вероятности $f_\xi(x_1, \dots, x_n)$ случайного вектора $\xi$:
+\[
+    f_\xi(x_1, \dots, x_n)
+    = \frac{d^n}{dx_1 \dots dx_n} F_\xi(x_1, \dots, x_n)
+    = f_{\xi_1}(x_1) \dots f_{\xi_n}(x_n).
+\]
+
 \begin{statement}{мультипликативное свойство математического ожидания}
-    Пусть случайные величины $\xi_1$, \dots, $\xi_m$ с конечными математическими ожиданиями, $\expectation{\xi_i} < \infty$, являются независимыми, тогда:
+    Если случайные величины $\xi_1 \in L^1$, \dots, $\xi_m \in L^1$ являются независимыми, тогда:
     \[
         \expectation{\xi_1 \dots \xi_m} = \expectation{\xi_1} \dots \expectation{\xi_m} .
     \]
@@ -233,7 +1669,7 @@ $\mathcal{A}$ является $\sigma$-алгеброй, то
         = \left(\sum_{i_1} \modulus{x_{1{i_1}}} \mu(A_{1{i_1}}) \right) \dots \left( \sum_{i_n} \modulus{x_{n{i_n}}} \mu(A_{n{i_n}}) \right)
         < \infty,
     \end{multline*}
-    поскольку каждый множитель является конечным в силу существования математических ожиданий $\expectation{\xi}$:
+    поскольку каждый множитель является конечным в силу существования математических ожиданий $\expectation{\xi_i}$:
     \[
         \left(\sum_{i_j} \modulus{x_{j{i_j}}} \mu(A_{j{i_j}}) \right) < \infty .
     \]
@@ -261,4 +1697,322 @@ $\mathcal{A}$ является $\sigma$-алгеброй, то
         %
         = \expectation{\xi_1} \dots \expectation{\xi_{m}} .
     \end{multline*}
+\end{statement}
+
+Пусть $\xi \in L^1$ --- случайная величина, заметим, что $\sigma$-алгебры, порождаемые случайной величиной $\xi$ и центрированной случайной величиной
+$\xi - \expectation{\xi}$, совпадают
+\[
+    \mathcal{A}(\xi) = \mathcal{A}(\xi - \expectation{\xi}) .
+\]
+Если случайные величины $\xi \in L^1$ и $\eta \in L^1$ являются независимыми, тогда из мультипликативного свойства математического ожидания:
+\[
+    \covariance{\xi}{\eta}
+    = \expectation{\xi \cdot \overline{\eta}} - \expectation{\xi} \cdot \expectation{\overline{\eta}}
+    = \expectation{\xi} \cdot \expectation{\overline{\eta}} - \expectation{\xi} \cdot \expectation{\overline{\eta}}
+    = 0 .
+\]
+Если $\xi \in L^2$ и $\eta \in L^2$, тогда коэффициент корреляции:
+\[
+    \rho(\xi, \eta)
+    = \frac{\covariance{\xi}{\eta}}{\sqrt{\variance{\xi} \variance{\eta}}}
+    = 0 .
+\]
+Таким образом, независимые случайные величины $\xi$ и $\eta$ являются некоррелированными.
+
+Пусть $\xi = (\xi_1, \dots, \xi_n)$ --- случайный вектор, в котором величины $\xi_i$ попарно независимы, тогда:
+\[
+    i \neq j: \covariance{\xi_i}{\xi_j} = 0,
+\]
+тогда ковариационная матрица:
+\begin{multline*}
+    \covariance{\xi}{\xi}
+    = \begin{pmatrix}
+        \covariance{\xi_1}{\xi_1} & 0                         & \dots  & 0                         \\
+        0                         & \covariance{\xi_2}{\xi_2} & \dots  & 0                         \\
+        \vdots                    & \vdots                    & \ddots & \vdots                    \\
+        0                         & 0                         & \dots  & \covariance{\xi_n}{\xi_n}
+    \end{pmatrix} = \\
+    %
+    = \begin{pmatrix}
+        \variance{\xi_1} & 0                & \dots  & 0                \\
+        0                & \variance{\xi_2} & \dots  & 0                \\
+        \vdots           & \vdots           & \ddots & \vdots           \\
+        0                & 0                & \dots  & \variance{\xi_n}
+    \end{pmatrix}
+    .
+\end{multline*}
+
+\begin{statement}{независимость условного математического ожидания}
+    Пусть $\xi \in L^1$ --- случайная величина и $\mathcal{F}$ --- $\sigma$-алгебра. Если $\mathcal{A}(\xi)$ и $\mathcal{F}$ независимы, тогда:
+    \[
+        \cexpectation{\xi}{\mathcal{F}} \eqalmost \expectation{\xi}.
+    \]
+    \proof
+    Постоянная случайная величина, равная математическому ожиданию $\expectation{\xi}$, является $\mathcal{F}/\borel{\complex}$-измеримой случайной величиной,
+    поскольку прообразами постоянной случайной величиной могут быть $\varnothing \in \mathcal{F}$ или $\Omega \in \mathcal{F}$, поэтому первое условие определения
+    условного математического ожидания для $\expectation{\xi}$ выполнено.
+
+    Проверим выполнение второго условия определения математического ожидания. Пусть $A \in \mathcal{F}$ --- произвольное множество и $I[A]$ --- индикаторная
+    функция множества $A$, тогда:
+    \[
+        \int \limits_A \xi d \mu
+        = \int \limits_\Omega \xi \cdot I[A] d \mu
+        = \expectation{\xi \cdot I[A]} ,
+    \]
+    Случайная величина $I[A]$ порождает $\sigma$-алгебру $\mathcal{A}(I[A])$, причём все возможные прообразы борелевских множеств $B \in \borel{\complex}$:
+    \[
+        I^{-1}[A](B)
+        = \left \{
+        \begin{array}{cl}
+            \varnothing,  & 0 \notin B, 1 \notin B \\
+            \overline{A}, & 0 \in B, 1 \notin B ,  \\
+            A,            & 0 \notin B, 1 \in B ,  \\
+            \Omega,       & 0 \in B, 1 \in B .
+        \end{array}
+        \right .
+        \in \mathcal{F}, \\
+    \]
+    поэтому
+    \begin{gather*}
+        \mathcal{A}(I[A]) \subseteq \mathcal{F} ,
+    \end{gather*}
+    Поскольку $\mathcal{A}(\xi)$ и $\mathcal{F}$ являются независимыми, тогда $\mathcal{A}(\xi)$ и $\mathcal{A}(I[A])$ также являются независимыми:
+    \begin{gather*}
+        A_1 \in \mathcal{A}(\xi), A_2 \in \mathcal{A}(I[A])
+        \Rightarrow
+        A_1 \in \mathcal{A}(\xi), A_2 \in \mathcal{F}:
+        \mu(A_1 \cap A_2) = \mu(A_1) \cdot \mu(A_2) ,
+    \end{gather*}
+    тогда случайные величины $\xi$ и $I[A]$ являются независимыми. Используя свойство мультипликативности математического ожидания, получим:
+    \[
+        \expectation{\xi \cdot I[A]}
+        = \expectation{\xi} \cdot \expectation{I[A]} ,
+    \]
+    тогда
+    \[
+        \int \limits_A \xi d \mu
+        = \expectation{\xi} \cdot \expectation{I[A]}
+        = \expectation{\xi} \int \limits_\Omega I[A] d \mu
+        = \int \limits_\Omega \expectation{\xi} \cdot I[A] d \mu
+        = \int \limits_A \expectation{\xi} d \mu .
+    \]
+    Таким образом, и второе условие условного математического ожидания выполнено и $\expectation{\xi}$ является одним из вариантов условного математического
+    ожидания $\cexpectation{\xi}{\mathcal{F}}$.
+\end{statement}
+
+\section{Сумма случайных величин}
+
+\subsection{Распределение}
+
+Пусть $(\xi, \eta)$ --- вещественный случайный вектор и $F_{\xi,\eta}(x,y)$ --- функция распределения:
+\[
+    F_{\xi,\eta}(x,y) = \mu(\xi < x, \eta < y).
+\]
+Пусть $\zeta = \xi + \eta$ и $F_\zeta(z)$ --- функция распределения $\zeta$:
+\[
+    F_\zeta(z)
+    = \mu(\zeta < z)
+    = \mu(\xi + \eta < z)
+    = \iint \limits_{x + y < z} d F_{\xi,\eta}(x,y) .
+\]
+Для сведения кратного интеграла к повторному по теореме Фубини необходимо, чтобы область интегрирования представлялась в виде декартового произведения множеств
+по осям, поэтому область интегрирования:
+\[
+    \set{(x,y): x + y < z}
+\]
+сводится к $\real[2]$ с помощью индикаторной функции:
+\[
+    I[x+y < z](x,y)
+    = \left \{
+        \begin{array}{ll}
+            1, & x + y < z , \\
+            0, & x + y \ge z ,
+        \end{array}
+        \right . 
+\]
+тогда
+\[
+    F_\zeta(z)
+    = \iint \limits_{\real[2]} I[x + y < z](x,y) d F_{\xi,\eta}(x,y)
+\]
+
+Если случайные величины $\xi$ и $\eta$ являются независимыми, тогда:
+\[
+    F_{\xi,\eta}(x,y) = F_\xi(x) \cdot F_\eta(y),
+\]
+где $F_\xi(x)$ --- функция распределения $\xi$ и $F_\eta(y)$ --- функция распределения $\eta$, и по теореме Фубини:
+\begin{multline*}
+    F_\zeta(z)
+    = \int \limits_{-\infty}^\infty \left( \int \limits_{-\infty}^{\infty} I[x+y<z](x,y) d F_\eta(y) \right) d F_\xi(x) = \\
+    %
+    = \int \limits_{-\infty}^\infty \left( \int \limits_{-\infty}^{\infty} I[y<z-x](x,y) d F_\eta(y) \right) d F_\xi(x)
+    = \int \limits_{-\infty}^\infty \left( \int \limits_{-\infty}^{z-x} d F_\eta(y) \right) d F_\xi(x) = \\
+    %
+    = \int \limits_{-\infty}^\infty F_\eta(z-x) d F_\xi(x) ,
+\end{multline*}
+
+Таким образом,
+\[
+    F_\zeta(z)
+    = \int \limits_{-\infty}^\infty F_\eta(z-x) d F_\xi(x) .
+\]
+Аналогичным образом может быть получено выражение
+\[
+    F_\zeta(z)
+    = \int \limits_{-\infty}^\infty F_\xi(z-y) d F_\eta(y) ,
+\]
+если при выводе изменить порядок интегрирования. Полученные выражения называются формулами композиции функций распределения.
+
+Пусть $\xi$ и $\eta$ --- абсолютно непрерывные случайные величины и существуют функции плотности вероятности $f_\xi(x)$ и $f_\eta(y)$, тогда:
+\begin{multline*}
+    F_\zeta(z)
+    = \int \limits_{-\infty}^\infty \left( \int \limits_{-\infty}^{z-x} d F_\eta(y) \right) d F_\xi(x)
+    = \int \limits_{-\infty}^\infty \left( \int \limits_{-\infty}^{z-x} f_\eta(y) dy \right) f_\xi(x) dx = \\
+    %
+    = \int \limits_{-\infty}^\infty \left( \int \limits_{-\infty}^{z} f_\eta(u - x) du \right) f_\xi(x) dx
+\end{multline*}
+Используя теорему Фубини, изменим порядок интегрирования:
+\[
+    F_\zeta(z)
+    = \int \limits_{-\infty}^{z} \left( \int \limits_{-\infty}^\infty f_\eta(u - x) f_\xi(x) dx \right) du .
+\]
+Согласно определению функции плотности вероятности внутренний интеграл является функцией плотности вероятности величины $\zeta$:
+\[
+    f_\zeta(u)
+    = \int \limits_{-\infty}^\infty f_\eta(u - x) f_\xi(x) dx .
+\]
+Полученная формула называется свёрткой функций плотности вероятности.
+
+\subsection{Характеристическая функция}
+
+Пусть $\xi_1$, \dots, $\xi_n$ являются независимыми действительными случайными величинами и
+\[
+    \zeta = \xi_1 + \dots + \xi_n.
+\]
+Характеристическая функция $\varphi_\zeta(t)$ случайной величины $\zeta$:
+\[
+    \varphi_\zeta(t)
+    = \expectation{e^{it\zeta}}
+    = \expectation{e^{it (\xi_1 + \dots + \xi_n)}}
+    = \expectation{e^{it \xi_1 + \dots + it \xi_n}}
+    = \expectation{e^{it \xi_1} \dots e^{it \xi_n}}
+\]
+Поскольку случайные величины $\xi_1$, \dots, $\xi_n$ являются независимыми, тогда случайные величины $e^{it\xi_1}$, \dots, $e^{it\xi_n}$ также являются
+независимыми, тогда в силу мультипликативного свойства математического ожидания:
+\[
+    \varphi_\zeta(t)
+    = \expectation{e^{it \xi_1}} \dots \expectation{e^{it \xi_n}}
+    = \varphi_{\xi_1}(t) \dots \varphi_{\xi_n}(t) ,
+\]
+где $\varphi_{\xi_i}(t)$ --- характеристические функции случайных величин $\xi_i$.
+
+\subsection{Случайное количество}
+
+Пусть $\sequence{\xi}{i}$ --- последовательность случайный величин, $\nu$ --- случайная величина, принимающая целые и неотрицательные значения.
+Определим случайную величину суммы случайного количества слагаемых:
+\[
+    \zeta(\omega)
+    = \sum_{k=1}^{\nu(\omega)} \xi_i(\omega)
+    = \left \{
+    \begin{array}{cl}
+        \xi_1(\omega) + \dots + \xi_\nu(\omega), & \nu(\omega) \ge 1 , \\
+        0,                                       & \nu(\omega) = 0 .
+    \end{array}
+    \right .
+\]
+
+\begin{statement}{числовые характеристики суммы}
+    Если
+    \begin{enumerate}
+        \item случайные величины $\nu$ и $\xi_n$ являются независимыми,
+        \item случайные величины $\xi_i \in L^1$ и имеют одинаковое математическое ожидание, $\expectation{\xi_i} = \expectation{\xi_1}$,
+    \end{enumerate}
+    тогда
+    \[
+        \expectation{\zeta} = \expectation{\nu} \cdot \expectation{\xi_1} .
+    \]
+    Если дополнительно
+    \begin{enumerate}[resume]
+        \item случайные величины $\xi_i \in L^2$ и имеют одинаковый второй абсолютный моммент, $\expectation{\modulus{\xi_i}^2} = \expectation{\modulus{\xi_1}^2}$,
+        \item случайные величины $\xi_i$ попарно независимы,
+    \end{enumerate}
+    тогда
+    \[
+        \variance{\zeta} = \expectation{\nu} \variance{\xi_1} + \variance{\nu} \modulus{\expectation{\xi_1}}^2 .
+    \]
+    \proof
+    \begin{enumerate}
+        \item Вычислим математическое ожидание с помощью условного математического ожидания:
+              \[
+                  \expectation{\zeta}
+                  = \expectation{\cexpectation{\zeta}{\nu}}
+                  = \expectation{\cexpectation{\xi_1 + \dots + \xi_\nu}{\nu}}
+                  = \expectation{\cexpectation{\xi_1}{\nu} + \dots + \cexpectation{\xi_\nu}{\nu}} .
+              \]
+              Поскольку случайные величины $\xi$ и $\nu$ являются независимыми, то:
+              \[
+                  \cexpectation{\xi_i}{\nu} = \expectation{\xi_i} ,
+              \]
+              тогда
+              \[
+                  \expectation{\zeta}
+                  = \expectation{\expectation{\xi_1} + \dots + \expectation{\xi_\nu}}
+                  = \expectation{\nu \cdot \expectation{\xi_1}}
+                  = \expectation{\nu} \cdot \expectation{\xi_1}.
+              \]
+        \item Выразим дисперсию через абсолютные моменты:
+              \[
+                  \variance{\zeta}
+                  = \expectation{\modulus{\zeta}^2} - \modulus{\expectation{\zeta}}^2 .
+              \]
+              Вычислим второй момент с помощью условного математического ожидания:
+              \begin{multline*}
+                  \expectation{\modulus{\zeta}^2}
+                  = \expectation{\zeta \overline{\zeta}}
+                  = \expectation{\cexpectation{\zeta \overline{\zeta}}{\nu}}
+                  = \expectation{\cexpectation{(\xi_1 + \dots + \xi_\nu) \overline{(\xi_1 + \dots + \xi_\nu)}}{\nu}} = \\
+                  %
+                  = \expectation{\cexpectation{(\xi_1 + \dots + \xi_\nu) (\overline{\xi_1} + \dots + \overline{\xi_\nu})}{\nu}} = \\
+                  %
+                  = \expectation{\cexpectation{\sum_{i=1}^\nu \sum_{j=1}^\nu \xi_i \overline{\xi_j}}{\nu}}
+                  = \expectation{\sum_{i=1}^\nu \sum_{j=1}^\nu \cexpectation{\xi_i \overline{\xi_j}}{\nu}}
+              \end{multline*}
+              Поскольку пары случайных величин $\xi_i$ и $\nu$ и $\xi_j$ и $\nu$ являются независимыми, то произведение $\xi_i \overline{\xi_j}$ и $\nu$
+              тоже являются независимыми случайными величинами, тогда:
+              \[
+                  \cexpectation{\xi_i \overline{\xi_j}}{\nu}
+                  = \expectation{\xi_i \overline{\xi_j}} ,
+              \]
+              и в силу независимости случайных величин $\xi_i$ и $\xi_j$:
+              \[
+                  i \neq j:
+                  \expectation{\xi_i \overline{\xi_j}}
+                  = \expectation{\xi_i} \expectation{\overline{\xi_j}} ,
+              \]
+              тогда
+              \begin{multline*}
+                  \expectation{\modulus{\zeta}^2}
+                  = \expectation{\sum_{i=1}^\nu \sum_{j=1}^\nu \expectation{\xi_i \overline{\xi_j}}}
+                  = \expectation{\sum_{i=1}^\nu \expectation{\xi_i \overline{\xi_i}} + \sum_{i=1}^\nu \sum_{j \neq i}^\nu \expectation{\xi_i} \expectation{\overline{\xi_j}}} = \\
+                  %
+                  = \expectation{\sum_{i=1}^\nu \expectation{\modulus{\xi_i}^2} + \sum_{i=1}^\nu \sum_{j \neq i}^\nu \expectation{\xi_i} \expectation{\overline{\xi_j}}}
+                  = \expectation{\nu \expectation{\modulus{\xi_1}^2} + \nu (\nu - 1) \expectation{\xi_1} \expectation{\overline{\xi_1}}} = \\
+                  %
+                  = \expectation{\nu \expectation{\modulus{\xi_1}^2} + (\nu^2 - \nu) \modulus{\expectation{\xi_1}}^2}
+                  = \expectation{\nu} \expectation{\modulus{\xi_1}^2} + (\expectation{\nu^2} - \expectation{\nu}) \modulus{\expectation{\xi_1}}^2.
+              \end{multline*}
+              Таким образом, дисперсия:
+              \begin{multline*}
+                  \variance{\zeta}
+                  = \expectation{\nu} \expectation{\modulus{\xi_1}^2} + (\expectation{\nu^2} - \expectation{\nu}) \modulus{\expectation{\xi_1}}^2
+                  - \modulus{\expectation{\nu} \expectation{\xi_1}}^2 = \\
+                  %
+                  = \expectation{\nu} \expectation{\modulus{\xi_1}^2} + \expectation{\nu^2} \modulus{\expectation{\xi_1}}^2 - \expectation{\nu} \modulus{\expectation{\xi_1}}^2
+                  - \expectation{\nu}^2 \modulus{\expectation{\xi_1}}^2 = \\
+                  %
+                  = \expectation{\nu} ( \expectation{\modulus{\xi_1}^2} - \modulus{\expectation{\xi_1}}^2 )
+                  + ( \expectation{\nu^2} - \expectation{\nu}^2 ) \modulus{\expectation{\xi_1}}^2 = \\
+                  = \expectation{\nu} \variance{\xi_1} + \variance{\nu} \modulus{\expectation{\xi_1}}^2
+              \end{multline*}
+    \end{enumerate}
 \end{statement}
