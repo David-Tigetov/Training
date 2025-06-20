@@ -19,23 +19,22 @@ function  adaptation( receivers, jammers, volume, echo )
     weights = covariance \ receivers . directions ( echo );
     weights = weights / norm(weights);
 
+    power = @(angles) abs ( weights' * receivers . directions ( angles ) ).^2;
+
     angles = -90 : 0.01 : 90;
     % мощности с разных направлений
-    projections = abs ( weights' * receivers . directions ( angles ) ).^2;
-
-    % мощность в направлении полезного сигнала
-    echo_projection = abs ( weights' * receivers . directions ( echo ) ).^2;
+    powers = power(angles);
 
     figure
-    hold on
     % проекции в направлениях
-    plot ( angles, projections, 'b' );
+    semilogy ( angles, powers, 'b' );
+    hold on
     % проекции в направлении источников излучения
     for number = 1 : size ( jammers, 1 )
-        plot ( jammers( number, 1 ), 0, '*r' );
+        semilogy ( jammers( number, 1 ), power ( jammers( number, 1 ) ), '*r' );
     end
     % проекция в направлении полезного сигнала
-    plot ( [ echo, echo ], [ 0, echo_projection ], 'm' )
+    semilogy ( echo, power(echo), 'd' )
     hold off
     grid on
     xticks(-90:10:90)

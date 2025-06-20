@@ -33,12 +33,12 @@ function quadric ( receivers, jammers, volume, mode, power )
     jammers_forms = quadric_ ( receivers, jammers ( :, 1 ), matrix, power );
     
     figure
-    hold on
     % значения квадратичной формы
-    plot ( angles, forms, 'b' );
+    semilogy ( angles, forms, 'b' );
+    hold on
     % направления помех
     for number = 1 : size ( jammers, 1 )
-        plot ( [ jammers( number, 1 ), jammers( number, 1 ) ], [ 0, jammers_forms( number ) ], 'r' )
+        semilogy ( jammers( number, 1 ), jammers_forms( number ), '*r' )
     end
     hold off
     grid on

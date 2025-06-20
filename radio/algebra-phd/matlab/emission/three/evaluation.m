@@ -1,9 +1,10 @@
 % ЗАДАНИЕ 1
 diagrams = {@diagram_1, @diagram_2, @diagram_3, @diagram};
 for number = 1 : length(diagrams)
+    current_diagram = diagrams{number};
     % поверхность наибольшего коэффициента усиления
     plot_surface( ...
-        @(azimuth, elevation) maximum_gain(azimuth, elevation, @diagram), ...
+        @(azimuth, elevation) maximum_gain(azimuth, elevation, current_diagram), ...
         ['Gain ', num2str(number)]);
 end
 
@@ -35,10 +36,12 @@ F = diagram(fixed_azimuth, fixed_elevation);
 [V, D] = eig(F'*F);
 % индекс наибольшего собственного числа
 [~, maximum_index] = max(abs(diag(D)));
+% оптимальные входные сигналы
+maximum_gain_input = V(:,maximum_index);
 % коэффициент полезного действия
-maximum_gain_efficiency = norm(Q*V(:,maximum_index))^2;
+maximum_gain_efficiency = maximum_gain_input'*Q*maximum_gain_input/norm(maximum_gain_input);
 % поверхность мощности излучения
-plot_surface(@(azimuth, elevation) power(azimuth, elevation, @diagram, V(:,maximum_index)), 'Maximum gain power');
+plot_surface(@(azimuth, elevation) power(azimuth, elevation, @diagram, maximum_gain_input), 'Maximum gain power');
 
 clear diagrams number
 clear row column
