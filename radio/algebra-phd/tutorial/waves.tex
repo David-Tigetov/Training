@@ -28,14 +28,14 @@
 которое проходит волна за один период).
 
 Проведём прямую через начало координат в направлении волнового вектора и рассмотрим изменение фазы колебаний в точках прямой. Если продвинуться на расстояние
-$l$ по прямой в направлении волнового вектора $\vec{w}$ до точки $A$, то фаза изменится на $2 \pi \frac{l}{\lambda}$, а если продвинуться в обратную сторону
-до точки $A^\prime$, то фаза изменится на $- 2 \pi \frac{l}{\lambda}$. Таким образом, если $l$ --- расстояние со знаком от точки прямой до начала отсчёта
+$l$ по прямой в направлении волнового вектора $\vec{w}$ до точки $A$, то фаза изменится на $- 2 \pi \frac{l}{\lambda}$, а если продвинуться в обратную сторону
+до точки $A^\prime$, то фаза изменится на $2 \pi \frac{l}{\lambda}$. Таким образом, если $l$ --- расстояние со знаком от точки прямой до начала отсчёта
 (положительное направление отсчёта в направлении волнового вектора), то измение фазы $\Delta \varphi(l)$ будет равно:
 \[
     \Delta \varphi(l)
-    = 2 \pi \frac{l}{\lambda}
-    = \frac{2 \pi} {\lambda} l
-    = \modulus{\vec{w}} l .
+    = - 2 \pi \frac{l}{\lambda}
+    = - \frac{2 \pi} {\lambda} l
+    = - \modulus{\vec{w}} l .
 \]
 Таким образом, $\modulus{\vec{w}}$ является линейный коэффициентом изменения фазы. Если через точку $A$ провести прямую параллельную фронту распространения волны,
 то все точки на этой прямой будут иметь такое же изменение фазы.
@@ -49,17 +49,17 @@ $l$ по прямой в направлении волнового вектор�
 изменение фазы:
 \[
     \Delta \varphi ( \vec{r} )
-    = \modulus{\vec{w}} l
-    = \modulus{\vec{w}} \scalarproduct{\vec{r}}{\frac{\vec{w}}{\modulus{\vec{w}}}}
-    = \scalarproduct{\vec{r}}{\modulus{\vec{w}}  \frac{\vec{w}}{\modulus{\vec{w}}}}
-    = \scalarproduct{\vec{r}}{\vec{w}}
+    = - \modulus{\vec{w}} l
+    = - \modulus{\vec{w}} \scalarproduct{\vec{r}}{\frac{\vec{w}}{\modulus{\vec{w}}}}
+    = - \scalarproduct{\vec{r}}{\modulus{\vec{w}}  \frac{\vec{w}}{\modulus{\vec{w}}}}
+    = - \scalarproduct{\vec{r}}{\vec{w}}
 \]
 и фаза в точке $B$:
 \[
     \varphi(t, \vec{r})
     = \varphi_0(t) + \Delta \varphi ( \vec{r} )
-    = \varphi_0 + \omega t + \scalarproduct{\vec{r}}{\vec{w}}
-    = \varphi_0 + \scalarproduct{\vec{r}}{\vec{w}} + \omega t .
+    = \varphi_0 + \omega t - \scalarproduct{\vec{r}}{\vec{w}}
+    = \varphi_0 - \scalarproduct{\vec{r}}{\vec{w}} + \omega t .
 \]
 
 
@@ -83,8 +83,8 @@ $l$ по прямой в направлении волнового вектор�
 Пусть имеется плоская волна с волновым вектором $\vec{w}$ в некоторой декартовой системе координат, и в этой системе местоположение первого приёмника определяется
 радиус-вектором $\vec{r}_1$, а второго --- радиус-вектором $\vec{r}_2$, тогда фазы колебаний в первом и втором приёмниках $\varphi_1(t)$ и $\varphi_2(t)$:
 \begin{align*}
-    \varphi_1(t) & = \varphi_0(t) + \scalarproduct{\vec{r}_1}{\vec{w}} , \\
-    \varphi_2(t) & = \varphi_0(t) + \scalarproduct{\vec{r}_2}{\vec{w}} ,
+    \varphi_1(t) & = \varphi_0(t) - \scalarproduct{\vec{r}_1}{\vec{w}} , \\
+    \varphi_2(t) & = \varphi_0(t) - \scalarproduct{\vec{r}_2}{\vec{w}} ,
 \end{align*}
 где $\varphi_0(t)$ --- фаза колебаний в фазовом центре --- точке начала декартовой системы координат.
 
@@ -92,15 +92,15 @@ $l$ по прямой в направлении волнового вектор�
 $\vec{r}_1$ = 0, поэтому:
 \begin{align*}
     \varphi_1(t) & = \varphi_0(t) , \\
-    \varphi_2(t) & = \varphi_0(t) + \scalarproduct{\vec{r}_2}{\vec{w}} = \varphi_1(t) + \scalarproduct{\vec{r}_2}{\vec{w}} .
+    \varphi_2(t) & = \varphi_0(t) - \scalarproduct{\vec{r}_2}{\vec{w}} = \varphi_1(t) - \scalarproduct{\vec{r}_2}{\vec{w}} .
 \end{align*}
 
-Пусть угол между осью ординат и волновым вектором равен $\alpha$, а длина $\modulus{\vec{r}_2} = d$, тогда
+Пусть угол между осью ординат и волновым вектором равен $\alpha$ (положительное направление угла по часовой стрелке), а длина $\modulus{\vec{r}_2} = d$, тогда
 \begin{gather*}
     \scalarproduct{\vec{r}_2}{\vec{w}}
-    = \modulus{\vec{r}_2} \modulus{\vec{w}} \cos \left ( \frac{\pi}{2} - \alpha \right )
-    = d \frac{2 \pi}{\lambda} \sin \alpha
-    = 2 \pi \frac{d}{\lambda} \sin \alpha ,
+    = \modulus{\vec{r}_2} \modulus{\vec{w}} \cos \left ( \frac{\pi}{2} + \alpha \right )
+    = d \frac{2 \pi}{\lambda} ( - \sin \alpha )
+    = - 2 \pi \frac{d}{\lambda} \sin \alpha ,
 \end{gather*}
 поэтому фаза колебаний второго приёмника:
 \begin{gather*}
@@ -154,14 +154,14 @@ $\vec{r}_1$ = 0, поэтому:
 Пусть приёмник с номером $k$ (нумерация в положительном направлении оси абсцисс) имеет радиус-вектор $\vec{r}_k$, тогда фаза $\varphi_k(t)$ у приёмника
 с номером $k$:
 \[
-    \varphi_k(t) = \varphi_1(t) + \scalarproduct{\vec{r}_k}{\vec{w}},
+    \varphi_k(t) = \varphi_1(t) - \scalarproduct{\vec{r}_k}{\vec{w}},
 \]
 где длина вектора $\modulus{\vec{r}_k} = (k-1) d$, поэтому скалярное произведение
 \[
     \scalarproduct{\vec{r}_k}{\vec{w}}
-    = \modulus{\vec{r}_k} \modulus{\vec{w}} \cos \left ( \frac{\pi}{2} - \alpha \right )
-    = (k-1) d \frac{2 \pi}{\lambda} \sin \alpha
-    = (k-1) 2 \pi \frac{d}{\lambda} \sin \alpha
+    = \modulus{\vec{r}_k} \modulus{\vec{w}} \cos \left ( \frac{\pi}{2} + \alpha \right )
+    = - (k-1) d \frac{2 \pi}{\lambda} \sin \alpha
+    = - (k-1) 2 \pi \frac{d}{\lambda} \sin \alpha
     = (k-1) \Delta \varphi,
 \]
 откуда на выходе $k$-го приёмника будет сигнал $u_k(t)$:
@@ -191,7 +191,7 @@ $\vec{r}_1$ = 0, поэтому:
 Пусть $\vec{w}$ --- волновой вектор и $\vec{r}_k$ --- местоположение $k$-го приёмника относительно фазового центра. Проведём плоскость через фазовый центр и два вектора $\vec{w}$
 и $\vec{r}_k$, получим двумерный случай, поэтому фаза $\varphi_k(t)$ для $k$-го приёмника:
 \[
-    \varphi_k(t) = \varphi_0(t) + \scalarproduct{\vec{r}_k}{\vec{w}} .
+    \varphi_k(t) = \varphi_0(t) - \scalarproduct{\vec{r}_k}{\vec{w}} .
 \]
 
 Можно было бы ограничится полученным равенством, но обычно решётки имеют регулярную структуру. В простом случае прямоугольной решётки приёмники установлены с одинаковым шагом.
@@ -204,21 +204,21 @@ $\vec{r}_1$ = 0, поэтому:
 определяют местоположение приёмника. Таким образом,
 \begin{multline*}
     \varphi_k(t)
-    = \varphi_0(t) + \scalarproduct{x_k d_x \vec{u}_x + y_k d_y \vec{u}_y}{\vec{w}}
-    = \varphi_0(t) + \scalarproduct{x_k d_x \vec{u}_x}{\vec{w}} + \scalarproduct{y_k d_y \vec{u}_y}{\vec{w}} = \\
+    = \varphi_0(t) - \scalarproduct{x_k d_x \vec{u}_x + y_k d_y \vec{u}_y}{\vec{w}}
+    = \varphi_0(t) - \scalarproduct{x_k d_x \vec{u}_x}{\vec{w}} - \scalarproduct{y_k d_y \vec{u}_y}{\vec{w}} = \\
     %
-    = \varphi_0(t) + x_k d_x \scalarproduct{\vec{u}_x}{\vec{w}} + y_k d_y \scalarproduct{\vec{u}_y}{\vec{w}} = \\
+    = \varphi_0(t) - x_k d_x \scalarproduct{\vec{u}_x}{\vec{w}} - y_k d_y \scalarproduct{\vec{u}_y}{\vec{w}} = \\
     %
-    = \varphi_0(t) + x_k d_x \modulus{u_x} \modulus{\vec{w}} \cos \widetilde{\alpha}_x + y_k d_y \modulus{u_y} \modulus{\vec{w}} \cos \widetilde{\alpha}_y = \\
+    = \varphi_0(t) - x_k d_x \modulus{u_x} \modulus{\vec{w}} \cos \widetilde{\alpha}_x - y_k d_y \modulus{u_y} \modulus{\vec{w}} \cos \widetilde{\alpha}_y = \\
     %
-    = \varphi_0(t) + x_k d_x \frac{2 \pi}{\lambda} \cos \widetilde{\alpha}_x + y_k d_y \frac{2 \pi}{\lambda} \cos \widetilde{\alpha}_y = \\
+    = \varphi_0(t) - x_k d_x \frac{2 \pi}{\lambda} \cos \widetilde{\alpha}_x - y_k d_y \frac{2 \pi}{\lambda} \cos \widetilde{\alpha}_y = \\
     %
-    = \varphi_0(t) + x_k 2 \pi \frac{d_x}{\lambda} \cos \widetilde{\alpha}_x + y_k 2 \pi \frac{d_y}{\lambda} \cos \widetilde{\alpha}_y,
+    = \varphi_0(t) - x_k 2 \pi \frac{d_x}{\lambda} \cos \widetilde{\alpha}_x - y_k 2 \pi \frac{d_y}{\lambda} \cos \widetilde{\alpha}_y,
 \end{multline*}
 где $\widetilde{\alpha}_x$ --- угол между осью $X$ и вектором $\vec{w}$, $\widetilde{\alpha}_y$ --- угол между осью $Y$ и вектором $\vec{w}$. Используя дополнительные углы:
 \begin{align*}
-    \alpha_x & = \frac{\pi}{2} - \widetilde{\alpha}_x, \\
-    \alpha_y & = \frac{\pi}{2} - \widetilde{\alpha}_y,
+    \alpha_x & = \frac{\pi}{2} + \widetilde{\alpha}_x, \\
+    \alpha_y & = \frac{\pi}{2} + \widetilde{\alpha}_y,
 \end{align*}
 можно представить фазу $\varphi_k(t)$ в виде:
 \[

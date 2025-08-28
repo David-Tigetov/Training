@@ -33,7 +33,7 @@
 
 \textcolor{red}{Рисунок.}
 
-Колебания вектора напряжённости $E$ будет описывать через огибающие колебаний двух его проекций: $E_\varphi$ --- на азимутальный орт $u_\varphi$
+Колебания вектора напряжённости $E$ будем описывать через огибающие колебаний двух его проекций: $E_\varphi$ --- на азимутальный орт $u_\varphi$
 и $E_\theta$ --- на угломестный орт $u_\theta$ (радиальная компонента вектора напряжённости $E$ равна нулю).
 
 Таким образом, вектор напряжённости $E$ имеет две угловые компоненты:
@@ -93,7 +93,7 @@ $\modulus{r}$ --- длина радиус вектора $r$, $w$ --- волно
     \end{pmatrix}
 \]
 называется парциальной диаграммой направленности $k$-го излучателя: $f_{k,\varphi}(\varphi, \theta)$ определяет вклад $k$-го излучателя в азимутальную
-компоненту напряженности, а $f_{k,\varphi}(\varphi, \theta)$ --- в угломестную.
+компоненту напряженности, а $f_{k,\theta}(\varphi, \theta)$ --- в угломестную.
 
 
 \section{Коэффициент усиления}
@@ -182,8 +182,8 @@ $F^*F$ оказывается сложной для определения со�
         f_\varphi^* & f_\theta^*
     \end{pmatrix}
     = \begin{pmatrix}
-        f_\varphi f_\varphi^*  & f_\varphi f_\theta^*
-        f_{\theta} f_\varphi^* & f_\theta f_\theta^*  \\
+        f_\varphi f_\varphi^*  & f_\varphi f_\theta^* \\
+        f_{\theta} f_\varphi^* & f_\theta f_\theta^*
     \end{pmatrix} .
 \]
 У матрицы $F F^*$ два собственных значения $\lambda_{min}$ и $\lambda_{max}$, которые являются корнями характеристического уравнения:
@@ -814,11 +814,11 @@ $P_{inp}$ частично переходит в мощность излучен
 Подставляя выражение \eqref{emission:diagram:tension} для вектора напряжённости $E(a, r)$, получим:
 \begin{multline*}
     P_{rad}
-    = \iint \limits_{S_r} \norm{F(\varphi, \theta) a \cdot \frac{e^{i \scalarproduct{w}{r}}}{r}}^2 ds
-    = \frac{1}{r^2} \iint \limits_{S_r} \norm{F(\varphi, \theta) a}^2 \modulus{\frac{e^{i \scalarproduct{w}{r}}}{r}}^2 ds = \\
+    = \iint \limits_{S_r} \norm{F(\varphi, \theta) a \cdot \frac{e^{i \scalarproduct{w}{r}}}{r}}_2^2 ds
+    = \frac{1}{r^2} \iint \limits_{S_r} \norm{F(\varphi, \theta) a}_2^2 \modulus{\frac{e^{i \scalarproduct{w}{r}}}{r}}^2 ds = \\
     %
-    = \frac{1}{r^2} \iint \limits_{S_r} \norm{F(\varphi, \theta) a}^2 \frac{\modulus{e^{i \scalarproduct{w}{r}}}^2}{r^2} ds
-    = \frac{1}{r^2} \iint \limits_{S_r} \norm{F(\varphi, \theta) a}^2 ds = \\
+    = \frac{1}{r^2} \iint \limits_{S_r} \norm{F(\varphi, \theta) a}_2^2 \frac{\modulus{e^{i \scalarproduct{w}{r}}}^2}{r^2} ds
+    = \frac{1}{r^2} \iint \limits_{S_r} \norm{F(\varphi, \theta) a}_2^2 ds = \\
     %
     = \frac{1}{r^2} \iint \limits_{S_r} a^* F^*(\varphi, \theta) F(\varphi, \theta) a ds ,
 \end{multline*}
@@ -885,7 +885,7 @@ $P_{inp}$ частично переходит в мощность излучен
 \]
 Таким образом, диагональные элемент матрицы $Q$ показывают КПД излучателей. Внедиагональные элементы представляют собой коэффициенты пересечения диаграмм.
 
-Оказывается, что КПД каналов $\eta_1$ и $\eta_2$ связаны с коэффициентом пересечения диаграмм. Представим элементы матрицы $Q$ в нормированном виде:
+Оказывается, что КПД каналов связаны с коэффициентами пересечения диаграмм. Представим элементы матрицы $Q$ в нормированном виде:
 \[
     Q_{ij}
     =
@@ -981,86 +981,113 @@ $P_{inp}$ частично переходит в мощность излучен
 тогда поверхностый интеграл преобразуется к кратному интегралу и затем к повторному интегралу:
 \[
     P
-    = \iint \limits_{S_r} p(\varphi, \theta) d\Omega
+    = \iint \limits_{S_r} p(\varphi, \theta) \modulus{\cos \theta} d\Omega
     = \int \limits_0^{2 \pi} \left( \int \limits_{-\frac{\pi}{2}}^{\frac{\pi}{2}} p(\varphi, \theta) \cos \theta d\theta \right) d\varphi .
 \]
 
-Далее следует формальный вывод последнего выражения через вычисление исходного поверхностного интеграла в декартовых координатах и перехода к угловым координатам.
-
-Для вычисления интеграла сфера разделяется на верхнюю $z \ge 0$ и нижнюю $z < 0$ полусферы:
+Сфера $S_r$ является образом прямоугольной области угловых координат:
 \begin{gather*}
-    x^2 + y^2 + z^2 = r^2 , \\
-    z^2 = r^2 - x^2 - y^2 , \\
-    z = \pm \sqrt{r^2 - x^2 - y^2} .
-\end{gather*}
-Интеграл сводится к сумме двух кратных интегралов в декартовых координатах:
-\begin{multline*}
-    P
-    = \frac{1}{r^2} \iint
-    \limits_{
-        \begin{array}{c}
-            x^2 + y^2 \le r^2, \\
-            z = \sqrt{r^2 - x^2 - y^2}
+    S_r
+    = \left\{
+        (x, y, z):
+    \begin{array}{l}
+        x = r \cos \theta \cos \varphi  \\
+        y = r \cos \theta \sin \varphi  \\
+        z = r \sin \theta 
         \end{array}
-    } p(\varphi, \theta) \sqrt{(z_x^\prime)^2 + (z_y^\prime)^2 + 1} dxdy + \\
-    + \frac{1}{r^2} \iint
-    \limits_{
-        \begin{array}{c}
-            x^2 + y^2 \le r^2, \\
-            z = - \sqrt{r^2 - x^2 - y^2}
-        \end{array}
-    } p(\varphi, \theta) \sqrt{(z_x^\prime)^2 + (z_y^\prime)^2 + 1} dxdy ,
-\end{multline*}
-где производные под корнем:
-\begin{gather*}
-    z = \pm \sqrt{r^2 - x^2 - y^2} , \\
-    z_x^\prime = \pm \frac{-2 x}{2 \sqrt{r^2 - x^2 - y^2}} , \\
-    z_y^\prime = \pm \frac{-2 y}{2 \sqrt{r^2 - x^2 - y^2}} ,
-\end{gather*}
-и выражения под корнями в двух интегралах преобразуются одинаково:
-\begin{multline*}
-    (z_x^\prime)
-    ^2 + (z_y^\prime)^2 + 1
-    = \frac{x^2}{r^2 - x^2 - y^2} + \frac{y^2}{r^2 - x^2 - y^2} + 1 = \\
+        ,
+        (\varphi, \theta) \in D
+    \right\}, \\
     %
-    = \frac{x^2 + y^2 + r^2 + x^2 + y^2}{r^2 - x^2 - y^2}
-    = \frac{r^2}{r^2 - x^2 - y^2}
-\end{multline*}
-При переходе в кратных интегралах к угловым координатам:
-\begin{gather*}
-    x = r \cos \theta \cos \varphi , \\
-    y = r \cos \theta \sin \varphi ,
+    D = \left \{ (\varphi, \theta): 0 < \varphi < 2 \pi, - \frac{\pi}{2} < \theta < \frac{\pi}{2} \right \} ,
 \end{gather*}
-выражение под корнем преобразуется далее:
-\begin{gather*}
-    \frac{r^2}{r^2 - x^2 - y^2}
-    = \frac{r^2}{r^2 - r^2 \cos^2 \theta \cos^2 \varphi - r^2 \cos^2 \theta \sin^2 \varphi}
-    = \frac{r^2}{r^2 - r^2 \cos^2 \theta}
-    = \frac{1}{1 - \cos^2 \theta}
-    = \frac{1}{\sin^2 \theta} , \\
-    %
-    \sqrt{\frac{1}{\sin^2 \theta}}
-    = \frac{1}{\modulus{\sin \theta}} .
-\end{gather*}
-Якобиан пребразования для угловых координат
+поэтому поверхностный интеграл первого рода вычисляется как кратный интеграл по $D$:
 \[
-    \frac{\partial (x, y)}{\partial (\theta, \varphi)}
-    = \begin{vmatrix}
-        - r \sin \theta \cos \varphi & - r \cos \theta \sin \varphi \\
-        - r \sin \theta \sin \varphi & r \cos \theta \cos \varphi
-    \end{vmatrix}
-    = - r^2 \cos \theta \sin \theta .
+    P
+    = \iint \limits_D p(\varphi, \theta) \modulus{u_\varphi \times u_\theta} d\Omega ,
 \]
-Таким образом,
+где $\modulus{u_\varphi \times u_\theta}$ --- модуль векторного произведения, равный площади параллелограмма, который заменяет площадь элементарного участка
+поверхности сферы, $u_\varphi$ --- вектор координатной линии по азимуту $\varphi$, $u_\theta$ --- вектор координатной линии по углу места $\theta$,
+которые определяются производными:
+\begin{gather*}
+    u_\varphi
+    = \begin{pmatrix}
+        x_\varphi^\prime \\
+        y_\varphi^\prime \\
+        z_\varphi^\prime
+    \end{pmatrix}
+    = \begin{pmatrix}
+        - r \cos \theta \sin \varphi \\
+        r \cos \theta \cos \varphi \\
+        0
+    \end{pmatrix}, \\
+    %
+    u_\theta
+    = \begin{pmatrix}
+        x_\theta^\prime \\
+        y_\theta^\prime \\
+        z_\theta^\prime
+    \end{pmatrix}
+    = \begin{pmatrix}
+        - r \sin \theta \cos \varphi \\
+        - r \sin \theta \sin \varphi \\
+        r \cos \theta
+    \end{pmatrix}
+\end{gather*}
+
+Векторное произведение:
 \begin{multline*}
-    P = \frac{1}{r^2} \int \limits_0^{2 \pi} \int \limits_0^\frac{\pi}{2} p(\varphi, \theta) \frac{1}{\modulus{\sin \theta}} \modulus{r^2 \cos \theta \sin \theta} d\theta d\varphi + \\
-    \shoveright{+ \frac{1}{r^2} \int \limits_0^{2 \pi} \int \limits_{-\frac{\pi}{2}}^0 p(\varphi, \theta) \frac{1}{\modulus{\sin \theta}} \modulus{r^2 \cos \theta \sin \theta} d\theta d\varphi = } \\
+    u_\varphi \times u_\theta
+    = \begin{vmatrix}
+        i & j & k \\
+        - r \cos \theta \sin \varphi & r \cos \theta \cos \varphi & 0 \\
+        - r \sin \theta \cos \varphi & - r \sin \theta \sin \varphi & r \cos \theta
+    \end{vmatrix} = \\
     %
-    = \int \limits_0^{2 \pi} \int \limits_0^\frac{\pi}{2} p(\varphi, \theta) \modulus{\cos \theta} d\theta d\varphi
-    + \int \limits_0^{2 \pi} \int \limits_{-\frac{\pi}{2}}^0 p(\varphi, \theta) \modulus{\cos \theta} d\theta d\varphi = \\
+    \shoveleft{
+        = r \cos \theta \cos \varphi r \cos \theta i
+        - (- r \cos \theta \sin \varphi r \cos \theta) j
+        +
+    } \\
+    \shoveright{
+        + (r \cos \theta \sin \varphi r \sin \theta \sin \varphi + r \sin \theta \cos \varphi r \cos \theta \cos \varphi) k
+        =
+    } \\
     %
-    = \int \limits_0^{2 \pi} \int \limits_{-\frac{\pi}{2}}^\frac{\pi}{2} p(\varphi, \theta) \cos \theta d\theta d\varphi .
+    = r^2 \cos^2 \theta \cos \varphi i
+    + r^2 \cos^2 \theta \sin \varphi j
+    + r^2 (\cos \theta \sin \theta \sin^2 \varphi + \sin \theta \cos \theta \cos^2 \varphi) k
+    = \\
+    %
+    = r^2 \cos^2 \theta \cos \varphi i
+    + r^2 \cos^2 \theta \sin \varphi j
+    + r^2 \cos \theta \sin \theta k .
 \end{multline*}
+Модуль векторного произведения:
+\begin{multline*}
+    \modulus{u_\varphi \times u_\theta}
+    = \sqrt{r^4 \cos^4 \theta \cos^2 \varphi + r^4 \cos^4 \theta \sin^2 \varphi + r^4 \cos^2 \theta \sin^2 \theta} = \\
+    %
+    = r^2 \sqrt{\cos^4 \theta + \cos^2 \theta \sin^2 \theta}
+    = r^2 \sqrt{\cos^2 ( \cos^2 \theta + \sin^2 \theta)} = \\
+    %
+    = r^2 \modulus{\cos \theta} \sqrt{\cos^2 \theta + \sin^2 \theta}
+    = r^2 \modulus{\cos \theta} .
+\end{multline*}
+
+Таким образом,
+\[
+    P
+    = \frac{1}{r^2} \iint \limits_{D} p(\varphi, \theta) r^2 \modulus{\cos \theta} d \Omega 
+    = \iint \limits_{D} p(\varphi, \theta) \modulus{\cos \theta} d \Omega 
+\]
+и кратный интеграл вычисляется через повторный интеграл:
+\[
+    P
+    = \int \limits_0^{2 \pi} \int \limits_{- \frac{\pi}{2}}^{\frac{\pi}{2}} p(\varphi, \theta) \modulus{\cos \theta} d \theta d \varphi
+    = \int \limits_0^{2 \pi} \int \limits_{- \frac{\pi}{2}}^{\frac{\pi}{2}} p(\varphi, \theta) \cos \theta d \theta d \varphi ,
+\]
+поскольку $\cos \theta \ge 0$ при $\theta \in \left[ -\frac{\pi}{2}; \frac{\pi}{2} \right]$.
 
 \subsubsection{Пример 2: разная поляризация}
 

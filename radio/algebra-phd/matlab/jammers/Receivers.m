@@ -59,7 +59,7 @@ classdef Receivers < handle
         % векторы направлений
         function vectors = directions ( receivers, angles )
             % вычисляем синус угла
-            sines = sin ( angles / 180 * pi );
+            sines = sin ( deg2rad ( angles ) );
             % вычисляем сдвиг фазы между соседними приёмниками
             phase_shifts = 2 * pi * receivers . distance * sines;
             % вычисляем направление
