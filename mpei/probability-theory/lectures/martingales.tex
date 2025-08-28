@@ -223,9 +223,9 @@ $B \in \borel{\complex}$:
 \begin{statement}{тождество Вальда}
     Пусть в последовательности $\sequence{\xi}{n}$ случайные величины $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$ и $\tau$ ---
     марковский момент относительно последовательности $\sequence{\mathcal{A}}{n}$, образованной $\sigma$-алгебрами
-    $\mathcal{A}_n = \mathcal{A}(\xi_1, \dots, \xi_n)$, порождаемых $\xi_1$, \dots, $\xi_n$, конечный с вероятностью единица:
+    $\mathcal{A}_n = \mathcal{A}(\xi_1, \dots, \xi_n)$, порождаемых $\xi_1$, \dots, $\xi_n$, ограниченный с вероятностью единица:
     \[
-        \mu(\tau < \infty) = 1.
+        \exists N: \mu(\tau \le N) = 1.
     \]
 
     Если $\xi_n \in L^1$ и $\expectation{\xi_n} = \expectation{\xi_1}$, тогда:
@@ -262,7 +262,7 @@ $B \in \borel{\complex}$:
                   \eqalmost \expectation{\xi_{n+1}}
                   = \expectation{\xi_1} ,
               \]
-              где последнее равенство следует из одинакового распределения всех величин $\xi_k$.
+              где последнее равенство следует из одинакового математического ожидания у всех величин $\xi_k$.
               Таким образом,
               \[
                   \cexpectation{s_{n+1}}{\mathcal{A}_n}
@@ -279,30 +279,19 @@ $B \in \borel{\complex}$:
                   = \sum_{k=1}^\tau \xi_k - \tau \expectation{\xi_1}.
               \]
 
-              Условие $\mu(\tau < \infty) = 1$ означает, что существует $N < \infty$, для которого
+            Из условия конечности марковского момента $\tau$:
               \[
                   \mu(\tau \le N) = 1,
               \]
-              откуда следует, что:
+              следует, что:
               \begin{gather*}
-                  \expectation{\tau}
-                  = \sum_{k=1}^\infty k \mu(\tau = k)
-                  = \sum_{k=1}^N k \mu(\tau = k)
-                  \le \sum_{k=1}^N N \mu(\tau = k)
-                  = N \cdot \sum_{k=1}^N \mu(\tau = k)
-                  = N \cdot 1 , \\
-                  %
-                  \expectation{\tau} \le N < \infty .
-              \end{gather*}
-              Кроме того
-              \begin{gather*}
-                  m \ge N: \tau \ge m = \varnothing
+                  m > N: \tau \ge m = \varnothing
                   \Rightarrow
                   \int \limits_{\tau \ge m} \modulus{s_m} d \mu = 0 ,
               \end{gather*}
               и предел:
               \[
-                  \lim \limits_{m \rightarrow \infty} \int \limits_{\tau \ge m} \modulus{s_m} = 0 .
+                  \lim \limits_{m \rightarrow \infty} \int \limits_{\tau \ge m} \modulus{s_m} d \mu = 0 .
               \]
               Применяя утверждение о значении мартингала в марковский момент для $n=1$, получим:
               \[

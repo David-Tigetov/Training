@@ -5,7 +5,7 @@
 Пусть в результате испытания происходит "успех"{} с вероятностью $p$, $0 < p < 1$, и "неудача"{} с вероятностью $1-p$.
 Вероятностное пространство $\left(\Omega_1, \mathcal{A}_1, \mu_1 \right)$ соответствующее испытанию:
 \begin{enumerate}
-    \item $\Omega = \set{0, 1}$ ,
+    \item $\Omega_1 = \set{0, 1}$ ,
     \item $\mathcal{A}_1 = \set{\varnothing, \set{0}, \set{1}, \set{0,1}}$,
     \item $\mu_1(\set{0}) = 1-p$, $\mu_1(\set{1}) = p$.
 \end{enumerate}
@@ -14,11 +14,13 @@
     Пары $(0,1-p)$, $(1,p)$ называются \term{распределением Бернулли}.
 \end{definition}
 
+\section{Схема Бернулли}
+
 Пусть производится серия из $n$ независимых испытаний, в каждом из которых происходит "успех"{} с вероятностью $p$ и "неудача"{} с вероятностью $1-p$.
 Вероятностное пространство $\left(\Omega, \mathcal{A}, \mu \right)$ соответствующее серии:
 \begin{enumerate}
     \item $\Omega = \Omega_1 \times \Omega_1 \times \dots \times \Omega_1$,
-    \item $\mathcal{A} = \mathcal{L}(\Omega)$ --- булеан $\Omega$ (множество всех подмножеств),
+    \item $\mathcal{A} = \mathcal{L}(\Omega)$ --- булеан $\Omega$,
     \item $(\omega_1, \dots, \omega_n) \in \Omega: \mu(\set{(\omega_1, \dots, \omega_n)}) = \mu_1(\set{\omega_1}) \cdot \dots \cdot \mu_1(\set{\omega_n})$.
 \end{enumerate}
 
@@ -214,16 +216,16 @@ $k$ неуспехов"{}.
 Пусть в результате испытания происходит ровно одно из событий $A_1$, \dots, $A_m$ с вероятностями $p_1$, \dots, $p_m$, $0 < p_i < 1$ и $\sum_{i=1}^m p_i = 1$.
 Вероятностное пространство $\left(\Omega_1, \mathcal{A}_1, \mu_1 \right)$ соответствующее испытанию:
 \begin{enumerate}
-    \item $\Omega = \set{1, \dots, m}$ ,
+    \item $\Omega_1 = \set{1, \dots, m}$ ,
     \item $\mathcal{A}_1 = \mathcal{L}(\Omega)$ --- булеан.
     \item $\mu_1(\set{\omega_i}) = p_i$, $1 \le i \le m$.
 \end{enumerate}
 
-Пусть производится серия из $n$ независимых испытаний, в каждом из которых происходит "успех"{} с вероятностью $p$ и "неудача"{} с вероятностью $1-p$.
-Вероятностное пространство $\left(\Omega, \mathcal{A}, \mu \right)$ соответствующее серии:
+Пусть производится серия из $n$ независимых таких испытаний, представленных выше. Вероятностное пространство $\left(\Omega, \mathcal{A}, \mu \right)$
+соответствующее серии:
 \begin{enumerate}
     \item $\Omega = \Omega_1 \times \Omega_1 \times \dots \times \Omega_1$,
-    \item $\mathcal{A} = \mathcal{L}(\Omega)$ --- булеан $\Omega$ (множество всех подмножеств),
+    \item $\mathcal{A} = \mathcal{L}(\Omega)$ --- булеан $\Omega$,
     \item $(\omega_1, \dots, \omega_n) \in \Omega: \mu(\set{(\omega_1, \dots, \omega_n)}) = \mu_1(\set{\omega_1}) \cdot \dots \cdot \mu_1(\set{\omega_n})$.
 \end{enumerate}
 

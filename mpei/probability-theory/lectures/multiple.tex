@@ -79,16 +79,16 @@
 
 \section{Преобразование}
 
-Если $\xi$ является случайным $n$-мерным вектором и $g(x)$ является $\borel{\real[n]}/\borel{\real[n]}$-измеримой функцией, то результат преобразования
+Если $\xi$ является случайным $n$-мерным вектором и $g(x)$ является $\borel{\real[n]}/\borel{\real[m]}$-измеримой функцией, то результат преобразования
 $g(\xi)$ является случайным $m$-мерным вектором:
 \[
     \eta = g(\xi)
     \rightarrow
     \left \{
     \begin{array}{c}
-        \eta_1 = g_1(\xi_1, \dots, x_n) \\
+        \eta_1 = g_1(\xi_1, \dots, \xi_n) \\
         \dots                           \\
-        \eta_m = g_m(\xi_1, \dots, x_n)
+        \eta_m = g_m(\xi_1, \dots, \xi_n)
     \end{array}
     \right .
 \]
@@ -847,18 +847,18 @@ $g(\xi)$ является случайным $m$-мерным вектором:
 
 \section{Оптимизация в $L^2$}
 
-В линейном пространстве $L^2$ отклонение:
+В линейном пространстве $L^2$ отклонение величины $\zeta \in L^2$ от величины $\xi \in L^2$:
 \[
     \norm{\xi - \zeta}^2
     = (\xi - \zeta, \xi - \zeta)
     = \expectation{(\xi - \zeta) \overline{(\xi - \zeta)}}
     = \expectation{\modulus{\xi - \zeta}^2} .
 \]
-Условие ортогональной проекции:
-\begin{gather*}
-    (\xi - \widehat{\xi}, \psi) = 0 , \\
-    \expectation{(\xi - \widehat{\xi}) \overline{\psi}} = 0 .
-\end{gather*}
+Условие для ортогональной проекции $\widehat{\xi}$ величины $\xi$ на линейное подпространство $S$:
+\begin{align*}
+    \forall \psi \in S & : (\xi - \widehat{\xi}, \psi) = 0 , \\
+    \forall \psi \in S & : \expectation{(\xi - \widehat{\xi}) \overline{\psi}} = 0 .
+\end{align*}
 
 \section{Постоянная регрессия}
 
@@ -958,7 +958,7 @@ $g(\xi)$ является случайным $m$-мерным вектором:
 \begin{gather*}
     \expectation{\xi - \widehat{\xi}}
     = \expectation{\xi - (\widehat{\alpha} \eta + \widehat{\beta})}
-    = \expectation{\xi} - \widehat{\alpha} \expectation{\eta} + \widehat{\beta} = 0 , \\
+    = \expectation{\xi} - \widehat{\alpha} \expectation{\eta} - \widehat{\beta} = 0 , \\
     %
     \widehat{\beta}
     = - (\expectation{\xi} - \widehat{\alpha} \expectation{\eta})

@@ -675,8 +675,8 @@ $x \in \real$ получим последовательность значени
 
 \subsection{Предельные теоремы для схемы Бернулли}
 
-Вычисление вероятностей биномиального распределения $C_n^k p^k (1-p)^(n-k)$ при больших $n$ вызывает трудности, поскольку число сочетаний $C_n^k$ оказывается
-очень велико, а множители $p^k$ и $(1-p)^(n-k)$ наоборот малы, поэтому при вычислениях используют приближённые асимптотические формулы.
+Вычисление вероятностей биномиального распределения $C_n^k p^k (1-p)^{n-k}$ при больших $n$ вызывает трудности, поскольку число сочетаний $C_n^k$ оказывается
+очень велико, а множители $p^k$ и $(1-p)^{n-k}$ наоборот малы, поэтому при вычислениях используют приближённые асимптотические формулы.
 
 \begin{statement}{локальная теорема Муавра--Лапласа}
     Пусть в последовательности $\sequence{\xi}{n}$:
@@ -752,7 +752,8 @@ $x \in \real$ получим последовательность значени
     \end{gather*}
     откуда логарифм факториала:
     \[
-        \ln m! = \ln \sqrt{2 \pi m} + m \ln m - m + O \left( \frac{1}{m} \right) .
+        \ln m!
+        = \ln \sqrt{2 \pi} + \frac{1}{2} \ln m + m \ln m - m + O \left( \frac{1}{m} \right) .
     \]
     Используя выражения для логарифмов, получим:
     \begin{multline*}
@@ -939,20 +940,39 @@ $x \in \real$ получим последовательность значени
                   = 1 \cdot p + 0 \cdot (1-p)
                   = p , \\
                   %
+                  \expectation{\xi_n^2}
+                  = 1^2 \cdot p + 0^2 \cdot (1-p)
+                  = p , \\
+                  %
                   \variance{\xi_n}
                   = \expectation{\xi_n^2} - \left( \expectation{\xi_n} \right)^2
                   = p - p^2
-                  = p (1-p) , \\
-                  %
-                  0 < \variance{\xi_n} < \infty ,
+                  = p (1-p) .
               \end{gather*}
-              тогда
+              При любом фиксированном $p$ найдутся $m$ и $M$, для которых:
               \[
-                  \lim \limits_{n \rightarrow \infty} \frac{\max \limits_{1 \le k \le n} \variance{\xi_k}}{\variance{\xi_1} + \dots + \variance{\xi_n}}
-                  = \lim \limits_{n \rightarrow \infty} \frac{p (1-p)}{n \cdot p (1-p)}
-                  = \lim \limits_{n \rightarrow \infty} \frac{1}{n}
-                  = 0.
+                m \le \variance{\xi_n} \le M ,
               \]
+              поэтому по центральной предельной теореме для случайных величин с ограниченной дисперсией:
+              \[
+                \frac{S_n - \expectation{S_n}}{\sqrt{\variance{S_n}}}
+                \rightarrow
+                \mathcal{N}(0,1),
+              \]
+              где
+              \begin{gather*}
+                \expectation{S_n}
+                = \expectation{\sum_{k=1}^n \xi_k}
+                = \sum_{k=1}^n \expectation{\xi_k}
+                = \sum_{k=1}^n p
+                = n p , \\
+                %
+                \variance{S_n}
+                = \variance{}{\sum_{k=1}^n \xi_k}
+                = \sum_{k=1}^n \variance{\xi_k}
+                = \sum_{k=1}^n p(1-p)
+                = n p (1-p) .
+              \end{gather*}
     \end{enumerate}
 \end{statement}
 
@@ -1019,7 +1039,7 @@ $x \in \real$ получим последовательность значени
 
 \subsection{Центральная предельная теорема}
 
-\begin{statement}{центральная предельная теорема с условием максимума дисперсий}
+\begin{statement}{центральная предельная теорема для величин с ограниченной дисперсий}
     Пусть $\sequence{\xi}{n}$ --- последовательность случайных величин и $\sequence{S}{n}$ --- последовательность, образованная суммами:
     \[
         S_n = \xi_1 + \dots + \xi_n .
@@ -1027,11 +1047,7 @@ $x \in \real$ получим последовательность значени
     Если
     \begin{enumerate}
         \item $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$,
-        \item $0 < \variance{\xi_n} < \infty$ ,
-        \item дисперсия суммы растёт быстрее дисперсии каждого слагаемого
-              \[
-                  \lim \limits_{n \rightarrow \infty} \frac{\max \limits_{1 \le k \le n} \variance{\xi_k}}{\variance{\xi_1} + \dots + \variance{\xi_n}} = 0,
-              \]
+        \item $0 < m \le \variance{\xi_n} \le M < \infty$ .
     \end{enumerate}
     тогда последовательность центрированных и нормированных сумм сходится по распределению к стандартной нормальной случайной величине:
     \[
@@ -1053,9 +1069,12 @@ $x \in \real$ получим последовательность значени
         %
         \eta_k = \xi_k - \expectation{\xi_k}
     \end{gather*}
-    и в знаменателе введём обозначение для дисперсии суммы:
+    и в знаменателе введём обозначение для дисперсии суммы, которая равна сумме дисперсий, поскольку случайные величины $\xi_1$, \dots, $\xi_n$ независимы:
     \[
-        D_n^2 = \variance{S_n} ,
+        D_n^2
+        = \variance{S_n}
+        = \variance{\xi_1 + \dots + \xi_n}
+        = \variance{\xi_1} + \dots + \variance{\xi_n} ,
     \]
     тогда:
     \[
@@ -1090,7 +1109,7 @@ $x \in \real$ получим последовательность значени
     тогда характеристические функции случайных величин $\eta_k$ имеют разложение:
     \begin{align*}
         \varphi_{\eta_k}(t)
-         & = 1 + i t \expectation{\eta_k} + \frac{t^2}{2!} i^2 \expectation{\eta_k^2} + \frac{t^2}{2!} r_k(t) = \\
+         & = 1 + t i \expectation{\eta_k} + \frac{t^2}{2!} i^2 \expectation{\eta_k^2} + \frac{t^2}{2!} r_k(t) = \\
          & = 1 - \frac{t^2}{2!} \expectation{\eta_k^2} + \frac{t^2}{2!} r_k(t) ,
     \end{align*}
     поскольку
@@ -1105,27 +1124,31 @@ $x \in \real$ получим последовательность значени
         \varphi_{\eta_k} \left( \frac{t}{D_n} \right)
         = 1 - \frac{t^2}{2!} \frac{\expectation{\eta_k^2}}{D_n^2} + \frac{t^2}{2!} \frac{1}{D_n^2} r_k \left( \frac{t}{D_n} \right) ,
     \]
-    где второе и третье слагаемые можно сделать сколь угодно малыми при увеличении $n$:
+    где второе и третье слагаемые при фиксированном $t$ можно сделать сколь угодно малыми при увеличении $n$. Во втором слагаемом:
     \begin{gather*}
         \expectation{\eta_k^2}
         = \expectation{(\xi_k - \expectation{\xi_k})^2}
         = \variance{\xi_k} , \\
         %
         \lim \limits_{n \rightarrow \infty} \frac{\expectation{\eta_k^2}}{D_n^2}
-        = \lim \limits_{n \rightarrow \infty} \frac{\variance{\xi_k}}{\variance{S_n}}
-        = 0
+        = \lim \limits_{n \rightarrow \infty} \frac{\variance{\xi_k}}{\variance{\xi_1} + \dots + \variance{\xi_n}}
+        \le \lim \limits_{n \rightarrow \infty} \frac{\max \limits_{1 \le k \le n} \variance{\xi_k}}{\variance{\xi_1} + \dots + \variance{\xi_n}}
+        = 0 .
     \end{gather*}
-    по условию утверждения и
-    \begin{gather*}
-        \lim \limits_{n \rightarrow \infty} \frac{t^2}{D_n^2}
-        = \lim \limits_{n \rightarrow \infty} \frac{t^2}{\variance{S_n}}
-        = 0 , \\
-        %
+    В третьем слагаемом:
+    \[
         \lim \limits_{n \rightarrow \infty} \frac{t}{D_n}
-        = \lim \limits_{n \rightarrow \infty} \frac{t}{\sqrt{\variance{S_n}}} = 0
+        = \lim \limits_{n \rightarrow \infty} \frac{t}{\sqrt{\variance{\xi_1}}} \frac{\sqrt{\variance{\xi_1}}}{\sqrt{D_n^2}}
+        \le \frac{t}{\variance{\xi_1}} \lim \limits_{n \rightarrow \infty} \sqrt{\frac{\max \limits_{1 \le k \le n} \variance{\xi_k}}{D_n^2}}
+        = \frac{t}{\variance{\xi_1}} \cdot 0
+        = 0 ,
+    \]
+    и в соответствии со свойствами функций $r_k(t)$:
+    \begin{equation}\label{sequence:central_theorem:residuals_limits}
+        \lim \limits_{t \rightarrow 0} r_k(t) = 0
         \Rightarrow
-        \lim \limits_{n \rightarrow \infty} r \left( \frac{t}{D_n} \right) = 0 ,
-    \end{gather*}
+        \lim \limits_{n \rightarrow \infty} r \left( \frac{t}{D_n} \right) = 0 .
+    \end{equation}
     Используя разложение логарифма:
     \begin{gather*}
         \ln(1 + x) = x + \alpha(x) \modulus{x}^2 , \\
@@ -1156,20 +1179,13 @@ $x \in \real$ получим последовательность значени
         + \frac{t^4}{4} \sum_{k=1}^n \alpha_k \frac{\modulus{\expectation{\eta_k^2} - r_k \left( \frac{t}{D_n} \right)}^2}{(D_n^2)^2} .
     \end{multline*}
 
-    Поскольку случайные величины $\xi_n$ независимы в совокупности, то:
+    Сумма в первом слагаемом:
     \[
-        D_n^2
-        = \variance{S_n}
-        = \variance{\xi_1 + \dots + \xi_n}
-        = \variance{\xi_1} + \dots + \variance{\xi_n} ,
-    \]
-    тогда
-    \begin{equation}\label{sequence:central_theorem:variances_sum}
         \sum_{k=1}^n \frac{\expectation{\eta_k^2}}{D_n^2}
         = \frac{\expectation{\eta_1^2} + \dots + \expectation{\eta_n^2}}{D_n^2}
         = \frac{\variance{\xi_1} + \dots + \variance{\xi_n}}{\variance{\xi_1} + \dots + \variance{\xi_n}}
         = 1 ,
-    \end{equation}
+    \]
     и логарифм характеристической функции:
     \[
         \ln \varphi_{T_n} ( t )
@@ -1178,43 +1194,44 @@ $x \in \real$ получим последовательность значени
         + \frac{t^4}{4} \sum_{k=1}^n \alpha_k \frac{\modulus{\expectation{\eta_k^2} - r_k \left( \frac{t}{D_n} \right)}^2}{(D_n^2)^2} .
     \]
 
-    Во втором слагаемом воспользуемся оценкой:
+    Во втором слагамом воспользуемся ограничением снизу для дисперсий:
     \[
-        \modulus{r_k(t)} \le 3 \expectation{\eta_k^2},
+        m \le \variance{\xi_k},
     \]
-    тогда предел модуля суммы:
+    тогда
     \begin{multline*}
         \lim \limits_{n \rightarrow \infty} \modulus{\sum_{k=1}^n \frac{1}{D_n^2} r_k \left( \frac{t}{D_n} \right)}
-        \le \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n \modulus{r_k \left( \frac{t}{D_n} \right)}}{D_n^2}
-        \le \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n 3 \expectation{\eta_k^2}}{D_n^2} = \\
+        = \lim \limits_{n \rightarrow \infty} \frac{\modulus{\sum_{k=1}^n r_k \left( \frac{t}{D_n} \right)}}{D_n^2}
+        = \lim \limits_{n \rightarrow \infty} \frac{\modulus{\sum_{k=1}^n r_k \left( \frac{t}{D_n} \right)}}{\variance{\xi_1} + \dots + \variance{\xi_n}} \le \\
         %
-        = 3 \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n \variance{\xi_k}}{\left( \sum_{k=1}^n \variance{\xi_k} \right)^2}
-        = 3 \lim \limits_{n \rightarrow \infty} \frac{1}{\sum_{k=1}^n \variance{\xi_k}}
-        = 0 ,
+        \le \lim \limits_{n \rightarrow \infty} \frac{\modulus{\sum_{k=1}^n r_k \left( \frac{t}{D_n} \right)}}{m \cdot n}
+        \le \frac{1}{m} \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n \modulus{r_k \left( \frac{t}{D_n} \right)}}{n}
+        = \frac{1}{m} \cdot 0,
     \end{multline*}
-    поскольку $\variance{\xi_n} > 0$ и сумма дисперсий в знаменателе монотонно возрастает.
+    в силу равенства \eqref{sequence:central_theorem:residuals_limits}.
 
     В третьем слагаемом воспользуемся оценками:
     \begin{gather*}
         \modulus{r_k(t)} \le 3 \expectation{\eta^2} , \\
         \modulus{\alpha_k} \le 1 ,
     \end{gather*}
-    тогда предел модуля суммы:
+    и ограничениями снизу и сверху для дисперсий:
+    \[
+        m \le \variance{\xi_k} \le M
+    \]
+    тогда:
     \begin{multline*}
         \lim \limits_{n \rightarrow \infty} \modulus{\sum_{k=1}^n \alpha_k \frac{\modulus{\expectation{\eta_k^2} - r_k \left( \frac{t}{D_n} \right)}^2}{(D_n^2)^2}}
         \le \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n \modulus{\alpha_k} \left( \expectation{\eta_k^2} + 3 \expectation{\eta_k^2} \right)^2}{(D_n^2)^2} \le \\
         %
-        \le \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n \cdot \left( 4 \expectation{\eta_k^2} \right)^2}{(D_n^2)^2}
-        = \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n 16 \cdot \expectation{\eta_k^2} \cdot \expectation{\eta_k^2}}{(D_n^2)^2}
-        = \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n 16 \cdot \expectation{\eta_k^2} \cdot \max \limits_{1 \le k \le n} \expectation{\eta_k^2}}{(D_n^2)^2} = \\
+        \le \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n \left( 4 \expectation{\eta_k^2} \right)^2}{(D_n^2)^2}
+        = \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n 16 \cdot \variance{\xi_k^2}^2}{(\variance{\xi_1} + \dots + \variance{\xi_n})^2} \le \\
         %
-        = 16 \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n \expectation{\eta_k^2}}{D_n^2} \cdot \frac{\max \limits_{1 \le k \le n} \expectation{\eta_k^2}}{D_n^2}
-        = 16 \lim \limits_{n \rightarrow \infty} 1 \cdot \frac{\max \limits_{1 \le k \le n} \variance{\xi_k}}{D_n^2} = \\
-        %
-        = 16 \lim \limits_{n \rightarrow \infty} \frac{\max \limits_{1 \le k \le n} \variance{\xi_k}}{\variance{\xi_1} + \dots + \variance{\xi_n}}
-        = 0 ,
+        \le 16 \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n M^2}{(m \cdot n)^2}
+        = 16 \lim \limits_{n \rightarrow \infty} \frac{M^2 \cdot n}{m^2 \cdot n^2}
+        = 16 \frac{M^2}{m^2} \lim \limits_{n \rightarrow \infty} \frac{1}{n}
+        = 0 .
     \end{multline*}
-    где использовалось равенство \eqref{sequence:central_theorem:variances_sum}.
 
     Таким образом,
     \begin{multline*}
@@ -1259,6 +1276,9 @@ $x \in \real$ получим последовательность значени
         \frac{S_n - \expectation{S_n}}{\sqrt{\variance{S_n}}} \dconverge{n} \mathcal{N}(0, 1).
     \]
     \proof
+
+    \textcolor{red}{Не завершено.}
+
     Обозначим случайной величиной $T_n$ нормированную сумму:
     \[
         T_n
