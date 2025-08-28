@@ -1,0 +1,1443 @@
+\chapter{Случайные последовательности}
+
+\section{Сходимости}
+
+Последовательность случайных величин $\sequence{\xi}{n}$ является последовательностью функций $\xi_n(\omega)$. С целью определения передела последовательности
+функций $\xi$ каждой функции $\xi_n(\omega)$ некоторым образом сопоставляется число $a_n$ и тогда предел последовательности функций определяется через
+известное определение передела числовой последовательности $\sequence{a}{n}$:
+\[
+    \begin{array}{ccccccc}
+        \xi_1, & \xi_2, & \dots & \xi_n, & \dots & \rightarrow & \xi \\
+        a_1,   & a_2,   & \dots & a_n,   & \dots & \rightarrow & a
+    \end{array}
+\]
+Вопрос только в том, каким образом функциям $\xi_i(\omega)$ сопоставляются числа $a_i$, отсюда происходят разные виды сходимости.
+
+Например, можно выбрать произвольное положительное число $\varepsilon > 0$ и каждой величине $\xi_n$ сопоставить вероятность отклонения от предельной величины
+$\xi$:
+\[
+    a_n = \mu(\modulus{\xi_n - \xi} > \varepsilon) ,
+\]
+тогда получится сходимость по вероятности.
+
+\begin{definition}
+    \term{Последовательность случайных величин $\sequence{\xi}{n}$ сходится к случайной величине $\xi$ по вероятности}:
+    \[
+        \xi_n \pconverge{n} \xi,
+    \]
+    если для любого $\varepsilon > 0$:
+    \[
+        \lim \limits_{n \rightarrow \infty} \mu \left( \set{\omega: \modulus{\xi_n(\omega) - \xi(\omega)} > \varepsilon } \right) = 0 .
+    \]
+\end{definition}
+
+Можно сопоставить каждой случайной величине $\xi_n$ среднее значение отклонения:
+\[
+    a_n = \expectation{\modulus{\xi_n - \xi}^p}.
+\]
+тогда получится сходимость в среднем порядка $p$.
+
+\begin{definition}
+    \term{Последовательность случайных величин $\sequence{\xi}{n}$ сходится к случайной величине $\xi$ в среднем порядка $p$, $1 \le p < \infty$}:
+    \[
+        \xi_n \lpconverge{p}{n} \xi,
+    \]
+    если:
+    \[
+        \lim \limits_{n \rightarrow \infty} \expectation{\modulus{\xi_n - \xi}^p} = 0
+    \]
+\end{definition}
+
+А при $p=2$ сходимость называют в среднем квадратическом.
+
+\begin{definition}
+    \term{Последовательность случайных величин $\sequence{\xi}{n}$ сходится к случайной величине $\xi$ в среднем квадратическом}:
+    \[
+        \xi_n \lpconverge{2}{n} \xi,
+    \]
+    если:
+    \[
+        \lim \limits_{n \rightarrow \infty} \expectation{\modulus{\xi_n - \xi}^2} = 0 .
+    \]
+\end{definition}
+
+Можно рассмотреть функции распределения $F_n(x)$ случайных величин $\xi_n$ и функцию распределения $F(x)$ предельной случайной величины $\xi$. Зафиксировав
+$x \in \real$ получим последовательность значений функций распределения:
+\[
+    a_n = F_n(x)
+\]
+тогда получится сходимость по распределению.
+
+\begin{definition}
+    \term{Последовательность случайных величин $\sequence{\xi}{n}$ сходится к случайной величине $\xi$ по распределению}:
+    \[
+        \xi_n \dconverge{n} \xi,
+    \]
+    если для функций распределения $F_n(x)$ и $F(x)$ случайных величин $\xi_n$ и $\xi$ соответственно в каждой точке $x$, в которой $F(x)$ непрерывна:
+    \[
+        \lim \limits_{n \rightarrow \infty} F_n(x) = F(x) .
+    \]
+\end{definition}
+
+Наконец, можно зафиксировать элементарное событие $\omega^* \in \Omega$ и рассмотреть значения случайных величин $\xi_n$ в фиксированном $\omega^*$:
+\[
+    a_n = \xi_n(\omega^*) ,
+\]
+тогда можно выделить все $\omega^*$, в которых числовая последовательность $\xi(\omega^*)$ сходится и посчитать его меру.
+
+\begin{definition}
+    \term{Последовательность случайных величин $\sequence{\xi}{n}$ сходится к случайной величине $\xi$ почти наверное}:
+    \[
+        \xi_n \aconverge{n} \xi,
+    \]
+    если:
+    \[
+        \mu \left( \set{ \omega: \lim \limits_{n \rightarrow \infty} \xi_n(\omega) = \xi(\omega) } \right) = 1.
+    \]
+\end{definition}
+
+\begin{statement}{взаимосвязь сходимостей}
+    \begin{center}
+        \begin{tikzcd}
+            \xi_n \aconverge{n} \xi \arrow[rd] & & \xi_n \lpconverge{p}{n} \xi \arrow[ld] \\
+            & \xi_n \pconverge{n} \xi \arrow[d] & \\
+            & \xi_n \dconverge{n} \xi &
+        \end{tikzcd}
+    \end{center}
+    \proof
+    \begin{enumerate}
+        \item Докажем, что
+              \[
+                  \xi_n \aconverge{n} \xi
+                  \Rightarrow
+                  \xi_n \pconverge{n} \xi
+                  .
+              \]
+              Пусть $A$ обозначает множество тех элементарных событий, для которых последовательность $\xi_n(\omega)$ не сходится к $\xi(\omega)$:
+              \[
+                  A = \set{\omega: \lim \limits_{n \rightarrow \infty} \xi_n(\omega) \neq \xi(\omega)} .
+              \]
+              В соответствии с определением предела:
+              \[
+                  A = \set{\omega: \exists \varepsilon(\omega) > 0 \forall k \exists n \ge k: \modulus{\xi_n(\omega) - \xi(\omega)} > \varepsilon} .
+              \]
+              Пусть
+              \[
+                  A_n(\varepsilon) = \set{\omega: \modulus{\xi_n(\omega) - \xi(\omega)} > \varepsilon} ,
+              \]
+              тогда множество
+              \[
+                  \bigcup \limits_{n=k}^\infty A_n(\varepsilon)
+                  = \set{\omega: \exists n \ge k: \modulus{\xi_n(\omega) - \xi(\omega)} > \varepsilon}
+              \]
+              состоит из элементарных событий $\omega$, для которых хотя бы при одном $n \ge k$ выполняется $\modulus{\xi_n(\omega) - \xi(\omega)} > \varepsilon$.
+              Множество
+              \[
+                  \bigcap \limits_{k=1}^\infty \bigcup \limits_{n=k}^\infty A_n(\varepsilon)
+                  = \set{\omega: \forall k \exists n \ge k: \modulus{\xi_n(\omega) - \xi(\omega)} > \varepsilon}
+              \]
+              состоит из элементарных событий $\omega$, которых при всяком $k$ найдётся хотя бы одно $n \ge k$ такое, что $\modulus{\xi_n(\omega) - \xi(\omega)} > \varepsilon$ .
+              Множество
+              \[
+                  B = \bigcup \limits_{m=1}^\infty \bigcap \limits_{k=1}^\infty \bigcup \limits_{n=k}^\infty A_n \left( \frac{1}{m} \right)
+                  = \set{\omega: \forall k \exists n \ge k: \modulus{\xi_n(\omega) - \xi(\omega)} > \frac{1}{m}}
+              \]
+              состоит из элементарных событий $\omega$, которых при найдётся хотя бы одно число $\frac{1}{m}$ такое что для всякого $k$ найдётся хотя бы одно $n \ge k$
+              такое, что $\modulus{\xi_n(\omega) - \xi(\omega)} > \frac{1}{m}$.
+
+              Заметим, что
+              \[
+                  B \subseteq A ,
+              \]
+              потому что, если нашлось число $\frac{1}{m^\prime}$, то его можно взять в качестве $\varepsilon(\omega)$
+              \[
+                  \omega \in B: \modulus{\xi_n(\omega) - \xi(\omega)} > \frac{1}{m^\prime} = \varepsilon(\omega) \Rightarrow \omega \in A , \\
+              \]
+              Поскольку $\sequence{\xi}{n}$ сходится почти наверное, то мера множества $A$ нулевая:
+              \[
+                  \xi_n \aconverge{n} \xi
+                  \Rightarrow
+                  \mu(A) = 0,
+              \]
+              а мера множества $B$ не может быть больше меры множества $A$, поэтому мера множества $B$ тоже нулевая:
+              \[
+                  B \subseteq A \Rightarrow 0 \le \mu(B) \le \mu(A) = 0 .
+              \]
+              Поскольку $B$ является объединением, тогда мера всех множеств объединения нулевая:
+              \[
+                  \forall m: \mu \left( \bigcap \limits_{k=1}^\infty \bigcup \limits_{n=k}^\infty A_n \left( \frac{1}{m} \right) \right) = 0 .
+              \]
+              Поскольку
+              \[
+                  \bigcup \limits_{n=k}^\infty A_n \left( \frac{1}{m} \right) \supseteq \bigcup \limits_{n=k+1}^\infty A_n \left( \frac{1}{m} \right)
+              \]
+              то последовательность множеств является вложенной, тогда из свойства непрерывности меры:
+              \[
+                  \forall m: \lim \limits_{k \rightarrow \infty} \mu \left( \bigcup \limits_{n=k}^\infty A_n \left( \frac{1}{m} \right) \right) = 0 ,
+              \]
+              откуда следует, что
+              \[
+                  \forall m: \lim \limits_{n \rightarrow \infty} \mu \left( A_n \left( \frac{1}{m} \right) \right) = 0 .
+              \]
+              Для любого $\varepsilon > 0$ можно найти $m^\prime$, для которого $\varepsilon > \frac{1}{m^\prime}$, тогда:
+              \begin{gather*}
+                  \modulus{\xi_n - \xi} > \varepsilon \Rightarrow \modulus{\xi_n - \xi} > \frac{1}{m^\prime} , \\
+                  A_n(\varepsilon) \subseteq A_n \left( \frac{1}{m^\prime} \right) , \\
+                  0 \le \mu(A_n(\varepsilon)) \le \mu \left( A_n \left( \frac{1}{m^\prime} \right) \right) ,
+              \end{gather*}
+              откуда, переходя к пределу, получим
+              \begin{gather*}
+                  0 \le \lim \limits_{n \rightarrow \infty} \mu \left( A_n (\varepsilon) \right) \le \lim \limits_{n \rightarrow \infty} \mu \left( A_n \left( \frac{1}{m^\prime} \right) \right) , \\
+                  0 \le \lim \limits_{n \rightarrow \infty} \mu \left( A_n (\varepsilon) \right) \le 0 , \\
+                  \lim \limits_{n \rightarrow \infty} \mu \left( A_n (\varepsilon) \right) = 0 , \\
+                  \lim \limits_{n \rightarrow \infty} \mu \left( \set{\omega: \modulus{\xi_n(\omega) - \xi(\omega)} > \varepsilon} \right) = 0 ,
+              \end{gather*}
+              тогда из определения сходимости по вероятности:
+              \[
+                  \xi_n \pconverge{n} \xi .
+              \]
+
+        \item Докажем, что
+              \[
+                  \xi_n \lpconverge{p}{n} \xi
+                  \Rightarrow
+                  \xi_n \pconverge{n} \xi
+                  .
+              \]
+              Согласно неравенству Чебышёва для произвольного $\varepsilon > 0$:
+              \[
+                  0 \le \mu(\modulus{\xi_n - \xi} > \varepsilon) \le \frac{\expectation{\modulus{\xi_n - \xi}^p}}{\varepsilon^p} ,
+              \]
+              тогда
+              \[
+                  0 \le \lim \limits_{n \rightarrow \infty} \mu(\modulus{\xi_n - \xi} > \varepsilon) \le \lim \limits_{n \rightarrow \infty} \frac{\expectation{\modulus{\xi_n - \xi}^p}}{\varepsilon^p} = \frac{\lim \limits_{n \rightarrow \infty} \expectation{\modulus{\xi_n - \xi}^p}}{\varepsilon^p} = 0,
+              \]
+              поскольку $\xi_n \lpconverge{p}{n} \xi$. Таким образом,
+              \[
+                  \lim \limits_{n \rightarrow \infty} \mu(\modulus{\xi_n - \xi} > \varepsilon) = 0 ,
+              \]
+              откуда по определению сходимости по вероятности:
+              \[
+                  \xi_n \pconverge{n} \xi
+              \]
+        \item Докажем, что
+              \[
+                  \xi_n \pconverge{n} \xi
+                  \Rightarrow
+                  \xi_n \dconverge{n} \xi
+                  .
+              \]
+              Пусть $\varepsilon > 0$ и $F_{\xi_n}(x)$ --- функция распределения $\xi_n$, по определению:
+              \[
+                  F_{\xi_n}(x) = \mu(\xi_n < x).
+              \]
+              Если в декартовой системе на плоскости отмерять значения $\xi_n$ на оси абсцисс, а значения $\xi$ на оси ординат, тогда событию $\xi_n < x$
+              соответствует вертикальная полуплоскость, ограниченная вертикальной прямой, событию $\xi < x - \varepsilon$ соответствует горизонтальная
+              полуплоскость, ограниченная горизонтальной прямой, одновременному выполнению двух неравенств соответствует четверть, образованная пересечением
+              полуплоскостей, которая вложена в вертикальную полуплоскость:
+              \[
+                  \left(
+                  \begin{array}{c}
+                          \xi < x - \varepsilon \\
+                          \xi_n < x
+                      \end{array}
+                  \right)
+                  \subseteq
+                  (\xi_n < x)
+              \]
+              Событие в левой части представим как разность:
+              \[
+                  ( \xi < x - \varepsilon )
+                  \setminus
+                  \left(
+                  \begin{array}{c}
+                          \xi < x - \varepsilon \\
+                          \xi_n \ge x
+                      \end{array}
+                  \right)
+                  \subseteq
+                  (\xi_n < x)
+              \]
+              В силу вложенности событий в левой части мера является разностью мер:
+              \[
+                  \mu( \xi < x - \varepsilon )
+                  -
+                  \mu \left(
+                  \begin{array}{c}
+                          \xi < x - \varepsilon \\
+                          \xi_n \ge x
+                      \end{array}
+                  \right)
+                  \le
+                  \mu (\xi_n < x) .
+              \]
+              Увеличим вычитаемое в силу вложенности событий:
+              \begin{gather*}
+                  \left(
+                  \begin{array}{c}
+                          \xi < x - \varepsilon \\
+                          \xi_n \ge x
+                      \end{array}
+                  \right)
+                  \subseteq
+                  (\xi_n - \xi > \varepsilon)
+                  \subseteq
+                  (\modulus{\xi_n - \xi} > \varepsilon ), \\
+                  %
+                  \mu \left(
+                  \begin{array}{c}
+                          \xi < x - \varepsilon \\
+                          \xi_n \ge x
+                      \end{array}
+                  \right)
+                  \le
+                  \mu(\xi_n - \xi > \varepsilon)
+                  \le
+                  \mu(\modulus{\xi_n - \xi} > \varepsilon) .
+              \end{gather*}
+              Таким образом, получим оценку снизу
+              \[
+                  \mu(\xi < x - \varepsilon) - \mu(\modulus{\xi_n - \xi} > \varepsilon) \le \mu(\xi_n < x).
+              \]
+
+              Аналогичным образом получим оценку сверху, если событие $\xi_n < x$ разложим в сумму событий:
+              \[
+                  (\xi_n < x)
+                  =
+                  \left(
+                  \begin{array}{c}
+                          \xi < x + \varepsilon \\
+                          \xi_n < x
+                      \end{array}
+                  \right)
+                  \cup
+                  \left(
+                  \begin{array}{c}
+                          \xi \ge x + \varepsilon \\
+                          \xi_n < x
+                      \end{array}
+                  \right) ,
+              \]
+              где первое событие:
+              \[
+                  \left(
+                  \begin{array}{c}
+                          \xi < x + \varepsilon \\
+                          \xi_n < x
+                      \end{array}
+                  \right)
+                  \subseteq
+                  (\xi < x + \varepsilon) ,
+              \]
+              а второе событие:
+              \[
+                  \left(
+                  \begin{array}{c}
+                          \xi \ge x + \varepsilon \\
+                          \xi_n < x
+                      \end{array}
+                  \right)
+                  \subseteq
+                  (\xi - \xi_n > \varepsilon)
+                  \subseteq
+                  (\modulus{\xi_n - \xi} > \varepsilon)
+              \]
+              Таким образом,
+              \begin{gather*}
+                  (\xi_n < x)
+                  \subseteq
+                  (\xi < x + \varepsilon) \cup (\modulus{\xi_n - \xi} > \varepsilon) , \\
+                  %
+                  \mu(\xi_n < x) \le \mu(\xi < x + \varepsilon) + \mu(\modulus{\xi_n - \xi} > \varepsilon) .
+              \end{gather*}
+              Объединяя оценки снизу и сверху, получим:
+              \[
+                  \mu(\xi < x - \varepsilon) - \mu(\modulus{\xi_n - \xi} > \varepsilon)
+                  \le \mu(\xi_n < x)
+                  \le \mu(\xi < x + \varepsilon) + \mu(\modulus{\xi_n - \xi} > \varepsilon)
+              \]
+              Пусть $F_\xi(x)$ --- функция распределения $\xi$, тогда:
+              \[
+                  F_\xi(x - \varepsilon) - \mu(\modulus{\xi_n - \xi} > \varepsilon)
+                  \le F_{\xi_n}(x)
+                  \le F_{\xi_n}(x + \varepsilon) + \mu(\modulus{\xi_n - \xi} > \varepsilon)
+              \]
+              Переходя к пределу по $n$ получим:
+              \begin{gather*}
+                  \lim \limits_{n \rightarrow \infty} \left( F_\xi(x - \varepsilon) - \mu(\modulus{\xi_n - \xi} > \varepsilon) \right) \le \lim \limits_{n \rightarrow \infty} F_{\xi_n}(x) \le \lim \limits_{n \rightarrow \infty} \left( F_\xi(x + \varepsilon + 0) + \mu(\modulus{\xi_n - \xi} > \varepsilon) \right) \\
+                  F_\xi(x - \varepsilon) - \lim \limits_{n \rightarrow \infty} \mu(\modulus{\xi_n - \xi} > \varepsilon) \le \lim \limits_{n \rightarrow \infty} F_{\xi_n}(x) \le F_\xi(x + \varepsilon + 0) + \lim \limits_{n \rightarrow \infty} \mu(\modulus{\xi_n - \xi} > \varepsilon) , \\
+                  F_\xi(x - \varepsilon) \le \lim \limits_{n \rightarrow \infty} F_{\xi_n}(x) \le F_\xi(x + \varepsilon + 0) .
+              \end{gather*}
+              Поскольку неравенства выполняются при всяком $\varepsilon > 0$, тогда:
+              \[
+                  F_\xi(x - 0) \le \lim \limits_{n \rightarrow \infty} F_{\xi_n}(x) \le F_\xi(x + 0) .
+              \]
+              Если $x$ является точкой непрерывности функции распределения $F(x)$, тогда:
+              \[
+                  F_\xi(x-0) = F_\xi(x + 0),
+              \]
+              тогда
+              \begin{gather*}
+                  F_\xi(x) \le \lim \limits_{n \rightarrow \infty} F_{\xi_n}(x) \le F_\xi(x) , \\
+                  \lim \limits_{n \rightarrow \infty} F_{\xi_n}(x) = F_\xi(x) .
+              \end{gather*}
+              Откуда по определению сходимости по распределению:
+              \[
+                  \xi_n \dconverge{n} \xi .
+              \]
+    \end{enumerate}
+\end{statement}
+
+\begin{statement}{сходимости к постоянной}
+    Пусть $\sequence{\xi}{n}$ последовательность случайных величин, которая сходится по распределению к постоянной $c$:
+    \[
+        \xi_n \dconverge{n} c,
+    \]
+    тогда последовательность сходится к $c$ по вероятности:
+    \[
+        \xi_n \pconverge{n} c,
+    \]
+    \proof
+    Пусть $\varepsilon > 0$ --- произвольное положительно число, рассмотрим вероятность отклонения:
+    \begin{multline*}
+        \mu(\modulus{\xi_n - c} > \varepsilon)
+        = 1 - \mu(\modulus{\xi_n - c} < \varepsilon)
+        = 1 - \mu(-\varepsilon < \xi_n - c < \varepsilon) = \\
+        %
+        = 1 - \mu(-\varepsilon < \xi_n - c < \varepsilon)
+        = 1 - \mu(c - \varepsilon < \xi_n < c + \varepsilon) = \\
+        %
+        = 1 - \left( F_{\xi_n}(c + \varepsilon) - F_{\xi_n}(c - \varepsilon + 0) \right )
+        = 1 - F_{\xi_n}(c + \varepsilon) + F_{\xi_n}(c - \varepsilon + 0) ,
+    \end{multline*}
+    где $F_{\xi_n}(x)$ --- функции распределения случайных величин $\xi_n$.
+
+    Поскольку $\xi_n \dconverge{n} c$, то функции распределения $F_{\xi_n}(x)$ сходятся к функции распределения распределения $F_c(x)$ постоянной $c$:
+    \[
+        F_c(x)
+        = \left \{
+        \begin{array}{ll}
+            0, x \le c , \\
+            1, c < x
+        \end{array}
+        \right .
+        .
+    \]
+    в каждой точке $x$, в которой $F_c(x)$ непрерывна, то есть во всех точках $x$ за исключением $c$:
+    \[
+        \lim \limits_{n \rightarrow \infty} F_{\xi_n} (x) = F_c(x) .
+    \]
+    Поскольку $\varepsilon > 0$, то $c + \varepsilon \neq c$ и $c - \varepsilon \neq c$, тогда:
+    \begin{gather*}
+        \lim \limits_{n \rightarrow \infty} F_{\xi_n} (c + \varepsilon) = F_c(c + \varepsilon) = 1, \\
+        \lim \limits_{n \rightarrow \infty} F_{\xi_n} (c - \varepsilon) = F_c(c - \varepsilon + 0) = F_c(c - \varepsilon) = 0 ,
+    \end{gather*}
+    тогда
+    \begin{multline*}
+        \lim \limits_{n \rightarrow \infty} \mu(\modulus{\xi_n - c} > \varepsilon)
+        = \lim \limits_{n \rightarrow \infty} \left( 1 - F_{\xi_n}(c + \varepsilon) + F_{\xi_n}(c - \varepsilon + 0) \right) = \\
+        %
+        = 1 - \lim \limits_{n \rightarrow \infty} F_{\xi_n}(c + \varepsilon) + \lim \limits_{n \rightarrow \infty} F_{\xi_n}(c - \varepsilon + 0)
+        = 1 - 1 + 0
+        = 0 ,
+    \end{multline*}
+    откуда по определению сходимости по вероятности:
+    \[
+        \xi_n \pconverge{n} c .
+    \]
+\end{statement}
+
+\section{Закон больших чисел}
+
+\begin{definition}
+    \term{Последовательность случайных величин $\sequence{\xi}{n}$, $\xi_i \in L^1$, удовлетворяет закону больших чисел}, если:
+    \[
+        \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}
+    \]
+\end{definition}
+
+Законами больших чисел называют достаточные условия, накладываемые на случайные величины последовательности $\xi_n$, при которых последовательность $\xi_n$
+удовлетворяет закону больших чисел.
+
+\begin{statement}{закон больших чисел в форме Чебышёва}
+    Пусть в последовательности $\sequence{\xi}{n}$:
+    \begin{enumerate}
+        \item $\xi_n$ попарно независимы,
+        \item дисперсии равномерно ограничены, $\variance{\xi_n} < c < \infty$,
+    \end{enumerate}
+    тогда $\sequence{\xi}{n}$ удовлетворяет закону больших чисел:
+    \[
+        \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}.
+    \]
+    \proof
+    Пусть $\varepsilon > 0$ --- произвольное число, тогда, используя неравенство Чебышёва, получим оценку вероятности отклонения:
+    \[
+        \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \expectation{\frac{\xi_1 + \dots + \xi_n}{n}}} > \varepsilon \right) \le \frac{\variance{\frac{\xi_1 + \dots + \xi_n}{n}}}{\varepsilon^2}
+    \]
+    где в силу попарной независимости и ограниченности дисперсий:
+    \begin{multline*}
+        \variance{\frac{\xi_1 + \dots + \xi_n}{n}}
+        = \frac{1}{n^2} \variance{\xi_1 + \dots + \xi_n}
+        = \frac{1}{n^2} (\variance{\xi_1} + \dots + \variance{\xi_n}) \le \\
+        %
+        \le \frac{1}{n^2} (c + \dots + c)
+        = \frac{c \cdot n}{n^2}
+        = \frac{c}{n} .
+    \end{multline*}
+    Таким образом,
+    \begin{gather*}
+        0 \le \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}} > \varepsilon \right) \le \frac{c}{n} , \\
+    \end{gather*}
+    Откуда
+    \[
+        0 \le \lim \limits_{n \rightarrow \infty} \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}} > \varepsilon \right) \le \lim \limits_{n \rightarrow \infty} \frac{c}{n} = 0 ,
+    \]
+    поэтому
+    \[
+        \lim \limits_{n \rightarrow \infty} \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}} > \varepsilon \right) = 0
+    \]
+    и по определению сходимости по вероятности
+    \[
+        \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n} .
+    \]
+\end{statement}
+
+\begin{statement}{закон больших чисел в форме Маркова}
+    Пусть для последовательности $\sequence{\xi}{n}$:
+    \[
+        \lim \limits_{n \rightarrow \infty} \frac{1}{n^2} \variance{\sum_{k=1}^n \xi_k} = 0,
+    \]
+    тогда $\sequence{\xi}{n}$ удовлетворяет закону больших чисел:
+    \[
+        \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}.
+    \]
+    \proof
+    Для произвольного $\varepsilon > 0$ запишем неравенство Чебышёва:
+    \[
+        0 \le \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \expectation{\frac{\xi_1 + \dots + \xi_n}{n}}} > \varepsilon \right) \le \frac{\variance{\frac{\xi_1 + \dots + \xi_n}{n}}}{\varepsilon^2} = \frac{\frac{1}{n^2} \variance{\sum_{k=1}^n \xi_k}}{\varepsilon^2}
+    \]
+    где предел числителя в правой части равен нулю по условиям утверждения:
+    \[
+        0 \le \lim \limits_{n \rightarrow \infty} \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}} > \varepsilon \right) \le \frac{\lim \limits_{n \rightarrow \infty} \frac{1}{n^2} \variance{\sum_{k=1}^n \xi_k}}{\varepsilon^2} = \frac{0}{\varepsilon^2},
+    \]
+    поэтому
+    \[
+        \lim \limits_{n \rightarrow \infty} \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}} > \varepsilon \right) = 0
+    \]
+    откуда
+    \[
+        \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n} .
+    \]
+\end{statement}
+
+\begin{statement}{закон больших чисел в форме Хинчина}
+    Пусть в последовательности $\sequence{\xi}{n}$:
+    \begin{enumerate}
+        \item $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$,
+        \item $\xi_n$ имеют одинаковое распределение,
+        \item $\expectation{\modulus{\xi_n}} < \infty$, $\expectation{\xi_n} = m$,
+    \end{enumerate}
+    тогда $\sequence{\xi}{n}$ удовлетворяет закону больших чисел:
+    \[
+        \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n} = m .
+    \]
+    \proof
+    Пусть $\varphi(t)$ --- характеристическая функция случайных величин $\xi_n$:
+    \[
+        \varphi_\xi(t)
+        = \expectation{e^{i t \xi_n}} ,
+    \]
+    тогда характеристическая функция суммы:
+    \[
+        s_n = \xi_1 + \dots + \xi_n ,
+    \]
+    в силу независимости в совокупности случайных величин $\xi_1$, \dots, $\xi_n$ равна произведению:
+    \[
+        \varphi_{s_n}(t)
+        = \varphi_\xi(t) \dots \varphi_\xi(t)
+        = \left( \varphi_\xi(t) \right)^n .
+    \]
+    Характеристическая функция среднего арифметического:
+    \[
+        a_n
+        = \frac{s_n}{n}
+        = \frac{\xi_1 + \dots + \xi_n}{n} ,
+    \]
+    в силу свойства преобразования характеристических функций \eqref{single:characteristic:linear}:
+    \[
+        \varphi_{a_n}(t)
+        = \varphi_{s_n} \left( \frac{t}{n} \right)
+        = \left( \varphi_\xi \left( \frac{t}{n} \right) \right)^n
+        .
+    \]
+    Поскольку $\expectation{\modulus{\xi_n}} < \infty$, тогда существует разложение характеристической функции \eqref{single:characteristic:zero_sum}:
+    \begin{gather*}
+        \varphi_\xi(t)
+        = 1 + i t m + t \cdot r(t) , \\
+        %
+        \lim \limits_{t \rightarrow 0} r(t) = 0 .
+    \end{gather*}
+    тогда
+    \[
+        \varphi_{a_n}(t)
+        = \left( \varphi_\xi \left( \frac{t}{n} \right) \right)^n
+        = \left( 1 + i \frac{t}{n} m + \frac{t}{n} r \left( \frac{t}{n} \right) \right)^n ,
+    \]
+    где последнее слагаемое является бесконечно малой по сравнению с $\frac{1}{n}$:
+    \begin{gather*}
+        \lim \limits_{n \rightarrow \infty} \frac{\frac{t}{n} r \left( \frac{t}{n} \right)}{\frac{1}{n}}
+        = \lim \limits_{n \rightarrow \infty} t \cdot r \left( \frac{t}{n} \right)
+        = t \lim \limits_{n \rightarrow \infty} r \left( \frac{t}{n} \right)
+        = t \cdot 0 , \\
+        %
+        \frac{t}{n} r \left( \frac{t}{n} \right) = o \left( \frac{1}{n} \right) ,
+    \end{gather*}
+    тогда
+    \[
+        \varphi_{a_n}(t)
+        = \left( 1 + \frac{i t m}{n} + o \left( \frac{1}{n} \right) \right)^n ,
+    \]
+    откуда
+    \[
+        \lim \limits_{n \rightarrow \infty} \varphi_{a_n}(t)
+        = \lim \limits_{n \rightarrow \infty} \left( 1 + \frac{i t m}{n} + o \left( \frac{1}{n} \right) \right)^n
+        = e^{itm} .
+    \]
+    Функция $e^{itm}$ переменной $t$ является характеристической функцией случайной величины $\zeta$, которая принимает постоянной значение $m$ с вероятностью 1:
+    \begin{gather*}
+        \mu(\zeta = 1) = 1 , \\
+        \varphi_\zeta(t) = \expectation{e^{i t \zeta}} = e^{i t m}.
+    \end{gather*}
+    Функция распределения $F_\zeta(x)$:
+    \[
+        F_\zeta(x)
+        = \left \{
+        \begin{array}{ll}
+            0, x \le m , \\
+            1, m < x
+        \end{array}
+        \right .
+    \]
+    Из сходимости характеристических функций $\varphi_{a_n}(t)$ к $\varphi_\zeta(t)$ следует, что функции распределения $F_{a_n}(x)$:
+    \[
+        F_{a_n}(x) = \mu(a_n < x),
+    \]
+    сходятся к функции распределения $F_\zeta(x)$ в точках непрерывности $F_\zeta(x)$:
+    \[
+        \lim \limits_{n \rightarrow \infty} F_{a_n}(x) = F_\zeta(x) ,
+    \]
+    тогда
+    \[
+        a_n \dconverge{n} \zeta .
+    \]
+    откуда следует
+    \begin{align*}
+        a_n                             & \pconverge{n} \zeta , \\
+        \frac{\xi_1 + \dots + \xi_n}{n} & \pconverge{n} m
+    \end{align*}
+\end{statement}
+
+\begin{statement}{закон больших чисел в форме Бернулли}
+    Пусть в последовательности $\sequence{\xi}{n}$
+    \begin{enumerate}
+        \item $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$,
+        \item $\xi_n$ имеют распределение Бернулли:
+              \begin{gather*}
+                  \mu(\xi_n = 1) = p, \mu(\xi_n = 0) = 1 - p , \\
+                  0 < p < 1,
+              \end{gather*}
+    \end{enumerate}
+    тогда последовательность относительных частот $\sequence{\nu}{n}$:
+    \[
+        \nu_n = \frac{\xi_1 + \dots + \xi_n}{n},
+    \]
+    сходится по вероятности к вероятности $p$:
+    \[
+        \nu_n \pconverge{n} p .
+    \]
+    \proof
+    К последовательности $\sequence{\xi}{n}$ применим закон больших чисел теорема Хинчина, поскольку $\xi_1$, \dots, $\xi_n$ независимы в совокупности,
+    имеют одинакове распределение и конечное математическое ожидание:
+    \[
+        \expectation{\modulus{\xi_n}}
+        = \expectation{\xi_n}
+        = 1 \cdot p + 0 \cdot (1-p)
+        = p
+        < \infty ,
+    \]
+    тогда
+    \[
+        \nu_n = \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n} = p .
+    \]
+\end{statement}
+
+\section{Предельные теоремы}
+
+\subsection{Предельные теоремы для схемы Бернулли}
+
+Вычисление вероятностей биномиального распределения $C_n^k p^k (1-p)^{n-k}$ при больших $n$ вызывает трудности, поскольку число сочетаний $C_n^k$ оказывается
+очень велико, а множители $p^k$ и $(1-p)^{n-k}$ наоборот малы, поэтому при вычислениях используют приближённые асимптотические формулы.
+
+\begin{statement}{локальная теорема Муавра--Лапласа}
+    Пусть в последовательности $\sequence{\xi}{n}$:
+    \begin{enumerate}
+        \item $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$,
+        \item $\xi_n$ имеет распределение Бернулли:
+              \begin{gather*}
+                  \mu(\xi_n = 1) = p, \mu(\xi_n = 0) = 1 - p , \\
+                  0 < p < 1,
+              \end{gather*}
+    \end{enumerate}
+    а в последовательности $\sequence{S}{n}$ каждая случайная величина является суммой:
+    \[
+        S_n = \xi_1 + \dots + \xi_n ,
+    \]
+    и представляет собой количество "успехов"{} в схеме Бернулли из $n$ независимых испытаний и вероятностью успеха $p$, тогда:
+    \begin{gather*}
+        \mu \left( S_n = k \right) = \frac{1}{\sqrt{2 \pi} \sigma_n} e^{-\frac{x^2}{2}} (1 + o(1) ) , \\
+        x = \frac{k - np}{\sigma_n} , \sigma_n = \sqrt{np(1-p)}
+    \end{gather*}
+    равномерно для всех значений $k$, для которых $x \in [-c, c]$ при некотором $c < \infty$.
+    \proof
+    Пусть $k \ge 0$ целое число, тогда:
+    \[
+        \mu(S_n = k)
+        = C_n^k p^k (1-p)^k
+        = \frac{n!}{k!(n-k)!} p^k (1-p)^{n-k} ,
+    \]
+    и логарифм:
+    \[
+        \ln \mu(S_n = k)
+        = \ln n! - \ln k! - \ln (n-k)! + k \ln p + (n-k) \ln (1-p) .
+    \]
+
+    Выразим $k$ и $n-k$:
+    \[
+        \begin{array}{c}
+            x = \frac{k - np}{\sigma} \\
+            %
+            \sigma_n = \sqrt{npq}     \\
+            %
+            q = 1 - p
+        \end{array}
+        \Rightarrow
+        \begin{array}{l}
+            k = np + x \sigma_n , \\
+            %
+            n - k
+            = n - np - x \sigma_n
+            = n q - x \sigma_n .
+        \end{array}
+    \]
+    Если при некотором $0 < c < \infty$ величина $x \in [-c, c]$, тогда
+    \[
+        n \rightarrow \infty
+        \Rightarrow
+        \begin{array}{l}
+            k \ge n p - c \sigma_n \rightarrow \infty , \\
+            n - k \ge n q - c \sigma_n \rightarrow \infty ,
+        \end{array}
+    \]
+    поскольку $n$ возрастает быстрее $\sigma_n \sim \sqrt{n}$:
+    \[
+        \lim \limits_{n \rightarrow \infty} \frac{\sigma_n}{n}
+        = \lim \limits_{n \rightarrow \infty} \frac{\sqrt{n p (1-p)}}{n}
+        = \lim \limits_{n \rightarrow \infty} \sqrt{\frac{p (1-p)}{n}}
+        = 0.
+    \]
+    Таким образом $k$ и $n-k$ возрастают с ростом $n$ и для факториалов можно использовать формулу Стирлинга:
+    \begin{gather*}
+        m! = \sqrt{2 \pi m} \cdot \frac{m^m}{e^m} \cdot e^{\frac{1}{12 m + \theta_m}} , \\
+        0 < \theta_m < 1 ,
+    \end{gather*}
+    откуда логарифм факториала:
+    \[
+        \ln m!
+        = \ln \sqrt{2 \pi} + \frac{1}{2} \ln m + m \ln m - m + O \left( \frac{1}{m} \right) .
+    \]
+    Используя выражения для логарифмов, получим:
+    \begin{multline*}
+        \ln \mu(S_n = k) = \\
+        %
+        \shoveleft{
+            = \ln \sqrt{2 \pi n} + n \ln n - n + O \left( \frac{1}{n} \right)
+            - \ln \sqrt{2 \pi k} - k \ln k + k - O \left( \frac{1}{k} \right) -
+        } \\
+        - \ln \sqrt{2 \pi (n-k)} - (n-k) \ln (n-k) + (n-k) - O \left( \frac{1}{n-k} \right) + \\
+        \shoveright{
+            + k \ln p + (n-k) \ln (1-p) =
+        } \\
+        %
+        \shoveleft{
+            = \underbrace{\ln \sqrt{2 \pi n} - \ln \sqrt{2 \pi k} - \ln \sqrt{2 \pi (n-k)}}_{S_1}
+            + O \left( \frac{1}{n} \right) - O \left( \frac{1}{k} \right) - O \left( \frac{1}{n-k} \right)
+        } \\
+        \shoveright{
+            + \underbrace{n \ln n - k \ln k - (n-k) \ln (n-k) + k \ln p + (n-k) \ln (1-p)}_{S_2}
+            = } \\
+        %
+        = S_1 + O \left( \frac{1}{n} \right) + S_2.
+    \end{multline*}
+    Первая группа слагаемых:
+    \begin{multline*}
+        S_1
+        = \ln \sqrt{2 \pi n} - \ln \sqrt{2 \pi k} - \ln \sqrt{2 \pi (n-k)}
+        = \ln \frac{\sqrt{2 \pi n}}{\sqrt{2 \pi k} \sqrt{2 \pi (n-k)}} = \\
+        %
+        = \ln \sqrt{\frac{n}{2 \pi k (n-k)}}
+        = \frac{1}{2} \ln \frac{n}{2 \pi k (n-k)}
+        = \frac{1}{2} \ln \frac{1}{2 \pi} + \frac{1}{2} \ln \frac{n}{k (n-k)} ,
+    \end{multline*}
+    где
+    \begin{multline*}
+        \ln \frac{n}{k (n-k)}
+        = \ln \left( \frac{npq}{npq} \cdot \frac{n}{k (n-k)} \right)
+        = \ln \left( \frac{1}{npq} \cdot \frac{np \cdot nq}{k (n-k)} \right)
+        = \ln \left( \frac{1}{npq} \cdot \frac{1}{\frac{k}{np} \cdot \frac{(n-k)}{nq}} \right) = \\
+        %
+        = \ln \frac{1}{npq} - \ln \frac{k}{np} - \ln \frac{n-k}{nq}
+        = \ln \frac{1}{\sigma_n^2} - \ln \frac{np + x \sigma_n}{np} - \ln \frac{nq - x \sigma_n}{nq} = \\
+        %
+        = \ln \frac{1}{\sigma_n^2} - \ln \left( 1 + \frac{x \sigma_n}{np} \right) - \ln \left( 1 - \frac{x \sigma_n}{nq} \right) = \\
+        %
+        = \ln \frac{1}{\sigma_n^2} - \ln \left( 1 + \frac{x \sigma_n q}{npq} \right) - \ln \left( 1 - \frac{x \sigma_n p}{npq} \right) = \\
+        %
+        = \ln \frac{1}{\sigma_n^2} - \ln \left( 1 + \frac{x \sigma_n q}{\sigma_n^2} \right) - \ln \left( 1 - \frac{x \sigma_n p}{\sigma_n^2} \right) = \\
+        %
+        = \ln \frac{1}{\sigma_n^2} - \ln \left( 1 + \frac{x q}{\sigma_n} \right) - \ln \left( 1 - \frac{x p}{\sigma_n} \right) .
+    \end{multline*}
+    В аргументах логарифма:
+    \begin{equation}\label{sequence:local:arguments}
+        \begin{array}{c}
+            x \in [-c, c] \\
+            \sigma_n = \sqrt{n p q} \rightarrow \infty
+        \end{array}
+        \Rightarrow
+        \begin{array}{c}
+            \frac{x q}{\sigma_n} \rightarrow 0 , \\
+            \frac{x p}{\sigma_n} \rightarrow 0 ,
+        \end{array}
+    \end{equation}
+    используя разложение логарифма:
+    \[
+        \ln (1 + \alpha) = O \left( \alpha \right) ,
+    \]
+    для первой группы слагаемых получим:
+    \begin{multline*}
+        S_1
+        = \frac{1}{2} \ln \frac{1}{2 \pi} + \frac{1}{2} \ln \frac{1}{\sigma_n^2} - \frac{1}{2} O \left( \frac{1}{\sigma_n} \right) - \frac{1}{2} O \left( \frac{1}{\sigma_n} \right) = \\
+        %
+        = \ln \frac{1}{\sqrt{2 \pi}} + \ln \frac{1}{\sigma_n} + O \left( \frac{1}{\sigma_n} \right)
+        = \ln \frac{1}{\sqrt{2 \pi} \sigma_n} + O \left( \frac{1}{\sigma_n} \right) .
+    \end{multline*}
+    Вторая группа слагаемых:
+    \begin{multline*}
+        S_2
+        = n \ln n - k \ln k - (n-k) \ln (n-k) + k \ln p + (n-k) \ln q = \\
+        %
+        = (k + (n-k)) \ln n - k \ln k + k \ln p - (n-k) \ln (n-k) + (n-k) \ln q = \\
+        %
+        = k \ln n - k \ln k + k \ln p + (n-k) \ln n - (n-k) \ln (n-k) + (n-k) \ln q = \\
+        %
+        = - k \ln \frac{k}{n p} - (n-k) \ln \frac{n-k}{n q} = \\
+        %
+        = - k \ln \frac{np + x \sigma_n}{n p} - (n-k) \frac{nq - x \sigma_n}{n q} = \\
+        %
+        = - k \ln \left( 1 + \frac{x \sigma_n}{np} \right) - (n-k) \ln \left( 1 - \frac{x \sigma_n}{nq} \right) = \\
+        %
+        = - k \ln \left( 1 + \frac{xq}{\sigma_n} \right) - (n-k) \ln \left( 1 - \frac{x p}{\sigma_n} \right) .
+    \end{multline*}
+    В силу \eqref{sequence:local:arguments} можно использовать разложение логарифмов вида:
+    \[
+        \ln (1 + \alpha) = \alpha - \frac{1}{2} \alpha^2 + O \left( \alpha^3 \right) ,
+    \]
+    тогда
+    \begin{multline*}
+        S_2
+        = - (np + x \sigma_n) \left( \frac{xq}{\sigma_n} - \frac{x^2 q^2}{2 \sigma_n^2} + O \left( \frac{1}{\sigma_n^3} \right) \right)
+        - (nq - x \sigma_n) \left( - \frac{x p}{\sigma_n} - \frac{x^2 p^2}{2 \sigma_n^2} + O \left( \frac{1}{\sigma_n^3} \right) \right) = \\
+        %
+        \shoveleft{
+            = - np \frac{xq}{\sigma_n} - x \sigma_n \frac{xq}{\sigma_n}
+            + np \frac{x^2 q^2}{2 \sigma_n^2} + x \sigma_n \frac{x^2 q^2}{2 \sigma_n^2}
+            - np O \left( \frac{1}{\sigma_n^3} \right) - x \sigma_n O \left( \frac{1}{\sigma_n^3} \right) -
+        } \\
+        \shoveright{
+            + nq \frac{xp}{\sigma_n} - x \sigma_n \frac{xp}{\sigma_n}
+            + nq \frac{x^2 p^2}{2 \sigma_n^2} - x \sigma_n \frac{x^2 p^2}{2 \sigma_n^2}
+            - nq O \left( \frac{1}{\sigma_n^3} \right) + x \sigma_n O \left( \frac{1}{\sigma_n^3} \right) =
+        } \\
+        %
+        \shoveleft{
+            = \left( -\frac{npq}{\sigma_n} + \frac{npq}{\sigma_n} \right) x
+            + \left( - q + \frac{np q^2}{2 \sigma_n^2} - p + \frac{np^2q}{2 \sigma_n^2} \right) x^2 +
+        } \\
+        \shoveright{
+            + \left( \frac{q^2}{2 \sigma_n} - \frac{p^2}{2 \sigma_n} \right) x^3
+            + O \left( \frac{n}{\sigma_n^3} \right) + O \left( \frac{1}{\sigma_n^2} \right) =
+        } \\
+        %
+        = \left( -q + \frac{q}{2} - p + \frac{p}{2} \right) x^2
+        + O \left( \frac{1}{\sigma_n} \right)
+        + O \left( \frac{1}{\sigma_n} \right) + O \left( \frac{1}{\sigma^2} \right) = \\
+        = - \frac{q + p}{2} x^2 + O \left( \frac{1}{\sigma_n} \right)
+        = - \frac{1}{2} x^2 + O \left( \frac{1}{\sigma_n} \right) .
+    \end{multline*}
+    Таким образом,
+    \begin{gather*}
+        \ln \mu(S_n = k)
+        = \ln \frac{1}{\sqrt{2 \pi} \sigma_n} + O \left( \frac{1}{\sigma_n} \right) - \frac{1}{2} x^2 + O \left( \frac{1}{\sigma_n} \right) , \\
+        %
+        \ln \mu(S_n = k)
+        = \ln \frac{1}{\sqrt{2 \pi} \sigma_n} - \frac{1}{2} x^2 + O \left( \frac{1}{\sigma_n} \right) , \\
+        %
+        \mu(S_n = k) = \frac{1}{\sqrt{2 \pi} \sigma_n} e^{- \frac{x^2}{2}} \cdot e^{O \left( \frac{1}{\sigma_n} \right)} ,
+    \end{gather*}
+    где
+    \[
+        \lim \limits_{n \rightarrow \infty} e^{O \left( \frac{1}{\sigma_n} \right)}
+        = e^{\lim \limits_{n \rightarrow \infty} O \left( \frac{1}{\sigma_n} \right)}
+        = e^0
+        = 1 ,
+    \]
+    тогда
+    \[
+        e^{O \left( \frac{1}{\sigma_n} \right)}
+        = 1 + o(1) ,
+    \]
+    и вероятность:
+    \[
+        \mu(S_n = k) = \frac{1}{\sqrt{2 \pi} \sigma_n} e^{- \frac{x^2}{2}} (1 + o(1)) .
+    \]
+\end{statement}
+
+\begin{statement}{интегральная теорема Муавра-Лапласа}
+    Пусть в последовательности $\sequence{\xi}{n}$:
+    \begin{enumerate}
+        \item $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$,
+        \item $\xi_n$ имеет распределение Бернулли:
+              \begin{gather*}
+                  \mu(\xi_n = 1) = p, \mu(\xi_n = 0) = 1 - p , \\
+                  0 < p < 1,
+              \end{gather*}
+    \end{enumerate}
+    а в последовательности $\sequence{S}{n}$ каждая случайная величина является суммой:
+    \[
+        S_n = \xi_1 + \dots + \xi_n ,
+    \]
+    и представляет собой количество "успехов"{} в схеме Бернулли из $n$ независимых испытаний и вероятностью успеха $p$, тогда последовательность
+    центрированных и нормированных сумм сходится по распределению к стандартной нормальной случайной величине:
+    \[
+        \frac{S_n - np}{\sqrt{np(1-p)}} \dconverge{n} \mathcal{N}(0,1) .
+    \]
+    \proof
+    Случайные величины последовательности $\sequence{\xi}{n}$ удовлетворяют условиям центральной предельной теоремы с условием для максимума дисперсий.
+    \begin{enumerate}
+        \item $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$.
+        \item Математическое ожидание и дисперсия любой случайной величины $\xi_n$:
+              \begin{gather*}
+                  \expectation{\xi_n}
+                  = 1 \cdot p + 0 \cdot (1-p)
+                  = p , \\
+                  %
+                  \expectation{\xi_n^2}
+                  = 1^2 \cdot p + 0^2 \cdot (1-p)
+                  = p , \\
+                  %
+                  \variance{\xi_n}
+                  = \expectation{\xi_n^2} - \left( \expectation{\xi_n} \right)^2
+                  = p - p^2
+                  = p (1-p) .
+              \end{gather*}
+              При любом фиксированном $p$ найдутся $m$ и $M$, для которых:
+              \[
+                m \le \variance{\xi_n} \le M ,
+              \]
+              поэтому по центральной предельной теореме для случайных величин с ограниченной дисперсией:
+              \[
+                \frac{S_n - \expectation{S_n}}{\sqrt{\variance{S_n}}}
+                \rightarrow
+                \mathcal{N}(0,1),
+              \]
+              где
+              \begin{gather*}
+                \expectation{S_n}
+                = \expectation{\sum_{k=1}^n \xi_k}
+                = \sum_{k=1}^n \expectation{\xi_k}
+                = \sum_{k=1}^n p
+                = n p , \\
+                %
+                \variance{S_n}
+                = \variance{}{\sum_{k=1}^n \xi_k}
+                = \sum_{k=1}^n \variance{\xi_k}
+                = \sum_{k=1}^n p(1-p)
+                = n p (1-p) .
+              \end{gather*}
+    \end{enumerate}
+\end{statement}
+
+\begin{statement}{теорема Пуассона}
+    Пусть в последовательности $\sequence{\xi}{n}$ каждая случайная величина имеет биномиальное распределение:
+    \[
+        \xi_n \sim Bi(n, p_n) .
+    \]
+    Если
+    \begin{gather*}
+        \lim \limits_{n \rightarrow \infty} p_n = 0 , \\
+        \lim \limits_{n \rightarrow \infty} n p_n = \lambda > 0,
+    \end{gather*}
+    тогда последовательность $\sequence{\xi}{n}$ сходится по распределение к случайной величине, имеющей распределение Пуассона с параметром $\lambda$:
+    \[
+        \xi_n \dconverge{n} \mathcal{P}(\lambda) .
+    \]
+    \proof
+    Вычислим характеристические функции $\varphi_{\xi_n}(t)$ случайных величин $\xi_n$:
+    \begin{multline*}
+        \varphi_{\xi_n}(t)
+        = \expectation{e^{i t \xi_n}}
+        = \sum_{k=1}^n e^{i t k} \mu(\xi_n = k) = \\
+        %
+        = \sum_{k=1}^n e^{i t k} C_n^k p_n^k (1-p_n)^{n-k}
+        = \sum_{k=1}^n C_n^k \left( p_n e^{i t} \right)^k (1-p_n)^{n-k} = \\
+        %
+        = \left( 1 - p_n + p_n e^{i t} \right)^n
+        = \left( 1 + p_n (e^{i t} - 1) \right)^n,
+    \end{multline*}
+    тогда при фиксированном $t$ предел характеристических функций:
+    \begin{multline*}
+        \lim \limits_{n \rightarrow \infty} \varphi_{\xi_n}(t)
+        = \lim \limits_{n \rightarrow \infty} \left( 1 + p_n (e^{i t} - 1) \right)^n = \\
+        %
+        = \lim \limits_{n \rightarrow \infty} \left( 1 + \frac{p_n n (e^{i t} - 1)}{n} \right)^n
+        = e^{\lim \limits_{n \rightarrow \infty} p_n n (e^{i t} - 1) }
+        = e^{\lambda (e^{i t} - 1)} .
+    \end{multline*}
+    Вычислим характеристическую функцию $\varphi_{\mathcal{P}}(t)$ случайной величины, имеющей распределение Пуассона с параметром $\lambda$:
+    \[
+        \varphi_{\mathcal{P}}(t)
+        = \sum_{k=0}^\infty e^{i t k} \frac{\lambda^k}{k!} e^{-\lambda}
+        = e^{-\lambda} \sum_{k=0}^\infty \frac{\left( \lambda e^{i t}\right)^k}{k!}
+        = e^{-\lambda} e^{\lambda e^{i t}}
+        = e^{\lambda e^{i t} - \lambda}
+        = e^{\lambda ( e^{i t} - 1)} .
+    \]
+    Таким образом, при всяком $t$
+    \[
+        \lim \limits_{n \rightarrow \infty} \varphi_{\xi_n}(t)
+        = \varphi_{\mathcal{P}}(t) ,
+    \]
+    откуда следует, что функции распределения $F_{\xi_n}(x)$ случайных величин $\xi_n$ сходятся к функции распределения $F_{\mathcal{P}}(x)$:
+    \[
+        \lim \limits_{n \rightarrow \infty} F_{\xi_n}(x)
+        = F_{\mathcal{P}}(x) ,
+    \]
+    откуда по определению сходимости по распределению:
+    \[
+        \xi_n \dconverge{n} \mathcal{P}(\lambda).
+    \]
+\end{statement}
+
+\subsection{Центральная предельная теорема}
+
+\begin{statement}{центральная предельная теорема для величин с ограниченной дисперсий}
+    Пусть $\sequence{\xi}{n}$ --- последовательность случайных величин и $\sequence{S}{n}$ --- последовательность, образованная суммами:
+    \[
+        S_n = \xi_1 + \dots + \xi_n .
+    \]
+    Если
+    \begin{enumerate}
+        \item $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$,
+        \item $0 < m \le \variance{\xi_n} \le M < \infty$ .
+    \end{enumerate}
+    тогда последовательность центрированных и нормированных сумм сходится по распределению к стандартной нормальной случайной величине:
+    \[
+        \frac{S_n - \expectation{S_n}}{\sqrt{\variance{S_n}}} \dconverge{n} \mathcal{N}(0,1) .
+    \]
+    \proof
+    Рассмотрим последовательность случайных велиин $\sequence{T}{n}$, образованную нормированными суммами:
+    \[
+        T_n
+        = \frac{S_n - \expectation{S_n}}{\sqrt{\variance{S_n}}} .
+    \]
+    Преобразуем числитель
+    \begin{gather*}
+        S_n - \expectation{S_n}
+        = \sum_{k=1}^n \xi_k - \expectation{\sum_{k=1}^n \xi_k}
+        = \sum_{k=1}^n \xi_k - \sum_{k=1}^n \expectation{\xi_k}
+        = \sum_{k=1}^n (\xi_k - \expectation{\xi_k})
+        = \sum_{k=1}^n \eta_k , \\
+        %
+        \eta_k = \xi_k - \expectation{\xi_k}
+    \end{gather*}
+    и в знаменателе введём обозначение для дисперсии суммы, которая равна сумме дисперсий, поскольку случайные величины $\xi_1$, \dots, $\xi_n$ независимы:
+    \[
+        D_n^2
+        = \variance{S_n}
+        = \variance{\xi_1 + \dots + \xi_n}
+        = \variance{\xi_1} + \dots + \variance{\xi_n} ,
+    \]
+    тогда:
+    \[
+        T_n = \frac{\sum \limits_{k=1}^n \eta_k}{D_n}.
+    \]
+    В сумме в правой части случайные величины $\eta_k$ являются независимыми в совокупности, поскольку являются преобразованиями независимых в совокупности
+    случайных величины $\xi_k$. Поскольку случайные величины $T_n$ образованы суммами независимых в совокупности случайных величины $\eta_k$, то
+    характеристические функции $\varphi_{T_n}(t)$ случайных величин $T_n$ являются произведением характеристических функций $\varphi_{\eta_k}(t)$ случайных
+    величин $\eta_k$:
+    \begin{multline*}
+        \varphi_{T_n}(t)
+        = \expectation{e^{i t T_n}}
+        = \expectation{e^{i t \frac{\eta_1 + \dots + \eta_n}{D_n}}}
+        = \expectation{e^{i \frac{t}{D_n} \eta_1 + \dots + i \frac{t}{D_n} \eta_n}} = \\
+        %
+        = \expectation{e^{i \frac{t}{D_n} \eta_1}} \cdot \dots \cdot \expectation{e^{i \frac{t}{D_n} \eta_n}}
+        = \varphi_{\eta_1}\left( \frac{t}{D_n} \right) \cdot \dots \cdot \varphi_{\eta_n}\left( \frac{t}{D_n} \right) ,
+    \end{multline*}
+    Логарифмируя последнее равенство, получим:
+    \[
+        \ln \varphi_{T_n}(t)
+        = \ln \varphi_{\eta_1}\left( \frac{t}{D_n} \right) + \dots + \ln \varphi_{\eta_n}\left( \frac{t}{D_n} \right) .
+    \]
+
+    Случайные величины $\eta \in L^2$, поскольку:
+    \[
+        \expectation{\modulus{\eta_k}^2}
+        = \expectation{\modulus{\xi_k - \expectation{\xi_k}}^2}
+        = \variance{\xi_k}
+        < \infty ,
+    \]
+    тогда характеристические функции случайных величин $\eta_k$ имеют разложение:
+    \begin{align*}
+        \varphi_{\eta_k}(t)
+         & = 1 + t i \expectation{\eta_k} + \frac{t^2}{2!} i^2 \expectation{\eta_k^2} + \frac{t^2}{2!} r_k(t) = \\
+         & = 1 - \frac{t^2}{2!} \expectation{\eta_k^2} + \frac{t^2}{2!} r_k(t) ,
+    \end{align*}
+    поскольку
+    \[
+        \expectation{\eta_k}
+        = \expectation{\xi_k - \expectation{\xi_k}}
+        = \expectation{\xi_k} - \expectation{\xi_k}
+        = 0.
+    \]
+    Таким образом,
+    \[
+        \varphi_{\eta_k} \left( \frac{t}{D_n} \right)
+        = 1 - \frac{t^2}{2!} \frac{\expectation{\eta_k^2}}{D_n^2} + \frac{t^2}{2!} \frac{1}{D_n^2} r_k \left( \frac{t}{D_n} \right) ,
+    \]
+    где второе и третье слагаемые при фиксированном $t$ можно сделать сколь угодно малыми при увеличении $n$. Во втором слагаемом:
+    \begin{gather*}
+        \expectation{\eta_k^2}
+        = \expectation{(\xi_k - \expectation{\xi_k})^2}
+        = \variance{\xi_k} , \\
+        %
+        \lim \limits_{n \rightarrow \infty} \frac{\expectation{\eta_k^2}}{D_n^2}
+        = \lim \limits_{n \rightarrow \infty} \frac{\variance{\xi_k}}{\variance{\xi_1} + \dots + \variance{\xi_n}}
+        \le \lim \limits_{n \rightarrow \infty} \frac{\max \limits_{1 \le k \le n} \variance{\xi_k}}{\variance{\xi_1} + \dots + \variance{\xi_n}}
+        = 0 .
+    \end{gather*}
+    В третьем слагаемом:
+    \[
+        \lim \limits_{n \rightarrow \infty} \frac{t}{D_n}
+        = \lim \limits_{n \rightarrow \infty} \frac{t}{\sqrt{\variance{\xi_1}}} \frac{\sqrt{\variance{\xi_1}}}{\sqrt{D_n^2}}
+        \le \frac{t}{\variance{\xi_1}} \lim \limits_{n \rightarrow \infty} \sqrt{\frac{\max \limits_{1 \le k \le n} \variance{\xi_k}}{D_n^2}}
+        = \frac{t}{\variance{\xi_1}} \cdot 0
+        = 0 ,
+    \]
+    и в соответствии со свойствами функций $r_k(t)$:
+    \begin{equation}\label{sequence:central_theorem:residuals_limits}
+        \lim \limits_{t \rightarrow 0} r_k(t) = 0
+        \Rightarrow
+        \lim \limits_{n \rightarrow \infty} r \left( \frac{t}{D_n} \right) = 0 .
+    \end{equation}
+    Используя разложение логарифма:
+    \begin{gather*}
+        \ln(1 + x) = x + \alpha(x) \modulus{x}^2 , \\
+        \modulus{\alpha(x)} \le 1 ,
+    \end{gather*}
+    при фиксированном $t$ и достаточно большом $n$ можно разложить логарифм характеристической функции:
+    \begin{multline*}
+        \ln \varphi_{\eta_k} \left( \frac{t}{D_n} \right)
+        = \ln \left( 1 - \frac{t^2}{2} \frac{\expectation{\eta_k^2}}{D_n^2} + \frac{t^2}{2} \frac{1}{D_n^2} r_k \left( \frac{t}{D_n} \right) \right) = \\
+        %
+        = - \frac{t^2}{2} \frac{\expectation{\eta_k^2}}{D_n^2}
+        + \frac{t^2}{2} \frac{1}{D_n^2} r_k \left( \frac{t}{D_n} \right)
+        + \alpha_k \modulus{- \frac{t^2}{2} \frac{\expectation{\eta_k^2}}{D_n^2} + \frac{t^2}{2} \frac{1}{D_n^2} r_k \left( \frac{t}{D_n} \right)}^2 = \\
+        %
+        = - \frac{t^2}{2} \frac{\expectation{\eta_k^2}}{D_n^2}
+        + \frac{t^2}{2} \frac{1}{D_n^2} r_k \left( \frac{t}{D_n} \right)
+        + \alpha_k \frac{t^4}{4} \frac{\modulus{\expectation{\eta_k^2} - r_k \left( \frac{t}{D_n} \right)}^2}{(D_n^2)^2}
+    \end{multline*}
+    Подставляя разложение логарифмов характеристических функций, получим:
+    \begin{multline*}
+        \ln \varphi_{T_n} ( t )
+        = \sum_{k=1}^n \ln \varphi_{\eta_k} \left( \frac{t}{D_n} \right) = \\
+        %
+        = \sum_{k=1}^n \left( - \frac{t^2}{2!} \frac{\expectation{\eta_k^2}}{D_n^2} + \frac{t^2}{2!} \frac{1}{D_n^2} r_k \left( \frac{t}{D_n} \right) + \alpha_k \frac{t^4}{4} \frac{\modulus{\expectation{\eta_k^2} - r_k \left( \frac{t}{D_n} \right)}^2}{(D_n^2)^2} \right) = \\
+        %
+        = - \frac{t^2}{2} \sum_{k=1}^n \frac{\expectation{\eta_k^2}}{D_n^2}
+        + \frac{t^2}{2!} \sum_{k=1}^n \frac{1}{D_n^2} r_k \left( \frac{t}{D_n} \right)
+        + \frac{t^4}{4} \sum_{k=1}^n \alpha_k \frac{\modulus{\expectation{\eta_k^2} - r_k \left( \frac{t}{D_n} \right)}^2}{(D_n^2)^2} .
+    \end{multline*}
+
+    Сумма в первом слагаемом:
+    \[
+        \sum_{k=1}^n \frac{\expectation{\eta_k^2}}{D_n^2}
+        = \frac{\expectation{\eta_1^2} + \dots + \expectation{\eta_n^2}}{D_n^2}
+        = \frac{\variance{\xi_1} + \dots + \variance{\xi_n}}{\variance{\xi_1} + \dots + \variance{\xi_n}}
+        = 1 ,
+    \]
+    и логарифм характеристической функции:
+    \[
+        \ln \varphi_{T_n} ( t )
+        = - \frac{t^2}{2}
+        + \frac{t^2}{2!} \sum_{k=1}^n \frac{1}{D_n^2} r_k \left( \frac{t}{D_n} \right)
+        + \frac{t^4}{4} \sum_{k=1}^n \alpha_k \frac{\modulus{\expectation{\eta_k^2} - r_k \left( \frac{t}{D_n} \right)}^2}{(D_n^2)^2} .
+    \]
+
+    Во втором слагамом воспользуемся ограничением снизу для дисперсий:
+    \[
+        m \le \variance{\xi_k},
+    \]
+    тогда
+    \begin{multline*}
+        \lim \limits_{n \rightarrow \infty} \modulus{\sum_{k=1}^n \frac{1}{D_n^2} r_k \left( \frac{t}{D_n} \right)}
+        = \lim \limits_{n \rightarrow \infty} \frac{\modulus{\sum_{k=1}^n r_k \left( \frac{t}{D_n} \right)}}{D_n^2}
+        = \lim \limits_{n \rightarrow \infty} \frac{\modulus{\sum_{k=1}^n r_k \left( \frac{t}{D_n} \right)}}{\variance{\xi_1} + \dots + \variance{\xi_n}} \le \\
+        %
+        \le \lim \limits_{n \rightarrow \infty} \frac{\modulus{\sum_{k=1}^n r_k \left( \frac{t}{D_n} \right)}}{m \cdot n}
+        \le \frac{1}{m} \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n \modulus{r_k \left( \frac{t}{D_n} \right)}}{n}
+        = \frac{1}{m} \cdot 0,
+    \end{multline*}
+    в силу равенства \eqref{sequence:central_theorem:residuals_limits}.
+
+    В третьем слагаемом воспользуемся оценками:
+    \begin{gather*}
+        \modulus{r_k(t)} \le 3 \expectation{\eta^2} , \\
+        \modulus{\alpha_k} \le 1 ,
+    \end{gather*}
+    и ограничениями снизу и сверху для дисперсий:
+    \[
+        m \le \variance{\xi_k} \le M
+    \]
+    тогда:
+    \begin{multline*}
+        \lim \limits_{n \rightarrow \infty} \modulus{\sum_{k=1}^n \alpha_k \frac{\modulus{\expectation{\eta_k^2} - r_k \left( \frac{t}{D_n} \right)}^2}{(D_n^2)^2}}
+        \le \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n \modulus{\alpha_k} \left( \expectation{\eta_k^2} + 3 \expectation{\eta_k^2} \right)^2}{(D_n^2)^2} \le \\
+        %
+        \le \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n \left( 4 \expectation{\eta_k^2} \right)^2}{(D_n^2)^2}
+        = \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n 16 \cdot \variance{\xi_k^2}^2}{(\variance{\xi_1} + \dots + \variance{\xi_n})^2} \le \\
+        %
+        \le 16 \lim \limits_{n \rightarrow \infty} \frac{\sum_{k=1}^n M^2}{(m \cdot n)^2}
+        = 16 \lim \limits_{n \rightarrow \infty} \frac{M^2 \cdot n}{m^2 \cdot n^2}
+        = 16 \frac{M^2}{m^2} \lim \limits_{n \rightarrow \infty} \frac{1}{n}
+        = 0 .
+    \end{multline*}
+
+    Таким образом,
+    \begin{multline*}
+        \lim \limits_{n \rightarrow \infty} \ln \varphi_{T_n}(t)
+        = - \frac{t^2}{2}
+        + \frac{t^2}{2} \lim \limits_{n \rightarrow \infty} \sum_{k=1}^n \frac{1}{D_n^2} r_k \left( \frac{t}{D_n} \right)
+        + \frac{t^4}{4} \lim \limits_{n \rightarrow \infty} \sum_{k=1}^n \alpha_k \frac{\modulus{\expectation{\eta_k^2} - r_k \left( \frac{t}{D_n} \right)}^2}{(D_n^2)^2}  = \\
+        %
+        = - \frac{t^2}{2} + \frac{t^2}{2} \cdot 0 + \frac{t^4}{4} \cdot 0
+        = - \frac{t^2}{2}
+    \end{multline*}
+    и выражение в правой части является характеристической функцией стандартного нормального распределения $\mathcal{N}(0, 1)$.
+
+    Из сходимости характеристической функции следует сходимость функций распределений $F_n(x)$ случайных величин $T_n$:
+    \[
+        \lim \limits_{n \rightarrow \infty} F_n(x) = \Phi(x) ,
+    \]
+    откуда по определению сходимости по распределению:
+    \begin{gather*}
+        T_n \dconverge{n} \mathcal{N}(0, 1) , \\
+        \frac{S_n - \expectation{S_n}}{\variance{S_n}} \dconverge{n} \mathcal{N}(0, 1) .
+    \end{gather*}
+\end{statement}
+
+\begin{statement}{центральная предельная теорема с условием Линдеберга}
+    Пусть $\sequence{\xi}{n}$ --- последовательность случайных величин и $\sequence{S}{n}$ --- последовательность сумм:
+    \[
+        S_n = \xi_1 + \dots + \xi_n .
+    \]
+    Если
+    \begin{enumerate}
+        \item $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$.
+        \item $\variance{\xi_n} > 0$,
+        \item для любого $\varepsilon > 0$:
+              \[
+                  \lim \limits_{n \rightarrow \infty} \frac{\sum \limits_{i=1}^n \int \limits_{\modulus{x - \expectation{\xi_k}} \ge \varepsilon D_n} (x - \expectation{\xi_k})^2 d F_k(x)}{\variance{\xi_1} + \dots + \variance{\xi_n}} = 0 , \\
+              \]
+              где $F_k(x)$ --- функция распределения $\xi_k$,
+    \end{enumerate}
+    тогда последовательность центрированных и нормированных сумм сходится по распределению к стандартной нормальной случайной величине:
+    \[
+        \frac{S_n - \expectation{S_n}}{\sqrt{\variance{S_n}}} \dconverge{n} \mathcal{N}(0, 1).
+    \]
+    \proof
+
+    \textcolor{red}{Не завершено.}
+
+    Обозначим случайной величиной $T_n$ нормированную сумму:
+    \[
+        T_n
+        = \frac{S_n - \expectation{S_n}}{\sqrt{\variance{S_n}}} .
+    \]
+    Преобразуем числитель
+    \begin{gather*}
+        S_n - \expectation{S_n}
+        = \sum_{k=1}^n \xi_k - \expectation{\sum_{k=1}^n \xi_k}
+        = \sum_{k=1}^n \xi_k - \sum_{k=1}^n \expectation{\xi_k}
+        = \sum_{k=1}^n (\xi_k - \expectation{\xi_k})
+        = \sum_{k=1}^n \eta_k , \\
+        %
+        \eta_k = \xi_k - \expectation{\xi_k} .
+    \end{gather*}
+    Обозначим $D_n^2 = \variance{S_n}$, тогда:
+    \[
+        T_n = \frac{\sum \limits_{k=1}^n \eta_k}{D_n}.
+    \]
+    Поскольку $\xi_k \in L^1$, то:
+    \[
+        \expectation{\modulus{\eta_k}}
+        = \expectation{\modulus{\xi_k - \expectation{\xi_k}}}
+        \le \expectation{\modulus{\xi_k} + \modulus{\expectation{\xi_k}}}
+        = \expectation{\modulus{\xi_k}} + \modulus{\expectation{\xi_k}}
+        \le \expectation{\modulus{\xi_k}} + \expectation{\modulus{\xi_k}}
+        < \infty ,
+    \]
+    поэтому $\eta_k \in L^1$ и существуют характеристические функции $\varphi_{\eta_k}(t)$ случайных величин:
+    \[
+        \varphi_{\eta_k}(t)
+        = \expectation{e^{i t \eta_k}} .
+    \]
+    Случайная величина $T_n \in L^1$, поскольку:
+    \[
+        \expectation{\modulus{T_n}}
+        = \expectation{\modulus{\frac{\sum \limits_{k=1}^n \eta_k}{D_n}}}
+        = \expectation{\frac{\modulus{\sum \limits_{k=1}^n \eta_k}}{D_n}}
+        \le \expectation{\frac{\sum \limits_{k=1}^n  \modulus{\eta_k}}{D_n}}
+        = \frac{\sum \limits_{k=1}^n \expectation{\modulus{\eta_k}}}{D_n}
+        < \infty ,
+    \]
+    тогда существует характеристическа функция $\varphi_{T_n}(t)$ случайной величины $T_n$:
+    \begin{multline*}
+        \varphi_{T_n}(t)
+        = \expectation{e^{i t T_n}}
+        = \expectation{e^{i t \frac{\eta_1 + \dots + \eta_n}{D_n}}}
+        = \expectation{e^{i \frac{t}{D_n} \eta_1 + \dots + i \frac{t}{D_n} \eta_n}} = \\
+        %
+        = \expectation{e^{i \frac{t}{D_n} \eta_1}} \cdot \dots \cdot \expectation{e^{i \frac{t}{D_n} \eta_n}}
+        = \varphi_{\eta_1}(t) \cdot \dots \cdot \varphi_{\eta_n}(t)
+    \end{multline*}
+    поскольку случайные величины $\eta_k$ являются независимыми, поскольку исходные величины $\xi_k$ являются независимыми по условию утверждения.
+    Логарифмируя последнее равенство, получим:
+    \[
+        \ln \varphi_{T_n}(t)
+        = \ln \varphi_{\eta_1}\left( \frac{t}{D_n} \right) + \dots + \ln \varphi_{\eta_n}\left( \frac{t}{D_n} \right) .
+    \]
+    В сумме справа рассмотрим значение одной характеристической функции:
+    \[
+        \varphi_{\eta_k}\left( \frac{t}{D_n} \right)
+        = \expectation{e^{i \frac{t}{D_n} \eta_k}}
+        = \int \limits_{-\infty}^\infty e^{i \frac{t}{D_n} y} d G_k(y)
+        = \int \limits_{\modulus{y} \le \varepsilon D_n} e^{i \frac{t}{D_n} y} d G_k(y) + \int \limits_{\modulus{y} > \varepsilon D_n} e^{i \frac{t}{D_n} y} d G_k(y),
+    \]
+    где $G_k(y)$ --- функция распределения случайной величины $\eta_k$. Используя разложения экспоненты:
+    \begin{gather*}
+        e^{i x} = 1 + ix + \frac{(ix)^2}{2!} + \theta_1 \modulus{x}^3, \modulus{\theta_1} \le 1, \\
+        e^{i x} = 1 + ix + \theta_2 x^2, \modulus{\theta_2} \le 1 ,
+    \end{gather*}
+    в интегралах, получим:
+    \begin{multline*}
+        \varphi_{\eta_k}\left( \frac{t}{D_n} \right)
+        = \int \limits_{\modulus{y} \le \varepsilon D_n} \left( 1 + i \frac{t}{D_n} y + \frac{(i \frac{t}{D_n} y)^2}{2!} + \theta_1 \modulus{\frac{t}{D_n} y}^3 \right) d G_k(y) + \\
+        \shoveright{ + \int \limits_{\modulus{y} > \varepsilon D_n} \left( 1 + i \frac{t}{D_n} y + \theta_2 \left( \frac{t}{D_n} y \right)^2 \right) d G_k(y) = } \\
+        %
+        \shoveleft{
+            = \int \limits_{\modulus{y} \le \varepsilon D_n} 1 d G_k(y)
+            + i \frac{t}{D_n} \int \limits_{\modulus{y} \le \varepsilon D_n} y d G_k(y)
+            + } \\
+        + \frac{(i \frac{t}{D_n})^2}{2!} \int \limits_{\modulus{y} \le \varepsilon D_n} y^2 d G_k(y)
+        + \frac{\modulus{t}^3}{D_n^3} \int \limits_{\modulus{y} \le \varepsilon D_n} \theta_1 \modulus{y}^3 d G_k(y) + \\
+        \shoveright{
+            + \int \limits_{\modulus{y} > \varepsilon D_n} 1 d G_k(y)
+            + i \frac{t}{D_n} \int \limits_{\modulus{y} > \varepsilon D_n} y d G_k(y)
+            + \frac{t^2}{D_n^2} \int \limits_{\modulus{y} > \varepsilon D_n} \theta_2 y^2 d G_k(y)
+            = } \\
+        %
+        \shoveleft{
+            = \int \limits_{-\infty}^\infty 1 d G_k(y)
+            + i \frac{t}{D_n} \int \limits_{-\infty}^\infty y d G_k(y)
+            + } \\
+        - \frac{t^2}{2} \frac{1}{D_n^2} \int \limits_{\modulus{y} \le \varepsilon D_n} y^2 d G_k(y)
+        + \frac{\modulus{t}^3}{D_n^3} \int \limits_{\modulus{y} \le \varepsilon D_n} \theta_1 \modulus{y}^3 d G_k(y) + \\
+        \shoveright{+ \frac{t^2}{D_n^2} \int \limits_{\modulus{y} > \varepsilon D_n} \theta_2 y^2 d G_k(y) = } \\
+        %
+        = 1
+        - \frac{t^2}{2} \frac{1}{D_n^2} \int \limits_{\modulus{y} \le \varepsilon D_n} y^2 d G_k(y)
+        + \frac{\modulus{t}^3}{D_n^3} \varepsilon D_n \widetilde{\theta}_1 \int \limits_{\modulus{y} \le \varepsilon D_n} y^2 d G_k(y)
+        + \frac{t^2}{D_n^2} \widetilde{\theta}_2 \int \limits_{\modulus{y} > \varepsilon D_n} y^2 d G_k(y) .
+    \end{multline*}
+    где
+    \begin{gather*}
+        \int \limits_{-\infty}^\infty 1 d G_k(y) = 1 ,                                                                                                              \\
+        \int \limits_{-\infty}^\infty y d G_k(y) = \expectation{\eta_k} = \expectation{\xi_k - \expectation{\xi_k}} = \expectation{\xi_k} - \expectation{\xi_k} = 0 ,
+    \end{gather*}
+    В следующем интеграле в области интегрирования $\modulus{y} \le \varepsilon D_n$, поэтому заменяя один модуль $\modulus{y}$ на $\varepsilon D_n$ и учитывая
+    неравенство $\modulus{\theta_1} \le 1$, получим оценку сверху:
+    \[
+        \modulus{\int \limits_{\modulus{y} \le \varepsilon D_n} \theta_1 \modulus{y}^3 d G_k(y)}
+        \le \int \limits_{\modulus{y} \le \varepsilon D_n} \modulus{\theta_1} \modulus{y}^3 d G_k(y)
+        \le \int \limits_{\modulus{y} \le \varepsilon D_n} \modulus{y}^3 d G_k(y)
+        \le \varepsilon D_n \int \limits_{\modulus{y} \le \varepsilon D_n} \modulus{y}^2 d G_k(y) ,
+    \]
+    и значение интеграла в левой части можно получить умножением на постоянную, не превосходящую единицы, интеграла в правой части:
+    \begin{gather*}
+        \int \limits_{\modulus{y} \le \varepsilon D_n} \theta_1 \modulus{y}^3 d G_k(y) = \varepsilon D_n \widetilde{\theta}_1 \int \limits_{\modulus{y} \le \varepsilon D_n} \modulus{y}^2 d G_k(y) , \\
+        %
+        \modulus{\widetilde{\theta}_1} \le 1 .
+    \end{gather*}
+    Аналогичным образом в силу выполнения неравенства $\modulus{\theta_2} \le 1$ получим:
+    \[
+        \modulus{\int \limits_{\modulus{y} > \varepsilon D_n} \theta_2 y^2 d G_k(y)}
+        \le \int \limits_{\modulus{y} > \varepsilon D_n} \modulus{\theta_2} y^2 d G_k(y)
+        \le \int \limits_{\modulus{y} > \varepsilon D_n} y^2 d G_k(y) ,
+    \]
+    тогда
+    \begin{gather*}
+        \int \limits_{\modulus{y} > \varepsilon D_n} \theta_2 y^2 d G_k(y) = \widetilde{\theta}_2 \int \limits_{\modulus{y} > \varepsilon D_n} y^2 d G_k(y)
+    \end{gather*}
+    Таким образом,
+    \begin{gather*}
+        \varphi_{\eta_k}(t) = 1 + C_k , \\
+        %
+        C_k =
+        - \frac{t^2}{2} \frac{1}{D_n^2} A_k
+        + \frac{\modulus{t}^3}{D_n^3} \varepsilon D_n \widetilde{\theta}_1 A_k
+        + \frac{t^2}{D_n^2} \widetilde{\theta}_2 B_k , \\
+        %
+        A_k = \int \limits_{\modulus{y} \le \varepsilon D_n} y^2 d G_k(y) , \\
+        %
+        B_k = \int \limits_{\modulus{y} > \varepsilon D_n} y^2 d G_k(y) .
+    \end{gather*}
+    В силу разложения логарифма:
+    \begin{gather*}
+        \ln(1 + x) = x + \varphi x^2 , \\
+        \modulus{\varphi} \le 1 ,
+    \end{gather*}
+    логарифм характеристической функции:
+    \begin{gather*}
+        \ln \varphi_{\eta_k}(t)
+        = \ln (1 + C_k)
+        = C_k + \varphi_k \cdot C_k^2 , \\
+        \modulus{\varphi_k} \le 1 ,
+    \end{gather*}
+    и сумма логарифмов:
+    \[
+        \ln \varphi_{T_n}(t)
+        = \sum_{k=1}^n \ln \varphi_{\eta_k}(t)
+        = \sum_{k=1}^n \left( C_k + \varphi_k \cdot C_k^2 \right )
+    \]
+\end{statement}

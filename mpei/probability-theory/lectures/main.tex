@@ -1,0 +1,95 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{cd}
+
+\newcommand{\aconverge}[1]{\xrightarrow[#1 \rightarrow \infty]{\text{п.н.}}}
+\newcommand{\borel}[1]{\mathcal{B} \left( #1 \right)}
+\newcommand{\cexpectation}[2]{\expectation{ #1 | #2 }}
+\newcommand{\complex}[1][]{%
+\ifx #1%
+\mathbb{C}%
+\else%
+\mathbb{C}^{#1}%
+\fi%
+}
+\newcommand{\conjugation}[1]{\overline{#1}}
+\newcommand{\covariance}[2]{\mathtt{cov} \left( #1, #2 \right)}
+\newcommand{\cprobability}[2]{\mathtt{P} \left[ #1 | #2 \right ]}
+\newcommand{\cvariance}[2]{\variance{#1 | #2}}
+\newcommand{\dconverge}[1]{\xrightarrow[#1 \rightarrow \infty]{d}}
+\newcommand{\determinant}[1]{\left | #1 \right |}
+\newcommand{\eqalmost}{\stackrel{\text{п.н.}}{=}}
+\newcommand{\expectation}[1]{\mathtt{M} \left[ #1 \right]}
+\newcommand{\imagepart}[1]{\mathtt{Im} \left\{ #1 \right\}}
+\newcommand{\lpconverge}[2]{\xrightarrow[#2 \rightarrow \infty]{L^{#1}}}
+\newcommand{\matrixelement}[2]{\left \{ #1 \right \}_{#2}}
+\newcommand{\modulus}[1]{\left | #1 \right |}
+\newcommand{\norm}[1]{\left \| #1 \right \|}
+\newcommand{\ordinal}{\mathbb{N}}
+\newcommand{\pconverge}[1]{\xrightarrow[#1 \rightarrow \infty]{P}}
+\newcommand{\real}[1][]{%
+\ifx #1%
+\mathbb{R}%
+\else%
+\mathbb{R}^{#1}%
+\fi%
+}
+\newcommand{\realpart}[1]{\mathtt{Re} \left\{ #1 \right\}}
+\newcommand{\sequence}[2]{\left \{ #1_{#2}\right \}_{#2=1}^\infty}
+\newcommand{\set}[1]{\left \{ #1 \right \} }
+\newcommand{\variance}[1]{\mathtt{D} \left[ #1 \right]}
+
+\newcommand{\term}[1]{\textit{#1}}
+\newcommand{\proof}{\par \textbf{Доказательство.} \par}
+
+\newenvironment{definition}{\par \textbf{Определение.} \par}{\par $\diamond$ \par}
+\newenvironment{statement}[1]{
+    \textbf{Утверждение.}
+    \ifx&#1&
+    \else
+        (#1)%
+    \fi
+    \par
+    }
+    {\par $\diamond$ \par}
+
+\newenvironment{theorem}[1]{
+    \textbf{Теорема.}
+    \ifx&#1&
+    \else
+        (#1)%
+    \fi
+    \par
+    }
+    {\par $\diamond$ \par}
+
+\begin{document}
+\title{Теория вероятностей: лекции.}
+\author{Тигетов Давид Георгиевич}
+\maketitle
+
+\begin{flushright}
+    \textit{Просто поразительно, как простые вещи\\можно рассказывать настолько сложно,\\что ничего невозможно понять!}
+\end{flushright}
+
+\tableofcontents
+
+\include{schedule}
+\include{events}
+\include{series}
+\include{single}
+\include{multiple}
+\include{sequence}
+\include{martingales}
+%\include{functions}
+
+\end{document}
