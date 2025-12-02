@@ -1,0 +1,94 @@
+\documentclass[a4paper,12pt]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{color}
+
+% создаем счетчик для определений и утверждений
+\newcounter{clausecounter}[chapter]
+% определяем формат вывода счетчика
+\renewcommand{\theclausecounter}{\thechapter.\arabic{clausecounter}}
+
+\newcommand{\openclause}[1]{\textbf{#1} \refstepcounter{clausecounter} \theclausecounter}
+\newcommand{\closeclause}{\par $\diamond$ \par}
+
+\newcommand{\term}[1]{\textit{#1}}
+\newcommand{\proof}{\par \textbf{Доказательство.} \par}
+
+\newenvironment{definition}{\openclause{Определение} \par}{\closeclause}
+\newenvironment{statement}[1]{
+    \openclause{Утверждение}
+    \ifx&#1&
+    \else
+        (#1)%
+    \fi
+    \par
+    }
+    {\closeclause}
+
+% наборы
+\newcommand{\pvector}[2]{\left( #1_1, \dots, #1_{#2} \right)}
+\newcommand{\set}[1]{\left\{ #1 \right\}}
+
+% матричные операции
+\newcommand{\transposed}[1]{\left( #1 \right)^T}
+\newcommand{\inverse}[1]{\left( #1 \right)^{-1}}
+\newcommand{\jacobi}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\elementof}[2]{\left\{ #1 \right\}_{#2}}
+\newcommand{\determinant}[1]{\left| #1 \right|}
+
+% пространства
+\newcommand{\borel}[1]{\mathcal{B} \left( #1 \right)}
+\newcommand{\real}[1][]{%
+\ifx #1%
+\mathbb{R}%
+\else%
+\mathbb{R}^{#1}%
+\fi%
+}
+\newcommand{\complex}[1][]{%
+\ifx #1%
+\mathbb{C}%
+\else%
+\mathbb{C}^{#1}%
+\fi%
+}
+
+% математическое ожидание и дисперсия
+\newcommand{\pdensity}[2]{p_{#1}\left( #2 \right)}
+\newcommand{\cpdensity}[3]{p_{#1}\left( #2 | #3 \right)}
+\newcommand{\probability}[1]{\mathtt{P} \left( #1 \right)}
+\newcommand{\pprobability}[2]{\mathtt{P}_{#1} \left( #2 \right)}
+\newcommand{\cprobability}[2]{\mathtt{P} \left( #1 | #2 \right)}
+\newcommand{\cpprobability}[3]{\mathtt{P}_{#1} \left( #2 | #3 \right)}
+\newcommand{\cexpectation}[2]{\mathtt{M} \left[ #1 | #2 \right]}
+\newcommand{\pexpectation}[2]{\mathtt{M}_{#1} \left[ #2 \right]}
+\newcommand{\cpexpectation}[3]{\mathtt{M}_{#1} \left[ #2 | #3 \right]}
+\newcommand{\pvariance}[2]{\mathtt{D}_{#1}\left[ #2 \right]}
+\newcommand{\variance}[1]{\mathtt{D}\left[ #1 \right]}
+\newcommand{\pcovariance}[3]{\mathtt{cov}_{#1} \left( #2 , #3 \right)}
+\newcommand{\cramerraobound}[2]{\mathtt{B}_#1 \left[ #2 \right]}
+
+% скалярные произведения и нормы
+\newcommand{\dotp}[2]{\left< #1, #2 \right>}
+\newcommand{\norm}[1]{\left\| #1 \right\|}
+
+% дифференцирования
+\newcommand{\fpderivative}[1]{\frac{\partial}{\partial #1}}
+\newcommand{\spderivative}[2]{\frac{\partial^2}{\partial #1 \partial #2}}
+
+\begin{document}
+
+\title{Математическая статистика: лекции}
+\author{Тигетов Давид Георгиевич}
+\maketitle
+
+\tableofcontents
+
+\include{regression}
+\include{efficiency}
+
+\end{document}

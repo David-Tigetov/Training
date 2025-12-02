@@ -1,0 +1,81 @@
+\chapter{Регрессия.}
+
+\section{Нелинейная регрессия}
+
+\subsection{Постановка задачи}
+
+Пусть в задаче регресии в уравнении наблюдений:
+\[
+    \eta = \mathcal{F}(X, \widetilde{\theta}) + \varepsilon ,
+\]
+функция $\mathcal{F}(X, \widetilde{\theta})$ не является линейной по $\widetilde{\theta}$, метрика, как и ранее, связана с $W$-нормой
+\[
+    \rho(x,y) = \norm{x-y}_W^2 ,
+\]
+где $\variance{\varepsilon} = K = \sigma^2 \overline{K} > 0$, $W = K^{-1} = \frac{1}{\sigma^2} \overline{K}^{-1}$, $\overline{W} = \overline{K}^{-1}$.
+
+Оценка по методу наименьших квадратов $\widehat{\theta}$ минимизирует отклонение:
+\[
+    \widehat{\theta}
+    = \arg \min_{\theta \in \real[m]} \rho(\eta, \mathcal{F}(X, \theta)) .
+\]
+
+\subsection{Вычисление оценки}
+
+Для вычисления оценки $\widehat{\theta}$ строится последовательность приближений $\theta^{(k)}$, которая сходится к $\widehat{\theta}$:
+\[
+    \lim_{n \rightarrow \infty} \theta^{(k)} = \widehat{\theta}.
+\]
+Начальное приближение $\theta^{(0)}$ считается известным, а каждое следующее приближение строится на основе текущего:
+\[
+    \theta^{(k+1)} = \theta^{(k)} + \Delta \theta^{(k+1)} ,
+\]
+где поправка $\Delta \theta^{(k+1)}$ вычисляется путём разложения функции $\mathcal{F}(X, \theta)$ в точке текущего приближения $\theta^{(k)}$
+по смещению $\alpha$:
+\begin{multline*}
+    \rho(\eta, \mathcal{F}(X, \theta^{(k)} + \alpha))
+    = \norm{\eta - \mathcal{F}(X, \theta^{(k)} + \alpha)}_W^2 \approx \\
+    %
+    \approx \norm{\eta - \left( \mathcal{F}(X, \theta^{(k)}) + \jacobi{\mathcal{F}}{\theta}(X, \theta^{(k)}) \alpha \right)}_W^2 = \\
+    %
+    = \norm{\left( \eta - \mathcal{F}(X, \theta^{(k)}) \right) - \jacobi{\mathcal{F}}{\theta}(X, \theta^{(k)}) \alpha}_W^2 ,
+\end{multline*}
+где $\jacobi{\mathcal{F}}{\theta}$ --- матрица Якоби векторной функции $\mathcal{F}$:
+\begin{align*}
+    \mathcal{F}_k
+    & = \mathcal{F}(X, \theta^{(k)})
+    = \begin{pmatrix}
+        f(X_1, \theta^{(k)}) \\
+        \dots          \\
+        f(X_n, \theta^{(k)}) \\
+    \end{pmatrix}
+    , \\
+    %
+    \jacobi{\mathcal{F}_k}{\theta}
+    & = \jacobi{\mathcal{F}}{\theta}(X, \theta^{(k)})
+    = \begin{pmatrix}
+        \jacobi{f}{\theta_1}(X_1, \theta^{(k)}) & \dots  & \jacobi{f}{\theta_m}(X_1, \theta^{(k)}) \\
+        \vdots                            & \ddots & \vdots                            \\
+        \jacobi{f}{\theta_1}(X_1, \theta^{(k)}) & \dots  & \jacobi{f}{\theta_m}(X_1, \theta^{(k)}) \\
+    \end{pmatrix}
+    .
+\end{align*}
+
+Линеаризованная по параметру $\alpha$ метрика
+\[
+    \rho(\eta, \mathcal{F}(X, \theta^{(k)} + \alpha))
+    \approx \norm{\left( \eta - \mathcal{F}_k \right) - \jacobi{\mathcal{F}_k}{\theta} \alpha}_W^2
+\]
+соответствует задаче линейной регрессии с невязкой наблюдений и матрицей Якоби
+\[
+    \eta - \mathcal{F}_k = \jacobi{\mathcal{F}_k}{\theta} \alpha + \varepsilon ,
+\]
+поэтому оптимальное смещение $\widehat{\alpha}$ удовлетворяет нормальной системе:
+\[
+    \left( \jacobi{\mathcal{F}_k}{\theta}^T W \jacobi{\mathcal{F}_k}{\theta} \right) \widehat{\alpha}
+    = \jacobi{\mathcal{F}_k}{\theta}^T W \left( \eta - \mathcal{F}_k \right).
+\]
+и принимается в качестве поправки
+\[
+    \Delta \theta^{(k+1)} = \widehat{\alpha} .
+\]
