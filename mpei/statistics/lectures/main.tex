@@ -12,7 +12,7 @@
 % определяем формат вывода счетчика
 \renewcommand{\theclausecounter}{\thechapter.\arabic{clausecounter}}
 
-\newcommand{\openclause}[1]{\textbf{#1} \refstepcounter{clausecounter} \theclausecounter}
+\newcommand{\openclause}[1]{\par \textbf{#1} \refstepcounter{clausecounter} \theclausecounter}
 \newcommand{\closeclause}{\par $\diamond$ \par}
 
 \newcommand{\term}[1]{\textit{#1}}
@@ -36,6 +36,7 @@
 % матричные операции
 \newcommand{\transposed}[1]{\left( #1 \right)^T}
 \newcommand{\inverse}[1]{\left( #1 \right)^{-1}}
+\newcommand{\conjugated}[1]{\left( #1 \right)^*}
 \newcommand{\jacobi}[2]{\frac{\partial #1}{\partial #2}}
 \newcommand{\elementof}[2]{\left\{ #1 \right\}_{#2}}
 \newcommand{\determinant}[1]{\left| #1 \right|}
@@ -57,20 +58,22 @@
 \fi%
 }
 
-% математическое ожидание и дисперсия
+% плотности, математические ожидания, дисперсии
 \newcommand{\pdensity}[2]{p_{#1}\left( #2 \right)}
 \newcommand{\cpdensity}[3]{p_{#1}\left( #2 | #3 \right)}
 \newcommand{\probability}[1]{\mathtt{P} \left( #1 \right)}
 \newcommand{\pprobability}[2]{\mathtt{P}_{#1} \left( #2 \right)}
 \newcommand{\cprobability}[2]{\mathtt{P} \left( #1 | #2 \right)}
 \newcommand{\cpprobability}[3]{\mathtt{P}_{#1} \left( #2 | #3 \right)}
+\newcommand{\expectation}[1]{\mathtt{M} \left[ #1 \right]}
 \newcommand{\cexpectation}[2]{\mathtt{M} \left[ #1 | #2 \right]}
 \newcommand{\pexpectation}[2]{\mathtt{M}_{#1} \left[ #2 \right]}
 \newcommand{\cpexpectation}[3]{\mathtt{M}_{#1} \left[ #2 | #3 \right]}
-\newcommand{\pvariance}[2]{\mathtt{D}_{#1}\left[ #2 \right]}
 \newcommand{\variance}[1]{\mathtt{D}\left[ #1 \right]}
+\newcommand{\pvariance}[2]{\mathtt{D}_{#1}\left[ #2 \right]}
+\newcommand{\covariance}[2]{\mathtt{cov} \left( #1, #2 \right)}
 \newcommand{\pcovariance}[3]{\mathtt{cov}_{#1} \left( #2 , #3 \right)}
-\newcommand{\cramerraobound}[2]{\mathtt{B}_#1 \left[ #2 \right]}
+\newcommand{\cramerraobound}[2]{\mathtt{B}_{#1} \left[ #2 \right]}
 
 % скалярные произведения и нормы
 \newcommand{\dotp}[2]{\left< #1, #2 \right>}
@@ -79,6 +82,21 @@
 % дифференцирования
 \newcommand{\fpderivative}[1]{\frac{\partial}{\partial #1}}
 \newcommand{\spderivative}[2]{\frac{\partial^2}{\partial #1 \partial #2}}
+
+% внутренне произведение
+\newcommand{\iproduct}[2]{\left< #1, #2 \right>}
+% внешнее произведение
+\newcommand{\oproduct}[2]{\left[ #1, #2 \right]}
+
+% проекция
+\newcommand{\projection}[2]{\left[ #1 | #2 \right]}
+% линейная оболочка
+\newcommand{\lset}[1]{\mathcal{L} \left( #1 \right)}
+% модуль
+\newcommand{\mset}[1]{\left\{ #1 \right\}}
+
+% распределения
+\newcommand{\gaussian}[2]{\mathcal{N} \left( #1, #2 \right)}
 
 \begin{document}
 
@@ -90,5 +108,6 @@
 
 \include{regression}
 \include{efficiency}
+\include{stohastic}
 
 \end{document}
