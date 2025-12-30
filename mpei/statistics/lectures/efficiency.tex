@@ -1,0 +1,1516 @@
+\chapter{Эффективные оценки}
+
+Пусть $\zeta = \pvector{\xi}{n}$ --- совокупность наблюдений с неизвестным распределением $P$, которое принадлежит семеству распределений
+$\set{P_\theta: \theta \in \Theta}$ с плотностью:
+\[
+    P_\theta(B) = \int \limits_B p_\theta(x) \mu(dx),
+\]
+где $\theta$ --- параметр и $\Theta$ --- множество допустимых значений параметра.
+
+Необходимо построить точечную оценку $s(\zeta)$ величины $\tau(\theta)$:
+\[
+    s(\zeta)
+    = \begin{pmatrix}
+        s_1(\zeta) \\
+        \dots      \\
+        s_m(\zeta)
+    \end{pmatrix}
+    ,
+    \tau(\theta)
+    = \begin{pmatrix}
+        \tau_1(\theta) \\
+        \dots          \\
+        \tau_m(\theta)
+    \end{pmatrix}
+\]
+
+В качестве критерия сравнения оценок $s(\zeta)$ будем использовать среднее квадратическое отклонение от $\tau(\theta)$.
+
+\section{Пространства}
+
+В линейном пространстве $\complex[m]$ с помощью положительно определённой матрицы можно ввести скалярное произведение:
+\begin{gather*}
+    \dotp{x}{y}_A = x^* A y , \\
+    A > 0
+\end{gather*}
+и норму:
+\[
+    \norm{x}_A = \sqrt{\dotp{x}{x}_A} .
+\]
+
+\begin{statement}{тождество параллелограмма}
+    Норма порождается скалярным произведением, тогда и только тогда, когда для нормы выполняется тождество параллелограмма:
+    \begin{gather*}
+        \norm{a + b}_A^2 + \norm{a - b}_A^2 = 2 \norm{a}_A^2 + 2 \norm{b}_A^2 .
+    \end{gather*}
+    \proof
+    Нам потребуется только достаточность.
+
+    Используя представление нормы $\norm{\cdot}_A$ через скалярное произведение $\dotp{\cdot}{\cdot}_A$, преобразуем левую часть тождества
+    параллелограмма:
+    \begin{multline*}
+        \norm{a + b}_A^2 + \norm{a - b}_A^2
+        = \dotp{a+b}{a+b}_A + \dotp{a-b}{a-b}_A = \\
+        %
+        = \dotp{a}{a}_A + \dotp{a}{b}_A + \dotp{b}{a}_A + \dotp{b}{b}_A
+        + \dotp{a}{a}_A + \dotp{a}{-b}_A + \dotp{-b}{a}_A + \dotp{-b}{-b}_A = \\
+        %
+        = \dotp{a}{a}_A + \dotp{a}{b}_A + \dotp{b}{a}_A + \dotp{b}{b}_A
+        + \dotp{a}{a}_A - \dotp{a}{b}_A - \dotp{b}{a}_A + \dotp{b}{b}_A = \\
+        %
+        = 2 \dotp{a}{a}_A + 2 \dotp{b}{b}_A
+        + \dotp{a}{b}_A + \dotp{b}{a}_A - \dotp{a}{b}_A - \dotp{b}{a}_A = \\
+        %
+        = 2 \dotp{a}{a}_A + 2 \dotp{b}{b}_A
+        = 2 \norm{a}_A + 2 \norm{b}_A .
+    \end{multline*}
+\end{statement}
+
+С помощью нормы можно определить метрику:
+\[
+    \rho_A(x,y)
+    = \norm{x-y}_A
+\]
+
+Если скалярное произведение применить к статистикам $s(\zeta)$ и $t(\zeta)$, то получится случайная величина:
+\[
+    \dotp{s}{t}_A = s^* A t,
+\]
+поэтому для определения скалярного произведения в пространстве статистик нужно просто брать среднее значение скалярного произведения:
+\[
+    \dotp{s}{t}_\theta = \pexpectation{\theta}{\dotp{s}{t}_A} .
+\]
+Отсюда норма и метрика:
+\begin{gather*}
+    \norm{s}_\theta = \sqrt{\dotp{s}{s}_\theta} , \\
+    \rho_\theta(s,t) = \norm{s - t}_\theta ,
+\end{gather*}
+тогда отклонение:
+\[
+    \delta_\theta(s)
+    = \rho_\theta^2(s, \tau)
+    = \norm{s - \tau}_\theta^2
+    = \pexpectation{\theta}{\norm{s - \tau}_A^2} .
+\]
+
+\section{Среднеквадратический подход}
+
+\begin{definition}
+    Оценка $\widehat{s}(\zeta)$ \term{равномерно не хуже оценки $\widetilde{s}(\zeta)$ в среднеквадратическом смысле}, если
+    \[
+        \forall \theta \in \Theta : \norm{\widehat{s} - \tau}_\theta^2 \le \norm{\widetilde{s} - \tau}_\theta^2 , \\
+    \]
+\end{definition}
+
+\begin{definition}
+    Оценка $\widehat{s}(\zeta)$ называется \term{эффективной оценкой $\tau(\theta)$ в классе} $K$, если $\widehat{s}(\zeta)$
+    равномерно не хуже всех оценок класса $K$ в среднеквадратическом смысле:
+    \[
+        \forall s(\zeta) \in K_m \forall \theta \in \Theta : \norm{\widehat{s}(\zeta) - \tau(\theta)}_\theta^2 \le \norm{s(\zeta) - \tau(\theta)}_\theta^2 .
+    \]
+\end{definition}
+
+Пусть $K$ --- класс всех возможных оценок, множество всех $\mathcal{A}({\zeta})/\borel{\real[k]}$--измеримых функций, в котором мы хотим
+найти эффективную оценку $\widehat{s}(\zeta)$ для $\tau(\theta)$. Пусть $\theta_1 \in \Theta$ --- любое допустимое значение параметра,
+рассмотрим тривиальную оценку $s_1(\zeta) = \tau(\theta_1)$, которая всегда принимает одно фиксированное значение. Для $s_1$ отклонение
+при $\theta_1$
+\[
+    \norm{s_1 - \tau}_{\theta_1}^2
+    = \pexpectation{\theta_1}{\norm{s_1 - \tau(\theta_1)}_A^2}
+    = \pexpectation{\theta_1}{\norm{\tau(\theta_1) - \tau(\theta_1)}_A^2}
+    = \pexpectation{\theta_1}{\norm{0}_A^2}
+    = 0.
+\]
+Поскольку $\widehat{s}$ --- эффективная оценка, то:
+\[
+    \norm{\widehat{s} - \tau}_{\theta_1}^2 \le \norm{s_1 - \tau}_{\theta_1}^2 = 0 .
+\]
+Аналогичным образом, конструируя тривиальные оценки при всех возможных значениях параметра из $\Theta$, получим что отклонение эффективной оценки
+\[
+    \forall \theta \in \Theta: \norm{\widehat{s} - \tau}_\theta^2 = 0 .
+\]
+должно быть равно нулю везде на $\Theta$, но это возможно только в том случае, когда оценка
+\[
+    \widehat{s}(\zeta) = \tau(\theta)
+\]
+везде на $\Theta$ является абсолютно точной, что в общем случае невозможно, поэтому в классе всех оценок $K$ эффективной оценки не существует.
+Значит нужно выбирать более узкие классы оценок.
+
+Какие классы оценок выбрать? Посмотрим как устроено отклонение.
+\begin{multline*}
+    \norm{s - \tau}_\theta^2
+    = \norm{s - \pexpectation{\theta}{s} + \pexpectation{\theta}{s} - \tau}_\theta^2 = \\
+    %
+    = \dotp{s - \pexpectation{\theta}{s} + \pexpectation{\theta}{s} - \tau}{s - \pexpectation{\theta}{s} + \pexpectation{\theta}{s} - \tau}_\theta = \\
+    %
+    \shoveleft{
+        = \dotp{s - \pexpectation{\theta}{s}}{s - \pexpectation{\theta}{s}}_\theta
+        + \dotp{s - \pexpectation{\theta}{s}}{\pexpectation{\theta}{s} - \tau}_\theta +
+    } \\
+    \shoveright
+    {
+        + \dotp{\pexpectation{\theta}{s} - \tau}{s - \pexpectation{\theta}{s}}_\theta
+        + \dotp{\pexpectation{\theta}{s} - \tau}{\pexpectation{\theta}{s} - \tau}_\theta =
+    } \\
+    %
+    = \norm{s - \pexpectation{\theta}{s}}_\theta^2 + \norm{\pexpectation{\theta}{s} - \tau}_\theta^2 ,
+\end{multline*}
+поскольку второе скалярное произведение
+\begin{multline*}
+    \dotp{s - \pexpectation{\theta}{s}}{\pexpectation{\theta}{s} - \tau}_\theta
+    = \pexpectation{\theta}{\dotp{s - \pexpectation{\theta}{s}}{\pexpectation{\theta}{s} - \tau}_A} = \\
+    %
+    = \pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right)^T A \left( \pexpectation{\theta}{s} - \tau \right)}
+    = \pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right)^T} A \left( \pexpectation{\theta}{s} - \tau \right) = \\
+    %
+    = \left( \pexpectation{\theta}{s} - \pexpectation{\theta}{s} \right)^T A \left( \pexpectation{\theta}{s} - \tau \right)
+    = 0 \cdot A \left( \pexpectation{\theta}{s} - \tau \right)
+    = 0 .
+\end{multline*}
+и третье скалярное произведение:
+\[
+    \dotp{\pexpectation{\theta}{s} - \tau}{s - \pexpectation{\theta}{s}}_\theta
+    = \overline{\dotp{s - \pexpectation{\theta}{s}}{\pexpectation{\theta}{s} - \tau}_\theta}
+    = 0 .
+\]
+Таким образом, отклонение
+\[
+    \norm{s - \tau}_\theta^2
+    = \underbrace{\norm{s - \pexpectation{\theta}{s}}_\theta^2}_{\pvariance{\theta}{s}}
+    + \underbrace{\norm{\pexpectation{\theta}{s} - \tau}_\theta^2}_{b^2(\theta)} .
+\]
+является суммой дисперсии $\pvariance{\theta}{s}$ и квадрата смещения $b(\theta)$.
+
+Пусть $K_m$ --- класс оценок с фиксированным математическим ожиданием $m(\theta)$:
+\[
+    K_m = \set{s(\zeta): \pexpectation{\theta}{s(\zeta)} = m(\theta)} ,
+\]
+тогда у оценок из класса $K_m$ одинаковое смещение:
+\[
+    b(\theta) = m(\theta) - \tau(\theta) ,
+\]
+и поэтому вторая компонента отклонения --- квадрат смещения --- зафиксирована и различаться у оценок может только первая компонента ---
+дисперсия, поэтому сравнение по среднеквадратическому отклонению становится сравнением по дисперсиям.
+
+Некоторые классы $K_m$ могут оказаться пустыми, в них нет ни одной статистики, действительно, если $m(\theta)$ --- фиксированная функция
+и нужно построить статистику $s(\zeta)$ из класса $K_m$, то нужно решить уравнение:
+\begin{gather*}
+    \pexpectation{\theta}{s(\zeta)} = m(\theta) , \\
+    \int \limits_X s(x) p_\theta(x) \mu(dx) = m(\theta) ,
+\end{gather*}
+которое является интегральным уравнением относительно функции $s(x)$ и далеко не всегда имеет решение. Кстати, если класс $K_\tau$ пуст,
+то несмещённых оценок для $\tau(\theta)$ вообще нет.
+
+Тем не менее, некоторые класс $K_m$ не пустым и могут содержить эффективные оценки, но не обязательно содержат. Во всяком случае, в $K_m$
+либо нет эффективной оценки либо она одна единственная.
+
+\begin{statement}{единственность эффективной оценки}
+    Если в классе $K_m$ существует эффективная оценка, то она единственная.
+    \proof
+    Докажем от противного, пусть $\widehat{s}(\zeta) \in K_\tau$ и $\widetilde{s}(\zeta) \in K_\tau$ --- две различные эффективные оценки,
+    рассмотрим оценку
+    \[
+        \overline{s}(\zeta) = \frac{\widehat{s}(\zeta) + \widetilde{s}(\zeta)}{2} .
+    \]
+    Оценка $\overline{s}(\zeta) \in K_\tau$, поскольку:
+    \[
+        \pexpectation{\theta}{\overline{s}}
+        = \pexpectation{\theta}{\frac{\widehat{s}(\zeta) + \widetilde{s}(\zeta)}{2}}
+        = \frac{\pexpectation{\theta}{\widehat{s}(\zeta)} + \pexpectation{\theta}{\widetilde{s}(\zeta)}}{2}
+        = \frac{\tau(\theta) + \tau(\theta)}{2}
+        = \tau(\theta).
+    \]
+
+    Среднеквадратическое отклонение
+    \begin{multline*}
+        \pexpectation{\theta}{\norm{\overline{s}(\zeta) - \tau(\theta)}_A^2}
+        = \pexpectation{\theta}{\norm{\frac{\widehat{s}(\zeta) + \widetilde{s}(\zeta)}{2} - \tau(\theta)}_A^2}
+        = \frac{1}{4} \pexpectation{\theta}{\norm{\widehat{s}(\zeta) - \tau(\theta) + \widetilde{s}(\zeta) - \tau(\theta)}_A^2}
+    \end{multline*}
+    Воспользуемся тождеством параллелограмма:
+    \begin{gather*}
+        \norm{a + b}_\theta^2 + \norm{a - b}_\theta^2 = 2 \norm{a}_\theta^2 + 2 \norm{b}_\theta^2 .
+    \end{gather*}
+    для
+    \begin{gather*}
+        a = \widehat{s}(\zeta) - \tau(\theta) , \\
+        b = \widetilde{s}(\zeta) - \tau(\theta) ,
+    \end{gather*}
+    тогда
+    \begin{gather*}
+        \norm{\widehat{s} - \tau + \widetilde{s} - \tau}_A^2 + \norm{\widehat{s} - \tau - (\widetilde{s} - \tau))}_A^2
+        = 2 \norm{\widehat{s} - \tau}_A^2 + 2 \norm{\widetilde{s} - \tau}_A^2 , \\
+        %
+        \norm{\widehat{s} - \tau + \widetilde{s} - \tau}_A^2
+        = 2 \norm{\widehat{s} - \tau}_A^2 + 2 \norm{\widetilde{s} - \tau}_A^2 - \norm{\widehat{s} - \tau - (\widetilde{s} - \tau))}_A^2
+    \end{gather*}
+    и среднеквадратическое отклонение
+    \begin{gather*}
+        \pexpectation{\theta}{\norm{\overline{s} - \tau}_A^2}
+        = \frac{1}{4} \pexpectation{\theta}{2 \norm{\widehat{s} - \tau}_A^2 + 2 \norm{\widetilde{s} - \tau}_A^2 - \norm{(\widehat{s} - \tau) - (\widetilde{s} - \tau))}_A^2} , \\
+        %
+        \pexpectation{\theta}{\norm{\overline{s} - \tau}_A^2}
+        = \frac{1}{2} \pexpectation{\theta}{\norm{\widehat{s} - \tau}_A^2} + \frac{1}{2} \pexpectation{\theta}{\norm{\widetilde{s} - \tau}_A^2} - \frac{1}{4} \pexpectation{\theta}{\norm{\widehat{s} - \widetilde{s}}_A^2}
+    \end{gather*}
+    $\widehat{s}$ --- эффективная в $K_m$:
+    \[
+        \pexpectation{\theta}{\norm{\widehat{s} - \tau}_A^2} \le \pexpectation{\theta}{\norm{\widetilde{s} - \tau}_A^2},
+    \]
+    $\widetilde{s}$ --- эффективная в $K_m$:
+    \[
+        \pexpectation{\theta}{\norm{\widehat{s} - \tau}_A^2} \ge \pexpectation{\theta}{\norm{\widetilde{s} - \tau}_A^2},
+    \]
+    поэтому
+    \[
+        \pexpectation{\theta}{\norm{\widehat{s} - \tau}_A^2} = \pexpectation{\theta}{\norm{\widetilde{s} - \tau}_A^2},
+    \]
+    тогда
+    \begin{gather*}
+        \pexpectation{\theta}{\norm{\overline{s} - \tau}_A^2}
+        = \pexpectation{\theta}{\norm{\widehat{s} - \tau}_A^2} - \frac{1}{4} \pexpectation{\theta}{\norm{\widehat{s} - \widetilde{s}}_A^2} , \\
+        %
+        \pexpectation{\theta}{\norm{\widehat{s} - \widetilde{s}}_A^2}
+        = 4 \left( \pexpectation{\theta}{\norm{\widehat{s} - \tau}_A^2} - \pexpectation{\theta}{\norm{\overline{s} - \tau}_A^2} \right)  ,
+    \end{gather*}
+    $\widehat{s}$ --- эффективная в $K_m$:
+    \begin{gather*}
+        \pexpectation{\theta}{\norm{\widehat{s} - \tau}_A^2} \le \pexpectation{\theta}{\norm{\overline{s} - \tau}_A^2} , \\
+        \pexpectation{\theta}{\norm{\widehat{s} - \tau}_A^2} - \pexpectation{\theta}{\norm{\overline{s} - \tau}_A^2} \le 0 ,
+    \end{gather*}
+    тогда
+    \begin{gather*}
+        \pexpectation{\theta}{\norm{\widehat{s} - \widetilde{s}}_A^2} \le 0 , \\
+        \pexpectation{\theta}{\norm{\widehat{s} - \widetilde{s}}_A^2} = 0 ,
+    \end{gather*}
+    откуда
+    \begin{gather*}
+        \widehat{s} - \widetilde{s} = 0 , \\
+        \widehat{s} = \widetilde{s} .
+    \end{gather*}
+    Таким образом, оценки $\widehat{s}$ и $\widetilde{s}$ не являются различными.
+\end{statement}
+
+Теперь все мысли обращены на один единственный вопрос:
+\begin{center}
+    \textbf{Как найти эффективную оценку?}
+\end{center}
+
+\section{Достаточные статистики}
+
+\begin{definition}
+    Статистика $s(\zeta)$ называется достаточной для семейства распределений $\set{P_\theta : \theta \in \Theta}$, если
+    условное распределение $\cpprobability{\theta}{\zeta}{s}$ не зависит от параметра $\theta$.
+\end{definition}
+
+Существуют ли достаточные статистики? Как их находить?
+
+\begin{statement}{критерий факторизации Neumann--Fisher}
+    Пусть совокупность наблюдений $\zeta$ имеет распределение из семейства $\set{P_\theta, \theta \in \Theta}$, порождающих плотность
+    $p_\theta(x)$. Статистика $s(\zeta)$ является достаточной тогда и только тогда, когда:
+    \[
+        p_\theta(x) = h(x) \cdot g_\theta(s(x)).
+    \]
+    \proof
+    Доказательство только для дискретных величин.
+
+    Пусть $\zeta$ --- дискретная случайная величина, тогда и $s(\zeta)$ тоже дискретная случайная величина.
+
+    \begin{enumerate}
+        \item Пусть $p_\theta(x) = h(x) \cdot g(s(x), \theta)$, покажем, что вероятности условного распределения $\cpprobability{\theta}{\zeta}{s}$
+              не зависят от параметра.
+
+              \[
+                  \cprobability{\zeta = a}{s = b}
+                  = \frac{\probability{\zeta = a, s = b}}{\probability{s = b}} .
+              \]
+              Если $s(a) \neq b$, тогда события $\zeta = a$ и $s(\zeta) = b$ оказываются несовместными и в числителе вероятность нулевая:
+
+              \[
+                  \cprobability{\zeta = a}{s = b}
+                  = \left\{
+                  \begin{array}{ll}
+                      0,                                                                & b \neq s(a) , \\
+                      \frac{\probability{\zeta = a, s = s(a)}}{\probability{s = s(a)}}, & b = s(a)
+                  \end{array}
+                  \right .
+              \]
+              Рассмотрим множество таких значений наблюдений $x$, для которых значение статистики $s$ совпадает с $s(a)$:
+              \[
+                  a \in \set{x: s(x) = s(a)} .
+              \]
+              Ясно, что такое множество содержит и точку $a$, поэтому вероятность в числителе
+              \[
+                  \probability{\zeta = a, s = s(a)} = \probability{\zeta = a} ,
+              \]
+              а в знаменателе
+              \[
+                  \probability{s = s(a)}
+                  = \sum \limits_{x: s(x) = s(a)} \probability{\zeta = x}
+              \]
+              тогда условная вероятность
+              \[
+                  \frac{\probability{\zeta = a, s = s(a)}}{\probability{s = s(a)}}
+                  = \frac{\probability{\zeta = a}}{\sum \limits_{x: s(x) = s(a)} \probability{\zeta = x}}
+                  = \frac{p_\theta(a)}{\sum \limits_{x: s(x) = s(a)} p_\theta(x)}
+              \]
+              Теперь используя факторизацию, получим:
+              \[
+                  \frac{\probability{\zeta = a, s = s(a)}}{\probability{s = s(a)}}
+                  = \frac{h(a) \cdot g(s(a), \theta)}{\sum \limits_{x: s(x) = s(a)} h(x) \cdot g(s(x), \theta)} ,
+              \]
+              но в знаменателе сумма по $x$ таким, что $s(x) = s(a)$, тогда
+              \begin{multline*}
+                  \frac{\probability{\zeta = a, s = s(a)}}{\probability{s = s(a)}}
+                  = \frac{h(a) \cdot g(s(a), \theta)}{\sum \limits_{x: s(x) = s(a)} h(x) \cdot g(s(a), \theta)} = \\
+                  %
+                  = \frac{h(a) \cdot g(s(a), \theta)}{g(s(a), \theta) \cdot \sum \limits_{x: s(x) = s(a)} h(x)}
+                  = \frac{h(a)}{\sum \limits_{x: s(x) = s(a)} h(x)},
+              \end{multline*}
+              и часть, которая зависела от параметра $\theta$, сократилась. Таким образом, условные вероятности
+              \[
+                  \cprobability{\zeta = a}{s = b}
+                  = \left\{
+                  \begin{array}{ll}
+                      0,                                               & b \neq s(a) , \\
+                      \frac{h(a)}{\sum \limits_{x: s(x) = s(a)} h(x)}, & b = s(a)
+                  \end{array}
+                  \right .
+              \]
+              не зависят от параметра $\theta$.
+
+        \item Пусть теперь $s(\zeta)$ --- достаточная статистика, рассмотрим значения плотности:
+              \[
+                  \pdensity{\theta}{a}
+                  = \pprobability{\theta}{\zeta = a}
+                  = \pprobability{\theta}{\zeta = a, s = s(a)}
+                  = \cpprobability{\theta}{\zeta = a}{s = s(a)} \pprobability{\theta}{s = s(a)} ,
+              \]
+              условная вероятность не зависит от параметра $\theta$, поскольку $s$ --- достаточная статистика, и является только функций $a$,
+              а безусловная вероятность может зависеть от параметра $\theta$ и значения $s(a)$, поэтому
+              \[
+                  \pdensity{\theta}{a}
+                  = h(a) \cdot g_\theta(s(a))
+              \]
+    \end{enumerate}
+\end{statement}
+
+Почему мы так носимся с этими достаточными статистиками? А вот, почему.
+
+\begin{statement}{неравенство Rao -- Blackwell -- Колмогоров}
+    \label{rao-blackwell-kolmogorov}
+    Пусть оценка $T(\zeta) \in K_m$ и $s(\zeta)$ --- достаточная статистика, тогда
+    \begin{enumerate}
+        \item $\cexpectation{T}{s}$ является статистикой,
+        \item $\cexpectation{T}{s} \in K_m$,
+        \item $\norm{\cexpectation{T}{s} - \tau}_\theta^2 \le \norm{T - \tau}_\theta^2$
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Значения условного математического ожидания являются средним значением оценки $T$ по условной мере
+              $\cpprobability{\theta}{\zeta}{s}$:
+              \[
+                  \cexpectation{T}{s = b}
+                  = \int \limits_{x: s(x) = b} T(x) d \cpprobability{\theta}{\zeta = x}{s = b} .
+              \]
+              Поскольку $s$ --- достаточная статистика, то условная мера $\cpprobability{\theta}{\zeta}{s}$ не зависит от параметра $\theta$
+              и значения условного математического ожидания не зависят от параметра $\theta$, являются только функцией значений
+              достаточной статистики $s(\zeta)$.
+        \item В силу формулы полной вероятности для условного математического ожидания:
+              \[
+                  \pexpectation{\theta}{\cexpectation{T}{s}}
+                  = \pexpectation{\theta}{T}
+                  = m(\theta),
+              \]
+              тогда $\cexpectation{T}{s} \in K_m$.
+
+        \item Разложим отклонение оценки $T$:
+              \begin{multline*}
+                  \norm{T - \tau}_\theta^2
+                  = \norm{T - \cexpectation{T}{s} + \cexpectation{T}{s} - \tau}_\theta^2 = \\
+                  %
+                  = \dotp{T - \cexpectation{T}{s} + \cexpectation{T}{s} - \tau}{T - \cexpectation{T}{s} + \cexpectation{T}{s} - \tau}_\theta = \\
+                  %
+                  \shoveleft{
+                      = \dotp{T - \cexpectation{T}{s}}{T - \cexpectation{T}{s}}_\theta
+                      + \dotp{T - \cexpectation{T}{s}}{\cexpectation{T}{s} - \tau}_\theta +
+                  } \\
+                  + \dotp{\cexpectation{T}{s} - \tau}{T - \cexpectation{T}{s}}_\theta
+                  + \dotp{\cexpectation{T}{s} - \tau}{\cexpectation{T}{s} - \tau}_\theta .
+              \end{multline*}
+              Условное математическое ожидание является ортогональной проекцией, поэтому разность $T - \cexpectation{T}{s}$ является перпендикуляром
+              к линейному пространств $\mathcal{A}(s)$-измеримых функций, которому принадлежит $\cexpectation{T}{s} - \tau$:
+              \begin{multline*}
+                  \dotp{T - \cexpectation{T}{s}}{\cexpectation{T}{s} - \tau}_\theta
+                  = \pexpectation{\theta}{\dotp{T - \cexpectation{T}{s}}{\cexpectation{T}{s} - \tau}_A} = \\
+                  %
+                  = \pexpectation{\theta}{\left( T - \cexpectation{T}{s} \right)^T A \left( \cexpectation{T}{s} - \tau \right)}
+                  = \pexpectation{\theta}{\cexpectation{\left( T - \cexpectation{T}{s} \right)^T A \left( \cexpectation{T}{s} - \tau \right)}{s}} = \\
+                  %
+                  = \pexpectation{\theta}{\cexpectation{\left( T - \cexpectation{T}{s} \right)^T}{s} A \left( \cexpectation{T}{s} - \tau \right)}
+                  = \pexpectation{\theta}{\left( \cexpectation{T}{s} - \cexpectation{T}{s} \right)^T A \left( \cexpectation{T}{s} - \tau \right)} = \\
+                  %
+                  = \pexpectation{\theta}{0^T A \left( \cexpectation{T}{s} - \tau \right)}
+                  = \pexpectation{\theta}{0}
+                  = 0 .
+              \end{multline*}
+              Третье скалярное произведение тоже обнуляется:
+              \[
+                  \dotp{\cexpectation{T}{s} - \tau}{T - \cexpectation{T}{s}}_\theta
+                  = \dotp{T - \cexpectation{T}{s}}{\cexpectation{T}{s} - \tau}_\theta
+                  = 0,
+              \]
+              поэтому отклонение:
+              \[
+                  \norm{T - \tau}_\theta^2
+                  = \underbrace{\norm{T - \cexpectation{T}{s}}_\theta^2}_{\ge 0}
+                  + \norm{\cexpectation{T}{s} - \tau}_\theta^2
+                  \ge \norm{\cexpectation{T}{s} - \tau}_\theta^2 .
+              \]
+    \end{enumerate}
+\end{statement}
+
+Пусть $T(\zeta)$ --- оценка $\tau(\theta)$ из класса $K_m$ и $s(\zeta)$ --- достаточная статистика, тогда $\cexpectation{T}{s}(s)$
+тоже оценка из класса $K_m$, которая не хуже оценки $T(\zeta)$ в среднеквадратическом смысле, а возможно даже лучше.
+
+Пусть $t \in K_m$ --- оценка, а $s_1$, \dots, $s_k$ --- достаточные статистики, тогда можно последовательно вычислять оценки:
+\begin{gather*}
+    t_1 = \cexpectation{t}{s_1} , \\
+    t_2 = \cexpectation{t_1}{s_2} , \\
+    \dots \\
+    t_k = \cexpectation{t_{k-1}}{s_k} .
+\end{gather*}
+Все оценки $t_i \in K_m$ и каждая следующая не хуже предыдущей. Тем не менее, если $\mathcal{A}(s_{i}) \subseteq \mathcal{A}(s_{i+1})$, тогда:
+\[
+    t_{i+1}
+    = \cexpectation{t_i}{s_{i+1}}
+    = \cexpectation{t_i}{\mathcal{A}(s_{i+1})}
+    = \cexpectation{\cexpectation{t_{i-1}}{\mathcal{A}(s_i)}}{\mathcal{A}(s_{i+1})}
+    = \cexpectation{t_{i-1}}{\mathcal{A}(s_i)}
+    = t_i
+\]
+и изменение оценки не происходит. Изменение оценки происходит, только если $s_{i+1}$ проще $s_i$.
+
+\section{Полные статистики}
+
+\begin{definition}
+    Статистика $s(\zeta)$ является \term{полной для семейства распределений} $\set{P_\theta, \theta \in \Theta}$, если для любой функции $f(y)$
+    \[
+        \forall \theta: \pexpectation{\theta}{f(s)} = 0
+        \Rightarrow
+        f(y) \equiv 0 .
+    \]
+\end{definition}
+
+\begin{statement}{единственность оценки от полной статистики}
+    \label{full-statistic-estimate-uniqueness}
+    Пусть статистика $s(\zeta)$ является полной для семейства распределений $\set{P_\theta, \theta \in \Theta}$, тогда в любом классе $K_m$
+    не более одной оценки, которая является функцией $s(\zeta)$.
+    \proof
+    Докажем от противного.
+
+    Пусть $K_m$ содержит более одной оценки, которые являются функциями $s(\zeta)$, и $T_1 = T_1(s)$ и $T_2 = T_2(s)$ какие-нибудь две из них
+    и различны. Рассмотрим математическое ожидание разности:
+    \[
+        \pexpectation{\theta}{T_1 - T_2}
+        = \pexpectation{\theta}{T_1} - \pexpectation{\theta}{T_2}
+        = m(\theta) - m(\theta)
+        = 0,
+    \]
+    поскольку $T_1 \in K_m$ и $T_2 \in K_m$.
+
+    Так как $s(\zeta)$ --- полная статистика, то
+    \[
+        \forall \theta \in \Theta: \pexpectation{\theta}{T_1(s) - T_2(s)} = 0
+        \Rightarrow
+        T_1(s) - T_2(s) \equiv 0
+    \]
+    откуда
+    \[
+        T_1(s) = T_2(s) ,
+    \]
+    и оценки $T_1$ и $T_2$ не являются различными.
+\end{statement}
+
+\begin{statement}{эффективная оценка}
+    Пусть $T(\zeta) \in K_m$ --- оценка $\tau(\theta)$ и $s(\zeta)$ --- достаточная и полная статистика, тогда $\cexpectation{T}{s}$ ---
+    эффективная оценка $\tau(\theta)$ в $K_m$.
+    \proof
+    Поскольку $T \in K_m$, то $\cexpectation{T}{s} \in K_m$ в силу утверждения \ref{rao-blackwell-kolmogorov} и остаётся доказать,
+    что $\cexpectation{T}{s}$ --- эффективная.
+
+    Пусть $\widetilde{T} \in K_m$ --- любая оценка, тогда из утверждения \ref{rao-blackwell-kolmogorov} следует, что
+    $\cexpectation{\widetilde{T}}{s} \in K_m$. Обе статистики $\cexpectation{T}{s}$ и $\cexpectation{\widetilde{T}}{s}$ являются
+    условными математическими ожиданиями относительно статистики $s$, поэтому являются функциями $s$, и обе принадлежат классу $K_m$,
+    но $s$ --- полная статистика и согласно утверждению \ref{full-statistic-estimate-uniqueness} в классе $K_m$ может быть
+    только одна оценка, являющаяся функцией $s$, поэтому оценки одинаковые
+    \[
+        \cexpectation{T}{s} = \cexpectation{\widetilde{T}}{s} ,
+    \]
+    тогда и отклонения одинаковые
+    \[
+        \norm{\cexpectation{T}{s} - \tau(\theta)}_\theta^2
+        = \norm{\cexpectation{\widetilde{T}}{s} - \tau(\theta)}_\theta^2
+        \le \norm{\widetilde{T} - \tau(\theta)}_\theta^2.
+    \]
+    где последнее неравенство получено в силу утверждения \ref{rao-blackwell-kolmogorov}.
+\end{statement}
+
+Схема построения эффективной оценки:
+\begin{enumerate}
+    \item находим достаточную статистику $s$,
+    \item доказываем полноту статистики $s$,
+    \item находим любую оценку $T \in K_m$,
+    \item вычисляем $\cexpectation{T}{s}$ --- эффективную оценку в $K_m$.
+\end{enumerate}
+
+План простой, а его выполнение бывает сложным: допустим, достаточные статистики можно найти из критерия факторизации, это просто, а вот проверить
+полноту найденных достаточных статистик уже сложно, построить оценку $T$ с заданным смещением тоже бывает сложно, но не всегда, а уж вычислить
+условное математическое ожидание $\cexpectation{T}{s}$ --- это та ещё задача. Тем не менее, бывают простые случаи.
+
+\section{Информация Фишера}
+
+Распределение $P^*$ совокупности наблюдений $\zeta$ принадлежит семейству $\set{P_\theta: \theta \in \Theta}$, в котором распределения зависят от параметра
+$\theta$. По наблюденям $\zeta$ можно понять каким может быть распределение $P^*$ и сделать вывод о параметре $\theta$. Можно сказать, что
+$\zeta$ содержит некоторое количество информации о параметре $\theta$, так же и вообще любая статистика $s(\zeta)$ содержит некоторое
+(возможно нулевое) количество информации и параметре $\theta$, и есть способ измерения информации, который непосредственно связан с
+ковариациями оценок $\tau(\theta)$.
+
+Пусть $s(\zeta)$ --- статистика, тогда у неё есть семейство распределений $\set{G_\theta: \theta \in \Theta}$, которое порождается
+семейством распределений $\set{P_\theta: \theta \in \Theta}$:
+\[
+    G_\theta(B)
+    = P_\theta(s^{-1}(B)) .
+\]
+Пусть у статистики $s(\zeta)$ есть плотность $g_\theta(y)$:
+\[
+    G(B)
+    = \int \limits_B g_\theta(y) d \lambda(z).
+\]
+
+\begin{definition}
+    \term{Функция правдоподобия} статистики $s$ --- это случайная функция $g_\theta(s)$, полученная подстановкой статистики
+    в свою плотность вероятности.
+\end{definition}
+
+\begin{definition}
+    \term{Функция вклада} $U_\theta(s)$ --- градиент логарифма функции правдоподобия $g_\theta(s)$:
+    \[
+        U_\theta(s)
+        = \nabla_\theta \ln g_\theta(s)
+        = \begin{pmatrix}
+            \fpderivative{\theta_1} \ln g_\theta(s) & \dots & \fpderivative{\theta_m} \ln g_\theta(s)
+        \end{pmatrix}
+    \]
+\end{definition}
+
+\begin{definition}
+    \term{Информационная матрица Фишера} статистики $s$ --- ковариационная матрица функции вклада $U_\theta(s)$:
+    \[
+        I_\theta(s)
+        = \pvariance{\theta}{U_\theta^T(s)} .
+    \]
+
+\end{definition}
+
+\begin{statement}{свойства матрицы Фишера}
+    \begin{enumerate}
+        \item Если семейство распределений $G_\theta$ статистики $s(\zeta)$ не зависит от параметра $\theta$, тогда:
+              \[
+                  I_\theta(s) = 0 .
+              \]
+
+        \item Если $s(\zeta)$ и $t(\zeta)$ --- статистики независимые при всех $\theta \in \Theta$, и
+              статистика $h(\zeta) = (s(\zeta), t(\zeta))$, тогда:
+              \[
+                  I_\theta(h) = I_\theta(s) + I_\theta(t).
+              \]
+              Если в $\zeta = \pvector{\xi}{n}$ величины $\xi_i$ независимы при всех $\theta \in \Theta$:
+              \[
+                  I_\theta(\zeta)
+                  = \sum_{k=1}^n I_\theta(\xi_i) .
+              \]
+              Если $\zeta$ --- выборка, тогда
+              \[
+                  I_\theta(\zeta)
+                  = n \cdot I_\theta(\xi_1) .
+              \]
+        \item $s(\zeta) \text{ --- достаточная} \Rightarrow I_\theta(s) = I_\theta(\zeta)$.
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Если семейство распределений $G_\theta$ не зависит от $\theta$, тогда оно содержит одно распределение $G$ и ей соответствует
+              плотность $g(z)$, которая не зависит от параметра, тогда функция вклада:
+              \[
+                  U_\theta(s)
+                  = \begin{pmatrix}
+                      \fpderivative{\theta_1} g(s) & \dots & \fpderivative{\theta_m} g(s)
+                  \end{pmatrix}
+                  = \begin{pmatrix}
+                      0 & \dots & 0
+                  \end{pmatrix}
+              \]
+              нулевая функция, и ковариация:
+              \[
+                  I_\theta(s)
+                  = \pvariance{\theta}{U_\theta(s)}
+                  = 0 .
+              \]
+
+        \item Плотность вероятности $u_\theta(y,z)$ статистики $h(\zeta)$ в силу независимости статистик $s(\zeta)$ и $t(\zeta)$ при всех
+              $\theta \in \Theta$ является произведением плотностей $g_\theta(y)$ статистики $s(\zeta)$ и $v_\theta(z)$ статистики $t(\zeta)$
+              \[
+                  u_\theta(y,z) = g_\theta(y) \cdot v_\theta(z) ,
+              \]
+              тогда функция правдоподобия статистики $h$:
+              \[
+                  u_\theta(s, t) = g_\theta(s) \cdot v_\theta(t)
+              \]
+              и функция вклада статистики $h$:
+              \begin{multline*}
+                  U_\theta(h)
+                  = \nabla_\theta \ln u_\theta(s, t)
+                  = \nabla_\theta \ln \left( g_\theta(s) \cdot v_\theta(t) \right)
+                  = \nabla_\theta \left( \ln g_\theta(s) + \ln v_\theta(t) \right) = \\
+                  %
+                  = \nabla_\theta \ln g_\theta(s) + \nabla_\theta \ln v_\theta(t)
+                  = U_\theta(s) + U_\theta(t)
+              \end{multline*}
+              Информационная матрица Фишера статистики $h$:
+              \begin{multline*}
+                  I_\theta(h)
+                  = \pvariance{\theta}{U_\theta(h)}
+                  = \pvariance{\theta}{U_\theta(s) + U_\theta(h)}
+                  = \pcovariance{\theta}{U_\theta(s) + U_\theta(t)}{U_\theta(s) + U_\theta(t)} = \\
+                  %
+                  = \pcovariance{\theta}{U_\theta(s)}{U_\theta(s)}
+                  + \pcovariance{\theta}{U_\theta(s)}{U_\theta(t)}
+                  + \pcovariance{\theta}{U_\theta(t)}{U_\theta(s)}
+                  + \pcovariance{\theta}{U_\theta(t)}{U_\theta(t)} ,
+              \end{multline*}
+              где в силу независимости статистик $s$ и $t$ функции от них $U_\theta(s)$ и $U_\theta(t)$ так же независимы, поэтому:
+              \begin{gather*}
+                  \pcovariance{\theta}{U_\theta(s)}{U_\theta(t)} = 0 , \\
+                  \pcovariance{\theta}{U_\theta(t)}{U_\theta(s)} = 0 ,
+              \end{gather*}
+              тогда
+              \begin{multline*}
+                  I_\theta(h)
+                  = \pcovariance{\theta}{U_\theta(s)}{U_\theta(s)}
+                  + \pcovariance{\theta}{U_\theta(t)}{U_\theta(t)} = \\
+                  %
+                  = \pvariance{\theta}{U_\theta(s)}
+                  + \pvariance{\theta}{U_\theta(t)}
+                  = I_\theta(s) + I_\theta(t) .
+              \end{multline*}
+              Последовательно применяя свойство аддитивности к совокупности независимых величин $\zeta = \pvector{\xi}{n}$ получим:
+              \begin{multline*}
+                  I_\theta(\zeta)
+                  = I_\theta(\xi_1) + I_\theta((\xi_2, \dots, \xi_n))
+                  = I_\theta(\xi_1) + I_\theta(\xi_2) + I_\theta((\xi_3, \dots, \xi_n))
+                  = \dots = \\
+                  %
+                  = I_\theta(\xi_1) + \dots + I_\theta(\xi_n)
+                  = \sum_{k=1}^n I_\theta(\xi_k)
+              \end{multline*}
+              Если совокупность наблюдений $\zeta = \pvector{\xi}{n}$ --- выборка, то величины $\xi_k$ не только независимы, но ещё имеют
+              одинаковое распределение, поэтому имееют одинаковые моменты, включая ковариацию функций вклада
+              \[
+                  I_\theta(\xi_k)
+                  = \pvariance{\theta}{U_\theta(\xi_k)}
+                  = \pvariance{\theta}{\nabla_\theta p_\theta(\xi_k)}
+                  = \pvariance{\theta}{\nabla_\theta p_\theta(\xi_1)}
+                  = \pvariance{\theta}{U_\theta(\xi_1)}
+                  = I_\theta(\xi_1) ,
+              \]
+              откуда
+              \[
+                  I_\theta(\zeta)
+                  = \sum_{k=1}^n I_\theta(\xi_k)
+                  = \sum_{k=1}^n I_\theta(\xi_1)
+                  = n I_\theta(\xi_1) .
+              \]
+
+        \item Плотность вероятности $\zeta$ можно разложить:
+              \[
+                  p_\theta(x) = p(\zeta = x | s = s(x)) \cdot g_\theta(s(x)) ,
+              \]
+              на условную плотность вероятности $p_\theta(\zeta = x | s = s(x))$ наблюдений $\zeta$ относительно статистики $s$ и
+              плотность вероятности $g_\theta(s)$ статистики $s$, где условная плотность не зависит от параметра $\theta$, поскольку $s$ ---
+              достаточная статистика, тогда:
+              \begin{gather*}
+                  \ln p_\theta(x) = \ln p(\zeta = x | s = s(x)) + \ln g_\theta(s(x)) , \\
+                  \nabla_\theta \ln p_\theta(x) = \nabla_\theta \ln p(\zeta = x | s = s(x)) + \nabla_\theta \ln g_\theta(s(x)) , \\
+                  \nabla_\theta \ln p_\theta(x) = \nabla_\theta \ln g_\theta(s(x)) .
+              \end{gather*}
+              Подставляя, вместо аргумента $x$ наблюдение $\zeta$ получим равенство функций вклада:
+              \begin{gather*}
+                  \nabla_\theta \ln p_\theta(\zeta) = \nabla_\theta \ln g_\theta(s(\zeta)) , \\
+                  U_\theta(\zeta) = U_\theta(s),
+              \end{gather*}
+              и информационных матриц Фишера:
+              \begin{gather*}
+                  \pvariance{\theta}{U_\theta(\zeta)^T U_\theta(\zeta)} = \pvariance{\theta}{U_\theta^T(s) U_\theta(s)} , \\
+                  I_\theta(\zeta) = I_\theta(s) .
+              \end{gather*}
+    \end{enumerate}
+\end{statement}
+
+\section{Условия регулярности}
+
+Дополнительные результаты могут быть получены только в частных случаях, в которых можно изменять порядок дифференцирования и интегрирования.
+В достаточно общем виде, достаточные условия можно сформулировать в виде условий регулярности:
+\begin{enumerate}
+    \item Для любой статистики $c(\zeta)$ с равномерно ограниченным вторым моментом:
+          \[
+              \forall \theta \in \Theta: \pexpectation{\theta}{c^2} < M < +\infty
+          \]
+          выполняется равенство:
+          \begin{equation} \label{efficiency:differentiation}
+              \nabla_\theta \pexpectation{\theta}{c(\zeta)} = \pexpectation{\theta}{c(\zeta) \nabla_\theta \ln p_\theta(\zeta)} .
+          \end{equation}
+    \item Информационная матрица Фишера о параметре $\theta$ в наблюдениях $\zeta$ положительно определена и конечна:
+          \[
+              0 < I_\theta(\zeta) < + \infty .
+          \]
+\end{enumerate}
+
+Условие \eqref{efficiency:differentiation} в координатной форме имеет вид:
+\[
+    \begin{pmatrix}
+        \fpderivative{\theta_1} \pexpectation{\theta}{s} & \dots & \fpderivative{\theta_k} \pexpectation{\theta}{s}
+    \end{pmatrix}
+    = \begin{pmatrix}
+        \pexpectation{\theta}{s \fpderivative{\theta_1} \ln p_\theta(\zeta)} & \dots & \pexpectation{\theta}{s \fpderivative{\theta_k} \ln p_\theta(\zeta)}
+    \end{pmatrix}
+\]
+откуда
+\begin{gather*}
+    \fpderivative{\theta_i} \pexpectation{\theta}{s}
+    = \pexpectation{\theta}{s \fpderivative{\theta_i} \ln p_\theta(\zeta)} , \\
+    %
+    \fpderivative{\theta_i} \int \limits_X s p_\theta(x) d \lambda(x)
+    = \int \limits_X s \left( \fpderivative{\theta_i} \ln p_\theta(x) \right) p_\theta(x) d \lambda(x) , \\
+    %
+    \fpderivative{\theta_i} \int \limits_X s p_\theta(x) d \lambda(x)
+    = \int \limits_X s \frac{\fpderivative{\theta_i} p_\theta(x)}{p_\theta(x)} p_\theta(x) d \lambda(x) , \\
+    %
+    \fpderivative{\theta_i} \int \limits_X s p_\theta(x) d \lambda(x)
+    = \int \limits_X s \fpderivative{\theta_i} p_\theta(x) p_\theta(x) d \lambda(x) , \\
+    %
+    \fpderivative{\theta_i} \int \limits_X s p_\theta(x) d \lambda(x)
+    = \int \limits_X \fpderivative{\theta_i} \left( s p_\theta(x) \right) d \lambda(x) .
+\end{gather*}
+Таким образом, смысл условия заключается в возможности менять порядок дифференцирования и интегрирования.
+
+\begin{statement}{свойства информации Фишера в условиях регулярности}
+    Пусть выполнены условия регулярности, тогда:
+    \begin{enumerate}
+        \item Вклад наблюдений $U_\theta(\zeta)$ имеет нулевое математическое ожидание:
+              \[
+                  \pexpectation{\theta}{U_\theta(\zeta)} = 0,
+              \]
+              поэтому информационная матрица Фишера:
+              \[
+                  I_\theta(\zeta) = \pexpectation{\theta}{U_\theta^T(\zeta) U_\theta(\zeta)} .
+              \]
+
+        \item В некоторых случаях:
+              \[
+                  \elementof{I_\theta(\zeta)}{i,j} = - \pexpectation{\theta}{\spderivative{\theta_i}{\theta_j} \ln p_\theta(\zeta)} .
+              \]
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item В условии регулярности \eqref{efficiency:differentiation} возьмем $s=1$ ($\pexpectation{\theta}{s^2} = 1 < + \infty$), тогда
+              \begin{gather*}
+                  \fpderivative{\theta} \pexpectation{\theta}{1} = \pexpectation{\theta}{1 \cdot U_\theta(\zeta)} , \\
+                  \fpderivative{\theta} 1 = \pexpectation{\theta}{U_\theta(\zeta)} , \\
+                  0 = \pexpectation{\theta}{U_\theta(\zeta)} .
+              \end{gather*}
+              тогда матрица Фишера для наблюдений $\zeta$:
+              \[
+                  I_\theta(\zeta)
+                  = \pvariance{\theta}{U_\theta^T(\zeta)}
+                  = \pexpectation{\theta}{\transposed{U_\theta(\zeta) - \pexpectation{\theta}{U_\theta(\zeta)}} \left( U_\theta(\zeta) - \pexpectation{\theta}{U_\theta(\zeta)} \right)}
+                  = \pexpectation{\theta}{U_\theta^T(\zeta) U_\theta(\zeta)} .
+              \]
+
+        \item Как установлено ранее,
+              \begin{gather*}
+                  \pexpectation{\theta}{U_\theta(\zeta)}
+                  = 0 , \\
+                  %
+                  \pexpectation{\theta}{\begin{pmatrix}
+                          ... & \fpderivative{\theta_i} \ln p_\theta(\zeta) & ...
+                      \end{pmatrix}
+                  }
+                  = 0 , \\
+                  %
+                  \pexpectation{\theta}{\fpderivative{\theta_i} \ln p_\theta(\zeta)} = 0 , \\
+                  %
+                  \int \limits_X \left( \fpderivative{\theta_i} \ln p_\theta(x) \right) p_\theta(x) d \lambda(x) = 0 .
+              \end{gather*}
+              Продифференцируем последнее равенство по $\theta_j$:
+              \begin{gather*}
+                  \fpderivative{\theta_j} \int \limits_X \left( \fpderivative{\theta_i} \ln p_\theta(x) \right) p_\theta(x) d \lambda(x) = 0 , \\
+                  \int \limits_X \fpderivative{\theta_j} \left[ \left( \fpderivative{\theta_i} \ln p_\theta(x) \right) p_\theta(x) \right] d \lambda(x) = 0 , \\
+                  \int \limits_X \left[ \left( \spderivative{\theta_j}{\theta_i} \ln p_\theta(x) \right) p_\theta(x) + \left( \fpderivative{\theta_i} \ln p_\theta(x) \right) \left( \fpderivative{\theta_j} p_\theta(x) \right) \right] d \lambda(x) = 0 , \\
+                  \int \limits_X \left[ \left( \spderivative{\theta_j}{\theta_i} \ln p_\theta(x) \right) p_\theta(x) + \left( \fpderivative{\theta_i} \ln p_\theta(x) \right) \left( \fpderivative{\theta_j} \ln p_\theta(x) \right) p_\theta(x) \right] d \lambda(x) = 0 , \\
+                  \int \limits_X \left( \spderivative{\theta_j}{\theta_i} \ln p_\theta(x) \right) p_\theta(x) d \lambda(x) + \int \limits_X \left( \fpderivative{\theta_i} \ln p_\theta(x) \right) \left( \fpderivative{\theta_j} \ln p_\theta(x) \right) p_\theta(x) d \lambda(x) = 0 , \\
+                  \pexpectation{\theta}{\left( \spderivative{\theta_j}{\theta_i} \ln p_\theta(\zeta) \right)} + \pexpectation{\theta}{\left( \fpderivative{\theta_i} \ln p_\theta(\zeta) \right) \left( \fpderivative{\theta_j} \ln p_\theta(\zeta) \right)} = 0 .
+              \end{gather*}
+              Поскольку $\pexpectation{\theta}{U_\theta(\zeta)} = 0$, то второе слагаемое представляет собой ковариацию компонент вклада
+              $U_\theta(\zeta)$:
+              \begin{multline*}
+                  \pexpectation{\theta}{\left( \fpderivative{\theta_i} \ln p_\theta(\zeta) \right) \left( \fpderivative{\theta_j} \ln p_\theta(\zeta) \right)}
+                  = \pcovariance{\theta}{\fpderivative{\theta_i} \ln p_\theta(\zeta)}{\fpderivative{\theta_j} \ln p_\theta(\zeta)} = \\
+                  %
+                  = \elementof{\pvariance{\theta}{U_\theta(\zeta)}}{i,j}
+                  = \elementof{I_\theta(\zeta)}{i,j} .
+              \end{multline*}
+              Таким образом, второе слагаемое является элементом информационной матрицы Фишера:
+              \begin{gather*}
+                  \pexpectation{\theta}{\left( \spderivative{\theta_j}{\theta_i} \ln p_\theta(\zeta) \right)} + I_\theta(\zeta) = 0 , \\
+                  I_\theta(\zeta) = - \pexpectation{\theta}{\left( \spderivative{\theta_j}{\theta_i} \ln p_\theta(\zeta) \right)} .
+              \end{gather*}
+    \end{enumerate}
+\end{statement}
+
+\section{Неравенство Крамера--Рао}
+
+\begin{statement}{матричное неравенство Коши--Буняковского}
+    Пусть $\Psi$ и $\Phi$ --- случайные матрицы.
+    \begin{enumerate}
+        \item Неравенство, которое выполняется всегда:
+              \[
+                  \pexpectation{\theta}{\Psi \Psi^T} \ge \pexpectation{\theta}{\Psi \Phi^T} \cdot \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \cdot \pexpectation{\theta}{\Phi \Psi^T}
+              \]
+        \item Равенство, которое достигается в только одном случае:
+              \[
+                  \left\{
+                  \pexpectation{\theta}{\Psi \Psi^T} = \pexpectation{\theta}{\Psi \Phi^T} \cdot \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \cdot \pexpectation{\theta}{\Phi \Psi^T}
+                  \right\}
+                  \Leftrightarrow
+                  \left\{
+                  \Psi = \pexpectation{\theta}{\Psi \Phi^T} \cdot \inverse{\Phi \Phi^T} \Phi
+                  \right\}
+              \]
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item
+              Для любой матрицы $A$ матрица $A A^T \ge 0$, поскольку квадратичная форма при любом $x$:
+              \[
+                  x^T A A^T x
+                  = \left( A^T x \right)^T \left( A^T x \right)
+                  = \norm{A^T x}_2^2
+                  \ge 0.
+              \]
+              Пусть $C$ --- любая постоянная матрица, тогда:
+              \[
+                  \left( \Psi - C \Phi \right) \left( \Psi - C \Phi \right)^T \ge 0 ,
+              \]
+              откуда
+              \begin{gather*}
+                  \pexpectation{\theta}{\left( \Psi - C \Phi \right) \left( \Psi - C \Phi \right)^T} \ge 0 , \\
+                  \pexpectation{\theta}{\Psi \Psi^T - \Psi \Phi^T C^T - C \Phi \Psi^T + C \Phi \Phi^T C^T} \ge 0 , \\
+                  \pexpectation{\theta}{\Psi \Psi^T} - \pexpectation{\theta}{\Psi \Phi^T} C^T - C \pexpectation{\theta}{\Phi \Psi^T} + C \pexpectation{\theta}{\Phi \Phi^T} C^T \ge 0 .
+              \end{gather*}
+              Подставим в неравенство матрицу
+              \[
+                  \widehat{C} = \pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}},
+              \]
+              для которой
+              \begin{multline*}
+                  \widehat{C}^T
+                  = \transposed{\pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}}}
+                  = \transposed{\inverse{\pexpectation{\theta}{\Phi \Phi^T}}} \transposed{\pexpectation{\theta}{\Psi \Phi^T}} = \\
+                  = \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \pexpectation{\theta}{\left( \Psi \Phi^T \right)^T}
+                  = \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \pexpectation{\theta}{\Phi \Psi^T} ,
+              \end{multline*}
+              где $\pexpectation{\theta}{\Phi \Phi^T}$ --- симметричная матрица, поэтому обратная матрица $\inverse{\pexpectation{\theta}{\Phi \Phi^T}}$
+              тоже симметричная, тогда
+              \begin{multline*}
+                  \pexpectation{\theta}{\Psi \Psi^T}
+                  - \pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \pexpectation{\theta}{\Phi \Psi^T} - \\
+                  - \pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \pexpectation{\theta}{\Phi \Psi^T} \\
+                  \shoveright{
+                      + \pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \pexpectation{\theta}{\Phi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \pexpectation{\theta}{\Phi \Psi^T}
+                      \ge 0 ,
+                  } \\
+                  %
+                  \shoveleft{
+                      \pexpectation{\theta}{\Psi \Psi^T}
+                      - \pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \pexpectation{\theta}{\Phi \Psi^T}
+                      -
+                  } \\
+                  - \pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \pexpectation{\theta}{\Phi \Psi^T}
+                  + \pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \pexpectation{\theta}{\Phi \Psi^T}
+                  \ge 0 ,
+              \end{multline*}
+              сокращая два слагамых, получим:
+              \begin{gather*}
+                  \pexpectation{\theta}{\Psi \Psi^T}
+                  - \pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \pexpectation{\theta}{\Phi \Psi^T}
+                  \ge 0 , \\
+                  %
+                  \pexpectation{\theta}{\Psi \Psi^T}
+                  \ge \pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \pexpectation{\theta}{\Phi \Psi^T} .
+              \end{gather*}
+
+        \item Покажем необходимость, пусть выполняется равенство:
+              \[
+                  \pexpectation{\theta}{\Psi \Psi^T} = \pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \pexpectation{\theta}{\Phi \Psi^T} ,
+              \]
+              тогда выполняя преобразование из пункта 1 в обратном порядке, получим:
+              \[
+                  \pexpectation{\theta}{\left( \Psi - \widehat{C} \Phi \right) \left( \Psi - \widehat{C} \Phi \right)^T} = 0 ,
+              \]
+              тогда для любого вектора $x$:
+              \begin{gather*}
+                  x^T \pexpectation{\theta}{\left( \Psi - \widehat{C} \Phi \right) \left( \Psi - \widehat{C} \Phi \right)^T} x = 0 , \\
+                  \pexpectation{\theta}{x^T \left( \Psi - \widehat{C} \Phi \right) \left( \Psi - \widehat{C} \Phi \right)^T x} = 0 , \\
+                  \pexpectation{\theta}{\left( \left( \Psi - \widehat{C} \Phi \right)^T x \right)^T \left( \Psi - \widehat{C} \Phi \right)^T x} = 0 , \\
+                  \pexpectation{\theta}{\norm{\left( \Psi - \widehat{C} \Phi \right)^T x}_2^2} = 0 , \\
+              \end{gather*}
+              тогда
+              \[
+                  \left( \Psi - \widehat{C} \Phi \right)^T x = 0
+              \]
+              для всех векторов $x$, последовательно подставляя векторы, содержающую только одну единицу $x = \left( 0, \dots, 1, \dots 0 \right)$
+              получим, то все столбцы матрицы $\Psi - \widehat{C} \Phi$ равны нулю, значит и сама матрица нулевая:
+              \begin{gather*}
+                  \Psi - \widehat{C} \Phi = 0 , \\
+                  \Psi = \widehat{C} \Phi , \\
+                  \Psi = \pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \Phi .
+              \end{gather*}
+
+              Докажем достаточность, пусть выполнено равенство:
+              \[
+                  \Psi = \pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \Phi ,
+              \]
+              тогда
+              \begin{gather*}
+                  \Psi = \widehat{C} \Phi , \\
+                  \Psi - \widehat{C} \Phi = 0 ,
+              \end{gather*}
+              тогда очевидно,
+              \[
+                  \pexpectation{\theta}{\left( \Psi - \widehat{C} \Phi \right) \left( \Psi - \widehat{C} \Phi \right)^T} = 0,
+              \]
+              повторяя преобразования из пункта 1 с равенством, получим:
+              \[
+                  \pexpectation{\theta}{\Psi \Psi^T} = \pexpectation{\theta}{\Psi \Phi^T} \inverse{\pexpectation{\theta}{\Phi \Phi^T}} \pexpectation{\theta}{\Phi \Psi^T} .
+              \]
+    \end{enumerate}
+\end{statement}
+
+\begin{statement}{неравенство Крамера--Рао}
+    Пусть выполнены условия регулярности и $s(\zeta)$ --- статистика, компоненты которой имеют равномерно ограниченный второй момент:
+    \begin{gather*}
+        \forall \theta \in \Theta: \pexpectation{\theta}{s_i^2} < M < \infty , \\
+        i = \overline{1, m}.
+    \end{gather*}
+    тогда:
+    \begin{equation}\label{efficiency:cramer-rao-inequality}
+        \pvariance{\theta}{s}
+        \ge \left( \fpderivative{\theta} \pexpectation{\theta}{s} \right) I_\theta^{-1}(\zeta) \transposed{ \fpderivative{\theta} \pexpectation{\theta}{s}}
+    \end{equation}
+    \proof
+    Пусть $\Psi$ --- отклонения статистики и $\Phi$ --- транспонированная функция вклада наблюдения:
+    \begin{gather*}
+        \Psi = s - \pexpectation{\theta}{s} , \\
+        \Phi = U_\theta^T(\zeta) ,
+    \end{gather*}
+    тогда матричное неравенство Коши--Буняковского примет вид:
+    \begin{multline*}
+        \pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right) \left( s - \pexpectation{\theta}{s} \right)^T}
+        \ge \\
+        \ge
+        \pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right) U_\theta(\zeta)}
+        \inverse{\pexpectation{\theta}{U_\theta^T(\zeta) U_\theta(\zeta}}
+        \pexpectation{\theta}{U_\theta^T(\zeta) \left( s - \pexpectation{\theta}{s} \right)^T} ,
+    \end{multline*}
+    где в левой части можно увидеть ковариационную матрицу $s$, а в правой части --- информационную матрицу Фишера для наблюдений $\zeta$:
+    \[
+        \pvariance{\theta}{s}
+        \ge
+        \pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right) U_\theta(\zeta)}
+        I_\theta^{-1}(\zeta)
+        \pexpectation{\theta}{U_\theta^T(\zeta) \left( s - \pexpectation{\theta}{s} \right)^T} .
+    \]
+    Остаётся преобразовать ковариационную матрицу
+    \begin{multline*}
+        \pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right) \cdot U_\theta(\zeta)}
+        = \pexpectation{\theta}{s \cdot U_\theta(\zeta) - \pexpectation{\theta}{s} \cdot U_\theta(\zeta)} = \\
+        %
+        = \pexpectation{\theta}{s \cdot U_\theta(\zeta)} - \pexpectation{\theta}{s} \cdot \pexpectation{\theta}{U_\theta(\zeta)},
+    \end{multline*}
+    где в силу условия регулярности и ограниченности вторых моментов компонент статистики $s_i$ в первом слагаемом:
+    \begin{multline*}
+        \pexpectation{\theta}{s \cdot U_\theta(\zeta)}
+        =
+        \begin{pmatrix}
+            \dots                                            \\
+            \pexpectation{\theta}{s_i \cdot U_\theta(\zeta)} \\
+            \dots                                            \\
+        \end{pmatrix}
+        = \begin{pmatrix}
+            \dots                                                              \\
+            \pexpectation{\theta}{s_i \cdot \nabla_\theta \ln p_\theta(\zeta)} \\
+            \dots                                                              \\
+        \end{pmatrix}
+        = \begin{pmatrix}
+            \dots                                    \\
+            \nabla_\theta \pexpectation{\theta}{s_i} \\
+            \dots                                    \\
+        \end{pmatrix}
+        = \fpderivative{\theta}{\pexpectation{\theta}{s}} ,
+    \end{multline*}
+    а во втором слагаемом в силу условия регулярности:
+    \[
+        \pexpectation{\theta}{U_\theta(\zeta)} = 0,
+    \]
+    поэтому ковариация:
+    \[
+        \pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right) \cdot U_\theta(\zeta)}
+        = \fpderivative{\theta}{\pexpectation{\theta}{s}}
+    \]
+    и неравенство преобразуется к окончательному виду:
+    \[
+        \pvariance{\theta}{s}
+        \ge
+        \left( \fpderivative{\theta}{\pexpectation{\theta}{s}} \right)
+        I_\theta^{-1}(\zeta)
+        \transposed{\fpderivative{\theta}{\pexpectation{\theta}{s}}} .
+    \]
+\end{statement}
+Пусть $s$ --- несмещенная оценка параметра $\theta$:
+\[
+    \pexpectation{\theta}{s} = \theta
+\]
+тогда матрица Якоби:
+\[
+    \fpderivative{\theta}{\pexpectation{\theta}{s}}
+    = \fpderivative{\theta}{\theta}
+    = E,
+\]
+где $E$ --- единичная матрица, тогда из неравенства Крамера-Рао:
+\[
+    \pvariance{\theta}{s}
+    \ge I_\theta^{-1}(\zeta) ,
+\]
+диагональные элементы обратной матрицы Фишера ограничивают дисперсии несмещенных оценок компонент $\theta_i$ параметра.
+
+Правая часть неравенства \eqref{efficiency:cramer-rao-inequality} является нижней границей дисперсии оценок класса $K_m$:
+\[
+    \cramerraobound{\theta}{K_m}
+    = \left( \fpderivative{\theta} m(\theta) \right) I_\theta^{-1}(\zeta) \transposed{ \fpderivative{\theta} m(\theta)}
+\]
+
+Нижняя граница Крамера--Рао не является точной: в классе $K_m$ может быть эффективная оценка $s$, дисперсия которой $\pvariance{\theta}{s}$
+не достигает нижней границы Крамера--Рао $\cramerraobound{\theta}{K_m}$. Так происходит, но потому что оценка $s$ не достаточно хорошая,
+а потому что граница $\cramerraobound{\theta}{K_m}$ является заниженной.
+
+А что же происходит в тех случаях, когда не выполнены условия регулярности? Оказывается, что в некоторых таких случаях по-прежнему
+можно вычислить нижнюю границу Крамера--Рао, только оценки уже не обязаны ей подчинятся, и могут появлятся оценки, дисперсия которых
+меньше нижней границы, такие оценки принято называть сверхэффективными.
+
+\section{Экспоненциальные семейства распределений}
+
+В некоторых классах $K_m$ может существовать оценка, дисперсия которой достигает нижней границы дисперсий Крамера--Рао.
+
+\begin{definition}
+    \term{$R$--эффективная оценка} $s \in K_m$ --- это оценка, дисперсия которой совпадает с нижней границей Крамера--Рао:
+    \[
+        \pvariance{\theta}{s} = \cramerraobound{\theta}{K_m}.
+    \]
+\end{definition}
+
+Оказывается, что наличие и отсутствие $R$--эффективных оценок полностью определяется семейством распределений наблюдения $\zeta$.
+
+\begin{definition}
+    \term{Экспоненциальное семейство распределений} --- это семейство распределений $\set{P_\theta: \theta \in \Theta}$, плотность
+    которых $p_\theta(x)$ имеет вид:
+    \[
+        p_\theta(x)
+        = u(x) e^{\dotp{a_\theta}{s(x)} + v_\theta} ,
+    \]
+    где $u(x)$ и $v_\theta$ --- скалярные и $a_\theta$ и $s(x)$ --- векторные функции.
+\end{definition}
+
+\begin{statement}{$R$--эффективные оценки для экспоненциальных семейств}
+    Пусть выполнены условия регулярности.
+    \begin{enumerate}
+        \item Если $\set{P_\theta: \theta \in \Theta}$ --- экспоненциальное семейство распределений с плотностью,
+              \[
+                  p_\theta(x) = u(x) e^{\dotp{a_\theta}{s} + v_\theta},
+              \]
+              где якобиан
+              \[
+                  \determinant{\fpderivative{\theta} \pexpectation{\theta}{s}} \neq 0,
+              \]
+              тогда $s$ --- $R$--эффективная оценка.
+
+        \item Если $s$ --- $R$--эффективная оценка, для которой якобиан
+              \[
+                  \determinant{\fpderivative{\theta} \pexpectation{\theta}{s}} \neq 0,
+              \]
+              тогда найдутся функции $u(x)$, $a_\theta$ и $v_\theta$ такие, что плотность
+              \[
+                  p_\theta(x) = u(x) e^{\dotp{a_\theta}{s} + v_\theta}
+              \]
+              и $\set{P_\theta: \theta \in \Theta}$ --- экспоненциальное семейство распределений.
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Пусть $\set{P_\theta: \theta \in \Theta}$ --- экспоненциальное семейство распределений, тогда плотность
+              \[
+                  p_\theta(x)
+                  = u(x) e^{\dotp{a_\theta}{s(x)} + v_\theta} ,
+              \]
+              и функция вклада:
+              \begin{multline*}
+                  U_\theta(\zeta)
+                  = \nabla_\theta \ln p_\theta(\zeta)
+                  = \nabla_\theta \left( \ln u(\zeta) + \dotp{a_\theta}{s(\zeta)} + v_\theta \right) = \\
+                  %
+                  = \nabla_\theta \dotp{a_\theta}{s(\zeta)} + \nabla_\theta v_\theta
+                  = s^T \left( \fpderivative{\theta} a_\theta \right) + \nabla_\theta v_\theta
+              \end{multline*}
+              В условиях регулярности
+              \begin{gather*}
+                  \pexpectation{\theta}{U_\theta(\zeta)} = 0 , \\
+                  \pexpectation{\theta}{s^T \left( \fpderivative{\theta} a_\theta \right) + \nabla_\theta v_\theta} = 0 , \\
+                  \pexpectation{\theta}{s^T} \left( \fpderivative{\theta} a_\theta \right) + \nabla_\theta v_\theta = 0 , \\
+                  \nabla_\theta v_\theta = - \pexpectation{\theta}{s^T} \left( \fpderivative{\theta} a_\theta \right) ,
+              \end{gather*}
+              тогда
+              \[
+                  U_\theta(\zeta)
+                  = s^T \left( \fpderivative{\theta} a_\theta \right) - \pexpectation{\theta}{s^T} \left( \fpderivative{\theta} a_\theta \right)
+                  = \transposed{s - \pexpectation{\theta}{s}} \left( \fpderivative{\theta} a_\theta \right) ,
+              \]
+              умножая слева на функцию вклада и вычисляя математическое ожидание, получим:
+              \begin{gather*}
+                  U_\theta^T(\zeta) U_\theta(\zeta)
+                  = U_\theta^T(\zeta) \transposed{s - \pexpectation{\theta}{s}} \left( \fpderivative{\theta} a_\theta \right) , \\
+                  %
+                  \pexpectation{\theta}{U_\theta^T(\zeta) U_\theta(\zeta)}
+                  = \pexpectation{\theta}{U_\theta^T(\zeta) \transposed{s - \pexpectation{\theta}{s}}} \left( \fpderivative{\theta} a_\theta \right) ,
+              \end{gather*}
+              где в левой части --- информационная матрица Фишера, а в правой части в условиях регулярности
+              \begin{multline*}
+                  \pexpectation{\theta}{U_\theta^T(\zeta) \transposed{s - \pexpectation{\theta}{s}}}
+                  = \pexpectation{\theta}{\transposed{\left( s - \pexpectation{\theta}{s} \right) U_\theta(\zeta)}} = \\
+                  %
+                  = \transposed{\pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right) U_\theta(\zeta)}}
+                  = \transposed{\fpderivative{\theta} \pexpectation{\theta}{s}}
+              \end{multline*}
+              тогда
+              \[
+                  I_\theta(\zeta) = \transposed{\fpderivative{\theta} \pexpectation{\theta}{s}} \left( \fpderivative{\theta} a_\theta \right) .
+              \]
+              Поскольку матрица Якоби $\fpderivative{\theta} \pexpectation{\theta}{s}$ по условию утверждения невырождена, то невырождена
+              и транспонированная матрица Якоби и существует обратная к ней, тогда
+              \[
+                  \inverse{\transposed{\fpderivative{\theta} \pexpectation{\theta}{s}}} I_\theta(\zeta) = \left( \fpderivative{\theta} a_\theta \right) .
+              \]
+              Таким образом, функция вклада:
+              \[
+                  U_\theta(\zeta)
+                  = \transposed{s - \pexpectation{\theta}{s}} \inverse{\transposed{\fpderivative{\theta} \pexpectation{\theta}{s}}} I_\theta(\zeta) .
+              \]
+              В условиях регулярности информационная матрица $I_\theta(\zeta) > 0$, поэтому умножая обе части неравенства справа на обратную матрицу,
+              получим:
+              \begin{gather*}
+                  U_\theta(\zeta) I_\theta^{-1}(\zeta)
+                  = \transposed{s - \pexpectation{\theta}{s}} \inverse{\transposed{\fpderivative{\theta} \pexpectation{\theta}{s}}} , \\
+                  %
+                  U_\theta(\zeta) \pexpectation{\theta}{s} I_\theta^{-1}(\zeta) \transposed{\fpderivative{\theta} \pexpectation{\theta}{s}}
+                  = \transposed{s - \pexpectation{\theta}{s}} , \\
+                  %
+                  \left( \fpderivative{\theta} \pexpectation{\theta}{s} \right) I_\theta^{-1}(\zeta) U_\theta^T(\zeta)
+                  = s - \pexpectation{\theta}{s} .
+              \end{gather*}
+
+              Таким образом,
+              \[
+                  s - \pexpectation{\theta}{s}
+                  = \pexpectation{\theta}{\left(s - \pexpectation{\theta}{s} \right) U_\theta(\zeta)} \inverse{\pexpectation{\theta}{U_\theta(\zeta) U_\theta^T(\zeta)}} U_\theta^T(\zeta)
+              \]
+              отсюда следует матричное равенство Коши--Буняковского:
+              \begin{multline*}
+                  \pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right) \transposed{s - \pexpectation{\theta}{s}}} = \\
+                  %
+                  = \pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right) U_\theta(\zeta)}
+                  \inverse{\pexpectation{\theta}{U_\theta^T(\zeta) U_\theta(\zeta)}}
+                  \pexpectation{\theta}{U_\theta^T(\zeta) \left( s - \pexpectation{\theta}{s} \right)^T} , \\
+              \end{multline*}
+              или
+              \[
+                  \pvariance{\theta}{s}
+                  = \left( \fpderivative{\theta} \pexpectation{\theta}{s} \right) I_\theta^{-1}(\zeta) \transposed{\fpderivative{\theta} \pexpectation{\theta}{s}} ,
+              \]
+              поэтому $s$ является $R$--эффективной оценкой.
+
+        \item Пусть $s(x)$ --- $R$--эффективная оценка, тогда дисперсия $s$ совпадает с нижней границей Крамера--Рао:
+              \begin{gather*}
+                  \pvariance{\theta}{s} = \cramerraobound{\theta}{K_m} , \\
+                  %
+                  \pexpectation{\theta}{\left(s - \pexpectation{\theta}{s} \right) \left(s - \pexpectation{\theta}{s} \right)^T}
+                  = \left( \fpderivative{\theta} \pexpectation{\theta}{s} \right) I_\theta^{-1}(\zeta) \transposed{ \fpderivative{\theta} \pexpectation{\theta}{s}} ,
+              \end{gather*}
+              где в условиях регулярности
+              \[
+                  \fpderivative{\theta} \pexpectation{\theta}{s}
+                  = \pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right) \cdot U_\theta(\zeta)} ,
+              \]
+              тогда
+              \begin{multline*}
+                  \pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right) \transposed{s - \pexpectation{\theta}{s}}}
+                  = \\
+                  = \pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right) U_\theta(\zeta)}
+                  \inverse{\pexpectation{\theta}{U_\theta^T(\zeta) U_\theta(\zeta)}}
+                  \pexpectation{\theta}{U_\theta^T(\zeta) \left( s - \pexpectation{\theta}{s} \right)^T} .
+              \end{multline*}
+              Cогласно матричному равенству Коши--Буняковского отсюда следует:
+              \begin{gather*}
+                  s - \pexpectation{\theta}{s}
+                  = \pexpectation{\theta}{\left( s - \pexpectation{\theta}{s} \right) U_\theta(\zeta)}
+                  \inverse{\pexpectation{\theta}{U_\theta^T(\zeta) U_\theta(\zeta)}} U_\theta^T(\zeta) , \\
+                  %
+                  s - \pexpectation{\theta}{s}
+                  = \left( \fpderivative{\theta} \pexpectation{\theta}{s} \right) I_\theta^{-1}(\zeta) U_\theta^T(\zeta) .
+              \end{gather*}
+              Поскольку по условию утверждения матрица Якоби $\left( \fpderivative{\theta} \pexpectation{\theta}{s} \right)$ невырождена,
+              тогда существует обратная матрица, умножая на которую левую и правую части получим:
+              \begin{gather*}
+                  \inverse{\fpderivative{\theta} \pexpectation{\theta}{s}} \left( s - \pexpectation{\theta}{s} \right)
+                  = I_\theta^{-1}(\zeta) U_\theta^T(\zeta) , \\
+                  %
+                  I_\theta(\zeta) \inverse{\fpderivative{\theta} \pexpectation{\theta}{s}} \left( s - \pexpectation{\theta}{s} \right)
+                  = U_\theta^T(\zeta) , \\
+                  %
+                  I_\theta(\zeta) \inverse{\fpderivative{\theta} \pexpectation{\theta}{s}} \left( s - \pexpectation{\theta}{s} \right)
+                  = U_\theta^T(\zeta) , \\
+                  %
+                  A_\theta s + V_\theta = \transposed{\nabla_\theta \ln p_\theta(\zeta)} .
+              \end{gather*}
+              Таким образом, градиент логарифма плотности является линейной функцией $s$:
+              \[
+                  \transposed{\nabla \ln p_\theta(x)}
+                  = A_\theta^{(1)} s_1 + \dots + A_\theta^{(m)} s_m + V_\theta ,
+              \]
+              где $A_\theta^{(j)}$ --- столбцы матрицы $A_\theta$.
+
+              При фиксированном $x$ плотность $p_\theta(x)$ можно рассматривать как скалярное поле на множестве $\Theta$.
+              Пусть $L$ --- путь в множестве $\Theta$ из точки некоторой фиксированной точки $\theta_0$ в точку $\theta$, тогда
+              \[
+                  \ln p_\theta(x)
+                  = \ln p_{\theta_0}(x) + \int \limits_L \dotp{\nabla_\theta \ln p_\theta(x)}{dL} .
+              \]
+              где $dL$ --- векторный элемент пути. Подставляя выражение для градиента, получим:
+              \begin{multline*}
+                  %
+                  \ln p_\theta(x)
+                  = \ln p_{\theta_0}(x)
+                  + \int \limits_L \dotp{A_\theta^{(1)} s_1}{dL}
+                  + \dots
+                  + \int \limits_L \dotp{A_\theta^{(m)} s_m}{dL}
+                  + \int \limits_L \dotp{V_\theta^{(m)}}{dL}
+                  = \\
+                  %
+                  = \ln p_{\theta_0}(x)
+                  + s_1 \int \limits_L \dotp{A_\theta^{(1)}}{dL}
+                  + \dots
+                  + s_m \int \limits_L \dotp{A_\theta^{(m)}}{dL}
+                  + \int \limits_L \dotp{V_\theta^{(m)}}{dL}
+                  = \\
+                  %
+                  = \ln p_{\theta_0}(x) + s_1 a_\theta^{(1)} + \dots + s_m a_\theta^{(m)} + v(\theta) = \\
+                  %
+                  = \ln p_{\theta_0}(x) + \dotp{a_\theta}{s} + v(\theta) .
+              \end{multline*}
+              Откуда
+              \[
+                  p_\theta(x)
+                  = e^{\ln p_{\theta_0}(x) + \dotp{a_\theta}{s} + v(\theta)}
+                  = p_{\theta_0}(x) e^{\dotp{a_\theta}{s} + v(\theta)}
+                  = u(x) e^{\dotp{a_\theta}{s} + v(\theta)} .
+              \]
+    \end{enumerate}
+\end{statement}
+
+\begin{statement}{$R$--эффективность линейного преобразования}
+    Если $s \in K_m$ --- $R$--эффективная оценка, тогда $s_l = A s + b \in K_l$ --- $R$--эффективная оценка, где $A$ и $b$ --- произвольные
+    матрица и вектор.
+    \proof
+
+    Проверим, что $s_l$ достигает нижней границы Крамера--Рао.
+
+    Дисперсия
+    \[
+        \pvariance{\theta}{s_l}
+        = \pvariance{\theta}{A s + b}
+        = A \pvariance{\theta}{s} A^T.
+    \]
+    Матрица Якоби математического ожидания:
+    \[
+        \fpderivative{\theta} \pexpectation{\theta}{s_l}
+        = \fpderivative{\theta} \pexpectation{\theta}{A s + b}
+        = \fpderivative{\theta} \left( A \pexpectation{\theta}{s} + b \right)
+        = A \fpderivative{\theta} \pexpectation{\theta}{s} ,
+    \]
+    поэтому нижняя граница дисперсии Крамера--Рао для класса $K_l$:
+    \begin{multline*}
+        \cramerraobound{\theta}{K_l}
+        = \left( \fpderivative{\theta} \pexpectation{\theta}{s_l} \right) I_\theta^{-1}(\zeta) \transposed{\fpderivative{\theta} \pexpectation{\theta}{s_l}} = \\
+        %
+        = A \left( \fpderivative{\theta} \pexpectation{\theta}{s} \right) I_\theta^{-1}(\zeta) \transposed{\fpderivative{\theta} \pexpectation{\theta}{s}} A^T
+        = A \cramerraobound{\theta}{K_m} A^T
+    \end{multline*}
+
+    Поскольку $s$ является $R$--эффективной оценкой, то дисперсия $s$ достигает нижней границы дисперсии Крамера-Рао для класса $K_m$:
+    \[
+        \pvariance{\theta}{s} = \cramerraobound{\theta}{K_m},
+    \]
+    тогда умножая на $A$ слева и $A^T$ справа, получим:
+    \[
+        A \pvariance{\theta}{s} A^T = A \cramerraobound{\theta}{K_m} A^T,
+    \]
+    где в левой части стоит дисперсия $s_l$, а в правой части --- нижняя граница дисперсии Крамера--Рао класса $K_l$:
+    \[
+        \pvariance{\theta}{s_l}
+        = \cramerraobound{\theta}{K_l} .
+    \]
+\end{statement}
+
+\begin{statement}{монотонность информации Фишера}
+    Если $s(\zeta)$ и $t(\zeta)$ --- статистики и $s(\zeta)$ является $\mathcal{A}(t)$--измеримой, тогда:
+    \[
+        I_\theta(s) \le I_\theta(t).
+    \]
+    В частности,
+    \[
+        I_\theta(s) \le I_\theta(\zeta)
+    \]
+    (в любой статистике информации не больше, чем в наблюдениях).
+    \proof
+
+    \textcolor{red}{Доказательство незакончено.}
+
+    Запишем матричное неравенство Коши--Буняковского с $\Psi = U_\theta(s) - \pexpectation{\theta}{U_\theta(s)}$ и
+    $\Phi = U_\theta(\zeta)$:
+    \begin{multline*}
+        \pexpectation{\theta}{\transposed{U_\theta(s) - \pexpectation{\theta}{U_\theta(s)}} \left( U_\theta(s) - \pexpectation{\theta}{U_\theta(s)} \right)}
+        \ge \\
+        \pexpectation{\theta}{\transposed{U_\theta(s) - \pexpectation{\theta}{U_\theta(s)}} U_\theta(\zeta)}
+        \inverse{\pexpectation{\theta}{U_\theta(\zeta) U_\theta^T(\zeta)}}
+        \pexpectation{\theta}{U_\theta^T(\zeta) \left( U_\theta(s) - \pexpectation{\theta}{U_\theta(s)} \right)}
+    \end{multline*}
+    или с помощью ковариации
+    \begin{gather*}
+        \pcovariance{\theta}{U_\theta(s)}{U_\theta(s)}
+        \ge
+        \pcovariance{\theta}{U_\theta(s)}{U_\theta(\zeta)}
+        \inverse{\pcovariance{\theta}{U_\theta(\zeta)}{U_\theta(\zeta)}}
+        \pcovariance{\theta}{U_\theta(\zeta)}{U_\theta(s)} , \\
+        %
+        I_\theta(s)
+        \ge
+        \pcovariance{\theta}{U_\theta(s)}{U_\theta(\zeta)}
+        \inverse{I_\theta(\zeta)}
+        \pcovariance{\theta}{U_\theta(\zeta)}{U_\theta(s)} .
+    \end{gather*}
+
+    Пусть $p_\theta(x)$ --- плотность вероятности $\zeta$ и $g_\theta(y)$ --- плотность вероятности $s$, тогда элементы
+    ковариационной матрицы:
+    \[
+        \elementof{\pcovariance{\theta}{U_\theta(s)}{U_\theta(\zeta)}}{i,j}
+        = \pexpectation{\theta}{\left( \fpderivative{\theta_i} \ln g_\theta(s) \right) \left( \fpderivative{\theta_j} \ln p_\theta(\zeta) \right)}.
+    \]
+    Математическое ожидание в правой части вычислим с помощью условного математического ожидания:
+    \begin{multline*}
+        \pexpectation{\theta}{\left( \fpderivative{\theta_i} \ln g_\theta(s) \right) \left( \fpderivative{\theta_j} \ln p_\theta(\zeta) \right)}
+        = \pexpectation{\theta}{\cpexpectation{\theta}{\left( \fpderivative{\theta_i} \ln g_\theta(s) \right) \left( \fpderivative{\theta_j} \ln p_\theta(\zeta) \right)}{s}} = \\
+        %
+        = \pexpectation{\theta}{\left( \fpderivative{\theta_i} \ln g_\theta(s) \right) \cpexpectation{\theta}{\left( \fpderivative{\theta_j} \ln p_\theta(\zeta) \right)}{s}}.
+    \end{multline*}
+
+    Покажем что
+    \[
+        \cpexpectation{\theta}{\fpderivative{\theta_j} \ln p_\theta(\zeta)}{s}
+        = \fpderivative{\theta_j} \ln g_\theta(s) .
+    \]
+    Функция в правой части является $\mathcal{A}(s)$--измеримой, поэтому остаётся доказать интегральное свойство для любого
+    $A \in \mathcal{A}(s)$:
+
+    \[
+        \int \limits_A \fpderivative{\theta_j} \ln p_\theta(\zeta(\omega)) d \mu(\omega)
+        = \int \limits_A \fpderivative{\theta_j} \ln g_\theta(s(\zeta(\omega))) d \mu(\omega) .
+    \]
+
+    Пусть $B = \zeta(A)$, выразим интеграл в левой части через плотность $p_\theta(x)$ наблюдений $\zeta$:
+    \begin{multline*}
+        \int \limits_A \fpderivative{\theta_j} \ln p_\theta(\zeta(\omega)) d \mu(\omega)
+        = \int \limits_{B} \left( \fpderivative{\theta_j} \ln p_\theta(x) \right) p_\theta(x) d \lambda_n(x) = \\
+        %
+        = \int \limits_{B} \frac{1}{p_\theta(x)} \left( \fpderivative{\theta_j} p_\theta(x) \right) p_\theta(x) d \lambda_n(x) = \\
+        %
+        = \int \limits_{B} \fpderivative{\theta_j} p_\theta(x) d \lambda_n(x)
+        = \fpderivative{\theta_j} \int \limits_{B} p_\theta(x) d \lambda_n(x)
+        = \fpderivative{\theta_j} \pprobability{\theta}{\zeta \in B}
+    \end{multline*}
+    Пусть $C = \zeta(B)$, тогда события
+    \[
+        ( \zeta \in B )
+        =
+        ( s \in C )
+    \]
+    эквивалентны, а их вероятности равны:
+    \[
+        \pprobability{\theta}{\zeta \in B}
+        = \pprobability{\theta}{s \in C} ,
+    \]
+    поэтому
+    \[
+        \fpderivative{\theta_j} \pprobability{\theta}{\zeta \in B}
+        = \fpderivative{\theta_j} \pprobability{\theta}{s \in C}
+    \]
+    где вероятность в правой части можно выразить с помощью плотности $g_\theta(y)$ статистики $s$:
+    \begin{multline*}
+        \fpderivative{\theta_j} \pprobability{\theta}{s \in C}
+        = \fpderivative{\theta_j} \int \limits_C g_\theta(y) d \lambda_m(y)
+        = \int \limits_C \fpderivative{\theta_j} g_\theta(y) d \lambda_m(y) = \\
+        %
+        = \int \limits_C \frac{1}{g_\theta(y)} \left( \fpderivative{\theta_j} g_\theta(y) \right) g_\theta(y) d \lambda_m(y)
+        = \int \limits_C \left( \fpderivative{\theta_j} \ln g_\theta(y) \right) g_\theta(y) d \lambda_m(y) = \\
+        %
+        = \int \limits_A \left( \fpderivative{\theta_j} \ln g_\theta(s(\omega)) \right) d \mu(\omega)
+        = \pexpectation{\theta}{\fpderivative{\theta_j} \ln g_\theta(s)}.
+    \end{multline*}
+
+    Таким образом,
+    \begin{multline*}
+        \elementof{\pcovariance{\theta}{U_\theta(s)}{U_\theta(\zeta)}}{i,j}
+        = \pexpectation{\theta}{\left( \fpderivative{\theta_i} \ln g_\theta(s) \right) \left( \fpderivative{\theta_j} \ln p_\theta(\zeta) \right)} = \\
+        %
+        = \pexpectation{\theta}{\left( \fpderivative{\theta_i} \ln g_\theta(s) \right) \left( \fpderivative{\theta_j} \ln g_\theta(s) \right)}
+        = \elementof{\pcovariance{\theta}{U_\theta(s)}{U_\theta(s)}}{i,j} .
+    \end{multline*}
+    и матричное неравенство Коши--Буняковского принимает вид:
+    \begin{gather*}
+        I_\theta(s) \ge \pcovariance{\theta}{U_\theta(s)}{U_\theta(s)} I_\theta^{-1}(\zeta) \pcovariance{\theta}{U_\theta(s)}{U_\theta(s)} , \\
+        I_\theta(s) \ge I_\theta(s) I_\theta^{-1}(\zeta) I_\theta(s) .
+    \end{gather*}
+    Пусть определитель $\determinant{I_\theta(s)} \neq 0$, тогда существует обратная матрица $I_\theta^{-1}(s)$, и умножая полученное
+    неравенство на обратную матрицу справа получим:
+    \[
+        E \ge I_\theta(s) I_\theta^{-1}(\zeta) ,
+    \]
+    где $E$ --- единичная матрица, и умножая на $I_\theta(\zeta)$ справа получим:
+    \[
+        I_\theta(\zeta) \ge I_\theta(s) .
+    \]
+\end{statement}

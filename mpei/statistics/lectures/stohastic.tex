@@ -1,0 +1,1504 @@
+\chapter{Стохастическое оценивание}
+
+\section{Общая задача}
+
+Пусть $\left( \Omega, \mathcal{A}, \mathcal{P} \right)$ --- вероятностное пространство и $\mathcal{L}_m$ --- линейной пространство
+случайных величин $\xi: \Omega \rightarrow \complex[m]$, в котором задана метрика $\rho(\psi, \varphi)$.
+
+В пространстве $\mathcal{L}_m$ заданы множества величин $\mathcal{S} \subseteq \mathcal{L}_m$ и $\mathcal{M} \subseteq \mathcal{L}_m$
+и величина $\xi \in \mathcal{S}$, для которой необходимо найти величину $\widehat{\xi} \in \mathcal{M}$ с наименьшим расстоянием:
+\[
+    \widehat{\xi}
+    = \arg \min \limits_{\psi \in \mathcal{M}} \rho(\xi, \psi) .
+\]
+
+Решение задачи существенно зависит от множеств $\mathcal{S}$ и $\mathcal{M}$ и расстояния $\rho(\xi, \psi)$.
+
+\section{Произведения}
+
+Пусть для величин пространства $\mathcal{L}_m$ задано скалярное произведение с помощью положительно определённой матрицы $W > 0$:
+\[
+    \iproduct{\psi}{\varphi}
+    = \expectation{\psi^* W \varphi}.
+\]
+
+Скалярное произведение является внутренним произведением, в нём строка $\psi^*$ умножается на столбец $\varphi$ и результатом является число.
+Во внешнем произведении наборот столбец $\psi$ умножается на строку $\varphi^*$ и результатом является матрица:
+\[
+    \oproduct{\psi}{\varphi}
+    = \expectation{\psi \varphi^*} .
+\]
+Внешнее произведение обладает свойством полуторалинейности:
+\begin{multline*}
+    \oproduct{A \psi + \delta}{ B \varphi + \varepsilon}
+    = \expectation{\left( A \psi + \delta \right) \left( B \varphi + \varepsilon \right)^*}
+    = \expectation{\left( A \psi + \delta \right) \left( \varphi^* B^* + \varepsilon^* \right)} = \\
+    %
+    = A \expectation{\psi \varphi^*} B^*
+    + A \expectation{\psi \varepsilon^*}
+    + \expectation{\delta \varphi^*} B^*
+    + \expectation{\delta \varepsilon^*} = \\
+    %
+    = A \oproduct{\psi}{\varphi} B^*
+    + A \oproduct{\psi}{\varepsilon}
+    + \oproduct{\delta}{\varphi} B^*
+    + \oproduct{\delta}{\varepsilon} .
+\end{multline*}
+Ковариационная матрица представляется с помощью внешнего произведения:
+\[
+    \covariance{\psi}{\varphi}
+    = \expectation{\left( \psi - \expectation{\psi} \right) \left( \varphi - \expectation{\varphi} \right)^*}
+    = \oproduct{\psi - \expectation{\psi}}{\varphi - \expectation{\varphi}} .
+\]
+Преобразовывая внешнее произведение, получим:
+\begin{multline*}
+    \covariance{\psi}{\varphi}
+    = \oproduct{\psi - \expectation{\psi}}{\varphi - \expectation{\varphi}} = \\
+    %
+    = \oproduct{\psi}{\varphi}
+    - \oproduct{\psi}{\expectation{\varphi}}
+    - \oproduct{\expectation{\psi}}{\varphi}
+    + \oproduct{\expectation{\psi}}{\expectation{\varphi}}
+    = \\
+    %
+    = \expectation{\psi \varphi^*}
+    - \expectation{\psi \expectation{\varphi}^*}
+    - \expectation{\psi \expectation{\varphi}^*}
+    + \expectation{\psi} \expectation{\varphi}^*
+    = \\
+    %
+    = \expectation{\psi \varphi^*}
+    - \expectation{\psi} \expectation{\varphi}^*
+    - \expectation{\psi} \expectation{\varphi}^*
+    + \expectation{\psi} \expectation{\varphi}^*
+    = \\
+    %
+    = \expectation{\psi \varphi^*}
+    - \expectation{\psi} \expectation{\varphi}^*
+    = \oproduct{\psi}{\varphi} - \oproduct{\expectation{\psi}}{\expectation{\varphi}},
+\end{multline*}
+откуда дисперсия:
+\begin{equation}\label{multiplication:variance}
+    \variance{\psi}
+    = \covariance{\psi}{\psi}
+    = \oproduct{\psi}{\psi} - \oproduct{\expectation{\psi}}{\expectation{\psi}}.
+\end{equation}
+Пусть $\overline{\psi}$ и $\overline{\varphi}$ обозначают центрированные величины:
+\begin{gather*}
+    \overline{\psi} = \psi - \expectation{\psi} , \\
+    \overline{\varphi} = \varphi - \expectation{\varphi} .
+\end{gather*}
+Если во внешнем произведении одна величина центрирована, то вторая не обязательно должна быть центрирована:
+\begin{equation} \label{multiplication:centering}
+    \oproduct{\overline{\psi}}{\varphi}
+    = \oproduct{\overline{\psi}}{\overline{\varphi}}
+    = \oproduct{\psi}{\overline{\varphi}} ,
+\end{equation}
+действительно
+\begin{gather*}
+    \oproduct{\overline{\psi}}{\overline{\varphi}}
+    = \oproduct{\psi - \expectation{\psi}}{\overline{\varphi}}
+    = \oproduct{\psi}{\overline{\varphi}} - \oproduct{\expectation{\psi}}{\overline{\varphi}}
+    = \oproduct{\psi}{\overline{\varphi}} - \expectation{\psi} \expectation{\overline{\varphi}^*}
+    = \oproduct{\psi}{\overline{\varphi}} , \\
+    %
+    \oproduct{\overline{\psi}}{\overline{\varphi}}
+    = \oproduct{\overline{\psi}}{\varphi - \expectation{\varphi}}
+    = \oproduct{\overline{\psi}}{\varphi} - \oproduct{\overline{\psi}}{\expectation{\varphi}}
+    = \oproduct{\overline{\psi}}{\varphi} - \expectation{\overline{\psi}} \expectation{\varphi}^*
+    = \oproduct{\overline{\psi}}{\varphi} .
+\end{gather*}
+
+\section{Линейная задача}
+
+Пусть метрика $\rho(\psi, \varphi)$ задаётся с помощью скалярного произведения с положительно определённой матрицей $W > 0$:
+\begin{gather*}
+    \iproduct{\psi}{\varphi}
+    = \expectation{\psi^* W \varphi} , \\
+    %
+    \norm{\psi}
+    = \sqrt{\iproduct{\psi}{\psi}}
+    = \sqrt{\expectation{\psi^* W \psi}} , \\
+    %
+    \rho(\psi, \varphi)
+    = \norm{\psi - \varphi}
+    = \sqrt{\expectation{(\psi - \varphi)^* W (\psi - \varphi)}} ,
+\end{gather*}
+а множество $\mathcal{M}$ является линейным подпространством $\mathcal{L}_m$, тогда оптимальной оценкой $\widehat{\xi}$ будет
+ортогональная проекция $\xi$ на $\mathcal{M}$, которая определяется условием ортогональности перпендикуляра $\xi - \widehat{\xi}$ всем
+величинам $\mathcal{M}$: \begin{equation} \label{stohastic:orthogonality}
+    \psi \in \mathcal{M}: \iproduct{\psi}{\xi - \widehat{\xi}} = 0 .
+\end{equation}
+
+Пусть $\mathcal{S} = \mathcal{L}_m$, то есть на $\xi$ не накладывается никаких ограничений, и $\xi$ --- ненаблюдаемая величина,
+а $\eta_1 \in \mathcal{L}_{n_1}$, \dots, $\eta_k \in \mathcal{L}_{n_k}$ --- наблюдаемые величины, из которых можно формировать оценки только
+с помощью линейных преобразований, и дополнительно можно использовать любые постоянные векторы:
+\[
+    \mathcal{M}
+    = \set{\psi: \psi = c + A_1 \eta_1 + \dots + A_k \eta_k} ,
+\]
+где $c$ --- произвольный вектор и $A_i$ --- произвольные матрицы. Поскольку любой вектор можно считать матрицей, состоящей из одного столбца,
+умноженной на единицу, то запись можно унифицировать и придать ей вид:
+\[
+    \mathcal{M}
+    = \set{\psi: \psi = A_0 1 + A_1 \eta_1 + \dots + A_k \eta_k} ,
+\]
+Множество $\mathcal{M}$, которое получилось, будем называть модулем и обозначать кратко с помощью
+фигурных скобок:
+\[
+    \mathcal{M}
+    = \mset{1, \eta_1, \dots, \eta_k} .
+\]
+
+\subsection{Модуль}
+
+\begin{definition}
+    \term{Модуль} $\mset{\varphi_1, \dots, \varphi_p}$ --- это множество величин, получаемых линейными преобразованиями образующих величин
+    $\varphi_1$, \dots, $\varphi_p$:
+    \[
+        \mset{\varphi_1, \dots, \varphi_p}
+        = \set{\psi: \psi = A_1 \varphi_1 + \dots + A_p \varphi_p},
+    \]
+\end{definition}
+
+Заметим, что выражение для элемента модуля можно преобразовать:
+\[
+    \psi
+    = A_1 \varphi_1 + \dots + A_p \varphi_p
+    = \underbrace{
+        \begin{pmatrix}
+            A_1 & \dots & A_p
+        \end{pmatrix}
+    }_A
+    \underbrace{
+        \begin{pmatrix}
+            \varphi_1 \\
+            \vdots    \\
+            \varphi_p
+        \end{pmatrix}
+    }_\varphi
+    = A \varphi
+\]
+к умножению объединённой матрицы $A$ на объединённую величину $\varphi$ и записывать модуль
+\[
+    \mset{\varphi_1, \dots, \varphi_p}
+    = \mset{\varphi}
+\]
+с помощью одной величины $\varphi$.
+
+Теперь наборот можно произвести разбиение $\varphi$ на величины $\widetilde{\varphi}_1$, \dots, $\widetilde{\varphi}_n$, тогда:
+\[
+    A \varphi
+    = \begin{pmatrix}
+        \widetilde{A}_1 & \dots & \widetilde{A}_n
+    \end{pmatrix}
+    \begin{pmatrix}
+        \widetilde{\varphi}_1 \\
+        \vdots                \\
+        \widetilde{\varphi}_n
+    \end{pmatrix}
+    = \widetilde{A}_1 \widetilde{\varphi}_1 + \dots + \widetilde{A}_n \widetilde{\varphi}_n ,
+\]
+и в результате получится тот же самый модуль:
+\[
+    \mset{\varphi_1, \dots, \varphi_p}
+    = \mset{\varphi}
+    = \mset{\widetilde{\varphi}_1, \dots, \widetilde{\varphi}_n}.
+\]
+И вообще, можно как угодно группировать и переставлять однокомпонентные величины в $\varphi$ и всегда будет получаться один и тот же модуль,
+при условии, что все однокомпонентные величины $\varphi$ будут сохранены.
+
+Разбиение $\varphi$ на однокомпонентные величины $\widetilde{\varphi}_i$ приводит к представлению модуля в виде линейной оболочки. Модуль
+$\mset{\varphi}$ очень похож на линейную оболочку, но линейная оболочка получается линейными комбинациями с числами, а модуль --- с матрицами.
+Заметим, что выражения для элементов модуля вида $A \varphi$ позволяют формировать любые линейные комбинации во всех компонентах:
+\begin{multline*}
+    A \widetilde{\varphi}
+    = \begin{pmatrix}
+        a_{11} \widetilde{\varphi}_1 + a_{12} \widetilde{\varphi}_2 + \dots + a_{1n} \widetilde{\varphi}_n \\
+        a_{21} \widetilde{\varphi}_1 + a_{22} \widetilde{\varphi}_2 + \dots + a_{2n} \widetilde{\varphi}_n \\
+        \dots                                                                                              \\
+        a_{m1} \widetilde{\varphi}_1 + a_{m2} \widetilde{\varphi}_2 + \dots + a_{mn} \widetilde{\varphi}_n
+    \end{pmatrix} = \\
+    %
+    \shoveleft{= a_{11} \begin{pmatrix}
+            \widetilde{\varphi}_1 \\
+            0                     \\
+            \dots                 \\
+            0
+        \end{pmatrix}
+        + a_{21} \begin{pmatrix}
+            0                     \\
+            \widetilde{\varphi}_1 \\
+            \dots                 \\
+            0
+        \end{pmatrix}
+        + \dots
+        + a_{m1} \begin{pmatrix}
+            0     \\
+            0     \\
+            \dots \\
+            \widetilde{\varphi}_1
+        \end{pmatrix}
+        + } \\
+    + a_{12} \begin{pmatrix}
+        \widetilde{\varphi}_2 \\
+        0                     \\
+        \dots                 \\
+        0
+    \end{pmatrix}
+    + a_{22} \begin{pmatrix}
+        0                     \\
+        \widetilde{\varphi}_2 \\
+        \dots                 \\
+        0
+    \end{pmatrix}
+    + \dots
+    + a_{m2} \begin{pmatrix}
+        0     \\
+        0     \\
+        \dots \\
+        \widetilde{\varphi}_2
+    \end{pmatrix} + \\
+    + a_{1n} \begin{pmatrix}
+        \widetilde{\varphi}_n \\
+        0                     \\
+        \dots                 \\
+        0
+    \end{pmatrix}
+    + a_{2n} \begin{pmatrix}
+        0                     \\
+        \widetilde{\varphi}_n \\
+        \dots                 \\
+        0
+    \end{pmatrix}
+    + \dots
+    + a_{mn} \begin{pmatrix}
+        0     \\
+        0     \\
+        \dots \\
+        \widetilde{\varphi}_n
+    \end{pmatrix} ,
+\end{multline*}
+поэтому модуль $\mset{\varphi}$ является линейной оболочкой величин, составленых из компонент $\varphi$:
+\[
+    \mset{\widetilde{\varphi}}
+    = \lset{
+        \begin{pmatrix} \widetilde{\varphi}_1 \\ 0 \\ \vdots \\ 0 \end{pmatrix} ,
+        \begin{pmatrix} 0 \\ \widetilde{\varphi}_1 \\ \vdots \\ 0 \end{pmatrix} ,
+        \dots,
+        \begin{pmatrix} 0 \\ 0 \\ \vdots \\ \widetilde{\varphi}_1 \end{pmatrix} ,
+        \dots,
+        \begin{pmatrix} \widetilde{\varphi}_n \\ 0 \\ \vdots \\ 0 \end{pmatrix} ,
+        \begin{pmatrix} 0 \\ \widetilde{\varphi}_n \\ \vdots \\ 0 \end{pmatrix} ,
+        \dots,
+        \begin{pmatrix} 0 \\ 0 \\ \vdots \\ \widetilde{\varphi}_n \end{pmatrix}
+    }
+    .
+\]
+
+Пусть $e_i = (0, \dots, 0, 1, 0, \dots, 0)$ обозначают величины с одной единицей в $i$-ой компоненте и остальными компонентами равными нулю,
+тогда
+\[
+    \mset{\varphi}
+    = \lset{e_1 \widetilde{\varphi}_1, \dots, e_m \widetilde{\varphi}_1, \dots, e_1 \widetilde{\varphi}_n, \dots, e_m \widetilde{\varphi}_n} .
+\]
+
+\subsection{Построение оценки}
+
+Итак, нужно найти оценку $\widehat{\xi} \in \mset{\varphi}$ из условия ортогональности \eqref{stohastic:orthogonality},
+согласно которому для всех $\psi \in \mset{\varphi}$:
+\begin{gather*}
+    \iproduct{\psi}{\xi - \widehat{\xi}} = 0 , \\
+    \expectation{\psi^* W \left( \xi - \widehat{\xi} \right)} = 0 .
+\end{gather*}
+
+Пусть векторы $e_i = \left(0, \dots, 0, 1, 0, \dots, 0 \right)$ содержат одну 1 в $i$-ой компоненте. Возьмем первую компоненту $\varphi_1$
+величины $\varphi$ и образуем векторы
+\[
+    \psi_i = e_i \varphi_1 = \left(0, \dots, 0, \varphi_1, 0, \dots, 0 \right)
+\]
+с $\varphi_1$ в $i$-ой компоненте.
+
+Величины $\psi_i \in \mset{\varphi}$, поэтому для них должно выполняться равенство
+\[
+    \expectation{\psi_i^* W \left( \xi - \widehat{\xi} \right)} = 0 ,
+\]
+где левая часть:
+\begin{multline*}
+    \expectation{\psi_i^* W \left( \xi - \widehat{\xi} \right)}
+    = \expectation{(e_i \varphi_1)^* W \left( \xi - \widehat{\xi} \right)}
+    = \expectation{e_i^* \varphi_1^* W \left( \xi - \widehat{\xi} \right)} = \\
+    %
+    = \expectation{e_i^* W \left( \expectation{\xi} \varphi_1^* - \widehat{\xi} \varphi_1^* \right)}
+    = e_i^* W \left( \expectation{\xi \varphi_1^*} - \expectation{\widehat{\xi} \varphi_1^*} \right)
+    = W_i \left( \expectation{\xi \varphi_1^*} - \expectation{\widehat{\xi} \varphi_1^*} \right)
+\end{multline*}
+где $W_i$ --- $i$-ая строка в матрице $W$. Таким образом,
+\[
+    W_i \left( \expectation{\xi \varphi_1^*} - \expectation{\widehat{\xi} \varphi_1^*} \right) = 0 ,
+\]
+и объединяя все уравнения по $i$, получим систему:
+\[
+    W \left( \expectation{\xi \varphi_1^*} - \expectation{\widehat{\xi} \varphi_1^*} \right) = 0 ,
+\]
+которая может иметь только тривиальное решение, поскольку $W > 0$ и следовательно $\determinant{W} \neq 0$:
+\[
+    \expectation{\xi \varphi_1^*} - \expectation{\widehat{\xi} \varphi_1^*} = 0 , \\
+\]
+В покомпонентной форме равенство принимает вид:
+\[
+    \begin{pmatrix}
+        \expectation{\xi_1 \varphi_1^*} \\
+        \dots                           \\
+        \expectation{\xi_m \varphi_1^*}
+    \end{pmatrix}
+    -
+    \begin{pmatrix}
+        \expectation{\widehat{\xi}_1 \varphi_1^*} \\
+        \dots                                     \\
+        \expectation{\widehat{\xi}_m \varphi_1^*}
+    \end{pmatrix}
+    = 0
+\]
+Если вместно компоненты $\varphi_1$ брать все остальные компоненты, то в результате аналогичных преобразований получится $n$
+векторных равенств, где $n$ --- размерность величины $\varphi$, которые можно объединить в одно матричное равенство:
+\begin{gather}
+    \notag
+    \begin{pmatrix}
+        \expectation{\xi_1 \varphi_1^*} & \dots  & \expectation{\xi_1 \varphi_n^*} \\
+        \vdots                          & \ddots & \vdots                          \\
+        \expectation{\xi_m \varphi_1^*} & \dots  & \expectation{\xi_m \varphi_n^*}
+    \end{pmatrix}
+    -
+    \begin{pmatrix}
+        \expectation{\widehat{\xi}_1 \varphi_1^*} & \dots  & \expectation{\widehat{\xi}_1 \varphi_n^*} \\
+        \vdots                                    & \ddots & \vdots                                    \\
+        \expectation{\widehat{\xi}_m \varphi_1^*} & \dots  & \expectation{\widehat{\xi}_m \varphi_n^*}
+    \end{pmatrix}
+    = 0 , \\
+    %
+    \notag
+    \expectation{\xi \varphi^*}
+    - \expectation{\widehat{\xi} \varphi^*}
+    = 0 , \\
+    %
+    \label{stohastic:variable:condition}
+    \oproduct{\xi}{\varphi} - \oproduct{\widehat{\xi}}{\varphi} = 0.
+\end{gather}
+Полученное равенство определяет оценку $\widehat{\xi}$, а чтобы получить выражение для оценки в явном виде через исходную величину
+$\varphi$, вспомним, что $\widehat{\xi} \in \mset{\varphi}$, поэтому $\widehat{\xi} = \widehat{A} \varphi$ для некоторой
+матрицы $\widehat{A}$, тогда:
+\begin{gather*}
+    \oproduct{\xi}{\varphi} - \oproduct{\widehat{A} \varphi}{\varphi} = 0 , \\
+    \oproduct{\xi}{\varphi} - \widehat{A} \oproduct{\varphi}{\varphi} = 0 , \\
+    \widehat{A} \oproduct{\varphi}{\varphi} = \oproduct{\xi}{\varphi}.
+\end{gather*}
+и если матрица внешнего произведения $\oproduct{\varphi}{\varphi}$ невырождена, тогда:
+\[
+    \widehat{A} = \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} .
+\]
+Таким образом, оптимальная оценка $\widehat{\xi}$ --- ортогональная проекция величины $\xi$ на модуль $\mset{\varphi}$ --- примет вид:
+\begin{equation} \label{stohastic:estimate}
+    \widehat{\xi}
+    = \projection{\xi}{\mset{\varphi}}
+    = \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi .
+\end{equation}
+
+\subsection{Ошибка оценки}
+
+Рассмотрим ошибку оценки $\widehat{\xi}$:
+\[
+    \xi - \widehat{\xi}
+    = \xi - \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi
+    .
+\]
+
+Математическое ожидание ошибки:
+\begin{equation} \label{stohastic:error:expectation}
+    \expectation{\xi - \widehat{\xi}}
+    = \expectation{\xi - \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi}
+    = \expectation{\xi} - \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \expectation{\varphi}
+\end{equation}
+показывает смещение оценки $\widehat{\xi}$.
+
+Внешнее произведение ошибки:
+\begin{multline} \label{stohastic:error:outer:product}
+    \oproduct{\xi - \widehat{\xi}}{\xi - \widehat{\xi}}
+    = \oproduct{\xi - \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi}{\xi - \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi} = \\
+    %
+    \shoveleft{
+        = \oproduct{\xi}{\xi}
+        + \oproduct{\xi}{- \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi}
+        + } \\
+    \shoveright{
+        + \oproduct{- \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi}{\xi}
+        + \oproduct{- \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi}{- \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi}
+        = } \\
+    %
+    \shoveleft{
+        = \oproduct{\xi}{\xi}
+        - \oproduct{\xi}{\varphi} \conjugated{\inverse{\oproduct{\varphi}{\varphi}}} \conjugated{\oproduct{\xi}{\varphi}}
+        - } \\
+    \shoveright{
+        - \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \oproduct{\varphi}{\xi}
+        + \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \oproduct{\varphi}{\varphi} \conjugated{\inverse{\oproduct{\varphi}{\varphi}}} \conjugated{\oproduct{\xi}{\varphi}}
+        = } \\
+    %
+    = \oproduct{\xi}{\xi}
+    - \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \oproduct{\varphi}{\xi}
+\end{multline}
+
+Некоррелированность ошибки и образующей модуля:
+\begin{multline} \label{stohastic:error:uncorrelatedness}
+    \oproduct{\xi - \widehat{\xi}}{\varphi}
+    = \oproduct{\xi - \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi}{\varphi} = \\
+    %
+    = \oproduct{\xi}{\varphi}
+    - \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \oproduct{\varphi}{\varphi}
+    = \oproduct{\xi}{\varphi} - \oproduct{\xi}{\varphi}
+    = 0 .
+\end{multline}
+
+\subsection{Декорреляция образующих величин}
+
+Разделим величину $\varphi$ на две величины:
+\[
+    \varphi
+    = \begin{pmatrix}
+        \varphi_1 \\
+        \varphi_2
+    \end{pmatrix} ,
+\]
+и вычтем из величины $\varphi_2$ её проекцию на модуль $\mset{\varphi_1}$:
+\begin{gather}
+    \label{stohastic:decorrelation}
+    \widetilde{\varphi}_2
+    = \varphi_2 - \widehat{\varphi}_2 , \\
+    %
+    \notag
+    \widehat{\varphi}_2 = \projection{\varphi_2}{\mset{\varphi_1}} .
+\end{gather}
+При этом сохранится модуль, поскольку:
+\begin{multline*}
+    \psi \in \mset{\varphi_1, \varphi_2}
+    \Leftrightarrow
+    \psi = A_1 \varphi_1 + A_2 \varphi_2
+    = A_1 \varphi_1 + A_2 \varphi_2 - A_2 \widehat{\varphi}_2 + A_2 \widehat{\varphi}_2 = \\
+    %
+    = A_1 \varphi_1 + A_2 \widehat{\varphi}_2 + A_2 \left( \varphi_2 - \widehat{\varphi}_2 \right) = \\
+    %
+    = A_1 \varphi_1 + A_2 \oproduct{\varphi_2}{\varphi_1} \inverse{\oproduct{\varphi_1}{\varphi_1}} \varphi_1 + A_2 \widetilde{\varphi}_2 = \\
+    %
+    = \left( A_1 + A_2 \oproduct{\varphi_2}{\varphi_1} \inverse{\oproduct{\varphi_1}{\varphi_1}} \right) \varphi_1 + A_2 \widetilde{\varphi}_2
+    = \widetilde{A}_1 \varphi_1 + A_2 \widetilde{\varphi}_2
+    \Leftrightarrow
+    \psi \in \mset{\varphi_1, \widetilde{\varphi}_2},
+\end{multline*}
+и кроме того, величины $\varphi_1$ и $\widetilde{\varphi}_2$ некоррелированы, согласно равенству \eqref{stohastic:error:uncorrelatedness}:
+\begin{gather*}
+    \oproduct{\widetilde{\varphi}_2}{\varphi_1}
+    = \oproduct{\varphi_2 - \widehat{\varphi}_2}{\varphi_1}
+    = 0 , \\
+    %
+    \oproduct{\varphi_1}{\widetilde{\varphi}_2}
+    = \conjugated{\oproduct{\widetilde{\varphi}_2}{\varphi_1}}
+    = 0 .
+\end{gather*}
+Благодаря некоррелированности, проекция величины $\xi$:
+\begin{multline*}
+    \projection{\xi}{\mset{\varphi}}
+    = \projection{\xi}{\mset{\varphi_1, \widetilde{\varphi}_2}} = \\
+    %
+    = \oproduct{\xi}{\begin{pmatrix} \varphi_1 & \widetilde{\varphi}_2 \end{pmatrix}}
+    \inverse{
+        \begin{pmatrix}
+            \oproduct{\varphi_1}{\varphi_1}             & \oproduct{\varphi_1}{\widetilde{\varphi}_2}             \\
+            \oproduct{\widetilde{\varphi}_2}{\varphi_1} & \oproduct{\widetilde{\varphi}_2}{\widetilde{\varphi}_2}
+        \end{pmatrix}
+    }
+    \begin{pmatrix}
+        \varphi_1 \\
+        \widetilde{\varphi}_2
+    \end{pmatrix} = \\
+    %
+    = \begin{pmatrix} \oproduct{\xi}{\varphi_1} & \oproduct{\xi}{\widetilde{\varphi}_2} \end{pmatrix}
+    \inverse{
+        \begin{pmatrix}
+            \oproduct{\varphi_1}{\varphi_1} & 0                                                       \\
+            0                               & \oproduct{\widetilde{\varphi}_2}{\widetilde{\varphi}_2}
+        \end{pmatrix}
+    }
+    \begin{pmatrix}
+        \varphi_1 \\
+        \widetilde{\varphi}_2
+    \end{pmatrix} = \\
+    %
+    = \begin{pmatrix} \oproduct{\xi}{\varphi_1} & \oproduct{\xi}{\widetilde{\varphi}_2} \end{pmatrix}
+    \begin{pmatrix}
+        \inverse{\oproduct{\varphi_1}{\varphi_1}} & 0                                                                 \\
+        0                                         & \inverse{\oproduct{\widetilde{\varphi}_2}{\widetilde{\varphi}_2}}
+    \end{pmatrix}
+    \begin{pmatrix}
+        \varphi_1 \\
+        \widetilde{\varphi}_2
+    \end{pmatrix} = \\
+    %
+    = \oproduct{\xi}{\varphi_1} \inverse{\oproduct{\varphi_1}{\varphi_1}} \varphi_1
+    + \oproduct{\xi}{\widetilde{\varphi}_2} \inverse{\oproduct{\widetilde{\varphi}_2}{\widetilde{\varphi}_2}} \widetilde{\varphi}_2 = \\
+    %
+    = \projection{\xi}{\mset{\varphi_1}}
+    + \projection{\xi}{\mset{\widetilde{\varphi}_2}}
+\end{multline*}
+представляется суммой проекций на модули $\mset{\varphi_1}$ и $\mset{\widetilde{\varphi}_2}$, которые можно вычислять независимо.
+
+\subsection{Разложение на ортогональные модули}
+
+В результате разделения величины $\varphi$ на величины $\varphi_1$ и $\varphi_2$ происходит разложение модуля в сумму модулей:
+\[
+    \mset{\varphi}
+    = \mset{\varphi_1} + \mset{\varphi_2},
+\]
+а при декорреляции величин $\varphi_1$ и $\varphi_2$ происходит ортогонализация модулей:
+\begin{gather*}
+    \mset{\varphi_1} + \mset{\varphi_2}
+    = \mset{\varphi_1} \oplus \mset{\widetilde{\varphi}_2} , \\
+    %
+    \mset{\varphi_1} \perp \mset{\widetilde{\varphi}_2}
+\end{gather*}
+как показывает следующее утверждение.
+
+\begin{statement}{ортогональность модулей} \label{stohastic:orthogonality:modules}
+    Для величин $\psi$ и $\varphi$:
+    \[
+        \mset{\psi} \perp \set{\varphi}
+        \Leftrightarrow
+        \oproduct{\psi}{\varphi} = 0
+    \]
+    \proof
+    \begin{enumerate}
+        \item Докажем необходимость, пусть $\mset{\psi} \perp \set{\varphi}$, тогда для любых матриц $A$ и $B$:
+              \[
+                  \iproduct{A \psi}{B \varphi} = 0.
+              \]
+              Поскольку $W > 0$, то в матрице $W$ есть хотя бы один ненулевой элемент $u \neq 0$, пусть он расположен в строке $p$ и столбце $q$.
+              В качестве матрицы $B$ возьмём матрицу, в которой в строке $p$ и столбце $i$ стоит 1, а остальные элементы равны нулю,
+              в качестве матрицы $A$ возьмём матрицу, в которой в строке $q$ и столбце $j$ стоит 1, а остальные элементы равны 0, тогда:
+              \[
+                  \iproduct{B \varphi}{A \psi}
+                  = \expectation{\conjugated{B \varphi} W A \psi}
+                  = \expectation{\varphi^* B^* W A \psi}
+                  = \expectation{\varphi_i^* u \psi_j}
+                  = u \expectation{\psi_j \varphi_i^*}
+                  = u \elementof{\oproduct{\psi}{\varphi}}{ji} ,
+              \]
+              и в силу ортогональности $\mset{\psi} \perp \mset{\varphi}$:
+              \[
+                  u \elementof{\oproduct{\psi}{\varphi}}{ji}
+                  = \iproduct{B \varphi}{A \psi}
+                  = 0,
+              \]
+              тогда в силу $u \neq 0$:
+              \[
+                  \elementof{\oproduct{\psi}{\varphi}}{ji} = 0 ,
+              \]
+              для любых $i$ и $j$, поэтому матрица внешнего произведения нулевая:
+              \[
+                  \oproduct{\psi}{\varphi} = 0 .
+              \]
+
+        \item Докажем достаточность, пусть $\oproduct{\psi}{\varphi} = 0$, тогда $\elementof{\oproduct{\psi}{\varphi}}{ij} = 0$ для всех $i$ и $j$.
+              Представим внутреннее произведение в виде суммы:
+              \begin{multline*}
+                  \iproduct{B \varphi}{A \psi}
+                  = \expectation{\conjugated{B \varphi} W A \psi}
+                  = \expectation{\varphi^* B^* W A \psi} = \\
+                  %
+                  = \expectation{\sum_i \sum_j \varphi_i^* \elementof{B^* W A}{ij} \psi_j}
+                  = \sum_i \sum_j \elementof{B^* W A}{ij} \expectation{\psi_j \varphi_i^*} = \\
+                  %
+                  = \sum_i \sum_j \elementof{B^* W A}{ij} \elementof{\expectation{\psi \varphi^*}}{ji}
+                  = \sum_i \sum_j \elementof{B^* W A}{ij} \elementof{\oproduct{\psi}{\varphi}}{ji} ,
+              \end{multline*}
+              в которой все элементы $\elementof{\oproduct{\psi}{\varphi}}{ji}$ равны 0 в силу $\oproduct{\psi}{\varphi} = 0$, тогда
+              \[
+                  \iproduct{B \varphi}{A \psi}
+                  = 0
+              \]
+              для любых матриц $A$ и $B$, поэтому любая величина $A \psi \in \mset{\psi}$ ортогональна любой величине $B \varphi \in \mset{\varphi}$ и
+              модули $\mset{\psi}$ и $\mset{\varphi}$ ортогональны:
+              \[
+                  \mset{\psi} \perp \mset{\varphi}.
+              \]
+    \end{enumerate}
+\end{statement}
+
+Вслед за ортогонализацией модулей и проекция разделяется на две ортогональные проекции:
+\[
+    \projection{\xi}{\mset{\varphi_1} + \mset{\varphi_2}}
+    = \projection{\xi}{\mset{\varphi_1}}
+    + \projection{\xi}{\mset{\widetilde{\varphi}_2}} .
+\]
+О чём сообщает следующее утверждение в более общей форме, применимой к модулям, поскольку модуль является линейной оболочкой и
+следовательно линейным подпространством.
+
+\begin{statement}{проекция на ортогональные подпространства}\label{stohastic:orthogonality:projections}
+    Пусть $\xi$ --- случайная величина и подпространство $\mathcal{L} = \mathcal{L}_1 + \mathcal{L}_2$, где подпространства
+    $\mathcal{L}_1 \perp \mathcal{L}_2$, тогда
+    \[
+        \projection{\xi}{\mathcal{L}}
+        = \projection{\xi}{\mathcal{L}_1} + \projection{\xi}{\mathcal{L}_2} .
+    \]
+    \proof
+    Покажем, что сумма проекций $\projection{\xi}{\mathcal{L}_1} + \projection{\xi}{\mathcal{L}_2}$ удовлетворяет условию ортогональности
+    \eqref{stohastic:orthogonality}:
+    \[
+        \iproduct{\psi}{\xi - \projection{\xi}{\mathcal{L}_1} + \projection{\xi}{\mathcal{L}_2}} = 0 ,
+    \]
+    для любого $\psi \in \mathcal{L}$.
+
+    Поскольку $\mathcal{L} = \mathcal{L}_1 + \mathcal{L}_2$, то представим $\psi$ в виде суммы:
+    \begin{gather*}
+        \psi = \psi_1 + \psi_2 , \\
+        \psi_1 \in \mathcal{L}_1 , \\
+        \psi_2 \in \mathcal{L}_2 ,
+    \end{gather*}
+    тогда произведение:
+    \begin{multline*}
+        \iproduct{\psi}{\xi - \projection{\xi}{\mathcal{L}_1} + \projection{\xi}{\mathcal{L}_2}}
+        = \iproduct{\psi_1 + \psi_2}{\xi - \projection{\xi}{\mathcal{L}_1} + \projection{\xi}{\mathcal{L}_2}} = \\
+        %
+        = \iproduct{\psi_1}{\xi - \projection{\xi}{\mathcal{L}_1} + \projection{\xi}{\mathcal{L}_2}}
+        + \iproduct{\psi_2}{\xi - \projection{\xi}{\mathcal{L}_1} + \projection{\xi}{\mathcal{L}_2}} = \\
+        %
+        = \iproduct{\psi_1}{\xi - \projection{\xi}{\mathcal{L}_1}}
+        + \iproduct{\psi_1}{\projection{\xi}{\mathcal{L}_2}}
+        + \iproduct{\psi_2}{\projection{\xi}{\mathcal{L}_1}}
+        + \iproduct{\psi_2}{\xi - \projection{\xi}{\mathcal{L}_2}} ,
+    \end{multline*}
+    где в силу ортогональности $\mathcal{L}_1 \perp \mathcal{L}_2$:
+    \begin{gather*}
+        \begin{array}{cc}
+            \psi_1 \in \mathcal{L}_1 \\
+            \projection{\xi}{\mathcal{L}_2} \in \mathcal{L}_2
+        \end{array}
+        \Rightarrow
+        \iproduct{\psi_1}{\projection{\xi}{\mathcal{L}_2}} = 0 , \\
+        %
+        \begin{array}{cc}
+            \psi_2 \in \mathcal{L}_2 \\
+            \projection{\xi}{\mathcal{L}_1} \in \mathcal{L}_1
+        \end{array}
+        \Rightarrow
+        \iproduct{\psi_2}{\projection{\xi}{\mathcal{L}_1}} = 0 .
+    \end{gather*}
+    Для ортогональной проекции $\projection{\xi}{\mathcal{L}_1}$ выполняется условие ортогональности \eqref{stohastic:orthogonality}:
+    \[
+        \iproduct{\psi_1}{\xi - \projection{\xi}{\mathcal{L}_1}} = 0 .
+    \]
+    Аналогично, для ортогональной проекции $\projection{\xi}{\mathcal{L}_2}$:
+    \[
+        \iproduct{\psi_2}{\xi - \projection{\xi}{\mathcal{L}_2}} = 0 .
+    \]
+    Таким образом, все четыре слагаемых оказываются нулевыми, поэтому:
+    \[
+        \iproduct{\psi}{\xi - \projection{\xi}{\mathcal{L}_1} + \projection{\xi}{\mathcal{L}_2}} = 0 ,
+    \]
+    для любого $\psi \in \mathcal{L}$ и $\projection{\xi}{\mathcal{L}_1} + \projection{\xi}{\mathcal{L}_2}$ является ортогональной
+    проекцией $\projection{\xi}{\mathcal{L}}$.
+
+\end{statement}
+
+Вообще говоря, при вычислении проекции
+\[
+    \projection{\xi}{\mset{\varphi}}
+    = \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi
+\]
+тоже неявным образом происходит ортогонализация. Поскольку матрица $\oproduct{\varphi}{\varphi}$ является эрмитовой,
+то для неё существует разложение (аналог разложения Холецкого):
+\[
+    \oproduct{\varphi}{\varphi}
+    = L L^*,
+\]
+тогда обратная матрица:
+\[
+    \inverse{\oproduct{\varphi}{\varphi}}
+    = \inverse{L L^*}
+    = \inverse{L^*} L^{-1},
+\]
+и проекция:
+\[
+    \projection{\xi}{\mset{\varphi}}
+    = \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi
+    = \oproduct{\xi}{\varphi} \inverse{L^*} L^{-1} \varphi
+    = \oproduct{\xi}{L^{-1} \varphi} L^{-1} \varphi .
+\]
+Пусть
+\[
+    \zeta = L^{-1} \varphi ,
+\]
+внешнее произведение $\zeta$:
+\begin{multline*}
+    \oproduct{\zeta}{\zeta}
+    = \oproduct{L^{-1} \varphi}{L^{-1} \varphi}
+    = \expectation{L^{-1} \varphi \left( L^{-1} \varphi \right)^*}
+    = \expectation{L^{-1} \varphi \varphi^* \inverse{L^*}} = \\
+    %
+    = L^{-1} \expectation{\varphi \varphi^*} \inverse{L^*}
+    = L^{-1} \oproduct{\varphi}{\varphi} \inverse{L^*}
+    = L^{-1} L L^* \inverse{L^*}
+    = I ,
+\end{multline*}
+где $I$ --- единичная матрица. Таким образом, величина $\zeta$ имеет некоррелированные компоненты, преобразование $L^{-1}$ является
+декоррелятором для $\varphi$, а вычисление проекции соответствует разложению исходного модуля
+\begin{gather*}
+    \mset{\varphi}
+    = \mset{\zeta_1} \oplus \dots \oplus \mset{\zeta_n} , \\
+    %
+    \mset{\zeta_i} \perp \mset{\zeta_j} .
+\end{gather*}
+в прямую сумму ортогональных модулей с одномерными некоррелированными величинами $\zeta_i$.
+
+\subsection{Оценка в модуле постоянных}
+
+Пусть для оценки величины $\xi$ можно использовать только постоянные векторы из подпространства $\complex[m]$.
+
+Заметим, что $\complex[m]$ получается умножением векторов на 1, поэтому $\complex[m] = \mset{1}$, тогда, используя выражение
+\eqref{stohastic:estimate}, где величина $\varphi$ просто 1, получим оптимальную оценку:
+\begin{equation} \label{stohastic:constant:estimate}
+    \widehat{\xi}
+    = \projection{\xi}{\mset{1}}
+    = \oproduct{\xi}{1} \inverse{\oproduct{1}{1}} 1
+    = \oproduct{\xi}{1}
+    = \expectation{\xi 1^*}
+    = \expectation{\xi} .
+\end{equation}
+
+Таким образом, оптимальной оценкой величины $\xi$ в подпространстве $\complex[m]$ является математическое ожидание $\expectation{\xi}$.
+
+Ошибка оценки имеет нулевое математическое ожидание:
+\[
+    \expectation{\xi - \widehat{\xi}}
+    = \expectation{\xi - \expectation{\xi}}
+    = \expectation{\xi} - \expectation{\xi}
+    = 0
+\]
+и дисперсию:
+\[
+    \variance{\xi - \widehat{\xi}}
+    = \variance{\xi - \expectation{\xi}}
+    = \variance{\xi} .
+\]
+
+\subsection{Оценка в модуле постоянных и случайных величин}
+
+Вернемся к исходной задаче построения оценки $\xi$ в модуле $\mathcal{M} = \mset{1, \eta_1, \dots, \eta_k}$.
+Объединим все случайные величины в одну величину $\eta$
+\[
+    \eta
+    = \begin{pmatrix}
+        \eta_1 \\
+        \vdots \\
+        \eta_k
+    \end{pmatrix} ,
+\]
+тогда $\mathcal{M} = \mset{1, \eta}$. Выполним декорреляцию \eqref{stohastic:decorrelation}:
+\[
+    \widetilde{\eta}
+    = \eta - \projection{\eta}{\mset{1}} ,
+\]
+в которой проекция в силу равенства \eqref{stohastic:constant:estimate}:
+\[
+    \projection{\eta}{\mset{1}}
+    = \expectation{\eta},
+\]
+поэтому
+\[
+    \widetilde{\eta}
+    = \eta - \expectation{\eta}
+    = \overline{\eta}.
+\]
+Таким образом, модуль $\mathcal{M} = \mset{1, \overline{\eta}}$ с образующей величиной $\varphi = (1, \overline{\eta})$.
+
+Для вычисления оценки \eqref{stohastic:estimate} необходимо вычислить внешнее произведение оцениваемой величины и образующей:
+\[
+    \oproduct{\xi}{\varphi}
+    = \oproduct{\xi}{(1, \overline{\eta})}
+    = \begin{pmatrix}
+        \oproduct{\xi}{1} & \oproduct{\xi}{\overline{\eta}}
+    \end{pmatrix}
+    = \begin{pmatrix}
+        \expectation{\xi} & \oproduct{\xi}{\overline{\eta}}
+    \end{pmatrix}
+\]
+и внешнее произведение образующей:
+\[
+    \oproduct{\varphi}{\varphi}
+    = \oproduct{(1, \overline{\eta})}{(1, \overline{\eta})}
+    = \begin{pmatrix}
+        \oproduct{1}{1}               & \oproduct{1}{\overline{\eta}}               \\
+        \oproduct{\overline{\eta}}{1} & \oproduct{\overline{\eta}}{\overline{\eta}}
+    \end{pmatrix}
+    = \begin{pmatrix}
+        1                               & \expectation{\overline{\eta}^*}             \\
+        \expectation{\overline{\eta}} & \oproduct{\overline{\eta}}{\overline{\eta}}
+    \end{pmatrix}
+    = \begin{pmatrix}
+        1                               & 0             \\
+        0 & \oproduct{\overline{\eta}}{\overline{\eta}}
+    \end{pmatrix}
+    ,
+\]
+где $\oproduct{1}{\overline{\eta}} = 0$, как и ожидалось в силу выполненной декорреляции, и обратная матрица:
+\[
+    \inverse{\oproduct{\varphi}{\varphi}}
+    = \begin{pmatrix}
+        1 & 0                                           \\
+        0 & \oproduct{\overline{\eta}}{\overline{\eta}}
+    \end{pmatrix}^{-1}
+    = \begin{pmatrix}
+        1 & 0                                                     \\
+        0 & \inverse{\oproduct{\overline{\eta}}{\overline{\eta}}}
+    \end{pmatrix}
+    ,
+\]
+тогда оптимальная оценка из равенства \eqref{stohastic:estimate}:
+\begin{multline*}
+    \widehat{\xi}
+    = \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi = \\
+    %
+    = \oproduct{\xi}{(1, \overline{\eta})} \inverse{\oproduct{(1, \overline{\eta})}{(1, \overline{\eta})}}
+    \begin{pmatrix}
+        1 \\
+        \overline{\eta}
+    \end{pmatrix}
+    = \begin{pmatrix}
+        \expectation{\xi} & \oproduct{\xi}{\overline{\eta}}
+    \end{pmatrix}
+    \begin{pmatrix}
+        1 & 0                                                     \\
+        0 & \inverse{\oproduct{\overline{\eta}}{\overline{\eta}}}
+    \end{pmatrix}
+    \begin{pmatrix}
+        1 \\
+        \overline{\eta}
+    \end{pmatrix} = \\
+    %
+    = \expectation{\xi} + \oproduct{\xi}{\overline{\eta}} \inverse{\oproduct{\overline{\eta}}{\overline{\eta}}} \overline{\eta} .
+\end{multline*}
+
+Кстати, из декорреляции величин $1$ и $\eta$ и разложения на ортогональные модули:
+\begin{gather*}
+    \mathcal{M}
+    = \mset{1, \eta}
+    = \mset{1} \oplus \mset{\overline{\eta}} , \\
+    %
+    \mset{1} \perp \mset{\overline{\eta}} ,
+\end{gather*}
+следует такое же выражение для оценки:
+\[
+    \widehat{\xi}
+    = \projection{\xi}{\mathcal{M}}
+    = \projection{\xi}{\mset{1}} + \projection{\xi}{\mset{\overline{\eta}}}
+    = \expectation{\xi} + \oproduct{\xi}{\overline{\eta}} \inverse{\oproduct{\overline{\eta}}{\overline{\eta}}} \overline{\eta} ,
+\]
+где использовались равенства \eqref{stohastic:constant:estimate} и \eqref{stohastic:estimate}.
+
+Математическое ожидание ошибки из равенства \eqref{stohastic:error:expectation}:
+\begin{multline*}
+    \expectation{\xi - \widehat{\xi}}
+    = \expectation{\xi} - \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \expectation{\varphi} = \\
+    %
+    = \expectation{\xi}
+    - \begin{pmatrix}
+        \expectation{\xi} & \oproduct{\xi}{\overline{\eta}}
+    \end{pmatrix}
+    \begin{pmatrix}
+        1 & 0 \\
+        0 & \inverse{\oproduct{\overline{\eta}}{\overline{\eta}}}
+    \end{pmatrix}
+    \begin{pmatrix}
+        \expectation{1} \\
+        \expectation{\overline{\eta}}
+    \end{pmatrix} = \\
+    %
+    = \expectation{\xi}
+    - \expectation{\xi}
+    - \oproduct{\xi}{\overline{\eta}} \inverse{\oproduct{\overline{\eta}}{\overline{\eta}}} \expectation{\overline{\eta}}
+    = - \oproduct{\xi}{\overline{\eta}} \inverse{\oproduct{\overline{\eta}}{\overline{\eta}}} \cdot 0
+    = 0,
+\end{multline*}
+а дисперсия совпадает с внешним произведением \eqref{stohastic:error:outer:product}:
+\begin{multline*}
+    \variance{\xi - \widehat{\xi}}
+    = \oproduct{\left( \xi - \widehat{\xi} \right) - \expectation{\xi - \widehat{\xi}}}{\left( \xi - \widehat{\xi} \right) - \expectation{\xi - \widehat{\xi}}}
+    = \oproduct{\xi - \widehat{\xi}}{\xi - \widehat{\xi}} = \\
+    %
+    = \oproduct{\xi}{\xi} - \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \oproduct{\varphi}{\xi} = \\
+    %
+    = \oproduct{\xi}{\xi}
+    - \begin{pmatrix}
+        \expectation{\xi} & \oproduct{\xi}{\overline{\eta}}
+    \end{pmatrix}
+    \begin{pmatrix}
+        1 & 0 \\
+        0 & \inverse{\oproduct{\overline{\eta}}{\overline{\eta}}}
+    \end{pmatrix}
+    \begin{pmatrix}
+        \expectation{\xi}^* \\
+        \oproduct{\overline{\eta}}{\xi}
+    \end{pmatrix} = \\
+    %
+    = \oproduct{\xi}{\xi}
+    - \expectation{\xi} \expectation{\xi}^*
+    - \oproduct{\xi}{\overline{\eta}} \inverse{\oproduct{\overline{\eta}}{\overline{\eta}}} \oproduct{\overline{\eta}}{\xi} = \\
+    %
+    = \oproduct{\overline{\xi}}{\overline{\xi}}
+    - \oproduct{\overline{\xi}}{\overline{\eta}} \inverse{\oproduct{\overline{\eta}}{\overline{\eta}}} \oproduct{\overline{\eta}}{\overline{\xi}} ,
+\end{multline*}
+где использовались свойства внешнего произведения \eqref{multiplication:variance} и \eqref{multiplication:centering}.
+
+Таким образом,
+\[
+    \variance{\xi - \widehat{\xi}}
+    = \variance{\xi}
+    - \covariance{\xi}{\eta} \inverse{\variance{\eta}} \covariance{\eta}{\xi} .
+\]
+
+\subsection{Инновационная последовательность}
+
+Задача стохастического оценивания приобретает особый вид, когда величины $\eta_i$ поступают последовательно и так же последовательно формируются
+модули:
+\[
+    \mathcal{M}_k
+    = \set{\varphi_1, \dots, \varphi_k},
+\]
+и необходимо вычислять оценки $\widehat{\xi}_k$ величины $\xi$, представляющие собой проекции на модули $\mathcal{M}_k$:
+\[
+    \widehat{\xi}_k = \projection{\xi}{\mathcal{M}_k} .
+\]
+
+При $k = 1$ оценка вычисляется непосредственно из равенства \eqref{stohastic:estimate}:
+\[
+    \projection{\xi}{\mset{\varphi_1}}
+    = \oproduct{\xi}{\varphi_1} \inverse{\oproduct{\varphi_1}{\varphi_1}} \varphi_1.
+\]
+Начиная с $k = 2$ и далее, используется разложение модуля $\mathcal{M}_k$ в прямую сумму ортогональных модулей:
+\begin{gather*}
+    \mathcal{M}_k = \mathcal{M}_{k-1} \oplus \mset{\varepsilon_k} , \\
+    %
+    \mathcal{M}_{k-1} \perp \mset{\varepsilon_k} ,
+\end{gather*}
+где $\varepsilon_k$ необходимо вычислять согласно равенству \eqref{stohastic:decorrelation}:
+\begin{gather*}
+    \varepsilon_k
+    = \varphi_k - \widehat{\varphi}_k , \\
+    %
+    \widehat{\varphi}_k = \projection{\varphi_k}{\mathcal{M}} ,
+\end{gather*}
+тогда величина $\varepsilon_k$ не будет коррелирована с величинами $(\varphi_1, \dots, \varphi_{k-1})$, согласно равенству
+\eqref{stohastic:error:uncorrelatedness}:
+\[
+    \oproduct{\varepsilon_k}{(\varphi_1, \dots, \varphi_{k-1})}
+    = \oproduct{\varphi_k - \projection{\varphi_k}{(\varphi_1, \dots, \varphi_{k-1})}}{(\varphi_1, \dots, \varphi_{k-1})}
+    = 0 ,
+\]
+а модуль $\mset{\varepsilon_k}$ будет ортогонален $\mathcal{M}_{k-1}$ в силу утверждения \ref{stohastic:orthogonality:modules}.
+
+Величины $\varepsilon_k$ образуют инновационную последовательность и представляют новую информацию о величине $\xi$, поступающую с очередной
+величиной $\varphi_k$ по сравнению с той информацией, которая уже содержится в величинах $\varphi_1$, \dots, $\varphi_{k-1}$.
+Если $\varphi_k \in \mathcal{M}_{k-1}$, то расширение модуля не происходит, $\mathcal{M}_k = \mathcal{M}_{k-1}$, и оценка не изменяется,
+$\projection{\xi_k}{\mathcal{M}_k} = \projection{\xi_k}{\mathcal{M}_{k-1}}$.
+
+Благодаря ортогональности модулей $\mathcal{M}_{k-1}$ и $\mset{\varepsilon}_k$ для вычисления оценки
+\[
+    \widehat{\xi}_k
+    = \projection{\xi}{\mathcal{M}_k}
+    = \projection{\xi}{\mathcal{M}_{k-1}} + \projection{\xi}{\mset{\varepsilon_k}}
+    = \widehat{\xi}_{k-1} + \projection{\xi}{\mset{\varepsilon_k}} ,
+\]
+нужно будет вычислить только проекцию $\xi$ на модуль $\mset{\varepsilon_k}$.
+
+\section{Линейная фильтрация}
+
+Пусть $\xi_0$ обозначает начальное состояние некоторой системы в нулевой момент времени. Состояние системы меняется в дискретном времени и каждое
+следующее состояние $\xi_k$ в момент времени $k$ определяется состоянием $\xi_{k-1}$ в предыдущий момент времени, набором детерминированных,
+управляемых воздействий $a_k$ и набором случайных, неуправляемых возмущений $u_k$
+\[
+    \xi_k = \mathcal{F}_k(\xi_{k-1}, a_k, u_k) .
+\]
+Состояния системы $\xi_k$ не наблюдаемы и не могут быть измерены непосредственно, тем не менее для каждого состояния имеются измерения
+$\eta_k$, которые зависят от состояния системы $\xi_k$, неслучайных факторов $b_k$ и случайных ошибок измерений $v_k$:
+\[
+    \eta_k = \mathcal{H}_k(\xi_k, b_k, v_k).
+\]
+
+Необходимо вычислять оптимальные оценки состояний $\xi_k$ по измерениям $\eta_1$, \dots, $\eta_k$:
+\begin{gather*}
+    \widehat{\xi}_k
+    = \projection{\xi_k}{\mathcal{M}_k} , \\
+    %
+    \mathcal{M}_k = \mset{1, \eta_1, \dots, \eta_k} .
+\end{gather*}
+
+Задача линейной фильтрации отличается от задачи стохастического оценивания тем, что величина $\xi_k$, которая подлежит оцениванию, меняется
+при переходе к следующему моменту времени.
+
+На нулевом шаге, $k=0$, нет измерений, $\mathcal{M}_0 = \mset{1}$, поэтому оптимальной оценкой является математическое ожидание
+\eqref{stohastic:constant:estimate}:
+\[
+    \widehat{\xi}_0
+    = \projection{\xi_0}{\mathcal{M}_0}
+    = \expectation{\xi_0}.
+\]
+
+Для вычисления оценок при $k > 0$ построим рекуррентный метод вычисления оценки $\widehat{\xi}_k$. Пусть уже построена оценка
+для шага $k-1$:
+\[
+    \widehat{\xi}_{k-1}
+    = \projection{\xi_{k-1}}{\mathcal{M}_{k-1}}
+\]
+а нужно вычислить оценку:
+\[
+    \widehat{\xi}_k
+    = \projection{\xi_k}{\mathcal{M}_k} .
+\]
+Как и в задаче стохастического оценивания воспользуемся разложением модуля $\mathcal{M}_k$ на ортогональные модули:
+\[
+    \mathcal{M}_k
+    = \mathcal{M}_{k-1} \oplus \mset{\varepsilon_k} ,
+\]
+где элемент инновационной последовательности:
+\[
+    \varepsilon_k
+    = \eta_k - \projection{\eta_k}{\mathcal{M}_{k-1}},
+\]
+тогда оценка:
+\begin{equation} \label{stohastic:filter:estimate}
+    \widehat{\xi}_k
+    = \projection{\xi_k}{\mathcal{M}_{k-1}} + \projection{\xi_k}{\mset{\varepsilon_k}} .
+\end{equation}
+Вычисление проекций, входящих в оценку, может оказаться сложным и существенно зависит от вида функций $\mathcal{F}_k$ и $\mathcal{H}_k$,
+но, конечно, наиболее просто проекции вычисляются в тех случаях, когда $\mathcal{F}_k$ и $\mathcal{H}_k$ являются линейными.
+
+\subsection{Фильтр Калмана}
+
+Пусть все функции $\mathcal{F}_k$ и $\mathcal{H}_k$ являются линейными преобразованиями:
+\begin{gather}
+    \xi_k = F_k \xi_{k-1} + a_k + u_k ,
+    \label{stohastic:kalman:states} \\
+    %
+    \eta_k = H_k \xi_k + b_k + v_k,
+    \label{stohastic:kalman:measurements}
+\end{gather}
+где $F_k$ и $H_k$ --- постоянные матрицы, $a_k$, $b_k$ --- постоянные величины, а $u_k$ и $v_k \in \mathcal{L}_m^2$ ---
+случайные величины, с известными математическими ожиданиями $\expectation{u_k}$, $\expectation{v_k}$ и дисперсиями $\variance{u_k}$,
+$\variance{v_k}$ и некоррелированными между собой и с начальным состоянием:
+\begin{gather}
+    \overline{u}_i = u_i - \expectation{u_i}, \overline{v}_j = v_j - \expectation{v_j} , \notag \\
+    %
+    \left .
+    \begin{array}{c}
+        \oproduct{\overline{u}_i}{\overline{u}_j} = 0, \\
+        \oproduct{\overline{v}_i}{\overline{v}_j} = 0, \\
+        i \neq j,
+    \end{array}
+    \right |
+    \begin{array}{c}
+        \oproduct{\overline{u}_i}{\overline{v}_j} = 0 ,   \\
+        \oproduct{\overline{u}_i}{\overline{\xi}_0} = 0 , \\
+        \oproduct{\overline{v}_i}{\overline{\xi}_0} = 0 .
+    \end{array}
+    \label{stohastic:kalman:uncorrelation}
+\end{gather}
+
+Размерности $\xi_k$ и $\eta_k$, вообще говоря, могут быть совершенно произвольными и меняться в зависимости от $k$.
+
+\subsubsection{Уравнения фильтра}
+
+В нулевой момент времени измерения осутствуют, поэтому $\mathcal{M}_0 = \mset{1}$ и оптимальной оценкой $\widehat{\xi}_0$ начального состояния
+$\xi_0$:
+\[
+    \widehat{\xi}_0
+    = \projection{\xi_0}{\mathcal{M}_0}
+    = \projection{\xi_0}{\mset{1}}
+    = \expectation{\xi_0}
+\]
+является математическое ожидание. Ошибка оценивания начального состояния:
+\[
+    \Delta_0
+    = \xi_0 - \widehat{\xi}_0
+\]
+имеет нулевое математическое ожидание:
+\[
+    \expectation{\Delta_0}
+    = \expectation{\xi_0 - \widehat{\xi}_0}
+    = \expectation{\xi_0 - \expectation{\xi}_0}
+    = \expectation{\xi_0} - \expectation{\xi}_0
+    = 0,
+\]
+и дисперсию:
+\begin{multline*}
+    R_0
+    = \variance{\Delta_0}
+    = \oproduct{\xi_0 - \widehat{\xi}_0 - \expectation{\xi_0 - \widehat{\xi}_0}}{\xi_0 - \widehat{\xi}_0 - \expectation{\xi_0 - \widehat{\xi}_0}} = \\
+    %
+    = \oproduct{\xi_0 - \widehat{\xi}_0}{\xi_0 - \widehat{\xi}_0}
+    = \oproduct{\xi_0 - \expectation{\xi_0}}{\xi_0 - \expectation{\xi_0}}
+    = \variance{\xi_0} .
+\end{multline*}
+
+Пусть теперь для момента времени $k-1$ вычислена оптимальная оценка $\widehat{\xi}_{k-1}$, а ошибка оценки
+$\Delta_{k-1} = \xi_{k-1} - \widehat{\xi}_{k-1}$ имеет нулевое математическое ожидание, $\expectation{\Delta_{k-1}} = 0$ и
+известную дисперсию $R_{k-1} = \variance{\Delta_{k-1}}$. Требуется вычислить оптимальную оценку $\widehat{\xi}_k$ и для ошибки
+оценки $\Delta_k = \xi_k - \widehat{\xi}_k$ вычислить математическое ожидание $\expectation{\Delta_k}$ и дисперсию $R_k = \variance{\Delta_k}$:
+\[
+    \begin{array}{rcl}
+        \widehat{\xi}_{k-1}                            & \rightarrow & \widehat{\xi}_k                    \\
+        \xi_{k-1} - \widehat{\xi}_{k-1} = \Delta_{k-1} & \rightarrow & \Delta_k = \xi_k - \widehat{\xi}_k \\
+        \expectation{\Delta_{k-1}}                     & \rightarrow & \expectation{\Delta_k}             \\
+        \variance{\Delta_{k-1}}                        & \rightarrow & \variance{\Delta_k}                \\
+    \end{array}
+\]
+
+Начнём с вычисления оптимальной оценки $\widehat{\xi}_k$, для которой согласно равенству \eqref{stohastic:filter:estimate}
+\[
+    \widehat{\xi}_k
+    = \projection{\xi_k}{\mathcal{M}_k}
+    = \projection{\xi_k}{\mathcal{M}_{k-1}} + \projection{\xi_k}{\mset{\varepsilon_k}}
+\]
+необходимо вычислить две проекции.
+
+Первая проекция
+\[
+    \widetilde{\xi}_k
+    = \projection{\xi_k}{\mathcal{M}_{k-1}}
+\]
+является оптимальным прогнозом состояния $\xi_k$ в момент времени $k$, вычисляемым по начальному состоянию $\xi_0$ и измерениям
+$\eta_1$, \dots, $\eta_{k-1}$, полученным до момента $k$. С использованием уравнения движения \eqref{stohastic:kalman:states} и линейных свойств проекции выражение
+для прогноза состояния:
+\begin{multline*}
+    \widetilde{\xi}_k
+    = \projection{\xi_k}{\mathcal{M}_{k-1}}
+    = \projection{F_k \xi_{k-1} + a_k + u_k}{\mathcal{M}_{k-1}} = \\
+    %
+    = F_k \projection{\xi_{k-1}}{\mathcal{M}_{k-1}}
+    + \projection{a_k}{\mathcal{M}_{k-1}}
+    + \projection{u_k}{\mathcal{M}_{k-1}}
+    %
+    = F_k \widehat{\xi}_{k-1}
+    + a_k
+    + \expectation{u_k} ,
+\end{multline*}
+где использовалось равенство \eqref{stohastic:kalman:u_projection}. Ошибка прогноза состояния:
+\begin{multline*}
+    \delta_k
+    = \xi_k - \widetilde{\xi}_k
+    = F_k \xi_{k-1} + a_k + u_k - F_k \widehat{\xi}_{k-1} - a_k - \expectation{u_k} = \\
+    %
+    = F_k \xi_{k-1} - F_k \widehat{\xi}_{k-1} + u_k - \expectation{u_k}
+    = F_k ( \xi_{k-1} - \widehat{\xi}_{k-1} ) + \overline{u}_k
+    = F_k \Delta_{k-1} + \overline{u}_k.
+\end{multline*}
+Математическое ожидание ошибки прогноза состояния:
+\[
+    \expectation{\delta_k}
+    = \expectation{F_k \Delta_{k-1} + \overline{u}_k}
+    = F_k \expectation{\Delta_{k-1}} + \expectation{\overline{u}_k}
+    = F_k \cdot 0 + 0
+    = 0,
+\]
+а дисперсия:
+\begin{multline*}
+    Q_k
+    = \variance{\delta_k}
+    = \oproduct{\delta_k - \expectation{\delta}_k}{\delta_k - \expectation{\delta}_k}
+    = \oproduct{\delta_k}{\delta_k} = \\
+    %
+    = \oproduct{F_k \Delta_{k-1} + \overline{u}_k}{F_k \Delta_{k-1} + \overline{u}_k} = \\
+    %
+    = \oproduct{F_k \Delta_{k-1}}{F_k \Delta_{k-1}}
+    + \oproduct{F_k \Delta_{k-1}}{\overline{u}_k}
+    + \oproduct{\overline{u}_k}{F_k \Delta_{k-1}}
+    + \oproduct{\overline{u}_k}{\overline{u}_k} = \\
+    %
+    %
+    = F_k \oproduct{\Delta_{k-1}}{\Delta_{k-1}} F_k^*
+    + F_k \oproduct{\Delta_{k-1}}{\overline{u}_k}
+    + \oproduct{\overline{u}_k}{\Delta_{k-1}} F_k^*
+    + \oproduct{\overline{u}_k}{\overline{u}_k} = \\
+    %
+    = F_k R_{k-1} F_k^* + \variance{u_k} ,
+\end{multline*}
+где использовалось равенство \eqref{stohastic:kalman:delta_u_orthogonality}.
+
+Во второй проекции $\projection{\xi_k}{\mset{\varepsilon_k}}$ используется элемент инновационной последовательности:
+\[
+    \varepsilon_k
+    = \eta_k - \projection{\eta_k}{\mathcal{M}_{k-1}}
+    = \eta_k - \widetilde{\eta}_k,
+\]
+где величина
+\[
+    \widetilde{\eta} = \projection{\eta_k}{\mathcal{M}_{k-1}}
+\]
+является оптимальным прогнозом измерения $\eta_k$ в момент времени $k$, вычисляемым по начальному состоянию $\xi_0$ и измерениям
+$\eta_1$, \dots, $\eta_{k-1}$, и выражается через оптимальный прогноз состояния $\widetilde{\xi}_k$:
+\begin{multline*}
+    \widetilde{\eta}
+    = \projection{\eta_k}{\mathcal{M}_{k-1}}
+    = \projection{H_k \xi_k + b_k + v_k}{\mathcal{M}_{k-1}} = \\
+    %
+    = H_k \projection{\xi_k}{\mathcal{M}_{k-1}} + \projection{b_k}{\mathcal{M}_{k-1}} + \projection{v_k}{\mathcal{M}_{k-1}}
+    = H_k \widetilde{\xi}_k + b_k + \expectation{v_k} ,
+\end{multline*}
+где использовалось равенство \eqref{stohastic:kalman:v_projection}. Таким образом, элемент инновационной последовательности
+--- это ошибка прогноза измерения:
+\begin{multline*}
+    \varepsilon_k
+    = \eta_k - \widetilde{\eta}_k
+    = H_k \xi_k + b_k + v_k - H_k \widetilde{\xi}_k - b_k - \expectation{v_k} = \\
+    %
+    = H_k \xi_k - H_k \widetilde{\xi}_k + v_k - \expectation{v_k}
+    = H_k ( \xi_k - \widetilde{\xi_k} ) + \overline{v}_k
+    = H_k \delta_k + \overline{v}_k .
+\end{multline*}
+Математическое ожидание ошибки прогноза измерения:
+\[
+    \expectation{\varepsilon_k}
+    = \expectation{H_k \delta_k + \overline{v}_k}
+    = H_k \expectation{\delta_k} + \expectation{\overline{v}_k}
+    = H_k \cdot 0 + 0
+    = 0 ,
+\]
+а дисперсия:
+\begin{multline*}
+    P_k
+    = \oproduct{\varepsilon_k}{\varepsilon_k}
+    = \oproduct{H_k \delta_k + \overline{v}_k}{H_k \delta_k + \overline{v}_k} = \\
+    %
+    = \oproduct{H_k \delta_k}{H_k \delta_k}
+    + \oproduct{H_k \delta_k}{\overline{v}_k}
+    + \oproduct{\overline{v}_k}{H_k \delta_k}
+    + \oproduct{\overline{v}_k}{\overline{v}_k} = \\
+    %
+    = H_k \oproduct{\delta_k}{\delta_k} H_K^*
+    + H_k \oproduct{\delta_k}{\overline{v}_k}
+    + \oproduct{\overline{v}_k}{\delta_k} H_k^*
+    + \oproduct{\overline{v}_k}{\overline{v}_k} = \\
+    %
+    = H_k \oproduct{\delta_k}{\delta_k} H_k^* + \oproduct{v_k}{v_k}
+    = H_k \variance{\delta_k} H_k^* + \variance{v_k}
+    = H_k Q_k H_k^* + \variance{v_k} ,
+\end{multline*}
+где использовалось равенство \eqref{stohastic:kalman:delta_v_orthogonality}.
+
+Для вычисления проекции:
+\[
+    \projection{\xi_k}{\mset{\varepsilon_k}}
+    = \oproduct{\xi_k}{\varepsilon_k} \inverse{\oproduct{\varepsilon_k}{\varepsilon_k}} \varepsilon_k,
+\]
+остаётся вычислить одно внешнее произведение:
+\[
+    \oproduct{\xi_k}{\varepsilon_k}
+    = \oproduct{\xi_k}{H_k \delta_k + \overline{v}_k}
+    = \oproduct{\xi_k}{H_k \delta_k} + \oproduct{\xi_k}{\overline{v}_k}
+    = \oproduct{\xi_k}{\delta_k} H_k^* ,
+\]
+где использовалось равенство \eqref{stohastic:kalman:xi_v_orthogonality}. Вспомним, что $\widetilde{\xi}_k$ --- ортогональная проекция $\xi_k$
+на $\mathcal{M}_{k-1}$, а ошибка прогноза $\delta_k = \xi_k - \widetilde{\xi}_k$ --- это перпендикуляр:
+\[
+    \begin{array}{r}
+        \widetilde{\xi}_k \in \mathcal{M}_{k-1}                      \\
+        \delta_k = \xi_k - \widetilde{\xi}_k \perp \mathcal{M}_{k-1} \\
+    \end{array}
+    \Rightarrow
+    \oproduct{\widetilde{\xi}_k}{\delta_k} = 0,
+\]
+тогда внешнее произведение можно преобразовать:
+\[
+    \oproduct{\xi_k}{\varepsilon_k}
+    = \oproduct{\xi_k}{\delta_k} H_k^*
+    - \oproduct{\widetilde{\xi}_k}{\delta_k} H_k^*
+    = \oproduct{\delta_k}{\delta_k} H_k^*
+    = \variance{\delta_k} H_k^*
+    = Q_k H_k^*.
+\]
+С учётом полученного равенства вторая проекция:
+\[
+    \projection{\xi_k}{\mset{\varepsilon_k}}
+    = Q_k H_k^* P_k \varepsilon_k .
+\]
+
+Таким образом, оценка состояния в момент $k$ складывается из прогноза состояния и ошибки прогноза измерения:
+\[
+    \widehat{\xi}_k
+    = \widetilde{\xi}_k + W_k (\eta_k - \widetilde{\eta}_k) , \\
+\]
+где прогноз состояния и измерения:
+\begin{gather*}
+    \widetilde{\xi}_k = F_k \widehat{\xi}_{k-1} + a_k + \expectation{u_k} , \\
+    %
+    \widetilde{\eta}_k = H_k \widetilde{\xi}_k + b_k + \expectation{v_k}.
+\end{gather*}
+Ошибки прогнозов:
+\begin{gather*}
+    \delta_k = \xi_k - \widetilde{\xi}_k , \\
+    \varepsilon_k = \eta_k - \widetilde{\eta}_k .
+\end{gather*}
+Матрица $W_k$ играет роль весового коэффициента, с которым вносится поправка в прогноз состояния:
+\begin{gather*}
+    W_k = Q_k H_k^* P_k^{-1} , \\
+    %
+    Q_k = F_k R_{k-1} F_k^* + \variance{u_k} \leftarrow \variance{\delta_k} , \\
+    %
+    P_k = H_k Q_k H_k^* + \variance{v_k} \leftarrow \variance{\varepsilon_k} .
+\end{gather*}
+
+Теперь определим характеристики ошибки
+\[
+    \Delta_k
+    = \xi_k - \widehat{\xi}_k
+    = \xi_k - \left( \widetilde{\xi}_k + W_k (\eta_k - \widetilde{\eta}_k) \right)
+    = \xi_k - \widetilde{\xi}_k - W_k (\eta_k - \widetilde{\eta}_k)
+    = \delta_k - W_k \varepsilon_k
+    .
+\]
+Математическое ожидание
+\[
+    \expectation{\Delta_k}
+    = \expectation{\delta_k - W_k \varepsilon_k}
+    = \expectation{\delta_k} - W_k \expectation{\varepsilon_k}
+    = 0 - W_k \cdot 0
+    = 0,
+\]
+а дисперсия совпадает с внешним произведением:
+\begin{multline*}
+    R_k
+    = \variance{\Delta_k}
+    = \oproduct{\Delta_k - \expectation{\Delta_k}}{\Delta_k - \expectation{\Delta_k}}
+    = \oproduct{\Delta_k}{\Delta_k}
+    = \oproduct{\delta_k - W_k \varepsilon_k}{\delta_k - W_k \varepsilon_k} = \\
+    %
+    = \oproduct{\delta_k}{\delta_k}
+    + \oproduct{\delta_k}{- W_k \varepsilon_k}
+    + \oproduct{- W_k \varepsilon_k}{\delta_k}
+    + \oproduct{- W_k \varepsilon_k}{- W_k \varepsilon_k} = \\
+    %
+    = \oproduct{\delta_k}{\delta_k}
+    - \oproduct{\delta_k}{\varepsilon_k} W_k^*
+    - W_k^* \oproduct{\varepsilon_k}{\delta_k}
+    + W_k^* \oproduct{\varepsilon_k}{\varepsilon_k} W_k^* ,
+\end{multline*}
+где
+\begin{gather*}
+    \oproduct{\delta_k}{\delta_k} = Q_k , \\
+    \oproduct{\varepsilon_k}{\varepsilon_k} = P_k ,
+\end{gather*}
+внешнее произведение ошибок прогнозов:
+\[
+    \oproduct{\delta_k}{\varepsilon_k}
+    = \oproduct{\delta_k}{H_k \delta_k + \overline{v}_k}
+    %
+    = \oproduct{\delta_k}{H_k \delta_k}
+    + \oproduct{\delta_k}{\overline{v}_k}
+    = \oproduct{\delta_k}{\delta_k} H_k^*
+    = Q_k H_k^*,
+\]
+где использовалось равенство \eqref{stohastic:kalman:delta_v_orthogonality}, и в силу свойств внешнего произведения:
+\[
+    \oproduct{\varepsilon_k}{\delta_k}
+    = \conjugated{\oproduct{\delta_k}{\varepsilon_k}}
+    = \conjugated{Q_k H_k^*}
+    = H_k Q_k^* .
+\]
+Таким образом, дисперсия ошибки:
+\begin{multline*}
+    R_k
+    = Q_k - Q_k H_k^* W_k^* - W_k H_k Q_k^* + W_k P_k W_k^* = \\
+    %
+    = Q_k
+    - Q_k H_k^* \conjugated{P_k^{-1}} H_k Q_k^*
+    - Q_k H_k^* P_k^{-1} H_k Q_k^*
+    + Q_k H_k^* P_k^{-1} P_k \conjugated{P_k^{-1}} H_k Q_k^* = \\
+    %
+    %
+    = Q_k
+    - Q_k H_k^* \conjugated{P_k^{-1}} H_k Q_k^*
+    - Q_k H_k^* P_k^{-1} H_k Q_k^*
+    + Q_k H_k^* \conjugated{P_k^{-1}} H_k Q_k^* = \\
+    %
+    = Q_k - Q_k H_k^* P_k^{-1} H_k Q_k^* .
+\end{multline*}
+
+\subsubsection{Ортогональность}
+
+Вычисление проекций и ортогональность величин, которые использовались при выводе уравнений фильтра, следуют из условий некоррелированности
+\eqref{stohastic:kalman:uncorrelation}.
+
+Представим модуль $\mathcal{M}_{k-1}$ в виде прямой суммы ортогональных модулей:
+\begin{gather*}
+    \mathcal{M}_{k-1}
+    = \mset{1} \oplus \mset{\overline{\eta}_1, \dots, \overline{\eta}_{k-1}} , \\
+    %
+    \mset{1} \perp \mset{\overline{\eta}_1, \dots, \overline{\eta}_{k-1}} .
+\end{gather*}
+
+Проекция $u_k$ на $\mathcal{M}_{k-1}$ представима в виде суммы проекций:
+\begin{gather*}
+    \projection{u_k}{\mathcal{M}_{k-1}}
+    = \projection{u_k}{\mset{1}} + \projection{u_k}{\mset{\overline{\eta}_1, \dots, \overline{\eta}_{k-1}}}, \\
+    %
+    \projection{u_k}{\mset{1}}
+    = \expectation{u_k}, \\
+    %
+    \projection{u_k}{\mset{\overline{\eta}_1, \dots, \overline{\eta}_{k-1}}} = 0,
+\end{gather*}
+где последняя проекция нулевая из-за того, что
+\[
+    \mset{\overline{\eta}_1, \dots, \overline{\eta}_{k-1}}
+    \subseteq \mset{\overline{\xi}_0, \overline{u}_1, \dots, \overline{u}_{k-1}, \overline{v}_1, \dots, \overline{v}_{k-1}} ,
+\]
+и величина $u_k$ некоррелирована ни с одной из величин $\overline{\xi}_0$, $\overline{u}_1$, \dots, $\overline{u}_{k-1}$, $\overline{v}_1$,
+\dots, $\overline{v}_{k-1}$. Таким образом, проекция
+\begin{equation} \label{stohastic:kalman:u_projection}
+    \projection{u_k}{\mathcal{M}_{k-1}} = \expectation{u_k} .
+\end{equation}
+
+Аналогичным образом, получим:
+\begin{equation} \label{stohastic:kalman:v_projection}
+    \projection{v_k}{\mathcal{M}_{k-1}} = \expectation{v_k} .
+\end{equation}
+
+Нулевые внешние произведения получаются из-за ортогональности величин:
+\begin{gather}
+    \label{stohastic:kalman:delta_u_orthogonality}
+    \begin{array}{c}
+        \Delta_{k-1} \in \mathcal{M}_{k-1} \\
+        u_k          \perp \mathcal{M}_{k-1}
+    \end{array}
+    \Rightarrow
+    \Delta_{k-1} \perp \overline{u_k}
+    \Rightarrow
+    \oproduct{\Delta_{k-1}}{\overline{u}_k} = 0, \\
+    %
+    \label{stohastic:kalman:xi_v_orthogonality}
+    \begin{array}{c}
+        \xi_k \in \mathcal{M}_{k-1} + \mset{u_k} \\
+        v_k          \perp \mathcal{M}_{k-1} + \mset{u_k}
+    \end{array}
+    \Rightarrow
+    \xi_k \perp \overline{v}_k
+    \Rightarrow
+    \oproduct{\xi_k}{\overline{v}_k} = 0, \\
+    %
+    \label{stohastic:kalman:delta_v_orthogonality}
+    \begin{array}{c}
+        \delta_k \in \mathcal{M}_{k-1} + \mset{u_k} \\
+        %
+        v_k \perp \mathcal{M}_{k-1} + \mset{u_k}
+    \end{array}
+    \Rightarrow
+    \delta_k \perp \overline{v}_k
+    \Rightarrow
+    \oproduct{\delta_k}{\overline{v}_k} = 0
+\end{gather}

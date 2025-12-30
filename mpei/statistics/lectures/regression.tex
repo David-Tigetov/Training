@@ -1,0 +1,204 @@
+\chapter{Регрессия.}
+
+\section{Нормальная линейная регрессия}
+
+\subsection{Граница Крамера--Рао}
+
+В задаче нормальной линейной регресии уравнение наблюдений имеет вид:
+\[
+    \eta = Z \widetilde{\theta} + \varepsilon,
+\]
+где возмущение $\varepsilon \sim \gaussian{\mu}{K}$ имеет нормальное распределение с математическим ожиданием $\mu$ и диспесией $K$, поэтому
+совокупность наблюдений тоже имеет нормальное распределение:
+\[
+    \eta \sim \gaussian{Z \widetilde{\theta} + \mu}{K} ,
+\]
+тогда функция правдоподобия наблюдений $\eta$:
+\begin{gather*}
+    p_{\widetilde{\theta}}(\eta)
+    = \frac{1}{(2 \pi)^\frac{n}{2} \sqrt{\determinant{K}}} e^{-\frac{1}{2} \transposed{\eta - (Z \widetilde{\theta} + \mu)} W \left( \eta - (Z \widetilde{\theta} + \mu) \right)} , \\
+    %
+    (W = K^{-1})
+\end{gather*}
+логарифм функции правдоподобия
+\[
+    \ln p_{\widetilde{\theta}}(\eta)
+    = \ln \left( \frac{1}{(2 \pi)^\frac{n}{2} \sqrt{\determinant{K}}} \right)
+    -\frac{1}{2} \transposed{\eta - (Z \widetilde{\theta} + \mu)} W \left( \eta - (Z \widetilde{\theta} + \mu) \right) ,
+\]
+а функция вклада:
+\begin{multline*}
+    U_{\widetilde{\theta}}(\eta)
+    = \nabla_{\widetilde{\theta}} \ln p_{\widetilde{\theta}}(\eta) = \\
+    %
+    = \nabla_{\widetilde{\theta}} \left[
+    \ln \left( \frac{1}{(2 \pi)^\frac{n}{2} \sqrt{\determinant{K}}} \right)
+    -\frac{1}{2} \transposed{\eta - (Z \widetilde{\theta} + \mu)} W \left( \eta - (Z \widetilde{\theta} + \mu) \right)
+    \right] = \\
+    %
+    = -\frac{1}{2} \nabla_{\widetilde{\theta}} \left[
+    \transposed{\eta - (Z \widetilde{\theta} + \mu)} W \left( \eta - (Z \widetilde{\theta} + \mu) \right)
+    \right] .
+\end{multline*}
+Градиент квадратичной формы состоит из частных производных по компонентам параметра $\widetilde{\theta}$:
+\begin{multline*}
+    \fpderivative{\widetilde{\theta}_i} \left[ \transposed{\eta - (Z \widetilde{\theta} + \mu)} W \left( \eta - (Z \widetilde{\theta} + \mu) \right) \right] = \\
+    %
+    \shoveleft{
+        = \left[ \fpderivative{\widetilde{\theta}_i} \transposed{\eta - (Z \widetilde{\theta} + \mu)} \right] W \left( \eta - (Z \widetilde{\theta} + \mu) \right)
+        + } \\
+    \shoveright{
+        + \transposed{\eta - (Z \widetilde{\theta} + \mu)} W \fpderivative{\widetilde{\theta}_i} \left[ \left( \eta - (Z \widetilde{\theta} + \mu) \right) \right]
+        = } \\
+    %
+    = \left[ - \transposed{\fpderivative{\widetilde{\theta}_i} Z \widetilde{\theta}} \right] W \left( \eta - (Z \widetilde{\theta} + \mu) \right)
+    + \transposed{\eta - (Z \widetilde{\theta} + \mu)} W \left[ - \fpderivative{\widetilde{\theta}_i} Z \widetilde{\theta} \right] =  \\
+    %
+    = - Z_i^T W \left( \eta - (Z \widetilde{\theta} + \mu) \right)
+    + \transposed{\eta - (Z \widetilde{\theta} + \mu)} W \left( - Z_i \right) =  \\
+    %
+    = - \transposed{\eta - (Z \widetilde{\theta} + \mu)} W Z_i
+    - \transposed{\eta - (Z \widetilde{\theta} + \mu)} W Z_i =  \\
+    %
+    = - 2 \transposed{\eta - (Z \widetilde{\theta} + \mu)} W Z_i ,
+\end{multline*}
+где $Z_i$ --- $i$-ый столбец матрицы $Z$. Таким образом, функция вклада
+\begin{multline*}
+    U_{\widetilde{\theta}}(\eta)
+    = - \frac{1}{2}
+    \begin{pmatrix}
+        - 2 \transposed{\eta - (Z \widetilde{\theta} + \mu)} W Z_i
+        & \dots &
+        - 2 \transposed{\eta - (Z \widetilde{\theta} + \mu)} W Z_i
+    \end{pmatrix} = \\
+    %
+    = \begin{pmatrix}
+        \transposed{\eta - (Z \widetilde{\theta} + \mu)} W Z_1
+        & \dots &
+        \transposed{\eta - (Z \widetilde{\theta} + \mu)} W Z_m
+    \end{pmatrix} = \\
+    %
+    = \transposed{\eta - (Z \widetilde{\theta} + \mu)} W Z
+\end{multline*}
+
+Информация Фишера о параметре $\widetilde{\theta}$, содержащаяся в наблюдениях $\eta$:
+\begin{multline*}
+    I_{\widetilde{\theta}}(\eta)
+    = \pexpectation{\widetilde{\theta}}{U_{\widetilde{\theta}}^T(\eta) U_{\widetilde{\theta}}(\eta)} = \\
+    %
+    = \pexpectation{\widetilde{\theta}}{\transposed{\transposed{\eta - (Z \widetilde{\theta} + \mu)} W Z} \transposed{\eta - (Z \widetilde{\theta} + \mu)} W Z} = \\
+    %
+    = \pexpectation{\widetilde{\theta}}{Z^T W \left( \eta - (Z \widetilde{\theta} + \mu) \right) \transposed{\eta - (Z \widetilde{\theta} + \mu)} W Z} = \\
+    %
+    = Z^T W \pexpectation{\widetilde{\theta}}{\left( \eta - (Z \widetilde{\theta} + \mu) \right) \transposed{\eta - (Z \widetilde{\theta} + \mu)}} W Z = \\
+    %
+    = Z^T W K W Z
+    = Z^T W Z.
+\end{multline*}
+
+Для класса оценок со смещением $\mu$
+\[
+    \mathcal{K}_{\widetilde{\theta} + \mu}
+    = \set{s(\eta): \pexpectation{\widetilde{\theta}}{s(\eta)} = \widetilde{\theta} + \mu} ,
+\]
+функция математического ожидания оценок $m(\widetilde{\theta}) = \widetilde{\theta} + \mu$ и её матрица Якоби:
+\[
+    \fpderivative{\widetilde{\theta}} m(\widetilde{\theta})
+    = \fpderivative{\widetilde{\theta}} \left( \widetilde{\theta} + \mu \right)
+    = \fpderivative{\widetilde{\theta}} \widetilde{\theta}
+    = E,
+\]
+где $E$ --- единичная матрица, тогда граница Крамера--Рао для класса $\mathcal{K}_{\widetilde{\theta} + \mu}$:
+\[
+    \cramerraobound{\widetilde{\theta}}{\mathcal{K}_{\widetilde{\theta} + \mu}}
+    = \transposed{\fpderivative{\widetilde{\theta}} m(\widetilde{\theta})} \inverse{I_{\widetilde{\theta}}(\eta)} \left( \fpderivative{\widetilde{\theta}} m(\widetilde{\theta}) \right)
+    = \inverse{I_{\widetilde{\theta}}(\eta)}
+    = \inverse{Z^T W Z}
+\]
+и дисперсия оценки по методу наименьших квадратов $\widehat{\theta}$ тоже такая же:
+\[
+    \pvariance{\widetilde{\theta}}{\widehat{\theta}}
+    = \inverse{Z^T W Z} ,
+\]
+поэтому оценка по методу наименьших квадратов $\widehat{\theta}$ является $R$--эффективной оценкой в своём классе
+$\mathcal{K}_{\widetilde{\theta} + \mu}$.
+
+\section{Нелинейная регрессия}
+
+\subsection{Постановка задачи}
+
+Пусть в задаче регресии в уравнении наблюдений:
+\[
+    \eta = \mathcal{F}(X, \widetilde{\theta}) + \varepsilon ,
+\]
+функция $\mathcal{F}(X, \widetilde{\theta})$ не является линейной по $\widetilde{\theta}$, метрика, как и ранее, связана с $W$-нормой
+\[
+    \rho(x,y) = \norm{x-y}_W^2 ,
+\]
+где $\variance{\varepsilon} = K = \sigma^2 \overline{K} > 0$, $W = W = \frac{1}{\sigma^2} \overline{K}^{-1}$, $\overline{W} = \overline{K}^{-1}$.
+
+Оценка по методу наименьших квадратов $\widehat{\theta}$ минимизирует отклонение:
+\[
+    \widehat{\theta}
+    = \arg \min_{\theta \in \real[m]} \rho(\eta, \mathcal{F}(X, \theta)) .
+\]
+
+\subsection{Вычисление оценки}
+
+Для вычисления оценки $\widehat{\theta}$ строится последовательность приближений $\theta^{(k)}$, которая сходится к $\widehat{\theta}$:
+\[
+    \lim_{n \rightarrow \infty} \theta^{(k)} = \widehat{\theta}.
+\]
+Начальное приближение $\theta^{(0)}$ считается известным, а каждое следующее приближение строится на основе текущего:
+\[
+    \theta^{(k+1)} = \theta^{(k)} + \Delta \theta^{(k+1)} ,
+\]
+где поправка $\Delta \theta^{(k+1)}$ вычисляется путём разложения функции $\mathcal{F}(X, \theta)$ в точке текущего приближения $\theta^{(k)}$
+по смещению $\alpha$:
+\begin{multline*}
+    \rho(\eta, \mathcal{F}(X, \theta^{(k)} + \alpha))
+    = \norm{\eta - \mathcal{F}(X, \theta^{(k)} + \alpha)}_W^2 \approx \\
+    %
+    \approx \norm{\eta - \left( \mathcal{F}(X, \theta^{(k)}) + \jacobi{\mathcal{F}}{\theta}(X, \theta^{(k)}) \alpha \right)}_W^2 = \\
+    %
+    = \norm{\left( \eta - \mathcal{F}(X, \theta^{(k)}) \right) - \jacobi{\mathcal{F}}{\theta}(X, \theta^{(k)}) \alpha}_W^2 ,
+\end{multline*}
+где $\jacobi{\mathcal{F}}{\theta}$ --- матрица Якоби векторной функции $\mathcal{F}$:
+\begin{align*}
+    \mathcal{F}_k
+     & = \mathcal{F}(X, \theta^{(k)})
+    = \begin{pmatrix}
+          f(X_1, \theta^{(k)}) \\
+          \dots                \\
+          f(X_n, \theta^{(k)}) \\
+      \end{pmatrix}
+    ,                                                  \\
+    %
+    \jacobi{\mathcal{F}_k}{\theta}
+     & = \jacobi{\mathcal{F}}{\theta}(X, \theta^{(k)})
+    = \begin{pmatrix}
+          \jacobi{f}{\theta_1}(X_1, \theta^{(k)}) & \dots  & \jacobi{f}{\theta_m}(X_1, \theta^{(k)}) \\
+          \vdots                                  & \ddots & \vdots                                  \\
+          \jacobi{f}{\theta_1}(X_n, \theta^{(k)}) & \dots  & \jacobi{f}{\theta_m}(X_n, \theta^{(k)}) \\
+      \end{pmatrix}
+    .
+\end{align*}
+
+Линеаризованная по параметру $\alpha$ метрика
+\[
+    \rho(\eta, \mathcal{F}(X, \theta^{(k)} + \alpha))
+    \approx \norm{\left( \eta - \mathcal{F}_k \right) - \jacobi{\mathcal{F}_k}{\theta} \alpha}_W^2
+\]
+соответствует задаче линейной регрессии с невязкой наблюдений и матрицей Якоби
+\[
+    \eta - \mathcal{F}_k = \jacobi{\mathcal{F}_k}{\theta} \alpha + \varepsilon ,
+\]
+поэтому оптимальное смещение $\widehat{\alpha}$ удовлетворяет нормальной системе:
+\[
+    \left( \jacobi{\mathcal{F}_k}{\theta}^T W \jacobi{\mathcal{F}_k}{\theta} \right) \widehat{\alpha}
+    = \jacobi{\mathcal{F}_k}{\theta}^T W \left( \eta - \mathcal{F}_k \right).
+\]
+и принимается в качестве поправки
+\[
+    \Delta \theta^{(k+1)} = \widehat{\alpha} .
+\]
