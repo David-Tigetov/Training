@@ -799,7 +799,7 @@
                   \end{array}
                   \right .
               \]
-              $\sample{\eta}{n}$ --- выборка, в которой $\eta_k = \modulus{\xi}$. По выборке $\sample{\eta}{n}$ постройте оценку параметра $a$ методами
+              $\sample{\eta}{n}$ --- выборка, в которой $\eta_k = \modulus{\xi_k}$. По выборке $\sample{\eta}{n}$ постройте оценку параметра $a$ методами
               моментов, максимального правдоподобия, порядковых статистик.
 
         \item $\sample{\xi}{n}$ --- выборка из распределения с плотностью вероятности:
@@ -807,7 +807,7 @@
                   p(x; a)
                   = \left \{
                   \begin{array}{ll}
-                      \frac{1}{a} \modulus{x} & \modulus{x} \le a , \\
+                      \frac{1}{a^2} \modulus{x} & \modulus{x} \le a , \\
                       0,                      & \modulus{x} > a .
                   \end{array}
                   \right .
@@ -819,7 +819,7 @@
                   p(x; a)
                   = \left \{
                   \begin{array}{ll}
-                      \frac{2}{a} x & x \in [0, a],     \\
+                      \frac{2}{a^2} x & x \in [0, a],     \\
                       0,            & x \notin [0, a] .
                   \end{array}
                   \right .
@@ -994,7 +994,7 @@
                   p(x; a)
                   = \left \{
                   \begin{array}{ll}
-                      \frac{2}{a} x & x \in [0, a],     \\
+                      \frac{2}{a^2} x & x \in [0, a],     \\
                       0,            & x \notin [0, a] .
                   \end{array}
                   \right .
