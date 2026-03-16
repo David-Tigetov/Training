@@ -1,0 +1,132 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{psamath}
+
+\newif\ifexam
+\examfalse
+
+\newcounter{task}
+\renewcommand{\thetask}{\thesection.\themesymbol.\arabic{task}}
+
+\newcommand{\examination}[1]
+{
+    \ifexam
+        \pagebreak
+        \section{КМ-#1}
+    \else
+        \section{КМ-#1}
+    \fi
+}
+
+\newcommand{\questions}
+{
+    \ifexam
+    \else
+        \begin{center}
+            ВОПРОСЫ
+        \end{center}
+    \fi
+}
+
+\newcommand{\problems}
+{
+    \ifexam
+    \else
+        \begin{center}
+        ЗАДАЧИ
+        \end{center}
+    \fi
+}
+
+\newcommand{\theme}[2]
+{
+    \def\themesymbol{#1}
+    \setcounter{task}{0}
+    \ifexam
+    \else
+    \par
+    \begin{center}
+        #2
+    \end{center}
+    \par
+    \fi
+}
+
+\newcommand{\question}[2]
+{
+    \par
+    \ifx#1S
+        \def\H{3cm}
+        \def\L{П}
+    \else
+        \def\H{2cm}
+        \def\L{С}
+    \fi
+
+    \ifexam
+        \noindent\begin{minipage}[t][\H]{17cm}
+        \hrule
+        \vspace{0.2cm}
+    \fi
+    \textbf{\refstepcounter{task}\thetask(\L)}
+    #2
+    \ifexam
+        \end{minipage}
+        \hrule
+    \fi
+    \par
+}
+
+\newcommand{\problem}[1]
+{
+    \par
+    \ifexam
+        \noindent\begin{minipage}[t][3cm]{17cm}
+        \hrule
+        \vspace{0.2cm}
+    \fi
+    \textbf{\refstepcounter{task}\thetask}
+    #1
+    \ifexam
+        \end{minipage}
+        \hrule
+    \fi
+    \par
+}
+
+\begin{document}
+
+\ifexam\else
+    \title{Теория вероятностей: программа курса.}
+    \author{Тигетов Давид Георгиевич}
+    \maketitle
+\fi
+
+\examination{1}
+\questions
+\input{course/events/questions}
+\input{course/combinatorics/questions}
+\problems
+\input{course/events/problems}
+
+\examination{2}
+\questions
+\input{course/series/questions}
+\input{course/formulae/questions}
+\problems
+\input{course/series/problems}
+\input{course/formulae/problems}
+
+\begin{thebibliography}{1}
+    \bibitem{Gnedenko} Гнеденко Б. В. Курс теории вероятностей / М.: Наука. Глав. ред. физ.-мат. лит., 1988. -- 447 с.
+    \bibitem{Efimov} Ефимов А.В., Поспелов А.С. Сборник задач по математике, часть 4 // М.: Издательство Физико-математической литературы, 2003. -- 432 с.
+    \bibitem{Zaharov} Захаров В. К., Севастьянов Б. А., Чистяков В. П. - Теория вероятностей // М.: Наука, 1983. -- 160с .
+    \bibitem{Korshunov} Коршунов Д. А., Фосс С. Г. - Сборник задач и упражнений по теории вероятностей // Н.: НГУ, 2003. -- 119 с.
+    \bibitem{Sevastyanov} Севастьянов Б. А. Курс теории вероятностей и математической статистик // М.: Наука, 1982. -- 256 с.
+\end{thebibliography}
+
+\end{document}

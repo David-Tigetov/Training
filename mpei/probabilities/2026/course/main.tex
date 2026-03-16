@@ -1,0 +1,40 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{cancel}
+\usepackage{psalec}
+\usepackage{psamath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+
+% \includeonly{variables/theory}
+
+\begin{document}
+
+\title{Теория вероятностей: лекции.}
+\author{Тигетов Давид Георгиевич}
+\maketitle
+
+\begin{flushright}
+    \textit{Да после скучного обеда\\Ко мне забредшего соседа,\\Поймав нежданно за полу,\\Душу трагедией в углу.\\("Евгений Онегин"{},\\А. С. Пушкин)}
+\end{flushright}
+
+\tableofcontents
+
+\chapter{}
+\include{events/theory}
+\include{combinatorics/theory}
+
+\chapter{}
+\include{series/theory}
+\include{formulae/theory}
+
+\chapter{}
+\include{variables/theory}
+
+\end{document}
