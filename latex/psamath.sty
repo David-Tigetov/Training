@@ -1,0 +1,49 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{psamath}[Commands and environments for probabilities and statistics]
+\RequirePackage{amsmath}
+
+\newcommand{\modulus}[1]{\left | #1 \right |}
+\newcommand{\set}[1]{\left\{ #1 \right\}}
+\newcommand{\sequence}[2]{\left \{ #1 \right\}_{#2=1}^\infty}
+\newcommand{\valueof}[2]{\left. #1 \right|_{#2}}
+
+% производные
+\newcommand{\fd}[1]{\frac{d}{d#1}}
+
+% распределения
+\newcommand{\bernulli}[1]{Be \left( #1 \right)}
+\newcommand{\binomial}[2]{B \left( #1, #2 \right)}
+\newcommand{\gaussian}[2]{\mathcal{N} \left( #1, #2 \right)}
+\newcommand{\geometrical}[1]{G \left( #1 \right)}
+\newcommand{\hypergeometrical}[2]{HG \left( #1, #2 \right)}
+\newcommand{\multihypergeometrical}[2]{MHG \left( #1, #2 \right)}
+\newcommand{\multinomial}[2]{MN \left( #1, #2 \right)}
+\newcommand{\negativebinomial}[2]{NB \left( #1, #2 \right)}
+\newcommand{\poisson}[1]{\mathcal{P} \left( #1 \right)}
+\newcommand{\uniform}[2]{\mathcal{R} \left( #1, #2 \right)}
+
+% вероятности
+\newcommand{\probability}[1]{\mathtt{P} \left( #1 \right)}
+
+% моменты
+\newcommand{\expectation}[1]{\mathtt{M} \left[ #1 \right]}
+\newcommand{\variance}[1]{\mathtt{D} \left[ #1 \right]}
+
+% пространства
+\newcommand{\complex}[1][]{%
+\ifx #1%
+\mathbb{C}%
+\else%
+\mathbb{C}^{#1}%
+\fi%
+}
+\newcommand{\real}[1][]{%
+\ifx #1%
+\mathbb{R}%
+\else%
+\mathbb{R}^{#1}%
+\fi%
+}
+
+% системы множеств
+\newcommand{\borel}[1]{\mathcal{B} \left( #1 \right)}

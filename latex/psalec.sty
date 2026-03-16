@@ -1,0 +1,34 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{psalec}[Commands and environments for lectures]
+
+% счетчик для определений, примеров и утверждений
+\newcounter{clausecounter}[chapter]
+% формат вывода счетчика
+\renewcommand{\theclausecounter}{\thechapter.\arabic{clausecounter}}
+
+\newcommand{\openclause}[1]{\par \textbf{#1} \refstepcounter{clausecounter}\theclausecounter}
+\newcommand{\closeclause}{\par $\diamond$ \par}
+
+\newenvironment{definition}{\openclause{Определение}\par}{\closeclause}
+\newenvironment{example}{\openclause{Пример}\par}{\closeclause}
+\newenvironment{statement}[1]{
+    \openclause{Утверждение}
+    \ifx&#1&
+    \else
+        (#1)%
+    \fi
+    \par
+    }
+    {\closeclause}
+\newenvironment{corollary}[1]{
+    \openclause{Следствие}
+    \ifx&#1&
+    \else
+        (#1)%
+    \fi
+    \par
+    }
+    {\closeclause}
+\newcommand{\proof}{\par \textbf{Доказательство.} \par}
+
+\newcommand{\term}[1]{\textit{#1}}
