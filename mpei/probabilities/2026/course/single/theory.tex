@@ -1,0 +1,3641 @@
+\section{Случайные величины}
+
+\subsection{Функции}
+
+Оказывается, на множестве исходов $\Omega$ мы можем определять функции $f(\omega)$, например числовые $f: \Omega \rightarrow \real$.
+
+\begin{example}
+    Пусть в уже известной нам схеме Бернулли с $n = 3$ независимыми испытаниями, функция $f(\omega)$ подсчитывает количество успехов.
+    \begin{center}
+        \begin{tabular}{|c|c|}
+            \hline
+            $\omega$                                                           & $f(\omega)$ \\
+            \hline
+            $(0, 0, 0)$                                                        & 0           \\
+            \hline
+            $\begin{array}{c} (1, 0, 0) \\ (0, 1, 0) \\ (0, 0, 1) \end{array}$ & 1           \\
+            \hline
+            $\begin{array}{c} (1, 1, 0) \\ (1, 0, 1) \\ (0, 1, 1) \end{array}$ & 2           \\
+            \hline
+            $(1, 1, 1)$                                                        & 3           \\
+            \hline
+        \end{tabular}
+    \end{center}
+    В данном случае, нам важно знать только количество успехов, а как именно они происходят не важно.
+\end{example}
+
+\begin{example}
+    Рассмотрим два разных эсперимента: первый --- бросание монетки, а второй --- бросание кубика.
+
+    Пусть для первого эксперимента
+    \begin{enumerate}
+        \item $\Omega_1 = \set{\text{Р}, \text{Г}}$,
+        \item $\mathcal{A}_1 = \set{\varnothing, \set{\text{Р}}, \set{\text{Г}}, \Omega}$
+        \item $\mu_1(\set{\text{Р}}) = \mu(\set{\text{Г}}) = \frac{1}{2}$ --- монета симметричная.
+    \end{enumerate}
+    Определим на множестве исходов $\Omega_1$ функцию $f(\omega)$ --- признак выпадения герба:
+    \begin{center}
+        \begin{tabular}{|c|c|}
+            \hline
+            $\omega$ & $f(\omega)$ \\
+            \hline
+            Р        & 0           \\
+            \hline
+            Г        & 1           \\
+            \hline
+        \end{tabular}
+    \end{center}
+
+    Для второго эксперимента:
+    \begin{enumerate}
+        \item $\Omega_2 = \set{1, 2, 3, 4, 5, 6}$,
+        \item $\mathcal{A}_2 = \set{\varnothing, \set{1, 3, 5}, \set{2, 4, 6}, \Omega}$
+        \item $\mu_2(\set{i}) = \frac{1}{6}$ --- кубик симметричный.
+    \end{enumerate}
+    На множестве исходов $\Omega_2$ определим функцию $g(\omega)$ --- индикатор чётности:
+    \begin{center}
+        \begin{tabular}{|c|c|}
+            \hline
+            $\omega$ & $g(\omega)$ \\
+            \hline
+            1, 3, 5  & 0           \\
+            \hline
+            2, 4, 6  & 1           \\
+            \hline
+        \end{tabular}
+    \end{center}
+
+    Определим вероятности значений $f(\omega)$, функция принимает значение 0, если выпадает решка, и значение 1, если выпадает герб:
+    \begin{gather*}
+        \mu(f(\omega) = 0) = \mu(\set{\text{Р}}) = \frac{1}{2} , \\
+        \mu(f(\omega) = 1) = \mu(\set{\text{Г}}) = \frac{1}{2} .
+    \end{gather*}
+
+    Теперь для функции $g(\omega)$:
+    \begin{gather*}
+        \mu(g(\omega) = 0) = \mu(\set{1, 3, 5}) = \frac{3}{6} = \frac{1}{2} , \\
+        \mu(g(\omega) = 1) = \mu(\set{2, 4, 6}) = \frac{3}{2} = \frac{1}{2} .
+    \end{gather*}
+
+    Таким образом,
+    \begin{center}
+        \begin{tabular}{|c|c|c|}
+            \hline
+            $f$   & 0             & 1             \\
+            \hline
+            $\mu$ & $\frac{1}{2}$ & $\frac{1}{2}$ \\
+            \hline
+        \end{tabular}
+        \hspace{1cm}
+        \begin{tabular}{|c|c|c|}
+            \hline
+            $g$   & 0             & 1             \\
+            \hline
+            $\mu$ & $\frac{1}{2}$ & $\frac{1}{2}$ \\
+            \hline
+        \end{tabular}
+    \end{center}
+    распределения значений функций $f(\omega)$ и $g(\omega)$ абсолютно идентичны, хотя вероятностные пространства и функции различны.
+\end{example}
+
+Это означает, что иногда совершенно не важно, как устроено вероятностное пространство и сама функция, если нас интересует только числовой результат
+эксперимента.
+
+\begin{example}
+    Пусть для второго эксперимента с бросанием кубика и вероятностным пространством $(\Omega_2, \mathcal{A}, \mu_2)$ определим функцию $h$,
+    которая показывает что выпало число не меньше 4:
+    \begin{center}
+        \begin{tabular}{|c|c|}
+            \hline
+            $\omega$ & $h(\omega)$ \\
+            \hline
+            1, 2, 3  & 0           \\
+            \hline
+            4, 5, 6  & 1           \\
+            \hline
+        \end{tabular}
+    \end{center}
+
+    Определим вероятности значений $h(\omega)$:
+    \begin{gather*}
+        \mu(h(\omega) = 0) = \mu(\set{1, 2, 3}) = ? , \\
+        \mu(h(\omega) = 1) = \mu(\set{4, 5, 6}) = ? ,
+    \end{gather*}
+    а нету ни $\set{1, 2, 3}$, ни $\set{4, 5, 6}$ в алгебре $\mathcal{A}_2$, поэтому вероятности посчитать мы не смогли.
+\end{example}
+
+Это показывает, что не все функции нам подходят. А какие подходят?
+
+Если мы собираемся считать вероятности вида $f(\omega) \in B$, для всяких множеств $B \in \real$, то нам нужно чтобы все полные прообразы:
+\[
+    f^{-1}(B) = \set{\omega: f(\omega) \in B}
+\]
+были событиями, то есть попадали в алгебру тех событий, для которых определена вероятность.
+
+Отсюда возникает вопрос, а какие числовые множества $B$ мы собираемся использовать.
+
+Вообще говоря, для рассмотренных примеров нам вполне хватило бы множеств вида $\set{0}$ и $\set{1}$. Если бы их полные прообразы были событиями у нас не
+возникло бы никаких проблем. К сожалению, окружающий нас мир не ограничивается только монетками и кубиками. Ведь есть так много предметов, которые
+можно подбрасывать! Причем количество граней у этих предметов, как вы понимаете, ничем не ограничено.
+
+И если уж выбирать систему множеств на числовой прямой, то уж постараться сделать её достаточно обширной и разнообразной. Почему бы тогда не взять
+множество всех подмножеств $\real$? Видимо потому, что оно будет содержать настолько "затейливые"{} множества, что их прообразы не поместятся
+ни в какую $\sigma$-алгебру никакого вероятностного пространства.
+
+\subsection{Борелевская $\sigma$-алгебра}
+
+Борелевская $\sigma$-алгебра --- вещь весьма загадочная, и никто никогда ни одну не видел, но все только о ней и говорят. Поговорим же и мы!
+
+Итак, нужно взять на числовой прямой все открытые множества (все интервалы, например, являются открытыми множествам, но не только они), и затем представить
+себе минимальную $\sigma$-алгебру, которая включает в себя все такие открытые множества, это и будет борелевская $\sigma$-алгебра на числовой прямой.
+Множества из этой алгебры называются борелевскими.
+
+Ничего явного и конструктивного в этой формулировке нет, не понятно даже почему борелевская $\sigma$-алгебра существует (но она существует),
+для заданного множества сложно проверить является ли оно борелевским (разве что указать процедуру построения множества за конечное либо счётное
+количество шагов, состоящих из конечного или счётного количества операций над другими борелевскими множествами). Кроме того, оказывается что
+борелевскую $\sigma$-алгебру можно определять различными способами (и все они приводят к одной $\sigma$-алгебре), например, можно брать в качестве основы
+систему интервалов $(a, b)$ или систему отрезков $[a, b]$, где $a$ и $b$ любые вещественные или даже только рациональные числа.
+
+Нам будет удобно использовать систему открытых лучей:
+\[
+    \mathcal{L}
+    = \set{( -\infty, x): x \in \real} .
+\]
+
+\begin{definition}
+    \term{Борелевская $\sigma$-алгебра действительных чисел} $\borel{\real}$ --- это наименьшая $\sigma$-алгебра, содержащая систему открытых лучей
+    $\mathcal{L}$.
+\end{definition}
+
+\begin{definition}
+    \term{Борелевское множество} $B$ --- это множество из борелевской $\sigma$-алгебры, $B \in \borel{\real}$.
+\end{definition}
+
+Проверим, что столь многообещающая борелевская $\sigma$-алгебра $\borel{\real}$ содержит хотя бы простые и понятные нам числовые множества:
+\begin{enumerate}
+    \item $(-\infty, b] = \bigcap \limits_{n=1}^\infty \left( -\infty, b + \frac{1}{n} \right)$
+    \item $[a, b) = (-\infty, b) \setminus ( - \infty, a)$,
+    \item $[a, b] = (-\infty, b] \setminus ( - \infty, a)$,
+    \item $(a, b) = (-\infty, b) \setminus ( - \infty, a]$,
+    \item $(a, b] = (-\infty, b] \setminus ( - \infty, a]$,
+    \item $\set{a} = (-\infty, a] \setminus ( - \infty, a)$,
+    \item $\varnothing = \bigcap \limits_{n=1}^\infty \left( a, a + \frac{1}{n} \right)$ --- пустое множество,
+    \item $\real = \bigcup \limits_{n=1}^\infty (-\infty , n)$ --- вся числовая ось,
+    \item $\mathtt{N} = \bigcup \limits_{n=1}^\infty \set{n}$ --- все натуральные числа,
+    \item $\mathtt{Q} = \bigcup \limits_{m=1}^\infty \bigcup \limits_{n=1}^\infty \set{\frac{m}{n}}$ --- все рациональные числа.
+\end{enumerate}
+
+\subsection{Определение}
+
+Теперь у нас есть множество действительных чисел $R$ и борелевская $\sigma$-алгебра $\borel{\real}$, которые можно объединить в пару.
+
+\begin{definition}
+    \term{Измеримое пространство} --- это пара $(X, \mathcal{F})$, где $X$ --- множество и $\mathcal{F}$ --- $\sigma$-алгебра подмножеств $X$.
+\end{definition}
+
+Заметим, что в любом вероятностном пространстве множество исходов $\Omega$ и $\sigma$-алгебра $\mathcal{A}$ вместе тоже образуют измеримое пространство.
+
+\begin{definition}
+    Пусть $(X, \mathcal{F})$ и $(Y, \mathcal{G})$ --- измеримые пространства, функция $f: X \rightarrow Y$ называется
+    $\mathcal{F}/\mathcal{G}$-измеримой, если:
+    \[
+        \forall B \in \mathcal{G}: \set{x: f(x) \in B} \in \mathcal{F} .
+    \]
+\end{definition}
+Суть определения в том, что прообраз любого множества из системы $\mathcal{G}$ обязательно содержится в системе $\mathcal{F}$.
+
+\begin{definition}
+    \term{Вещественная случайная величина} $\xi$ --- это числовая функция $\xi: \Omega \rightarrow \real$, которая является
+    $\mathcal{A} / \borel{\real}$-измеримой.
+\end{definition}
+
+Теперь какое бы множество $B \in \borel{\real}$ мы не взяли, можно быть абсолютно уверенным в том, что полный прообраз $\xi^{-1}(B)$
+будет некоторым событием $A \in \mathcal{A}$, для которого определена вероятность $\mu(A)$.
+
+\subsection{Порождённые $\sigma$-алгебры}
+
+Пусть $\xi$ --- некоторая случайная величина. Представим себе, что мы перебрали все множества $B$ в борелевской $\sigma$-алгебре $\borel{\real}$ и для каждого
+множества $B$ нашли его полный прообраз $\xi^{-1}(B)$ относительно величины $\xi$, а потом собрали все полученные
+полные прообразы в систему множеств
+\[
+    \mathcal{A}(\xi)
+    = \set{A: A = \xi^{-1}(B), B \in \borel{\real}}.
+\]
+Какой же будет эта система множеств $\mathcal{A}(\xi)$?
+
+Поскольку $\xi$ --- случайная величина, то она является измеримой, поэтому все полные прообразы
+$\xi^{-1}(B)$ обязательно входят в состав $\sigma$-алгебры $\mathcal{A}$ вероятностного пространства, поэтому
+система множеств $\mathcal{A}(\xi)$ погружена в $\mathcal{A}$:
+\[
+    \mathcal{A}(\xi) \subseteq \mathcal{A} .
+\]
+
+\begin{statement}{}
+    Система множеств $\mathcal{A}(\xi)$ является $\sigma$-алгеброй.
+
+    \proof
+
+    \begin{enumerate}
+        \item Нужно показать, что $\varnothing \in \mathcal{A}(\xi)$ и $\Omega \in \mathcal{A}(\xi)$, для
+              этого нужно найти два борелевских множества в $\borel{\real}$, полными прообразами которых являются
+              $\varnothing$ и $\Omega$.
+
+              Заметим, что невозможное событие $\varnothing$ является полным прообразом пустого промежутка:
+              \[
+                  \varnothing = \xi^{-1}(\varnothing),
+              \]
+              а достоверное событие $\Omega$ является прообразом всего множества $\real$:
+              \[
+                  \Omega = \xi^{-1}(\real),
+              \]
+              и оба множества $\varnothing \in \borel{\real}$ и $\Omega \in \borel{\real}$ являются борелевскими.
+
+        \item Пусть событие $A \in \mathcal{A}(\xi)$, тогда существует множество $B \in \borel{\real}$,
+              для которого $A$ является полным прообразом:
+              \[
+                  A = \xi^{-1}(B).
+              \]
+              Поскольку $\borel{\real}$ является алгеброй, то дополнение $\overline{B}$ тоже входит в $\borel{\real}$:
+              \[
+                  \overline{B} \in \borel{\real},
+              \]
+              тогда полный прообраз множества $\overline{B}$ должен содержаться в $\mathcal{A}(\xi)$:
+              \[
+                  \xi^{-1}(\overline{B}) \in \mathcal{A}(\xi) .
+              \]
+              Оказывается, $\xi^{-1}(\overline{B})$ и есть противоположное событие $\overline{A}$, действительно,
+              \[
+                  \omega \in A
+                  \Leftrightarrow
+                  \xi(\omega) \in B
+                  \Leftrightarrow
+                  \xi(\omega) \notin \overline{B}
+                  \Leftrightarrow
+                  \omega \notin \xi^{-1}(B)
+              \]
+              Значит $\xi^{-1}(B)$ содержит те и только те исходы $\omega$, которые не содержит $A$, поэтому:
+              \[
+                  \overline{A} = \xi^{-1}(\overline{B}) \in \mathcal{A}(\xi).
+              \]
+
+        \item Теперь нужно показать, что разность, объединение и пересечение событий из $\mathcal{A}(\xi)$
+              тоже является событием из $\mathcal{A}(\xi)$, а для этого нужно найти соответствующие им
+              числовые множества из $\borel{\real}$, которые будут их полными прообразами.
+
+              Рассмотрим два любых события $A_1 \in \mathcal{A}(\xi)$ и $A_2 \in \mathcal{A}(\xi)$,
+              для них найдутся два множества $B_1 \in \borel{\real}$ и $B_2 \in \borel{\real}$, для которых
+              $A_1$ и $A_2$ являются полными прообразами:
+              \begin{gather*}
+                  A_1 = \xi^{-1}(B_1) , \\
+                  A_2 = \xi^{-1}(B_2) .
+              \end{gather*}
+              Поскольку $\borel{\real}$ являтся алгеброй, то $B_1 \setminus B_2 \in \borel{\real}$, тогда
+              полный прообраз $\xi^{-1}(B_1 \setminus B_2) \in \mathcal{A}(\xi)$ и он является разностью $A_1 \setminus A_2$,
+              поскольку:
+              \begin{multline*}
+                  \omega \in A_1 \setminus A_2
+                  \Leftrightarrow
+                  \omega \in \xi^{-1}(B_1) \setminus \xi^{-1}(B_2)
+                  \Leftrightarrow \\
+                  %
+                  \Leftrightarrow
+                  \left\{
+                  \begin{array}{c}
+                      \omega \in \xi^{-1}(B_1) \\
+                      \omega \notin \xi^{-1}(B_2)
+                  \end{array}
+                  \right.
+                  \Leftrightarrow
+                  \left\{
+                  \begin{array}{c}
+                      \xi(\omega) \in B_1 \\
+                      \xi(\omega) \notin B_2
+                  \end{array}
+                  \right.
+                  \Leftrightarrow \\
+                  %
+                  \Leftrightarrow
+                  \xi(\omega) \in B_1 \setminus B_2
+                  \Leftrightarrow
+                  \omega \in \xi^{-1}(B_1 \setminus B_2) ,
+              \end{multline*}
+              это и означает, что
+              \[
+                  A_1 \setminus A_2
+                  = \xi^{-1}(B_1 \setminus B_2)
+                  \in \mathcal{A}(\xi).
+              \]
+
+              Пусть теперь $A_i \in \mathcal{A}(\xi)$ --- события, где индекс $i \in I$ пробегает конечное либо счётное
+              множество индексов $I$ ($I = \set{1, \dots, n}$ либо $I = \set{1, 2, \dots}$). Пусть $A_i$ являются
+              полными прообразами множеств $B_i \in \borel{\real}$:
+              \[
+                  A_i = \xi^{-1}(B_i).
+              \]
+              Рассмотрим объединение событий $A_i$:
+              \[
+                  \bigcup \limits_{i \in I} A_i
+                  = \bigcup \limits_{i \in I} \xi^{-1}(B_i),
+              \]
+              где
+              \begin{multline*}
+                  \omega \in \bigcup \limits_{i \in I} \xi^{-1}(B_i)
+                  \Leftrightarrow
+                  \exists j: \omega \in \xi^{-1}(B_j)
+                  \Leftrightarrow
+                  \xi(\omega) \in B_j
+                  \Leftrightarrow \\
+                  %
+                  \Leftrightarrow
+                  \xi(\omega) \in \bigcup \limits_{i \in I} B_i
+                  \Leftrightarrow
+                  \omega \in \xi^{-1} \left( \bigcup \limits_{i \in I} B_i \right) ,
+              \end{multline*}
+              то есть
+              \begin{equation}
+                  \label{variables:preimage_cup}
+                  \bigcup \limits_{i \in I} \xi^{-1}(B_i)
+                  = \xi^{-1} \left( \bigcup \limits_{i \in I} B_i \right) ,
+              \end{equation}
+              где
+              \[
+                  \bigcup \limits_{i \in I} B_i \in \borel{\real},
+              \]
+              поскольку $\borel{\real}$ является $\sigma$-алгеброй, тогда
+              \[
+                  \bigcup \limits_{i \in I} A_i
+                  = \xi^{-1} \left( \bigcup \limits_{i \in I} B_i \right)
+                  \in \mathcal{A}(\xi) .
+              \]
+
+              Аналогично, пересечение событий $A_i$
+              \[
+                  \bigcap \limits_{i \in I} A_i
+                  = \bigcap \limits_{i \in I} \xi^{-1}(B_i)
+              \]
+              является пересечением полных прообразов
+              \begin{multline*}
+                  \omega \in \bigcap \limits_{i \in I} \xi^{-1}(B_i)
+                  \Leftrightarrow
+                  \forall i \in I: \omega \in \xi^{-1}(B_i)
+                  \Leftrightarrow
+                  \forall i \in I: \xi(\omega) \in B_i
+                  \Leftrightarrow \\
+                  %
+                  \Leftrightarrow
+                  \xi(\omega) \in \bigcap \limits_{i \in I} B_i
+                  \Leftrightarrow
+                  \omega \in \xi^{-1} \left( \bigcap \limits_{i \in I} B_i \right) ,
+              \end{multline*}
+              то есть
+              \begin{equation}
+                  \label{variables:preimage_cap}
+                  \bigcap \limits_{i \in I} \xi^{-1}(B_i)
+                  = \xi^{-1} \left( \bigcap \limits_{i \in I} B_i \right) ,
+              \end{equation}
+              где
+              \[
+                  \bigcap \limits_{i \in I} B_i \in \borel{\real},
+              \]
+              поскольку $\borel{\real}$ является $\sigma$-алгеброй. Таким образом,
+              \[
+                  \bigcap \limits_{i \in I} A_i
+                  = \xi^{-1} \left( \bigcap \limits_{i \in I} B_i \right)
+                  \in \mathcal{A}(\xi).
+              \]
+              Значит система событий $\mathcal{A}(\xi)$ является замкнутой относительно операций разности,
+              а также конечного и счётного объединения и пересечения.
+    \end{enumerate}
+\end{statement}
+
+\begin{definition}
+    \term{$\sigma$-алгебра, порождённая случайной величиной,} --- это $\sigma$-алгебра полных прообразов
+    всех борелевских множеств.
+\end{definition}
+
+Порождённая $\sigma$-алгебра $\mathcal{A}(\xi)$ cодержит все события, которые мы можем наблюдать и различать
+по значениям случайной величины $\xi$, и это не обязательно все события $\mathcal{A}$, то есть некоторые
+события из $\mathcal{A}$ могут оказать ненаблюдаемыми.
+
+\begin{example}
+    Один раз бросают кубик, $\Omega = \set{1, 2, 3, 4, 5, 6}$. Случайная величина $\xi$ --- индикатор чётности
+    количества выпавших очков:
+
+    \begin{center}
+        \begin{tabular}{ccccccc}
+            $\omega$      & 1 & 2 & 3 & 4 & 5 & 6 \\
+            $\xi(\omega)$ & 0 & 1 & 0 & 1 & 0 & 1
+        \end{tabular}
+    \end{center}
+
+    Пусть множество $B = [-2, -0.5) \cup (7, 15)$, тогда полный прообраз
+    \[
+        \xi^{-1}(B) = \varnothing,
+    \]
+    поскольку величина $\xi$ не принимает значений из $B$.
+
+    Пусть $B = (-\infty, 0.2]$, тогда полный прообраз:
+    \[
+        \xi^{-1}(B) = \set{1, 3, 5},
+    \]
+    поскольку $B$ содержит 0, и не содержит 1, и вообще, такой полный прообраз будет у любого множества $B$,
+    которое содержит 0 и не содержит 1.
+
+    Аналогично для $B = (-\infty, -4] \cup (0.9, 1.6) \cup [5, \infty)$ полный прообраз:
+    \[
+        \xi^{-1}(B) = \set{2, 4, 6},
+    \]
+    и такой же полный прообраз будет у любого множества $B$, которое содержит 1 и не содержит 0.
+
+    А у множества $B = \set{0} \cup \set{1}$ полный прообраз:
+    \[
+        \xi^{-1}(B) = \set{1, 2, 3, 4, 5, 6} = \Omega,
+    \]
+    и так будет у всех множеств, которые одновременно содержат и 0, и 1.
+
+    В общем-то мы исчерпали все возможные варианты прообразов, их оказалось не так уж и много для $\xi$,
+    поэтому $\xi$ порождает $\sigma$-алгебру:
+    \[
+        \mathcal{A}(\xi)
+        = \set{\varnothing, \set{1, 3, 5}, \set{2, 4, 6}, \Omega}.
+    \]
+
+    По величине $\xi$ невозможно сказать выпало ли 1 или 2, потому что событие $\set{1, 2} \notin \mathcal{A}(\xi)$
+    и не является наблюдаемым по значениям величины $\xi$.
+\end{example}
+
+\subsection{Распределение}
+
+Пусть у нас есть вероятностное пространство и некоторая случайная величина $\xi$:
+\[
+    \begin{array}{ccc}
+        ( \Omega,              & \mathcal{A},         & \mu ) \\
+        \downarrow \xi(\omega) & \uparrow \xi^{-1}(B) &       \\
+        ( \real,               & \borel{\real},       & ? )   \\
+    \end{array}
+\]
+Чего не хватает? Правильно, не хватает вероятностной меры для множеств из $\borel{\real}$, давайте её определим.
+
+Поскольку случайная величина $\xi$ является $\mathcal{A} / \borel{\real}$-измеримой, то для каждого числового множества $B \in \borel{\real}$
+найдётся событие прообраз $A \in \mathcal{A}$:
+\[
+    A = \set{\omega: \xi(\omega) \in B},
+\]
+для которого определена вероятность $\mu(A)$, тогда мы определим функцию $\lambda$ для борелевских множеств, как соответствующую вероятность прообраза:
+\[
+    B \in \borel{\real} :
+    \lambda(B)
+    = \mu \left( \xi^{-1}(B) \right)
+    = \mu \left( \set{\omega: \xi(\omega) \in B} \right) .
+\]
+
+\begin{statement}{перенос меры}
+    Функция
+    \[
+        \lambda(B) = \mu(\xi^{-1}(B))
+    \]
+    является счётно-аддитивной вероятностной мерой.
+    \proof
+    Нужно проверить, что $\lambda$ удовлетворяет трём аксиомам вероятностной меры.
+    \begin{enumerate}
+        \item \emph{Неотрицательность}: мера любого события $B \in \borel{\real}$:
+              \[
+                  \lambda(B)
+                  = \mu(\xi^{-1}(B)) \ge 0 ,
+              \]
+              поскольку для любого $A \in \mathcal{A}$ мера $\mu(A) \ge 0$.
+        \item \emph{Нормировка}: мы уже знаем, что вся числовая ось $\real \in \borel{\real}$, тогда полный прообраз $\xi^{-1}(\real) \in \mathcal{A}$
+              и это всё множество исходов $\Omega$:
+              \[
+                  \xi^{-1}(\real) = \Omega ,
+              \]
+              тогда
+              \[
+                  \lambda(\real)
+                  = \mu(\xi^{-1}(\real))
+                  = \mu(\Omega)
+                  = 1.
+              \]
+        \item \emph{Счётная аддитивность}: пусть в последовательности $\sequence{B}{i}{1}{\infty}$ множества $B_i \in \borel{\real}$ и попарно не пересекаются,
+              $B_i \cap B_j = \varnothing$ при $i \neq j$. Согласно определению меры $\lambda$:
+              \[
+                  \lambda \left( \bigcup \limits_{i=1}^\infty B_i \right)
+                  = \mu \left( \xi^{-1} \left( \bigcup \limits_{i=1}^\infty B_i \right) \right) ,
+              \]
+              где
+              \[
+                  \xi^{-1} \left( \bigcup \limits_{i=1}^\infty B_i \right)
+                  =
+                  \bigcup \limits_{i=1}^\infty \xi^{-1}(B_i) ,
+              \]
+              согласно равенству \eqref{variables:preimage_cup}, тогда
+              \[
+                  \mu \left( \xi^{-1} \left( \bigcup \limits_{i=1}^\infty B_i \right) \right)
+                  = \mu \left( \bigcup \limits_{i=1}^\infty \xi^{-1}(B_i) \right).
+              \]
+
+              Поскольку множества $B_i$ попарно не пересекаются, то согласно равенству \eqref{variables:preimage_cap}
+              \[
+                  \xi^{-1}(B_i) \cap \xi^{-1}(B_j)
+                  = \xi^{-1}(B_i \cap B_j)
+                  = \xi^{-1}(\varnothing )
+                  = \varnothing
+              \]
+              и полные прообразы также попарно не пересекаются, тогда, используя свойство счётной аддитивности меры $\mu$, получим:
+              \[
+                  \mu \left( \bigcup \limits_{i=1}^\infty \xi^{-1}(B_i) \right)
+                  = \sum \limits_{i=1}^\infty \mu \left( \xi^{-1}(B_i) \right) ,
+              \]
+              и слагаемые ряда
+              \[
+                  \mu \left( \xi^{-1}(B_i) \right)
+                  = \lambda \left( B_i \right) ,
+              \]
+              поэтому
+              \[
+                  \sum \limits_{i=1}^\infty \mu \left( \xi^{-1}(B_i) \right)
+                  = \sum \limits_{i=1}^\infty \lambda \left( B_i \right) .
+              \]
+              Таким образом, полная цепочка равенств:
+              \[
+                  \lambda \left( \bigcup \limits_{i=1}^\infty B_i \right)
+                  = \mu \left( \xi^{-1} \left( \bigcup \limits_{i=1}^\infty B_i \right) \right)
+                  = \mu \left( \bigcup \limits_{i=1}^\infty \xi^{-1}(B_i) \right)
+                  = \sum \limits_{i=1}^\infty \mu \left( \xi^{-1}(B_i) \right)
+                  = \sum \limits_{i=1}^\infty \lambda \left( B_i \right)
+              \]
+              и мера $\lambda$ является счётно-аддитивной.
+    \end{enumerate}
+\end{statement}
+
+Таким образом, функция $\lambda(B)$ борелевских множеств $B$ удовлетворяет всем свойствам вероятностной меры, поэтому
+$(\real, \borel{\real}, \lambda)$ является вероятностным пространством.
+
+Стало быть случайная величина $\xi$ переносит вероятностную меру $\mu$ с алгебры событий $\mathcal{A}$, порождая вероятностную меру $\lambda$
+для борелевской $\sigma$-алгебры $\borel{\real}$.
+
+\begin{definition}
+    \term{Распределение (вероятностей)} случайной величины --- это вероятностная мера борелевских множеств, порождаемая случайной величиной.
+\end{definition}
+
+Вообще говоря, можно изучать распределение $\lambda$, не имея никакого представления о том, как устроена случайная $\xi(\omega)$ и каким является вероятностное
+пространство $(\Omega, \mathcal{A}, \mu)$, поэтому в некоторых случаях оно в явном виде и не формулируется.
+
+Распределение $\lambda$ является вероятностью борелевских множеств $B \in \borel{\real}$ на числовой прямой, но задавать распределение $\lambda$,
+непосредственно указывая её значения для всех борелевских множеств, возможно только в простых случаях, поэтому обычно определяют распределение $\lambda$ на
+какой-либо простой системе множеств $\mathcal{B}_0 \subseteq \borel{\real}$, а потом продолжают распределение с $\mathcal{B}_0$ на всю борелевскую
+$\sigma$-алгебру $\borel{\real}$.
+
+В частности, можно задать значение распределения $\lambda$ для интервалов системы лучей
+\[
+    \mathcal{L}
+    = \set{ (-\infty, x): x \in \real} ,
+\]
+и поскольку $\mathcal{L}$ порождает борелевскую $\sigma$-алгебру $\borel{\real}$, как наименьшую $\sigma$-алгебру, содержащую $\mathcal{L}$, то значения
+распределения $\lambda$ с интервалов $(-\infty, x)$ будут продолжены на все числовые множества борелевской $\sigma$-алгебры $\borel{\real}$, причём
+единственным образом.
+
+\subsection{Функция распределения}
+
+Рассмотрим систему лучей
+\[
+    \mathcal{L}
+    = \set{ (-\infty, x): x \in \real}.
+\]
+Поскольку система $\mathcal{L}$ содержится в борелевской алгебре $\borel{\real}$, то для интервалов из $\mathcal{L}$ определена мера $\lambda$:
+\[
+    \lambda \left( (-\infty, x) \right)
+    = \mu(\set{\omega: \xi(\omega) \in (-\infty, x)}) = \mu(\set{\omega: \xi(\omega) < x}).
+\]
+Заметим, что правая часть зависит от $x$ и является функцией $x$.
+
+\begin{definition}
+    \term{Функция распределения} случайной величины $\xi$ --- это функция, значениями которой являются вероятности событий $\xi < x$:
+    \[
+        F(x)
+        = \lambda \left( (-\infty, x) \right)
+        = \mu(\set{\omega: \xi(\omega) < x})
+    \]
+\end{definition}
+В литературе можно встретить определение с нестрогим знаком $\xi \le x$, что несколько меняет поведение функции распределения, но в целом суть остаётся прежней.
+
+Нам вполне достаточно функции распределения $F(x)$ для вычисления вероятностей простых борелевских множеств.
+
+\begin{center}
+    \fbox{
+        \begin{minipage}{9cm}
+            Везде далее используется сокращённые записи:
+            \begin{gather*}
+                \xi \in B \leftrightarrow \set{\omega: \xi(\omega) \in B} , \\
+                \lim_{x \rightarrow a+0} F(x) \leftrightarrow F(a+0) , \\
+                \lim_{x \rightarrow a-0} F(x) \leftrightarrow F(a-0) , \\
+            \end{gather*}
+        \end{minipage}
+    }
+\end{center}
+
+\begin{statement}{вероятности промежутков}
+    Пусть $F(x)$ --- функция распределения случайной величины $\xi(\omega)$, тогда:
+    \begin{enumerate}
+        \item $\mu(\xi \le b) = F(b+0)$
+        \item $\mu(a \le \xi < b) = F(b) - F(a)$,
+        \item $\mu(a \le \xi \le b) = F(b+0) - F(a)$,
+        \item $\mu(a < \xi < b) = F(b) - F(a+0)$,
+        \item $\mu(a < \xi \le b) = F(b+0) - F(a+0)$,
+        \item $\mu(\xi = a) = F(a+0) - F(a)$.
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+
+        \item Из равенства для числовых множеств
+              \[
+                  (-\infty, b] = \bigcap \limits_{n=1}^\infty \left( -\infty, b + \frac{1}{n} \right)
+              \]
+              следует равенство для событий
+              \[
+                  \xi \le b = \bigcap \limits_{n=1}^\infty \left( \xi < b + \frac{1}{n} \right) .
+              \]
+              В правой части события вложены
+              \[
+                  \left( \xi < b + \frac{1}{n+1} \right) \subseteq \left( \xi < b + \frac{1}{n} \right) ,
+              \]
+              поэтому можно воспользоваться свойством непрерывности вероятностной меры $\mu$:
+              \[
+                  \mu(\xi \le b)
+                  = \lim \limits_{n \rightarrow \infty} \mu \left( \xi < b + \frac{1}{n} \right)
+                  = \lim \limits_{n \rightarrow \infty} F \left( b + \frac{1}{n} \right)
+                  = F(b+0) .
+              \]
+              Существование предела $F(b+0)$ без доказательства.
+
+        \item Разложим промежуток:
+              \begin{gather*}
+                  (-\infty, b) = (-\infty, a) \cup [a, b) , \\
+                  \xi < b = (\xi < a) \cup (a \le \xi < b) .
+              \end{gather*}
+              События в правой части несовместны, используя конечную аддитивность вероятностной меры $\mu$, получим:
+              \begin{align*}
+                  \mu(\xi < b)       & = \mu(\xi < a) + \mu(a \le \xi < b) , \\
+                  F(b)               & = F(a) + \mu(a \le \xi < b) ,         \\
+                  \mu(a \le \xi < b) & = F(b) - F(a) .
+              \end{align*}
+
+        \item Аналогично
+              \begin{gather*}
+                  (-\infty, b] = (-\infty, a) \cup [a, b] , \\
+                  \xi \le b = (\xi < a) \cup (a \le \xi \le b) , \\
+                  \mu(\xi \le b) = \mu(\xi < a) + \mu(a \le \xi \le b) , \\
+                  F(b + 0) = F(a) + \mu(a \le \xi \le b) ,         \\
+                  \mu(a \le \xi \le b)  = F(b+0) - F(a) .
+              \end{gather*}
+        \item Аналогично
+              \begin{gather*}
+                  (-\infty, b) = (-\infty, a] \cup (a, b) , \\
+                  \xi < b = (\xi \le a) \cup (a < \xi < b) , \\
+                  \mu(\xi < b) = \mu(\xi \le a) + \mu(a < \xi < b) , \\
+                  F(b) = F(a+0) + \mu(a < \xi < b) ,         \\
+                  \mu(a < \xi < b)  = F(b) - F(a+0) .
+              \end{gather*}
+
+        \item Аналогично
+              \begin{gather*}
+                  (-\infty, b] = (-\infty, a] \cup (a, b] , \\
+                  \xi \le b = (\xi \le a) \cup (a < \xi \le b) , \\
+                  \mu(\xi \le b) = \mu(\xi \le a) + \mu(a < \xi \le b) , \\
+                  F(b+0) = F(a+0) + \mu(a < \xi \le b) ,         \\
+                  \mu(a < \xi \le b)  = F(b+0) - F(a+0) .
+              \end{gather*}
+        \item В силу уже доказанного в пункте 3:
+              \[
+                  \mu(\xi = a)
+                  \mu(a \le \xi \le a) = F(a+0) - F(a)
+              \]
+    \end{enumerate}
+\end{statement}
+
+\begin{statement}{свойства функции распределения}
+    Пусть $F(x)$ --- функция распределения случайной величины $\xi(\omega)$, тогда:
+    \begin{enumerate}
+        \item $F(x)$ --- неубывающая, $a \le b: F(a) \le F(b)$,
+        \item $F(x)$ --- непрерывна слева: $F(a-0) = F(a)$ .
+        \item $\lim \limits_{x \rightarrow -\infty} F(x) = 0$, $\lim \limits_{x \rightarrow +\infty} F(x) = 1$.
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Пусть $a \le b$, тогда
+              \begin{gather*}
+                  \xi(\omega) < a \Rightarrow \xi(\omega) < b \\
+                  (\xi < a) \subseteq (\xi < b) , \\
+                  \mu(\xi < a) \le \mu(\xi < b) , \\
+                  F(a) \le F(b) .
+              \end{gather*}
+
+        \item Рассмотрим последовательность вложенных промежутков $\sequence{B}{n}{1}{\infty}$, $B_n = \left[ a - \frac{1}{n}, a \right)$:
+              \[
+                  B_{n+1} = \left[ a - \frac{1}{n+1}, a \right) \subset \left[ a - \frac{1}{n}, a \right) = B_n.
+              \]
+              Заметим, что
+              \[
+                  \bigcap \limits_{n=1}^\infty B_n = \varnothing ,
+              \]
+              действительно, если предположить, что существует $x \in \bigcap \limits_{i=1}^\infty B_i$, то $x < a$, тогда найдётся $m$ такое, что
+              $x < a - \frac{1}{m}$, тогда $x \notin B_m$ откуда $x \notin \bigcap \limits_{i=1}^\infty B_i$, противоречие.
+
+              Мера $\lambda$ является вероятностной мерой, поэтому она является непрерывной, тогда
+              \[
+                  \lim_{n \rightarrow \infty} \lambda(B_n) = \lambda(\varnothing) = 0 .
+              \]
+              Используя вероятности для промежутков:
+              \[
+                  \lambda(B_n)
+                  = \mu(\xi \in B_n)
+                  = \mu \left(a - \frac{1}{n} \le \xi < a \right)
+                  = F(a) - F \left( a - \frac{1}{n} \right) ,
+              \]
+              тогда
+              \begin{gather*}
+                  \lim_{n \rightarrow \infty} \left( F(a) - F \left( a - \frac{1}{n} \right) \right) = 0 , \\
+                  F(a) = \lim_{n \rightarrow \infty} F \left( a - \frac{1}{n} \right) = F(a-0) .
+              \end{gather*}
+              Существование предела $F(a-0)$ без доказательства.
+
+        \item Рассмотрим последовательность вложенных промежутков $\sequence{C}{n}{1}{\infty}$, $C_n = [-n, n)$:
+              \[
+                  C_n = [-n, n) \subset [- (n+1), n+1) = C_{n+1} .
+              \]
+              Счетное объединение $C_n$ совпадает со всей числовой осью:
+              \[
+                  \bigcup_{n=1}^\infty C_n = \real ,
+              \]
+              поскольку для любого $x$ найдётся $m$, для которого $x \in C_m \subset \bigcup \limits_{n=1}^\infty C_n$.
+
+              В силу непрерывности вероятностной меры $\lambda$:
+              \[
+                  \lim_{n \rightarrow \infty} \lambda(C_n) = \lambda(\real) = 1 .
+              \]
+              Меры в левой части:
+              \[
+                  \lambda(C_n)
+                  = \mu(\xi \in C_n)
+                  = \mu(-n \le \xi < n)
+                  = F(n) - F(-n).
+              \]
+              Таким образом,
+              \begin{gather*}
+                  \lim_{n \rightarrow \infty} \left( F(n) - F(-n) \right) = 1, \\
+                  \lim_{n \rightarrow \infty} F(n) - \lim_{n \rightarrow \infty} F(-n) = 1 ,
+              \end{gather*}
+              где пределы в правой части существуют, поскольку $F(n)$ неубывающая и ограниченная сверху последовательность, а $F(-n)$ невозрастающая
+              и ограниченная снизу последовательность. Ограниченность значения функции распределения следует из свойств вероятностной меры $\mu$:
+              \begin{gather*}
+                  0 \le \mu(\xi < x) \le 1 , \\
+                  0 \le F(x) \le 1 .
+              \end{gather*}
+              Также в силу ограниченности разность пределов может быть равна 1 только в одном случае, когда:
+              \begin{gather*}
+                  \lim_{n \rightarrow \infty} F(n) = 1, \\
+                  \lim_{n \rightarrow \infty} F(-n) = 0 ,
+              \end{gather*}
+              откуда
+              \begin{gather*}
+                  \lim_{x \rightarrow +\infty} F(x) = \lim_{n \rightarrow \infty} F(n) = 1, \\
+                  \lim_{x \rightarrow -\infty} F(x) = \lim_{n \rightarrow \infty} F(-n) = 0 .
+              \end{gather*}
+              Существование пределов в левой части без доказательства.
+    \end{enumerate}
+\end{statement}
+
+Итак, каждому распределению вероятностей $\lambda$ соответствует некоторая функция распределения $F(x)$, которая необходимо обладает упомянутым выше
+тремя свойствами. Оказывается, что если взять любую функцию $F(x)$, которая удовлетворяет трём свойствам функции распределения, то для неё найдётся
+распределение вероятностей $\lambda$, для которой $F(x)$ будет функцией распределения, более того, найдётся и вероятностное пространство, и случайная
+величина $\xi$, для которой $\lambda$ будет распределением вероятностей.
+
+\subsection{Типы распределений и случайных величин}
+
+Какими вообще могут быть распределения вероятностей?
+
+Мы сможем ответить на этот вопрос, если задумаемся о том, чем занимается распределение. Каждое распределение разбивает единичную вероятность на части и
+каким-то образом распределяет эти части по некоторому числовому множеству $C$:
+\[
+    \lambda(C) = 1.
+\]
+Конечно, в качестве множества $C$ всегда можно всю числовую прямую $\real$, но во многих случаях такое множество $C$ оказывается существенно меньше,
+и характер множества $C$ является определяющим в вопросе о типе распределения.
+
+Если множество $C$ состоит из конечного или счётного множества точек числовой прямой, то в этих точках неизбежно возникает концетрация вероятности,
+так получаются дискретные распределения.
+
+Если множество $C$ континуальное и достаточно "слитное"{}, чтобы иметь ненулевую линейную меру Лебега, например, представляет собой отрезок,
+то по множеству $C$ можно размазать вероятность, как манную кашу по тарелке, где-то потоньше, а где-то потолще, и тогда появляется возможность определить
+плотность, с которой распределена вероятность, и так получаются абсолютно непрерывные распределения.
+
+Иногда встречаются и весьма загадочные множества $C$, которые не являются счётными, то есть в них достаточно много точек числовой прямой, чтобы
+избежать концентрации вероятности, но в то же время точки так разбросаны и разрежены, что имеют нулевую линейную меру, и поэтому для них не удаётся
+определить плотность распределения вероятности, такие распределения называют сингулярно непрерывными.
+
+Наконец, можно представить себе, что множество $C$ включает в себя несколько множеств из числа тех трёх типов, которые представлены выше, так получаются
+смешанные распределения.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[->, every node/.style={draw,sloped,anchor=south}, every text node part/.style={align=center}]
+        \node (variables) at (-1, 0) {Распределения};
+        \node [shape=ellipse] (discrete) at (-4, -1.5) {Дискретные};
+        \node [shape=ellipse] (contiguous) at (2, -1.5) {Непрерывные};
+        \node [shape=ellipse] (singular) at (1, -4) {Сингулярно\\непрерывные};
+        \node [shape=ellipse] (absolute) at (6, -4) {Абсолютно\\непрерывные};
+        \node [shape=ellipse] (mixture) at (-1, -6) {Смешанные};
+
+        \path (variables) edge (discrete);
+        \path (variables) edge (contiguous);
+        \path (contiguous) edge (singular);
+        \path (contiguous) edge (absolute);
+        \path (discrete) edge (mixture);
+        \path (singular) edge (mixture);
+        \path (absolute) edge (mixture);
+    \end{tikzpicture}
+    \caption{Типы случайных величин.}
+\end{figure}
+
+\subsubsection{Дискретные}
+
+\begin{definition}
+    \term{Дискретное} распределение --- это распределение, для которого существует конечное или счётное множество $C$, вероятность которого равна 1:
+    \[
+        \lambda(C) = 1.
+    \]
+\end{definition}
+
+Если выписать все точки множества $C$:
+\[
+    C
+    = \set{c_i: i \in I} ,
+\]
+где $I$ --- конечное или счётное множество индексов, тогда $C$ можно представить в виде объединения одноточечных множеств:
+\[
+    C
+    = \bigcup \limits_{i \in I} \set{b_i}
+\]
+и в силу счётной аддитивности распределения $\lambda$:
+\[
+    \lambda(C)
+    = \lambda \left( \bigcup \limits_{i \in I} \set{c_i} \right)
+    = \sum \limits_{i \in I} \lambda(\set{c_i})
+    = 1.
+\]
+Будем считать, что мы не берём в множество $C$ лишних точек $b_i$, для которых $\lambda(\set{b_i}) = 0$, тогда:
+\[
+    \lambda(\set{b_i}) > 0,
+\]
+то есть дискретное распределение сконцентрировано в отдельных точках числовой прямой.
+
+\begin{definition}
+    \term{Атом} распределения $c$ --- это число с ненулевой вероятностью:
+    \[
+        \lambda(c) > 0.
+    \]
+\end{definition}
+
+\begin{definition}
+    \term{Дискретная} случайная величина --- случайная величина с дискретным распределением.
+\end{definition}
+
+\begin{definition}
+    \term{Дискретная} функция распределения --- функция распределения дискретного распределения.
+\end{definition}
+
+Если случайная величина $\xi$ имеет дискретное распределение, тогда
+\[
+    \lambda(\set{c_i})
+    = \mu(\xi = c_i),
+\]
+и величина $\xi$ только значения атомов $c_i$ принимает с ненулевой вероятностью, а все остальные значения --- с нулевой, поэтому
+для любого борелевского множества $B \in \borel{\real}$ распределение:
+\[
+    \lambda(B)
+    = \mu(\xi \in B)
+    = \mu \left( \bigcup \limits_{c_i \in B} ( \xi = c_i ) \right)
+    = \sum_{c_i \in B} \mu(\xi = c_i) .
+\]
+равно сумме вероятностей тех атомов, которые содержатся в множестве $B$.
+
+Если в качестве множества $B$ использовать интервалы вида $(-\infty, x)$, то получим значения функции распределения
+\[
+    F(x)
+    = \sum_{c_i < x} \mu(\xi = c_i) .
+\]
+Функция распределения является кусочно--постоянной, сохраняет своё значение между соседними атомами, а в каждом атоме $c_k$ имеет разрыв величины
+вероятности атома $\mu(\set{\xi = c_k})$:
+\begin{multline*}
+    F(c_k + 0) - F(c_k)
+    = \lim_{x \rightarrow c_k + 0} F(x) - F(c_k) = \\
+    %
+    = \lim_{x \rightarrow c_k + 0} \sum_{c_i < x} \mu(\xi = c_i) - \sum_{c_i < c_k} \mu(\xi = c_i) = \\
+    %
+    = \sum_{c_i < c_k} \mu(\xi = c_i) + \mu(\xi = c_k) - \sum_{c_i < c_k} \mu(\xi = c_i)
+    = \mu(\xi = c_k),
+\end{multline*}
+поскольку сумма под пределом всегда отличается на одно слагаемое --- $\mu(\xi = a_k)$.
+
+Обычно, распределение $\lambda$ дискретной случайной величины описывают с помощью таблицы атомов $c_i$
+и вероятностей
+\[
+    p_i
+    = \lambda(\set{c_i})
+    = \mu(\xi = c_i) ,
+\]
+\begin{center}
+    \begin{tabular}{|c||c|c|c|}
+        \hline
+        $c_i$ & $a_1$ & $a_2$ & \dots \\
+        \hline
+        $p_i$ & $p_1$ & $p_2$ & \dots \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\begin{example}
+    Рассмотрим схему Бернулли с $n = 3$ независимыми испытаниями и вероятностью "успеха"{} $p = 0.4$. Пусть случайная величина $\xi$ является
+    количеством "успехов"{}, тогда распределение случайной величины является дискретным с атомами 0, 1, 2, 3 и вероятностями
+    \begin{align*}
+        p_0
+        = & \mu(\xi = 0)
+        = C_3^0 0.4^0 (1 - 0.4)^{3-0}
+        = 0.6^3
+        = 0.216 ,        \\
+        p_1
+        = & \mu(\xi = 0)
+        = C_3^1 0.4^1 (1 - 0.4)^{3-1}
+        = 3 \cdot 0.4 \cdot 0.6^2
+        = 0.432 ,        \\
+        p_2
+        = & \mu(\xi = 0)
+        = C_3^2 0.4^2 (1 - 0.4)^{3-2}
+        = 3 \cdot 0.4^2 \cdot 0.6
+        = 0.288 ,        \\
+        p_3
+        = & \mu(\xi = 0)
+        = C_3^3 0.4^3 (1 - 0.4)^{3-3}
+        = 0.4^3
+        = 0.64 .
+    \end{align*}
+    Таблица атомов и вероятностей:
+    \begin{center}
+        \begin{tabular}{|c||c|c|c|c|c|}
+            \hline
+            $k$   & 0     & 1     & 2     & 3    \\
+            \hline
+            $p_k$ & 0.216 & 0.432 & 0.288 & 0.64 \\
+            \hline
+        \end{tabular}
+    \end{center}
+
+    Функция распределения
+    \[
+        F(x)
+        = \left\{
+        \begin{array}{ll}
+            0,                            & x \le 0       \\
+            0.216,                        & 0 < x \le 1 , \\
+            0.216 + 0.432,                & 1 < x \le 2 , \\
+            0.216 + 0.432 + 0.288,        & 2 < x \le 3 , \\
+            0.216 + 0.432 + 0.288 + 0.64, & 3 < x ,
+        \end{array}
+        \right.
+        = \left\{
+        \begin{array}{cc}
+            0,     & x \le 0       \\
+            0.216, & 0 < x \le 1 , \\
+            0.648, & 1 < x \le 2 , \\
+            0.936, & 2 < x \le 3 , \\
+            1,     & 3 < x ,
+        \end{array}
+        \right.
+    \]
+\end{example}
+
+\subsubsection{Непрерывные}
+
+\begin{definition}
+    \term{Абсолютно непрерывное} распределение $\lambda$ --- это распределение, для которого найдётся неотрицательная функция $f(x) \ge 0$ такая,
+    что для всех борелевских множеств $B \in \borel{\real}$:
+    \[
+        \lambda(B)
+        = \int \limits_B f(x) dx,
+    \]
+    распределение для $B$ определяется интегралом от $f(x)$ на множестве $B$.
+\end{definition}
+Вообще говоря, интеграл в этом определении --- это интеграл по линейной мере Лебега на числовой прямой $\real$,
+но если вам не знаком такой интеграл, то можно считать, что это привычный интеграл Римана.
+
+\begin{definition}
+    \term{Абсолютно непрерывная} случайная величина --- это случайная величина с абсолютно непрерывным распределением.
+\end{definition}
+
+\begin{definition}
+    \term{Абсолютно непрерывная} функция распределения --- это функция распределения абсолютно непрерывного распределения.
+\end{definition}
+
+\begin{definition}
+    \term{Функция плотности распределения вероятностей} абсолютно непрерывной случайной величины ---
+    это неотрицательная функция $f(x) \ge 0$ такая, что распределение случайной величины $\lambda$
+    для любого борелевского множества $B \in \borel{\real}$ является интегралом от $f(x)$ на множестве $B$:
+    \[
+        \lambda(B)
+        = \int \limits_B f(x) dx.
+    \]
+\end{definition}
+
+В общем случае, распределение $\lambda$ абсолютно непрерывной случайной величины может быть неоднородным и для отрезков $[x, x + \Delta x]$
+одинаковой длины $\Delta x$ распределение $\lambda$ может зависеть от $x$, в то время как линейная мера $dx$ является однородной и для всех таких отрезков
+всегда будет равна длине $\Delta x$ и чтобы компенсировать неоднородность необходимо умножить длину отрезка на множитель $f(x)$, который показывает
+насколько плотно сосредоточено распределение в точке $x$. В каком-то смысле введение плотности $f(x)$ --- это пересчёт с неоднородной меры $\lambda$ на
+однородную меру $dx$, а сама плотность $f(x)$ --- это производная меры $\lambda$ по мере $dx$.
+
+Из определения сразу получается условие нормировки для плотности, если в качестве $B$ взять множество $\real$:
+\[
+    \int \limits_{-\infty}^\infty f(x) dx
+    = \lambda(\real)
+    = 1.
+\]
+Кроме того, для абсолютно непрерывной случайной величины попадание в любую точку всегда имеет нулевую вероятность:
+\[
+    \mu(\xi = a)
+    = \lambda(\set{a})
+    = \int \limits_{\set{a}} f(x) dx
+    = 0.
+\]
+Это показывает, что у абсолютно непрерывных распределений нет атомов и вероятность распределяется очень "гладко".
+
+Если в определении в качестве $B$ использовать интервалы $(-\infty, x)$, то получим соотношение, которое связывает
+функцию распределения и плотность распределения:
+\[
+    F(x)
+    = \lambda((-\infty, x))
+    = \int \limits_{-\infty}^x f(t) dt ,
+\]
+и если функция распределения $F(x)$ дифференцируема в точке $x_0$, тогда
+\[
+    \valueof{\left(\fd{x} F(x)\right)}_{x_0}
+    = \valueof{\left( \fd{x} \int \limits_{-\infty}^x f(t) dt \right)}_{x_0}
+    = \valueof{f(x)}_{x_0}
+    = f(x_0) .
+\]
+
+\begin{example}
+    Пожалуй, самым простым примером абсолютно непрерывного распределения является равномерное распределение $\uniform{a}{b}$ с плотностью распределения:
+    \[
+        f(x)
+        = \left\{
+        \begin{array}{cc}
+            0,             & x < a ,         \\
+            \frac{1}{b-a}, & a \le x \le b , \\
+            0,             & b < x .
+        \end{array}
+        \right.
+    \]
+    Функция распределения
+    \[
+        F(x)
+        = \int \limits_{-\infty}^x f(t) dt
+        = \left\{
+        \begin{array}{cc}
+            \int \limits_{-\infty}^x 0 dt,                                                             & x < a ,        \\
+            \int \limits_{-\infty}^a 0 dt + \int \limits_a^x \frac{1}{b-a} dt,                         & a \le x \le b, \\
+            \int \limits_{-\infty}^a 0 dt + \int \limits_a^b \frac{1}{b-a} dt + \int \limits_a^b 0 dt, & b < x .
+        \end{array}
+        \right.
+        = \left\{
+        \begin{array}{cc}
+            0,               & x < a ,        \\
+            \frac{x-a}{b-a}, & a \le x \le b, \\
+            1,               & b < x .
+        \end{array}
+        \right.
+    \]
+\end{example}
+
+\begin{definition}
+    \term{Сингулярно непрерывное} распределение $\lambda$ --- это распределение, для которого существует борелевское множество $C \in \borel{\real}$
+    с нулевой линейной мерой Лебега
+    \[
+        l(C) = 0 ,
+    \]
+    для которого
+    \[
+        \lambda(C) = 1,
+    \]
+    но при этом для любого $c \in C$:
+    \[
+        \lambda(\set{c}) = 0.
+    \]
+\end{definition}
+
+Множество $C$ в определении не может быть конечным или счётным, действительно, если бы $C = \set{c_i: i \in I}$, где $I$ --- конечное или счётное множество
+индексов, тогда из счётной аддитивности распределения $\lambda$:
+\[
+    \lambda(C)
+    = \lambda \left( \bigcup \limits_{i \in I} \set{c_i} \right)
+    = \sum \limits_{i \in I} \lambda ( \set{c_i} )
+    = 0
+\]
+поскольку из определения $\lambda(\set{c}) = 0$ для всех $c \in C$. Так что в этом случае,
+\[
+    \lambda(C) = 0 \neq 1,
+\]
+и совсем не 1, как требуется в определении, поэтому множество $C$ не конечное и не счётное.
+
+И в то же время у множества $C$ нулевая мера Лебега, поэтому $C$ в такой степени "разреженное"{} и настолько "дырявое"{},
+что для него невозможно определить плотность, потому что интеграл по $C$, имеющему нулевую меру Лебега, будет равен нулю для любой плотности.
+
+\begin{example}
+    \term{Сигнулярно непрерывная} случайная величина --- это величина с сингулярно непрерывным распределением.
+\end{example}
+
+\begin{example}
+    \term{Сигнулярно непрерывная} функция распределения --- это функция распределения сингулярно непрерывного распределения.
+\end{example}
+
+\begin{example}
+    Примером сингулярно непрерывной функции распределения является лестница Кантора.
+\end{example}
+
+Абсолютно непрерывные и сингулярно непрерывные распределения не имеют атомов, то есть для таких распределений $\lambda$ на одноэлементных множествах
+получаются нулевые значения:
+\[
+    \lambda(\set{c}) = 0,
+\]
+поэтому соответствующие функции распределения являются непрерывными. Все функции распределения непрерывны слева в любой точке $c$:
+\[
+    F(c) - F(c - 0) = 0,
+\]
+а в данном случае есть ещё и непрерывность справа в точке $c$:
+\[
+    F(c + 0) - F(c)
+    = \lambda(\set{c})
+    = 0.
+\]
+
+\subsubsection{Смешанные}
+
+Согласно теореме Лебега любое распределение $\lambda$ можно представить в виде выпуклой комбинации дискретного $\lambda_d$,
+абсолютно непрерывного $\lambda_a$ и сингулярно непрерывного $\lambda_s$ распределений (относительно меры Лебега):
+\[
+    \lambda(B)
+    = \alpha_d \lambda_d(B) + \alpha_a \lambda_a(B) + \alpha_s \lambda_s(B),
+\]
+где $B \in \borel{\real}$ --- любое борелевское множество и
+\begin{gather*}
+    \alpha_d \ge 0, \alpha_a \ge 0, \alpha_s \ge 0, \\
+    \alpha_d + \alpha_a + \alpha_s = 1 .
+\end{gather*}
+
+Если $B = (-\infty, x)$, то совершенно аналогичное разложение имеет функция распределения:
+\[
+    F(x)
+    = \alpha_d F_d(x) + \alpha_a F_a(x) + \alpha_s F_s(x),
+\]
+где $F_d(x)$, $F_a(x)$, $F_s(x)$ --- дискретная, абсолютно и сингулярно непрерывные функции распределения соответственно.
+
+\begin{example}
+    Будем выбирать значение случайной величиной $\xi$ по следующему правилу: бросим кубик, если выпадет 1, то возьмем значение 0.3, а если не выпадет,
+    тогда с равной вероятностью выберем любое значение из отрезка $[0, 2]$.
+
+    Вероятность выпадения 1 при броске кубика равна $\frac{1}{6}$, поэтому у распределения $\lambda$ величины $\xi$ есть один атом 0.3, на который приходится
+    вероятность $\frac{1}{6}$, а остальная вероятность $\frac{5}{6}$ равномерно распределена на отрезке $[0, 2]$:
+    \[
+        \lambda(B)
+        = \frac{1}{6} \lambda_d(B) + \frac{5}{6} \lambda_a(B),
+    \]
+    где $\lambda_d$ --- дискретное распределение с одним атомом $0.3$ и вероятностью 1:
+    \[
+        \lambda_d(B)
+        = \left\{
+        \begin{array}{cc}
+            1, & 0.3 \in B ,    \\
+            0, & 0.3 \notin B ,
+        \end{array}
+        \right.
+    \]
+    и $\lambda_a$ --- абсолютно непрерывное распределение с плотностью:
+    \[
+        f(x)
+        = \left\{
+        \begin{array}{cc}
+            \frac{1}{2}, & x \in [0, 2],    \\
+            0,           & x \notin [0, 2].
+        \end{array}
+        \right.
+    \]
+
+    Функция распределения $F(x)$ величины $\xi$:
+    \[
+        F(x)
+        = \frac{1}{6} F_d(x) + \frac{5}{6} F_a(x)
+        = \left\{
+        \begin{array}{cc}
+            0,                                           & x < 0 ,          \\
+            0 + \frac{5}{6} \cdot \frac{x}{2},           & 0 \le x \le 0.3, \\
+            \frac{1}{6} + \frac{5}{6} \cdot \frac{x}{2}, & 0.3 < x \le 1,   \\
+            1,                                           & x > 1 .
+        \end{array}
+        \right.
+        ,
+    \]
+    где
+    \[
+        F_d(x)
+        = \left\{
+        \begin{array}{cc}
+            0, & x \le 0.3 , \\
+            1, & x > 0.3 ,
+        \end{array}
+        \right.
+        F_a(x)
+        = \left\{
+        \begin{array}{cc}
+            0,           & x < 0 ,        \\
+            \frac{x}{2}, & 0 \le x \le 1, \\
+            1,           & x > 1 .
+        \end{array}
+        \right.
+    \]
+\end{example}
+
+\subsection{Основные распределения}
+
+На практике часто встречаются типовые задачи, в которых фигурируют одни и те же распределения.
+
+Распределение Бернулли --- это распределение различных индикаторных случайных величин, которые сигнализируют "1"{} о том, что произошло некоторое событие,
+имеющее вероятность $p$, и принимают значение "0"{}, если событие не произошло.
+
+Если собрать вместе $n$ индикаторных случайных величин, то получится серия независимых испытаний, в которой количество "1"{} равно количеству испытаний,
+в которых наблюдалось событие, и такое количество имеет биномиальное распределение, поэтомому его можно представлять как сумму
+распределений Бернулли:
+\[
+    \binomial{n}{p}
+    = \bernulli{p} + \dots + \bernulli{p}.
+\]
+Размечая серии испытаний с помощью "0"{} и "1"{}, можно заметить, что расстояние между соседними "1"{} имеет геометрическое распределение, поскольку это
+последовательность "0"{}, которая оканчивается "1"{}.
+
+\[
+    \underbrace{\begin{array}{c} 1 \\ 0 \end{array}}_{\bernulli{p}}
+    \; : \;
+    \underbrace{0 \; 1 \; \overbrace{0 \; 0 \; 0}^{\geometrical{p}} \; 1 \; \overbrace{0 \; 0 \; 1 \; 0 \; 0 \; 0}^{0 - \negativebinomial{2}{p}} 1}_{1 - \binomial{n}{p}}
+\]
+
+Количество "0"{} до 2-ой "1"{} будет иметь отрицательное биномиальное распределение, и оно будет образовано суммой количества "0"{} до первой "1"{}
+и от первой "1"{} до второй "1"{}. Аналогично, количество "0"{} до $k$-ой "1"{} --- это сумма из $k$ геометрически распределённых количеств "0"{}:
+\[
+    \negativebinomial{k}{p}
+    = \geometrical{p} + \dots + \geometrical{p}.
+\]
+
+Если в биномиальном распределении увеличивать количество испытаний $n$ и уменьшать вероятность появления события $p$ в одном испытании, то
+биномиальное распределение будет приближаться к распределению Пуассона.
+
+Распределение Пуассона появляется в тех случаях, где есть очень большое количество источников, которые независимо друг от друга могут с малой
+вероятностью порождать некоторое событие. Если отмечать моменты появления события точками на временной оси, то получится поток событий,
+в котором количество событий в промежутке времени длительности $T$ описывается распределением Пуассона $\poisson{\lambda T}$,
+где $\lambda$ --- интенсивность потока событий:
+
+\begin{center}
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        $0$                                       & $1$                                       & \dots & $k$                                       & \dots \\
+        \hline
+        $\frac{(\lambda T)^0}{0!} e^{-\lambda T}$ & $\frac{(\lambda T)^1}{1!} e^{-\lambda T}$ & \dots & $\frac{(\lambda T)^k}{k!} e^{-\lambda T}$ & \dots \\
+        \hline
+    \end{tabular}
+\end{center}
+
+Классическим примером потока Пуассона является телефонная станция с большим количеством абонентов, каждый из которых независимо от других абонентов
+делает звонок.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=2]
+        \def \t {0};
+        \def \T {5};
+        \def \A {0.5};
+        \def \B {1};
+        \def \C {3};
+        \def \D {4.5};
+
+        % ось времени
+        \draw [->] (-1, 0) -- (6, 0);
+
+        % промежуток
+        \draw [-] (\t, -0.05) -- (\t, 0.05) node [below] at (\t, 0) {$t$};
+        \draw [-] (\T, -0.05) -- (\T, 0.05) node [below] at (\T, 0) {$t+T$};
+
+        % точки
+        \draw [fill] (\A, 0) circle [radius=0.05];
+        \draw [fill] (\B, 0) circle [radius=0.05];
+        \draw [fill] (\C, 0) circle [radius=0.05];
+        \draw [fill] (\D, 0) circle [radius=0.05];
+
+        % показательные расстояния
+        \draw (\A, 0) to [out=-45,in=-135] (\B, 0) node at (0.5*\A + 0.5*\B, -0.3) {$\exponential{\lambda}$};
+        \draw (\B, 0) to [out=-45,in=-135] (\C, 0) node at (0.5*\B + 0.5*\C, -0.6) {$\exponential{\lambda}$};
+        \draw (\C, 0) to [out=-45,in=-135] (\D, 0) node at (0.5*\C + 0.5*\D, -0.5) {$\exponential{\lambda}$};
+
+        % расстояние Эрланга
+        \draw (\A, 0) to [out=45,in=135] (\D, 0) node at (0.5*\A + 0.5*\D, 1) {$\erlang{3}{\lambda}$};
+    \end{tikzpicture}
+    \caption{Поток Пуассона.}
+\end{figure}
+
+Промежутки времени между двумя соседними появлениями события имеют случайную длительность, которая описывается показательным распределением $E(\lambda)$
+с плотностью:
+\[
+    f(x)
+    = \left \{
+    \begin{array}{cc}
+        \lambda e^{-\lambda x}, & x \ge 0 , \\
+        0,                      & x < 0 .
+    \end{array}
+    \right.
+\]
+Показательное распределение является непрерывным аналогом геометрического распределения. Примером использования показательного распределения
+является моделирование промежутков времени между смежными отказами устройства.
+
+Длительность промежутка времени до $k$-го появления события описывается распределением Эрланга $\erlang{k}{\lambda}$ с плотностью:
+\[
+    f(x)
+    = \left \{
+    \begin{array}{cc}
+        \lambda \frac{(\lambda x)^k}{k!} e^{-\lambda x}, & x \ge 0 , \\
+        0,                                               & x < 0 .
+    \end{array}
+    \right.
+\]
+Как и в случае отрицательного биномиального распределения можно рассматривать распределение Эрланга порядка $k$ как сумму $k$ показательных
+распределёний:
+\[
+    \erlang{k}{\lambda}
+    = \exponential{\lambda} + \dots + \exponential{\lambda}.
+\]
+Показательное распределение и распределение Эрланга являются частными случаями более общего гамма--распределения $\gammad{k}{\lambda}$,
+имеющего плотность:
+\[
+    f(x)
+    = \left \{
+    \begin{array}{cc}
+        \lambda \frac{(\lambda x)^k}{\Gamma(k)} e^{-\lambda x}, & x \ge 0 , \\
+        0,                                                      & x < 0 .
+    \end{array}
+    \right.
+    ,
+\]
+где $\Gamma(z)$ --- гамма-функция Эйлера:
+\[
+    \Gamma(z)
+    = \int \limits_0^\infty t^{z-1} e^{-t} dz .
+\]
+
+Простым примером абсолютно непрерывного распределения является равномерное распределение $\uniform{a}{b}$ на отрезке $[a, b]$ с плотностью:
+\[
+    f(x)
+    = \left \{
+    \begin{array}{cc}
+        \frac{1}{b-a}, & x \in [a, b],    \\
+        0,             & x \notin [a, b].
+    \end{array}
+    \right.
+\]
+Равномерно распределение встречается в тех случаях, когда все значения случайной величины равнозначны, ни одному из них нельзя отдать предпочтение,
+что отражает ситуацию наибольшей неопределённости относительно значений случайной величины.
+
+Если в декартовой системе координат зафиксировать точку с координатами $(a, b)$ и провести через неё прямую под углом $\varphi$,
+имеющим равномерное распределение $\uniform{-\frac{\pi}{2}}{\frac{\pi}{2}}$, то прямая пересечёт ось абсцисс в случайной точке, а абсцисса
+этой точки будет иметь распределение Коши $\cauchy{a}{b}$ с плотностью вероятности:
+\begin{gather*}
+    f(x)
+    = \frac{1}{\pi} \frac{1}{b \left( 1 + \left( \frac{x - a}{b} \right)^2 \right)} , \\
+    %
+    x \in \real .
+\end{gather*}
+
+У биномиального распределения есть ещё одно предельное распределение --- нормальное распределение. Оказывается, что нормальное распределение
+вообще является предельным для очень большого количества сумм случайных величин, поэтому нормальное распределение встречается
+в тех случаях, где результат эксперимента представлется суммарным действием большого количества факторов, примерно равных по величине.
+Нормальное распределение $\gaussian{m}{\sigma^2}$ является абсолютно непрерывным распределением с плотностью
+\begin{gather*}
+    f(x)
+    = \frac{1}{\sqrt{2 \pi} \sigma} e^{-\frac{1}{2} \frac{(x-m)^2}{\sigma^2}} , \\
+    x \in \real .
+\end{gather*}
+Нормальное распределение $\gaussian{0}{1}$ называют стандартным нормальным распределением.
+
+\begin{example}\label{variables:gaussian:density}
+    Проверим выполнение условия нормировки для плотности нормального распределения $\gaussian{m}{\sigma^2}$:
+    \begin{multline*}
+        \int \limits_{-\infty}^{+\infty} f(x) dx
+        = \int \limits_{-\infty}^{+\infty} \frac{1}{\sqrt{2 \pi} \sigma} e^{-\frac{1}{2} \frac{(x-m)^2}{\sigma^2}} dx = \\
+        %
+        = \substitution{\begin{array}{c} u = \frac{x-m}{\sigma} \\ du = \frac{1}{\sigma} dx \end{array}}
+        = \int \limits_{-\infty}^{+\infty} \frac{1}{\sqrt{2 \pi} \sigma} e^{-\frac{1}{2} u^2} \sigma du
+        = \int \limits_{-\infty}^{+\infty} \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} u^2} du .
+    \end{multline*}
+    Полученный интеграл называют интегралом Пуассона, его легко вычислить, если взять его квадрат и перейти к полярных координатам:
+    \begin{multline*}
+        \left( \int \limits_{-\infty}^\infty e^{-\frac{1}{2} u^2} du \right)^2
+        = \int \limits_{-\infty}^\infty e^{-\frac{1}{2} u^2} du \cdot \int \limits_{-\infty}^\infty e^{-\frac{1}{2} v^2} dv
+        = \int \limits_{-\infty}^\infty \int \limits_{-\infty}^\infty e^{-\frac{1}{2} u^2} e^{-\frac{1}{2} v^2} du dv = \\
+        %
+        = \int \limits_{-\infty}^\infty \int \limits_{-\infty}^\infty e^{-\frac{1}{2} (u^2 + v^2)} du dv
+        = \int \limits_0^{2 \pi} \int \limits_0^\infty e^{-\frac{1}{2} \rho^2} \rho d\rho d\varphi = \\
+        %
+        = 2 \pi \int \limits_0^\infty \rho e^{-\frac{1}{2} \rho^2} d\rho
+        = 2 \pi \valueof{\left( - e^{-\frac{1}{2} \rho^2} \right)}_0^\infty
+        = 2 \pi ,
+    \end{multline*}
+    тогда интеграл Пуассона
+    \[
+        \int \limits_{-\infty}^\infty e^{-\frac{1}{2} u^2} du
+        = \sqrt{2 \pi} .
+    \]
+\end{example}
+
+Если на плоскость случайным образом бросить точку так, что её абсцисса и ордината имеют стандартное нормальное распределение $\gaussian{0}{\sigma^2}$,
+то длина вектора $a = (a_x, a_y)$, проведенного из начала координат до точки:
+\[
+    \norm{a}_2
+    = \sqrt{a_x^2 + a_y^2}
+\]
+будет иметь распределение Рэлея $\rayleigh{\sigma^2}$ --- абсолютно непрерывного распределения с плотностью:
+\[
+    f(x)
+    = \left\{
+    \begin{array}{cc}
+        \frac{x}{\sigma^2} e^{- \frac{x^2}{2 \sigma^2}}, & x \ge 0, \\
+        0,                                             & x < 0 .
+    \end{array}
+    \right.
+\]
+Квадрат длины вектора
+\[
+    \norm{a}_2^2
+    = a_x^2 + a_y^2
+    \sim \chisq{2}
+\]
+будет иметь распределение хи--квадрат с двумя степенями свободы. В общем случае, для $k$-мерного пространства квадрат нормы вектора
+\[
+    \norm{a}_2^2
+    = a_1^2 + \dots + a_k^2
+    \sim \chisq{k}
+\]
+будет иметь распределение хи--квадрат с $k$ степенями свободы с плотностью:
+\[
+    f(x)
+    = \left\{
+    \begin{array}{cc}
+        \frac{\left( \frac{1}{2} \right)^\frac{k}{2}}{\Gamma \left( \frac{k}{2} \right)} x^{\frac{k}{2} - 1} e^{-\frac{x}{2}} , & x \ge 0, \\
+        0,                                                                                                                      & x < 0
+    \end{array}
+    \right.
+\]
+
+\subsection{Преобразование}
+
+Что будет если взять случайную величину и преобразовать её с помощью какой-нибудь функции? Какое распределение будет у случайной величины,
+полученной с помощью такого преобразования, и как оно связано с распределением исходной величины?
+
+Пусть $\xi(\omega)$ --- случайная величина и $g: \real \rightarrow \real$ --- функция, тогда можно определить новую функцию
+\[
+    \eta(\omega)
+    = f(\xi(\omega)).
+\]
+Но будет ли новая функция $\eta(\omega)$ случайной величиной? Для этого нужно, чтобы $\eta(\omega)$ была $\mathcal{A}/\borel{\real}$-измеримой,
+но такой она будет не для всякой функции $g$, нужно чтобы $g(x)$ была борелевской функцией.
+
+\begin{definition}
+    \term{Борелевская} функция --- это $\borel{\real}/\borel{\real}$-измеримая функция.
+\end{definition}
+
+Как проверить, что заданная функция является борелевской --- вопрос для меня сложный, и я не буду им заниматься, отослав любопытного читателя к ...
+в общем, куда-нибудь. Ходят слухи, что борелевскими являются все непрерывные и кусочно-постоянные функции и многие другие из привычных нам. Вообще же,
+складывается впечатление, что для построения чего-нибудь неизмеримого нужно очень постараться и специально изобретать что-нибудь
+совершенно немыслимое на практике.
+
+Пусть $g(x)$ --- борелевская и $B \in \mathcal{B}$ --- произвольное борелевское множество, тогда полный прообраз для функции $g(x)$:
+\[
+    g^{-1}(B) = \set{x: g(x) \in B} \in \borel{\real},
+\]
+опять борелевское множество, а тогда полный прообраз для функции $\eta(\omega)$:
+\[
+    \eta^{-1}(B)
+    = \set{\omega: \eta(\omega) \in B}
+    = \set{\omega: g(\xi(\omega)) \in B}
+    = \set{\omega: \xi(\omega) \in g^{-1}(B)} \in \mathcal{A} .
+\]
+Откуда следует, что функция $\eta$ является $\mathcal{A}/\borel{\real}$-измеримой и поэтому $\eta$ --- случайная величина.
+
+Какое распределение $\lambda_\eta$ у случайной величины $\eta$?
+
+Мы уже знаем, что распределение $\lambda_\xi$ случайной величины $\xi$ можно разложить на дискретное $\lambda_{\xi,d}$, сингулярно непрерывное
+$\lambda_{\xi,s}$ и абсолютно непрерывное $\lambda_{\xi,a}$ распределения:
+\[
+    \lambda_\xi(B)
+    = \alpha_d \lambda_{\xi,d}(B)
+    + \alpha_s \lambda_{\xi,s}(B)
+    + \alpha_a \lambda_{\xi,a}(B),
+\]
+Аналогичное разложение можно сделать и для распределения $\lambda_\eta$ у случайной величины $\eta$:
+\[
+    \lambda_\xi(B)
+    = \beta_d \lambda_{\eta,d}(B)
+    + \beta_s \lambda_{\eta,s}(B)
+    + \beta_a \lambda_{\eta,a}(B).
+\]
+Дискретная часть $\lambda_\xi$ может перейти только в дискретую часть $\lambda_\eta$, сингулярная часть может перейти в дискретную и сингулярную,
+а абсолютно непрерывная часть в любую из трёх.
+
+В силу разложения распределения $\lambda_\xi$ можно по отдельности рассмотреть вопросы преобразования дискретных, сингулярно непрерывных
+и абсолютно непрерывных распределений.
+
+Пусть $\lambda_\xi$ --- дискретное распределение, из него путём преобразования можно получить только дискретное распределение
+$\lambda_\eta$, поскольку атомы $c_i$ распределения $\lambda_\xi$ перейдут в атомы $g(c_i)$ распределения $\lambda_\eta$, при этом некоторые атомы
+$c_i$ могут объединиться в один атом:
+\[
+    \lambda_\eta(d)
+    = \sum \limits_{g(c_i) = d} \lambda_\xi(c_i).
+\]
+
+\begin{example}
+    Пусть $\xi$ --- дискретная случайная величина с дискретным распределением $\lambda_\xi$:
+    \begin{center}
+        \begin{tabular}{|c||c|c|c|c|c|c|}
+            \hline
+            $c_i$                    & 1    & 2   & 3   & 4   & 5    & 6   \\
+            \hline
+            $\lambda_\xi(\set{c_i})$ & 0.15 & 0.3 & 0.1 & 0.1 & 0.15 & 0.2 \\
+            \hline
+        \end{tabular}
+    \end{center}
+    а функция $g(x) = x \mod 2$, тогда случайная величина $\eta = g(\xi)$ имеет дискретное распределение $\lambda_\eta$:
+    \begin{center}
+        \begin{tabular}{|c||c|c|c|c|c|c|}
+            \hline
+            $c_i$                        & 1    & 2   & 3   & 4   & 5    & 6   \\
+            \hline
+            $g(c_i)$                     & 1    & 0   & 1   & 0   & 1    & 0   \\
+            \hline
+            $\lambda_\eta(\set{g(c_i)})$ & 0.15 & 0.3 & 0.1 & 0.1 & 0.15 & 0.2 \\
+            \hline
+        \end{tabular}
+    \end{center}
+    Мы видим, что у распределения $\lambda_\eta$ всего два атома --- 0 и 1, поэтому объединяя значения $g(c_i)$ и суммируя при этом значения,
+    получим короткую таблицу:
+    \begin{center}
+        \begin{tabular}{|c||c|c|c|c|c|c|}
+            \hline
+            $d_i$                     & 0                       & 1                         \\
+            \hline
+            $\lambda_\eta(\set{d_i})$ & $0.3 + 0.1 + 0.2 = 0.6$ & $0.15 + 0.1 + 0.15 = 0.4$ \\
+            \hline
+        \end{tabular}
+    \end{center}
+\end{example}
+
+Если распределение $\lambda_\xi$ является сингулярным с функцией распределения $F_\xi(x)$, то можно получить выражение для функции распределения
+$F_\eta(y)$ распределения $\lambda_\eta$:
+\[
+    F_\eta(y)
+    = \mu ( \eta < y )
+    = \mu ( g(\xi) < y)
+    = \int \limits_{g(x) < y} d F_\xi(x) ,
+\]
+в развёрнутом виде эти равенства имеют вид:
+\begin{multline*}
+    F_\eta(y)
+    = \lambda_\eta((-\infty, y)) = \\
+    = \mu ( \eta < y )
+    = \mu ( g(\xi) < y)
+    = \mu ( g(\xi) \in (-\infty, y))
+    = \mu ( \xi \in g^{-1}((-\infty, y))) = \\
+    %
+    = \lambda_\xi(g^{-1}((-\infty, y)))
+    = \int \limits_{x \in g^{-1}((-\infty, y))} d \lambda_\xi(x)
+    = \int \limits_{g(x) < y} d \lambda_\xi(x)
+    = \int \limits_{g(x) < y} d F_\xi(x) .
+\end{multline*}
+
+Дальнейшее интегрирование по полному прообразу $\set{x: g(x) < y}$ зависит от того, какой является функция $g(x)$.
+
+Если распределение $\lambda_\xi$ является абсолютно непрерывным и имеет плотность $f_\xi(x)$, то в последнем интеграле можно ещё немного продвинуться:
+\[
+    F_\eta(y)
+    = \int \limits_{g(x) < y} d F_\xi(x)
+    = \int \limits_{g(x) < y} f_\xi(x) d x ,
+\]
+но дальше всё опять зависит от функции $g(x)$.
+
+\begin{example}
+    Пусть случайная величина $\xi \sim \uniform{0}{1}$ и функция преобразования
+    \[
+        g(x)
+        = \left\{
+        \begin{array}{cc}
+            0.5,                         & x < 0.3 \\
+            0.5 + 1.5 \frac{x-0.3}{0.7}, & x > 0.3
+        \end{array}
+        \right.
+        .
+    \]
+    Какое распределение у случайной величины $\eta = g(\xi)$?
+
+    Распределение $\lambda_\xi$ случайной величины $\xi$ является абсолютно непрерывным с плотностью $f_\xi(x)$ и функцией распределения $F_\xi(x)$:
+    \[
+        f_\xi(x)
+        = \left\{
+        \begin{array}{cc}
+            1, & x \in [0,1],    \\
+            0, & x \notin [0,1],
+        \end{array}
+        \right.
+        \;
+        F_\xi(x)
+        = \left\{
+        \begin{array}{cc}
+            0, & x < 0        \\
+            x, & x \in [0,1], \\
+            1, & x > 1
+        \end{array}
+        \right.
+    \]
+
+    Найдём функцию распределения
+    \[
+        F_\eta(y)
+        = \int \limits_{g(x) < y} f_\xi(x) d x .
+    \]
+    Если $y \le 0.5$, то полный прообраз
+    \[
+        \set{x:g(x) < y} = \varnothing ,
+    \]
+    поскольку нет значений $x$, при которых $g(x) < y$, тогда функция распределения
+    \[
+        F_\eta(y)
+        = \int \limits_\varnothing f_\xi(x) d x
+        = 0.
+    \]
+    Если же $y > 0.5$, тогда полный прообраз
+    \[
+        \set{x: g(x) < y} = \left( -\infty, \frac{0.7}{1.5} (y - 0.5) + 0.3 \right)
+    \]
+    и функция распределения:
+    \begin{multline*}
+        F_\eta(y)
+        = \int \limits_{g(x) < y} f_\xi(x) d x
+        = \int \limits_{-\infty}^{\frac{0.7}{1.5} (y - 0.5) + 0.3} f_\xi(x) d x = \\
+        %
+        = F_\xi \left( \frac{0.7}{1.5} (y - 0.5) + 0.3 \right)
+        = \left\{
+        \begin{array}{cc}
+            \frac{0.7}{1.5} (y - 0.5) + 0.3, & 0.5 < y \le 2, \\
+            1,                               & y > 2 .
+        \end{array}
+        \right.
+    \end{multline*}
+
+    В итоге
+    \[
+        F_\eta(y)
+        = \left\{
+        \begin{array}{cc}
+            0,                               & y \le 0.5,     \\
+            \frac{0.7}{1.5} (y - 0.5) + 0.3, & 0.5 < y \le 2, \\
+            1,                               & y > 2 .
+        \end{array}
+        \right.
+    \]
+    Разложим функцию распределения $F_\eta$ на дискретную $F_{\eta,d}$ и непрерывную $F_{\eta,a}$ функции распределения:
+    \begin{gather*}
+        F_\eta(y)
+        = 0.3 F_{\eta,d} + 0.7 F_{\eta,a} , \\
+        %
+        F_{\eta,d}(y)
+        = \left\{
+        \begin{array}{cc}
+            0, & x \le 0.5 , \\
+            1, & x > 0.5 ,
+        \end{array}
+        \right. ,
+        F_{\eta,a}(y)
+        = \left\{
+        \begin{array}{cc}
+            0,                   & x \le 0.5 ,     \\
+            \frac{y - 0.5}{1.5}, & 0.5 < x \le 2 , \\
+            1,                   & x > 2 .
+        \end{array}
+        \right.
+    \end{gather*}
+    Дискретной функции распределени $F_{\eta,d}$ соответствует дискретное распределение $\lambda_{\eta,d}$ с одним атомом в точке 0.5:
+    \[
+        \lambda_d(0.5)
+        = F_d(0.5 + 0) - F_d(0)
+        = 1 - 0
+        = 1.
+    \]
+    У непрерывной функции распределения $F_{\eta,a}$ есть плотность вероятности:
+    \begin{gather*}
+        F_a(y)
+        = \int \limits_{-\infty}^y f_a(t) dt , \\
+        %
+        f_\xi(x)
+        = \left\{
+        \begin{array}{cc}
+            \frac{1}{1.5}, & x \in [0.5, 2],     \\
+            0,             & x \notin [0.5, 2] .
+        \end{array}
+        \right.
+    \end{gather*}
+    поэтому функция распределения $F_a$ является абсолютно непрерывной и ей соответствует абсолютно непрерывное распределение $\lambda_{\eta,a}$,
+    кстати, это равномерное распределение $\uniform{0.5}{2}$.
+
+    Таким образом, абсолютно непрерывное распределение $\lambda_\xi$ на 0.3 перешло в дискретное распределение и на 0.7 в абсолютно непрерывное:
+    \[
+        \lambda_\eta(B)
+        = 0.3 \lambda_{\eta,d}(B) + 0.7 \lambda_{\eta,a}(B) .
+    \]
+\end{example}
+
+Довольно простые выражения получаются, если функция $g(x)$ является строго монотонной, тогда существует обратная функция $g^{-1}(y)$ и легко найти
+полный прообраз $\set{x: g(x) < y}$.
+
+Если $g(x)$ возрастает, тогда:
+\[
+    g(x) < y \Leftrightarrow x < g^{-1}(y),
+\]
+интеграл преобразуется к виду:
+\begin{multline*}
+    F_\eta(y)
+    = \int \limits_{g(x) < y} d F_\xi(x)
+    = \int \limits_{- \infty}^{g^{-1}(y)} d F_\xi(x) = \\
+    %
+    = \lim \limits_{x \rightarrow g^{-1}(y) - 0} F_\xi(x) - \lim \limits_{x \rightarrow -\infty} F_\xi(x)
+    = F_\xi(g^{-1}(y)) - 0
+    = F_\xi(g^{-1}(y)) .
+\end{multline*}
+
+Если $g(x)$ убывает, тогда:
+\[
+    g(x) < y \Leftrightarrow x > g^{-1}(y),
+\]
+интеграл преобразуется к виду:
+\[
+    F_\eta(y)
+    = \int \limits_{g(x) < y} d F_\xi(x)
+    = \int \limits_{g^{-1}(y)}^{\infty} d F_\xi(x)
+    = \lim \limits_{x \rightarrow +\infty} F_\xi(x) - F_\xi(g^{-1}(y))
+    = 1 - F_\xi(g^{-1}(y)).
+\]
+
+В частности, для линейной функции $g(x) = a x + b$, при $a \neq 0$, обратная функция $g^{-1}(y) = \frac{y - b}{a}$, тогда:
+\[
+    F_\eta(y)
+    = \left \{
+    \begin{array}{ll}
+        F_\xi \left( \frac{y - b}{a} \right) ,    & \text{ если } g(x) \text{ возрастает} , \\
+        1 - F_\xi \left( \frac{y - b}{a} \right), & \text{ если } g(x) \text{ убывает}
+    \end{array}
+    \right .
+    .
+\]
+Отсюда можно сделать важный вывод: линейные преобразования не изменяют вида распределения.
+
+Мы получили выражение для функции распределения $F_\eta(y)$, опираясь на строгую монотонность функции преобразования $g(x)$.
+
+Можно получить выражение и для плотности $f_\eta(y)$, если функция $g(x)$ дополнительно является непрерывно дифференцируемой, тогда и обратная
+функция $g^{-1}(y)$ тоже является непрерывной дифференцируемой и существует производная от функции распределения $F_\eta(y)$.
+
+Если $g(x)$ возрастает, тогда:
+\begin{multline*}
+    (F_\eta(y))^\prime
+    = \left( F_\xi(g^{-1}(y)) \right)^\prime
+    = F_\xi^\prime(g^{-1}(y)) \left( g^{-1}(y) \right)^\prime = \\
+    %
+    = f_\xi(g^{-1}(y)) \underbrace{\left( g^{-1}(y) \right)^\prime}_{> 0}
+    = f_\xi(g^{-1}(y)) \modulus{\left( g^{-1}(y) \right)^\prime} ,
+\end{multline*}
+поскольку $g^{-1}(y)$ возрастающая функция и $\left( g^{-1}(y) \right)^\prime > 0$.
+
+Если $g(x)$ убывает, тогда:
+\begin{multline*}
+    (F_\eta(y))^\prime
+    = \left( 1 - F_\xi(g^{-1}(y)) \right)^\prime
+    = - F_\xi^\prime(g^{-1}(y)) \left( g^{-1}(y)\right)^\prime = \\
+    %
+    = - f_\xi(g^{-1}(y)) \underbrace{\left( g^{-1}(y)\right)^\prime}_{< 0}
+    = f_\xi(g^{-1}(y)) \modulus{\left( g^{-1}(y)\right)^\prime} ,
+\end{multline*}
+поскольку $g^{-1}(y)$ тоже функция убывающая, и следовательно $\left( g^{-1}(y)\right)^\prime < 0$.
+
+Таким образом, в случае возрастания и убывания функции $g(x)$ получим одинаковые выражения для функции плотности вероятности $f_\eta(y)$
+случайной величины $\eta$:
+\[
+    f_\eta(y)
+    = (F_\eta(y))^\prime
+    = f_\xi(g^{-1}(y)) \modulus{\left( g^{-1}(y)\right)^\prime} .
+\]
+
+\subsection{Квантили}
+
+Для случайной величины $\xi$ функция распределения $F(x)$ сообщает вероятность события $\mu(\xi < x)$ для аргумента $x$, то есть показывается какая
+вероятность сосредоточена левее $x$. Можно пойти в обратном направлении: зафиксировать некоторую вероятность $p$ и найти число $x_p$, слева от которого
+сосредоточена вероятность $p$. Если случайная величина $\xi$ является непрерывной, то её функция распределения $F(x)$ является непрерывной функцией,
+и если $0 < p < 1$, то всегда найдётся решение $x_p$ уравнения:
+\[
+    F(x_p)  = p.
+\]
+Сложнее обстоит дело с дискретными случайными величинами, поскольку у них функция распределения кусочно--постоянная, и если $p$ попало между значениями
+функции распределения, то значит вообще нет $x_p$, для которых $F(x_p) = p$, тогда мы могли бы взять точную нижнюю грань всех значений, которые подходят
+справа:
+\[
+    x_p
+    = \inf \set{x: p < F(x)}.
+\]
+Такое определение подходит и для непрерывных случайных, поэтому его можно считать общим.
+
+\begin{definition}
+    \term{Квантиль уровня $p$} распределения --- это точная нижняя грань $x_p$ всех значений, в которых функция распределения больше $p$:
+    \[
+        x_p
+        = \inf \set{x: p < F(x)}.
+    \]
+\end{definition}
+\begin{example}
+    Пусть случайная величина $\xi$ имеет биномиальное распределение $\binomial{3}{0.5}$, тогда её распределение:
+    \begin{center}
+        \begin{tabular}{|c||c|c|c|c|}
+            \hline
+            $c_i$ & 0             & 1             & 2             & 3             \\
+            \hline
+            $p_i$ & $\frac{1}{8}$ & $\frac{3}{8}$ & $\frac{3}{8}$ & $\frac{1}{8}$ \\
+            \hline
+        \end{tabular}
+        .
+    \end{center}
+    Функция распределения
+    \[
+        F(x)
+        = \left\{
+        \begin{array}{cc}
+            0,           & x \le 0     \\
+            \frac{1}{8}, & 0 < x \le 1 \\
+            \frac{4}{8}, & 1 < x \le 2 \\
+            \frac{7}{8}, & 2 < x \le 3 \\
+            1,           & 3 < x
+        \end{array}
+        \right.
+    \]
+    Найдём квантиль уровня $p = \frac{5}{8}$:
+    \[
+        x_{\frac{5}{8}}
+        = \inf \set{x: p < F(x)}
+        = \inf \left( 2, + \infty \right)
+        = 2 .
+    \]
+    Кстати, квантиль уровня $p = \frac{6}{8}$ тоже 2, а для $p = \frac{7}{8}$ уже 3.
+\end{example}
+
+\begin{example}
+    Найдём квантиль уровня $0 < p < 1$ показательного распределения $E(\lambda)$. В данном случае, функция распределения является непрерывной, поэтому
+    нужно просто решить уравнение:
+    \begin{align*}
+        F(x_p)                     & =                 p,      \\
+        1 - e^{- \lambda x_p}      & =  p,                     \\
+        1 - p                      & = e^{- \lambda x_p}    ,  \\
+        \ln(1-p)                   & = - \lambda x_p         , \\
+        - \frac{\ln(1-p)}{\lambda} & = x_p                   .
+    \end{align*}
+\end{example}
+\subsection{Моменты}
+
+\subsubsection{Математическое ожидание}
+
+Математическое ожидание случайной величины --- это среднее значение случайной величины, с учётом вероятности появления этих значений.
+
+Если случайная величина $\xi$ --- дискретная и принимает значения $c_i$ с вероятностями $p_i$, $i \in I$, где $I$ --- множество индексов, тогда
+среднее значение величины $\xi$:
+\[
+    \expectation{\xi}
+    = \sum \limits_{i \in I} c_i \cdot p_i.
+\]
+
+Если случайная величина $\xi$ --- абсолютно непрерывная с плотностью $f_\xi(x)$, тогда среднее значение величины $\xi$:
+\[
+    \expectation{\xi}
+    = \int \limits_{-\infty}^\infty x f_\xi(x) dx .
+\]
+
+\begin{example}
+    Пусть $\xi \sim \binomial{n}{p}$, тогда её математическое ожидание:
+    \begin{multline*}
+        \expectation{\xi}
+        = \sum \limits_{i=0}^n i \cdot C_n^i p^i (1-p)^{n-i}
+        = \sum \limits_{i=\textcolor{red}{1}}^n i \cdot C_n^i p^i (1-p)^{n-i} = \\
+        %
+        = \sum \limits_{i=1}^n i \cdot \textcolor{red}{\frac{n!}{i! (n-i)!}} p^i (1-p)^{n-i} = \\
+        %
+        = \sum \limits_{i=1}^n \frac{n!}{\textcolor{red}{(i-1)!} (n-i)!} p^i (1-p)^{n-i} = \\
+        %
+        = \sum \limits_{i=1}^n \frac{n!}{(i-1)! (n \textcolor{red}{-1} - i \textcolor{red}{+1})!} p^i (1-p)^{n \textcolor{red}{+1} - i \textcolor{red}{-1}} = \\
+        %
+        = \sum \limits_{i=1}^n \frac{\textcolor{red}{n(n-1)!}}{(i-1)! ((n-1)-\textcolor{red}{(i-1)})!} \textcolor{red}{p} p^{i-1} (1-p)^{(n-1)-\textcolor{red}{(i-1)}} = \\
+        %
+        = \textcolor{red}{n p} \sum \limits_{i=1}^n \frac{(n-1)!}{(i-1)! ((n-1)-(i-1))!} p^{i-1} (1-p)^{(n-1)-(i-1)} = \\
+        = n p \sum \limits_{i=\textcolor{red}{0}}^{\textcolor{red}{n-1}} \frac{(n-1)!}{i! ((n-1)-i)!} p^i (1-p)^{(n-1)-i} = \\
+        = n p \left( p + (1-p) \right)^{n-1}
+        = n p \left( p + 1 - p \right)^{n-1}
+        = n p .
+    \end{multline*}
+    Весьма утомительно и довольно жутковато. Никогда так не делайте!
+
+    Есть способы проще, но мы пока их не знаем.
+\end{example}
+
+\begin{example}\label{variables:gaussian:expectation}
+    Пусть $\xi \sim \gaussian{m}{\sigma^2}$, тогда плотность:
+    \[
+        f_\xi(x)
+        = \frac{1}{\sqrt{2 \pi} \sigma} e^{- \frac{1}{2} \frac{(x-m)^2}{\sigma^2}} .
+    \]
+    Вычислим математическое ожидание:
+    \begin{multline*}
+        \expectation{\xi}
+        = \int \limits_{-\infty}^\infty x f_\xi(x) dx = \\
+        %
+        = \int \limits_{-\infty}^\infty x \frac{1}{\sqrt{2 \pi} \sigma} e^{- \frac{1}{2} \frac{(x-m)^2}{\sigma^2}} dx
+        = \substitution{\begin{array}{c} u = \frac{x-m}{\sigma} \\ du = \frac{1}{\sigma} dx \end{array}}
+        = \int \limits_{-\infty}^\infty (m + \sigma u) \frac{1}{\sqrt{2 \pi} \textcolor{red}{\sigma}} e^{- \frac{1}{2} u^2} \textcolor{red}{\sigma} du = \\
+        %
+        = \int \limits_{-\infty}^\infty (m + \sigma u) \frac{1}{\sqrt{2 \pi}} e^{- \frac{1}{2} u^2} du = \\
+        %
+        = m \underbrace{\int \limits_{-\infty}^\infty \frac{1}{\sqrt{2 \pi}} e^{- \frac{1}{2} u^2} du}_1
+        + \underbrace{\int \limits_{-\infty}^\infty \sigma u \frac{1}{\sqrt{2 \pi} \sigma} e^{- \frac{1}{2} u^2} \sigma du}_0
+        = m ,
+    \end{multline*}
+    где первый интеграл мы уже считали в примере \ref{variables:gaussian:density} --- это интеграл от плотности нормального распределения
+    $\gaussian{0}{1}$ и он равен 1 в силу условия нормировки плотности, а во втором подынтегральная функция нечётная, поэтому интеграл равен нулю.
+
+    Итак, мы выяснили, что у нормального распределения $\gaussian{m}{\sigma^2}$ первый параметр $m$ обозначает математическое ожидание. Что же означает
+    второй параметр $\sigma^2$? Всему своё время.
+\end{example}
+
+Две, на первый взгляд очень разные, формы математического ожидания объединяются в одну с помощью интеграла Римана--Стилтьеса по функции распределения
+$F_\xi(x)$ случайной величины $\xi$:
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[->, every node/.style={draw,sloped,anchor=south}, every text node part/.style={align=center}]
+        \node (RS) at (0, 0) {$\int \limits_{-\infty}^\infty x d F_\xi(x)$};
+        \node (discrete) at (4.5, 1) {$\sum \limits_{i \in I} c_i \cdot p_i$};
+        \node (absolute) at (4.5, -1) {$\int \limits_{-\infty}^\infty x f_\xi(x) dx$};
+
+        \path (RS) edge node{Д} (discrete);
+        \path (RS) edge node{АН} (absolute);
+    \end{tikzpicture}
+    \caption{Математическое ожидание: интеграл Римана--Стилтьеса (Д --- дискретные, АН --- абсолютно непрерывные).}
+\end{figure}
+В результате разложения функции распределения:
+\[
+    F_\xi(x)
+    = \alpha_d F_d(x) + \alpha_a F_a(x)
+\]
+на дискретную $F_d(x)$ и абсолютно непрерывную $F_a(x)$ составляющие, в силу свойств интеграла Римана--Стилтьеса:
+\begin{multline*}
+    \int \limits_{-\infty}^\infty x d F_\xi(x)
+    = \int \limits_{-\infty}^\infty x d (F_d(x) + F_a(x))
+    = \int \limits_{-\infty}^\infty x d F_d(x)
+    + \int \limits_{-\infty}^\infty x d F_a(x) = \\
+    %
+    = \sum \limits_{i \in I} c_i \overbrace{\left( F_d(c_i + 0) - F_d(c_i - 0) \right)}^{p_i}
+    + \int \limits_{-\infty}^\infty x \overbrace{F_a^\prime(x)}^{f_\xi(x)} dx
+\end{multline*}
+
+\begin{definition}
+    \term{Математическое ожидание} случайной величины $\xi$ --- это итеграл Римана--Стилтьеса от функции $x$ по функции распределения $F_\xi(x)$:
+    \[
+        \expectation{\xi}
+        = \int \limits_{-\infty}^\infty x d F_\xi(x),
+    \]
+    если интеграл сходится абсолютно
+    \[
+        \left( \int \limits_{-\infty}^\infty \modulus{x} d F_\xi(x) < \infty \right)
+    \]
+\end{definition}
+
+Абсолютная сходимость происходит из ещё более общего определения математического ожидания как интеграла Лебега от функции $\xi(\omega)$ по вероятностной
+мере $\mu$ вероятностного пространства, который при замене меры станет интегралом Лебега от функции $x$ по распределению $\lambda_\xi(x)$ случайной
+величины $\xi$ (его ещё называют интегралом Лебега--Стилтьеса), который будет равен интегралу Римана--Стилтьеса по функции распределения $F_\xi(x)$.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[->, every node/.style={draw,sloped,anchor=south}, every text node part/.style={align=center}]
+        \node (probability) at (-6, 0.1) {$\int \limits_\Omega \xi(\omega) d \mu(\omega)$};
+        \node (distribution) at (-3, 0.1) {$\int \limits_{\real} x d \lambda_\xi(x)$};
+        \node (RS) at (0, 0) {$\int \limits_{-\infty}^\infty x d F_\xi(x)$};
+        \node (discrete) at (4.5, 1) {$\sum \limits_{i \in I} c_i \cdot p_i$};
+        \node (absolute) at (4.5, -1) {$\int \limits_{-\infty}^\infty x f_\xi(x) dx$};
+        \node (singular) at (0, -2) {?};
+
+        \path (probability) edge (distribution);
+        \path (distribution) edge (RS);
+        \path (RS) edge node{Д} (discrete);
+        \path (RS) edge node{АН} (absolute);
+        \path (RS) edge node{СН} (singular);
+    \end{tikzpicture}
+    \caption{Математическое ожидание: интеграл Лебега (Д --- дискретные, АН --- абсолютно непрерывные, СН --- сингулярно непрерывные).}
+\end{figure}
+
+Из более общего определения математического ожидания следуют основные его свойства, которые воспроизводят свойства интеграла Лебега, в
+частности однородность и аддитивность:
+\begin{gather*}
+    \expectation{c \xi} = c \expectation{\xi} , \\
+    \expectation{\xi + \eta} = \expectation{\xi} + \expectation{\eta} ,
+\end{gather*}
+монотонность:
+\[
+    \xi \ge 0
+    \Rightarrow
+    \expectation{\xi} \ge 0,
+\]
+преобразование:
+\[
+    \expectation{f(\xi)}
+    = \int \limits_{-\infty}^\infty f(x) d F_\xi(x) .
+\]
+
+Мы не будем рассматривать строгие и подробные доказательства перечисленных свойств, поскольку все они разбираются в соответствующих разделах
+функционального анализа, тем не менее, мы можем воспроизвести часть этих доказательств, ограничившись случаем дискретных случайных величин.
+
+\begin{statement}{линейность математического ожидания}
+    \begin{enumerate}
+        \item Если $\xi$ --- дискретная случайная величина и $\expectation{\xi} < \infty$, тогда
+              \[
+                  \expectation{a \xi} = a \expectation{\xi},
+              \]
+              для произвольной постоянной $a$.
+        \item Если $\xi$ и $\eta$ --- дискретные случайные величины и $\expectation{\xi} < \infty$, $\expectation{\eta} < \infty$, тогда
+              \[
+                  \expectation{\xi + \eta} = \expectation{\xi} + \expectation{\eta} .
+              \]
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Поскольку $\xi(\omega)$ является дискретной случайной величиной, тогда она принимает не более чем счетное количество значений $\set{c_i}$
+              на множествах $A_i = \set{\omega: \xi(\omega) = c_i}$, тогда случайная величина $a \xi(\omega)$ принимает не более чем счётное количество
+              значений $\set{a c_i}$
+              на тех же множествах.
+
+              Поскольку существует $\expectation{\xi}$, то
+              \[
+                  \sum_i \modulus{c_i} \mu(A_i) < \infty
+              \]
+              тогда сходится и ряд:
+              \[
+                  \sum_i \modulus{a c_i} \mu(A_i)
+                  = \modulus{a} \sum_i \modulus{c_i} \mu(A_i)
+                  < \infty ,
+              \]
+              тогда существует математическое ожидание $\expectation{a \xi}$ и оно равно:
+              \[
+                  \expectation{a \xi}
+                  = \sum_i a c_i \mu(A_i)
+                  = a \sum_i c_i \mu(A_i)
+                  = a \expectation{\xi} .
+              \]
+
+        \item Поскольку $\xi(\omega)$ является дискретной случайной величиной, тогда она принимает не более чем счетное количество значений $\set{c_i}$
+              на множествах $A_i = \set{\omega: \xi(\omega) = c_i}$, аналогично, случайная величина $\eta(\omega)$ принимает не более чем счетное
+              количество значений $\set{d_j}$ на множествах $B_j = \set{\omega: \eta(\omega) = d_j}$, тогда случайная величина $\xi(\omega) + \eta(\omega)$
+              принимает не более чем счётное количество значений $c_i + d_j$ на множествах $A_i B_j$.
+
+              Поскольку существуют $\expectation{\xi}$ и $\expectation{\eta}$:
+              \begin{gather*}
+                  \sum_i \modulus{c_i} \mu(A_i) < \infty , \\
+                  \sum_j \modulus{d_j} \mu(B_j) < \infty ,
+              \end{gather*}
+              тогда:
+              \begin{multline*}
+                  \sum_i \sum_j \modulus{c_i + d_j} \mu(A_i B_j)
+                  \le \sum_i \sum_j ( \modulus{c_i} + \modulus{d_j} ) \mu(A_i B_j) \le \\
+                  %
+                  \le \sum_i \sum_j \modulus{c_i} \mu(A_i B_j) + \sum_i \sum_j \modulus{d_j} \mu(A_i B_j) = \\
+                  %
+                  = \sum_i \modulus{c_i} \sum_j \mu(A_i B_j) + \sum_j \modulus{d_j} \sum_i \mu(A_i B_j) .
+              \end{multline*}
+              Поскольку мера $\mu$ является счётно аддитивной и прообразы $A_i$ и $B_j$ образуют разбиения множества $\Omega$:
+              \begin{gather*}
+                  \sum_j \mu(A_i B_j)
+                  = \mu \left(\bigcup_j A_i B_j \right)
+                  = \mu \left(A_i \bigcup_j B_j \right)
+                  = \mu ( A_i \Omega )
+                  = \mu ( A_i ) , \\
+                  %
+                  \sum_i \mu(A_i B_j)
+                  = \mu \left(\bigcup_i A_i B_j \right)
+                  = \mu \left(B_j \bigcup_i A_i \right)
+                  = \mu (B_j \Omega)
+                  = \mu (B_j) ,
+              \end{gather*}
+              тогда:
+              \[
+                  \sum_i \sum_j \modulus{c_i + d_j} \mu(A_i B_j)
+                  \le \sum_i \modulus{c_i} \mu(A_i) + \sum_j \modulus{d_j} \mu(B_j)
+                  < \infty .
+              \]
+              Таким образом, существует математическое ожидание $\expectation{\xi + \eta}$ и оно равно сумме ряда:
+              \begin{multline*}
+                  \sum_i \sum_j (c_i + d_j) \mu(A_i B_j)
+                  = \sum_i c_i \sum_j \mu(A_i B_j) + \sum_j d_j \sum_i \mu(A_i B_j) = \\
+                  %
+                  = \sum_i c_i \mu(A_i) + \sum_j d_j \mu(B_j)
+                  = \expectation{\xi} + \expectation{\eta} .
+              \end{multline*}
+    \end{enumerate}
+\end{statement}
+
+\begin{statement}{монотонность математического ожидания}
+    Если $\xi \ge 0$ --- неотрицательная дискретная случайная величина, тогда
+    \[
+        \expectation{\xi} \ge 0.
+    \]
+    Если $\xi$ и $\eta$ --- дискретные случайные величины такие, что $\xi \ge \eta$, тогда:
+    \[
+        \expectation{\xi} \ge \expectation{\eta} .
+    \]
+    \proof
+    \begin{enumerate}
+        \item Поскольку $\xi$ --- дискретная случайная величина, то она принимает конечное либо счетное количество значений $c_i$
+              на полных прообразах $A_i = \set{\omega: \xi(\omega) = c_i}$ и математическое ожидание:
+              \[
+                  \expectation{\xi}
+                  = \sum \limits_i c_i \mu(A_i)
+                  \ge 0,
+              \]
+              неотрицательно, поскольку $c_i \ge 0$ и $\mu(A_i) \ge 0$.
+        \item Из неравенства $\xi \ge \eta$ следует, что случайная величина разности $\xi - \eta \ge 0$ является неотрицательной, тогда
+              из пункта 1:
+              \[
+                  \expectation{\xi - \eta} \ge 0 .
+              \]
+              Из свойства аддитивности математического ожидания:
+              \begin{gather*}
+                  \expectation{\xi} - \expectation{\eta} \ge 0 , \\
+                  \expectation{\xi} \ge \expectation{\eta} .
+              \end{gather*}
+    \end{enumerate}
+\end{statement}
+
+\begin{statement}{математическое ожидание преобразования}
+    Пусть $\xi(\omega)$ --- дискретная случайная величина и $f(x)$ --- борелевская функция, тогда:
+    \[
+        \expectation{f(\xi)}
+        = \sum \limits_{c_i} f(c_i) \mu(\xi = c_i)
+    \]
+    \proof
+    Случайная величина $\eta(\omega) = f(\xi(\omega))$ так же является дискретной и принимает конечное либо счётное множество значений $\set{d_i}$ на
+    множествах $\eta = d_j$, причём:
+    \[
+        \eta = d_j
+        = \bigcup \limits_{c_i: f(c_i) = d_j} \mu(\xi = c_i),
+    \]
+    тогда математическое ожидание случайной величины $\eta$
+    \begin{multline*}
+        \expectation{\eta}
+        = \sum \limits_{d_j} d_j \mu(\eta = d_j) = \\
+        %
+        = \sum \limits_{d_j} d_j \sum \limits_{c_i: f(c_i) = d_j} \mu(\xi = c_i)
+        = \sum \limits_{d_j} \sum \limits_{c_i: f(c_i) = d_j} d_j \mu(\xi = c_i) = \\
+        %
+        = \sum \limits_{d_j} \sum \limits_{c_i: f(c_i) = d_j} f(c_i) \mu(\xi = c_i)
+        = \sum \limits_{c_i} f(c_i) \mu(\xi = c_i) .
+    \end{multline*}
+\end{statement}
+
+\subsubsection{Дисперсия}
+
+\begin{definition}
+    \term{Дисперсия} случайной величины $\xi$ --- это математическое ожидание квадрата отклонения случайной величины от своего математического ожидания:
+    \[
+        \variance{\xi}
+        = \expectation{\pecentered{\xi}^2}
+    \]
+\end{definition}
+
+\begin{definition}
+    \term{Среднеквадратическое отклонение} --- это корень из дисперсии:
+    \[
+        \sigma_\xi
+        = \sqrt{\variance{\xi}} .
+    \]
+\end{definition}
+
+Дисперсия характеризует степень "разброса"{} случайной величины относительно среднего с учётом распределения вероятностей.
+
+\begin{example}
+    Дискретные случайные величины $\xi_k$ принимают значения $-k$ и $k$ с равными вероятностями $\frac{1}{2}$. Математические ожидания у всех
+    величин одинаковые:
+    \[
+        \expectation{\xi}
+        = -k \frac{1}{2} + k \frac{1}{2}
+        = 0,
+    \]
+    а дисперсии:
+    \[
+        \variance{\xi_k}
+        = \expectation{(\xi_k - \expectation{\xi_k})^2}
+        = \expectation{(\xi_k - 0)^2}
+        = \expectation{\xi_k^2}
+        = (-k)^2 \frac{1}{2} + k^2 \frac{1}{2}
+        = k^2.
+    \]
+    С увеличением $k$ значения случайных величин $\xi_k$ всё дальше разбегаются от нуля и друг от друга, поэтому растёт "ширина"{} распределения
+    величин $\xi_k$.
+\end{example}
+
+\begin{example}\label{variables:gaussian:variance}
+    Пусть $\xi \sim \gaussian{m}{\sigma^2}$. Из примера \ref{variables:gaussian:expectation} мы уже знаем, что параметр $m$ определяет математическое
+    ожидание:
+    \[
+        \expectation{\xi} = m .
+    \]
+
+    Теперь вычислим дисперсию:
+    \begin{multline*}
+        \variance{\xi}
+        = \int \limits_{-\infty}^\infty (x - m)^2 \frac{1}{\sqrt{2 \pi} \sigma} e^{-\frac{1}{2} \frac{(x - m)^2}{\sigma^2}} dx
+        = \substitution{\begin{array}{c} u = \frac{x-m}{\sigma} \\ du = \frac{1}{\sigma} dx \end{array}} = \\
+        %
+        = \int \limits_{-\infty}^\infty (\sigma u)^2 \frac{1}{\sqrt{2 \pi} \sigma} e^{-\frac{1}{2} u^2} \sigma du
+        = \sigma^2 \frac{1}{\sqrt{2 \pi}} \int \limits_{-\infty}^\infty u^2 e^{-\frac{1}{2} u^2} du ,
+    \end{multline*}
+    где
+    \begin{multline*}
+        \frac{1}{\sqrt{2 \pi}} \int \limits_{-\infty}^\infty u^2 e^{-\frac{1}{2} u^2} du = \\
+        %
+        = \frac{1}{\sqrt{2 \pi}} \int \limits_{-\infty}^\infty u d \left(- e^{-\frac{1}{2} u^2} \right)
+        = \frac{1}{\sqrt{2 \pi}} \left[ \underbrace{\valueof{u \left(- e^{-\frac{1}{2} u^2} \right)}_{-\infty}^\infty}_0 - \int \limits_{-\infty}^\infty \left( - e^{-\frac{1}{2} u^2} \right) du \right] = \\
+        %
+        = \frac{1}{\sqrt{2 \pi}} \int \limits_{-\infty}^\infty e^{-\frac{1}{2} u^2} du
+        = \frac{1}{\sqrt{2 \pi}} \sqrt{2 \pi}
+        = 1,
+    \end{multline*}
+    поэтому
+    \[
+        \variance{\xi}
+        = \sigma^2
+    \]
+    и второй параметр у нормального распределения $\gaussian{m}{\sigma^2}$, оказывается, обозначает дисперсию.
+\end{example}
+
+\begin{statement}{свойства дисперсии}
+    Если $\xi$ --- случайная величина и $\expectation{\xi^2} < \infty$ и $a$ --- постоянная, тогда:
+    \begin{enumerate}
+        \item $\variance{a \xi} = a^2 \variance{\xi}$,
+        \item $\variance{\xi + a} = \variance{\xi}$ .
+    \end{enumerate}
+    \proof
+    В силу свойства линейности математического ожидания:
+    \begin{multline*}
+        \variance{a \xi}
+        = \expectation{(a \xi - \expectation{a \xi})^2}
+        = \expectation{(a \xi - a \expectation{\xi})^2} = \\
+        %
+        = \expectation{a^2 \pecentered{\xi}^2}
+        = a^2 \expectation{\pecentered{\xi}^2}
+        = a^2 \variance{\xi} .
+    \end{multline*}
+
+    Аналогично,
+    \[
+        \variance{\xi + a}
+        = \expectation{(\xi + a - \expectation{\xi + a})^2}
+        = \expectation{(\xi + a - \expectation{\xi} - a)^2}
+        = \expectation{\pecentered{\xi}^2}
+        = \variance{\xi} .
+    \]
+\end{statement}
+
+\begin{statement}{}
+    Пусть $\expectation{\xi^2} < \infty$, тогда:
+    \[
+        \variance{\xi} = \expectation{\xi^2} - ( \expectation{\xi} )^2.
+    \]
+    \proof
+    Используя свойство линейности математического ожидания, получим:
+    \begin{multline*}
+        \variance{\xi}
+        = \expectation{\pecentered{\xi}^2}
+        = \expectation{\xi^2 - 2 \xi \cdot \expectation{\xi} + (\expectation{\xi})^2}
+        = \expectation{\xi^2} - 2 \expectation{\xi \cdot \expectation{\xi}} + \expectation{(\expectation{\xi})^2} = \\
+        %
+        = \expectation{\xi^2} - 2 \expectation{\xi} \expectation{\xi} + (\expectation{\xi})^2
+        = \expectation{\xi^2} - 2 (\expectation{\xi})^2 + (\expectation{\xi})^2
+        = \expectation{\xi^2} - (\expectation{\xi})^2 .
+    \end{multline*}
+\end{statement}
+
+\subsubsection{Неравенства}
+
+\begin{statement}{неравенство Йенсена}
+    Если $\xi$ --- случайная величина с конечным математическим ожиданием, $\expectation{\xi} < \infty$, и $g(x)$ борелевская, выпуклая функция, тогда:
+    \[
+        \expectation{g(\xi)} \ge g(\expectation{\xi}) .
+    \]
+    \proof
+    Поскольку $g(x)$ является выпуклой, то через точку $(\expectation{\xi}, g(\expectation{\xi}))$ можно провести прямую с таким угловым коэффициентом $a$, что график функции
+    $g(x)$ будет проходить выше прямой:
+    \[
+        g(x) \ge g(\expectation{\xi}) + a (x - \expectation{\xi}).
+    \]
+    Поскольку $x$ --- произвольное значение, то неравенство выполяется для всех значений $\xi$:
+    \[
+        g(\xi) \ge g(\expectation{\xi}) + a \pecentered{\xi}.
+    \]
+    Вычисляя математическое ожидание от левой и правой частей, в силу свойства монотонности математического ожидания, получим:
+    \[
+        \expectation{g(\xi)}
+        \ge \expectation{g(\expectation{\xi}) + a \pecentered{\xi}}
+        = g(\expectation{\xi}) + a (\expectation{\xi} - \expectation{\xi})
+        = g(\expectation{\xi}) .
+    \]
+\end{statement}
+
+\begin{statement}{неравенство Ляпунова}
+    Если $t > s > 0$, тогда:
+    \[
+        ( \expectation{\modulus{\xi}^t} )^\frac{1}{t} \ge ( \expectation{\modulus{\xi}^s} )^\frac{1}{s} .
+    \]
+    \proof
+    Функция $g(x) = \modulus{x}^\frac{t}{s}$ является выпуклой, поскольку $\frac{t}{s} > 1$, тогда применяя неравенство Йенсена к величине
+    $\modulus{\xi}^s$, получим:
+    \begin{align*}
+        \expectation{g(\modulus{\xi}^s)}            & \ge g(\expectation{\modulus{\xi}^s}) ,                    \\
+        \expectation{(\modulus{\xi}^s)^\frac{t}{s}} & \ge \modulus{\expectation{\modulus{\xi}^s}}^\frac{t}{s} , \\
+        \expectation{\modulus{\xi}^t}               & \ge \modulus{\expectation{\modulus{\xi}^s}}^\frac{t}{s} , \\
+        (\expectation{\modulus{\xi}^t})^\frac{1}{t} & \ge (\expectation{\modulus{\xi}^s})^\frac{1}{s} .
+    \end{align*}
+\end{statement}
+
+Из неравенства Ляпунова следует цепочка неравенств:
+\[
+    \expectation{\modulus{\xi}}
+    \le \expectation{\modulus{\xi}^2}^\frac{1}{2}
+    \le \expectation{\modulus{\xi}^3}^\frac{1}{3}
+    \le \dots
+    \le \expectation{\modulus{\xi}^n}^\frac{1}{n} .
+\]
+
+Таким образом, если существует абсолютный момент $\expectation{\modulus{\xi}^n}$ порядка $n$, тогда существуют и все абсолютные моменты
+$\expectation{\modulus{\xi}^k}$ предшествующих порядков $k < n$:
+\[
+    \expectation{\modulus{\xi}^k} \le ( \expectation{\modulus{\xi}^n} )^\frac{k}{n} < \infty .
+\]
+
+\begin{statement}{неравенство Маркова}
+    Пусть $\xi \ge 0$ неотрицательная случайная величина и $\varepsilon > 0$ --- положительное число, тогда:
+    \[
+        \mu(\xi \ge \varepsilon) \le \frac{\expectation{\xi}}{\varepsilon} .
+    \]
+    \proof
+    Пусть $F_\xi(x)$ --- функция распределени случайной величины $\xi$, тогда:
+    \begin{gather*}
+        \expectation{\xi}
+        = \int \limits_{-\infty}^\infty x d F_\xi(x)
+        = \int \limits_0^\infty x d F_\xi(x)
+        \ge \int \limits_\varepsilon^\infty x d F_\xi(x)
+        \ge \int \limits_\varepsilon^\infty \varepsilon d F_\xi(x)
+        = \varepsilon \int \limits_\varepsilon^\infty d F_\xi(x)
+        = \varepsilon \mu(\xi \ge \varepsilon), \\
+        %
+        \frac{\expectation{\xi}}{\varepsilon} \ge \mu(\xi \ge \varepsilon)
+    \end{gather*}
+\end{statement}
+
+\begin{corollary}{}
+    Пусть $\xi$ --- случайная величина, числа $\varepsilon > 0$ и $p > 0$, тогда:
+    \[
+        \mu(\modulus{\xi} \ge \varepsilon) \le \frac{\expectation{\modulus{\xi}^p}}{\varepsilon^p} , \\
+    \]
+    \proof
+    Используя эквивалентность событий:
+    \[
+        ( \modulus{\xi} \ge \varepsilon )
+        =
+        ( \modulus{\xi}^p \ge \varepsilon^p )
+    \]
+    и неравенство Маркова для неотрицательной величины $\modulus{\xi}^p$, получим:
+    \[
+        \mu(\modulus{\xi} \ge \varepsilon)
+        = \mu(\modulus{\xi}^p \ge \varepsilon^p)
+        \le \frac{\expectation{\modulus{\xi}^p}}{\varepsilon^p} ,
+    \]
+\end{corollary}
+
+\begin{statement}{неравенство Чебышева}
+    Пусть $\xi$ --- случайная величина и $\varepsilon > 0$ --- положительное число, тогда:
+    \[
+        \mu(\modulus{\ecentered{\xi}} \ge \varepsilon) \le \frac{\variance{\xi}}{\varepsilon^2} , \\
+    \]
+    \proof
+    Применяя следствие из неравенства Маркова к величине отклонения $\ecentered{\xi}$ при $p=2$, получим:
+    \[
+        \mu(\modulus{\ecentered{\xi}} \ge \varepsilon)
+        \le \frac{\expectation{\pecentered{\xi}^2}}{\varepsilon^2}
+        = \frac{\variance{\xi}}{\varepsilon^2} .
+    \]
+\end{statement}
+
+\subsubsection{Типы моментов}
+
+Конечно, можно пытаться усреднять не только значения величины $\xi$ и квадрат её отклонения $\pecentered{\xi}^2$, но и вообще любые их степени,
+в результате будут получаться разные типы моментов.
+
+\begin{center}
+    \begin{tabular}{ccc}
+        $m_k$   & $\expectation{\xi^k}$                               & начальный момент порядка $k$              \\
+                & $\expectation{\modulus{\xi}^k}$                     & абсолютный начальный момент порядка $k$   \\
+        $\mu_k$ & $\expectation{\pecentered{\xi}^k}$         & центральный момент порядка $k$            \\
+                & $\expectation{\modulus{\ecentered{\xi}}^k}$ & абсолютный центральный момент порядка $k$ \\
+                & $\expectation{\xi^{[n]}}$                           & факториальный момент порядка $k$
+    \end{tabular}
+    \[
+        \xi^{[n]}
+        = \xi(\xi-1) \dots (\xi - k +1)
+    \]
+\end{center}
+У начальных и центральных моментов есть свои обозначения, обычно, $m_k$ и $\mu_k$.
+
+Первый начальный момент $m_1$ --- это математическое ожидание, которое характеризует "среднее" по вероятности значение. Второй центральный момент $\mu_2$
+--- это дисперсия, которая характеризует "ширину"{} распределения. Есть ещё два именных выражения с моментами.
+
+\begin{definition}
+    \term{Асимметрия} случайной величины $\xi$ --- нормированный центральный момент порядка 3.
+    \[
+        A_s
+        = \frac{\mu_3}{\sigma^3}.
+    \]
+\end{definition}
+Ассиметрия отражает несимметричность распределения случайной величины.
+
+\begin{definition}
+    \term{Эксцесс} случайной величины $\xi$ --- нормированный центральный момент порядка 4 без 3.
+    \[
+        \gamma_2
+        = \frac{\mu_4}{\sigma^4} - 3.
+    \]
+\end{definition}
+Эксцесс отражает форму распределения, которая может быть более "острой"{} либо более "пологой"{}. Почему же нужно вычитать 3?
+\begin{example}
+    Посчитаем $\mu_4$ для случайной величины $\xi \sim \gaussian{m}{\sigma^2}$:
+    \begin{multline*}
+        \mu_4
+        = \expectation{\pecentered{\xi}^4}
+        = \int \limits_{-\infty}^\infty (x - m)^4 \frac{1}{\sqrt{2 \pi} \sigma} e^{-\frac{1}{2} \frac{(x - m)^2}{\sigma^2}} dx = \\
+        %
+        = \substitution{\begin{array}{c} u = \frac{x - m}{\sigma} \\ du = \frac{1}{\sigma} dx \end{array}}
+        = \int \limits_{-\infty}^\infty \sigma^4 u^4 \frac{1}{\sqrt{2 \pi} \textcolor{red}{\sigma}} e^{-\frac{1}{2} u^2} \textcolor{red}{\sigma} du
+        = \frac{\sigma^4}{\sqrt{2 \pi}} \int \limits_{-\infty}^\infty u^4 e^{-\frac{1}{2} u^2} du = \\
+        %
+        = \frac{\sigma^4}{\sqrt{2 \pi}} \int \limits_{-\infty}^\infty u^3 d \left( - e^{-\frac{1}{2} u^2} \right)
+        = \frac{\sigma^4}{\sqrt{2 \pi}} \left( \underbrace{\valueof{u^3 \left( - e^{-\frac{1}{2} u^2} \right)}_{-\infty}^\infty}_0 - \int \limits_{-\infty}^\infty 3 u^2 \left( - e^{-\frac{1}{2} u^2} \right) du \right) = \\
+        %
+        = \frac{\sigma^4}{\sqrt{2 \pi}} 3 \int \limits_{-\infty}^\infty u^2 e^{-\frac{1}{2} u^2} du
+        = \frac{\sigma^4}{\sqrt{2 \pi}} 3 \int \limits_{-\infty}^\infty u^2 e^{-\frac{1}{2} u^2} du
+        = 3 \sigma^4 \underbrace{\frac{1}{\sqrt{2 \pi}} \int \limits_{-\infty}^\infty u^2 e^{-\frac{1}{2} u^2} du}_{1}
+        = 3 \sigma_4 ,
+    \end{multline*}
+    где интеграл в предпоследнем равенстве мы уже считали в примере \ref{variables:gaussian:variance}.
+\end{example}
+Таким образом, у нормального распределения эксцесс:
+\[
+    \gamma_2
+    = \frac{\mu_4}{\sigma^4} - 3
+    = \frac{3 \sigma^4}{\sigma^4} - 3
+    = 3 - 3
+    = 0,
+\]
+так что "крутизна"{} нормального распределения взята за начало отсчёта.
+
+\begin{example}
+    Прикинем "крутизну"{} самого плоского распределения --- равномерного $\uniform{a}{b}$:
+    \begin{multline*}
+        \mu_k
+        = \int \limits_a^b \left( x - \frac{b+a}{2} \right)^k \frac{1}{b - a} dx = \\
+        %
+        = \substitution{\begin{array}{c} u = \frac{x - \frac{b+a}{2}}{b-a} \\ du = \frac{1}{b-a} dx \end{array}}
+        = \int \limits_{-\frac{1}{2}}^\frac{1}{2} (b-a)^k u^k du
+        = (b-a)^k \valueof{\frac{u^{k+1}}{k+1}}_{-\frac{1}{2}}^\frac{1}{2} = \\
+        %
+        = (b-a)^k \left( \frac{\left( \frac{1}{2} \right)^{k+1}}{k+1} - \frac{\left(- \frac{1}{2} \right)^{k+1}}{k+1} \right)
+        = \left[
+        \begin{array}{cc}
+            0 ,                                 & k \text{ нечётное} \\
+            (b-a)^k \frac{\frac{1}{2^k}}{k+1} , & k \text{ чётное}   \\
+        \end{array}
+        \right. ,
+    \end{multline*}
+    тогда дисперсия и центральный момент порядка 4:
+    \begin{gather*}
+        \mu_2
+        = (b - a)^2 \frac{\frac{1}{2^2}}{2+1}
+        = \frac{(b-a)^2}{2^2 \cdot 3} , \\
+        %
+        \mu_4
+        = (b - a)^4 \frac{\frac{1}{2^4}}{4+1}
+        = \frac{(b-a)^4}{2^4 \cdot 5} ,
+    \end{gather*}
+    а эксцесс:
+    \[
+        \gamma_2
+        = \frac{\mu_4}{\sigma^4} - 3
+        = \frac{\mu_4}{\mu_2^2} - 3
+        = \frac{\frac{(b-a)^4}{2^4 \cdot 5}}{\left( \frac{(b-a)^2}{2^2 \cdot 3 } \right)^2} - 3
+        = \frac{\frac{(b-a)^4}{2^4 \cdot 5}}{\frac{(b-a)^4}{2^4 \cdot 3^2 }} - 3
+        = \frac{3^2}{5} - 3
+        = \frac{9 - 15}{5}
+        = - \frac{6}{5} .
+    \]
+\end{example}
+
+Кстати, если существует абсолютный начальный момент порядка $k$, то существуют и все другие моменты порядка $k$:
+\textcolor{blue}
+{
+    \begin{gather*}
+        0 \le \modulus{\expectation{\xi^k}} \le \expectation{\modulus{\xi}^k} , \\
+        0 \le \modulus{\expectation{\pecentered{\xi}^k}} \le  \expectation{\modulus{\ecentered{\xi}}^k} , \\
+        0 \le \expectation{\modulus{\ecentered{\xi}}^k} \le \expectation{(\modulus{\xi} + \modulus{\expectation{\xi}})^k} \sim \expectation{\modulus{\xi}^k} , \\
+        0 \le \modulus{\expectation{\xi(\xi-1) \dots (\xi - k +1)}} \le \expectation{\modulus{\xi(\xi-1) \dots (\xi - k +1)}} \sim \expectation{\modulus{\xi}^k} , \\
+        \text{(не надо на контрольной и зачёте воспроизводить это мракобесие)}
+    \end{gather*}
+}
+Кроме того, в силу неравенства Ляпунова
+существуют все абсолютные начальные моменты порядка $m < k$, откуда существуют все другие моменты порядка $m$. Проще говоря, если существует
+абсолютный начальный момент порядка $k$, то существуют все другие моменты порядка не больше $k$.
+
+\begin{example}
+    У показательного распределения существуют все моменты всех порядков, потому что существуют все абсолютные начальные моменты.
+
+    Если $\xi \sim \exponential{\lambda}$, тогда абсолютный начальный момент порядка $k$
+    \begin{multline*}
+        \expectation{\modulus{\xi}^k}
+        = \int \limits_0^{+\infty} \modulus{x}^k \lambda e^{-\lambda x} dx
+        = \lambda \int \limits_0^{+\infty} x^k e^{-\lambda x} dx = \\
+        %
+        = \lambda \left(
+        \underbrace{\valueof{x^k \frac{e^{-\lambda x}}{-\lambda}}_0^{+\infty}}_0
+        - \underbrace{\valueof{k x^{k-1} \frac{e^{-\lambda x}}{(-\lambda)^2}}_0^{+\infty}}_0
+        + \dots
+        + (-1)^k \valueof{k (k-1) \dots 2 \cdot 1 \frac{e^{-\lambda x}}{(-\lambda)^{k+1}}}_0^{+\infty}
+        \right)
+        = \\
+        %
+        = \lambda (-1)^k k! \left( - \frac{1}{(-\lambda)^{k+1}} \right)
+        = \lambda (-1)^k k! \left( - \frac{1}{(-1)^{k+1} \lambda^{k+1}} \right) = \\
+        %
+        = \lambda (-1)^k k! \frac{1}{(-1)^k \lambda^{k+1}}
+        = \frac{k!}{\lambda^k} .
+    \end{multline*}
+\end{example}
+
+\begin{example}
+    У случайной величины $\xi$ с распределением Коши $\cauchy{a}{b}$ нет даже математического ожидания.
+
+    Его нет у случайной величины $\xi_{0,1} \sim \cauchy{0}{1}$, поскольку для этого требуется сходимость несобственного интеграла:
+    \begin{multline*}
+        \expectation{\modulus{\xi_{0,1}}}
+        = \int \limits_{-\infty}^{+\infty} \modulus{x} \frac{1}{\pi} \frac{1}{1 + x^2} dx
+        = 2 \int \limits_{\textcolor{red}{0}}^{+\infty} \textcolor{red}{x} \frac{1}{\pi} \frac{1}{1 + x^2} dx
+        = \frac{1}{\pi} \int \limits_0^{+\infty} \frac{2x}{1 + x^2} dx = \\
+        %
+        = \frac{1}{\pi} \lim \limits_{a \rightarrow + \infty} \int \limits_0^a \frac{2 x}{1 + x^2} dx
+        = \frac{1}{\pi} \lim \limits_{a \rightarrow + \infty} \valueof{\ln ( 1 + x^2)}_0^a
+        = \frac{1}{\pi} \lim \limits_{a \rightarrow + \infty} \ln ( 1 + a^2)
+        = + \infty ,
+    \end{multline*}
+    а её нет, интеграл расходится, поэтому $\expectation{\xi_{0,1}}$ не существует, хотя, в общем-то,
+    \[
+        \expectation{\xi_{0,1}}
+        \rightarrow \int \limits_{-\infty}^\infty x \frac{1}{\pi} \frac{1}{1 + x^2} dx
+        = 0.
+    \]
+
+    Далее, случайную величину $\xi$ можно получить линейным преобразованием из $\xi_{0,1}$
+    \[
+        \xi = b \cdot \xi_{0,1} + a ,
+    \]
+    а тогда в силу линейности математического ожидания должно было быть:
+    \[
+        \expectation{\xi}
+        = b \cdot \expectation{\xi_{0,1}} + a
+    \]
+    но $\expectation{\xi_{0,1}}$ не существует.
+\end{example}
+
+\begin{example}
+    Пусть $\xi$ --- абсолютно непрерывная случайная величина с плотностью:
+    \[
+        f_\xi(x)
+        = \left \{
+        \begin{array}{cc}
+            \frac{2.5}{x^{3.5}}, & x \ge 1 , \\
+            0,                   & x < 1
+        \end{array}
+        \right.
+    \]
+    У случайной величины есть абсолютный начальный момент порядка 1
+    \[
+        \expectation{\xi}
+        = \int \limits_1^{+\infty} x \frac{1}{x^{3.5}} dx
+        = \int \limits_1^{+\infty} \frac{1}{x^{2.5}} dx
+        = \valueof{\left( - \frac{x^{-1.5}}{1.5} \right)}_1^{+\infty}
+        = \frac{1}{1.5}
+    \]
+    и порядка 2
+    \[
+        \expectation{\xi^2}
+        = \int \limits_1^{+\infty} x^2 \frac{1}{x^{3.5}} dx
+        = \int \limits_1^{+\infty} \frac{1}{x^{1.5}} dx
+        = \valueof{\left( - \frac{x^{-0.5}}{0.5} \right)}_1^{+\infty}
+        = \frac{1}{0.5} ,
+    \]
+    а порядка 3 уже нет
+    \begin{multline*}
+        \expectation{\xi^3}
+        = \int \limits_1^{+\infty} x^3 \frac{1}{x^{3.5}} dx
+        = \int \limits_1^{+\infty} \frac{1}{x^{0.5}} dx = \\
+        %
+        = \lim \limits_{a \rightarrow +\infty} \int \limits_1^a \frac{1}{x^{0.5}} dx
+        = \lim \limits_{a \rightarrow +\infty} \valueof{\left( \frac{x^{0.5}}{0.5} \right)}_1^a
+        = \lim \limits_{a \rightarrow +\infty} \frac{a^{0.5}}{0.5} - \frac{1}{0.5}
+        = + \infty .
+    \end{multline*}
+\end{example}
+
+Факториальные моменты выражаются через начальные моменты, например, для порядка 2:
+\[
+    \expectation{\xi(\xi-1)}
+    = \expectation{\xi^2 - \xi}
+    = \expectation{\xi^2} - \expectation{\xi},
+\]
+тогда начальный момент порядка 2
+\[
+    \expectation{\xi^2}
+    = \expectation{\xi(\xi-1)} + \expectation{\xi},
+\]
+а дисперсия
+\[
+    \variance{\xi}
+    = \expectation{\xi^2} - (\expectation{\xi})^2
+    = \expectation{\xi(\xi-1)} + \expectation{\xi} - (\expectation{\xi})^2.
+\]
+В итоге в дисперсии вместо начального момента порядка 2 появляется факториальный момент порядка 2, который иногда вычисляется проще начального.
+
+\begin{example}
+    Пусть $\xi \sim \geometrical{p}$, вычислим математическое ожидание:
+    \begin{multline*}
+        \expectation{\xi}
+        = \sum \limits_{k=0}^\infty k (1-p)^k p = \\
+        %
+        = 0 (1-p)^0 p + \sum \limits_{k=\textcolor{red}{1}}^\infty k (1-p)^k p
+        = \sum \limits_{k=1}^\infty k (1-p)^k p
+        = (1-p) p \sum \limits_{k=1}^\infty k (1-p)^{k-1} = \\
+        %
+        = (1-p) p \sum \limits_{k=1}^\infty \left( - (1-p)^k \right)'
+        = (1-p) p \left( - \sum \limits_{k=1}^\infty (1-p)^k \right)' = \\
+        %
+        = (1-p) p \left( - \frac{1-p}{1-(1-p)} \right)'
+        = (1-p) p \left( - \frac{1-p}{p} \right)'
+        = (1-p) p \left( - \frac{1}{p} + 1 \right)' = \\
+        %
+        = (1-p) p \frac{1}{p^2}
+        = \frac{1-p}{p} .
+    \end{multline*}
+
+    Аналогичным образом вычислим факториальный момент порядка 2:
+    \begin{multline*}
+        \expectation{\xi(\xi-1)}
+        = \sum \limits_{k=0}^\infty k(k-1) (1-p)^k p = \\
+        %
+        = \underbrace{0(0-1) (1-p)^0 p}_{=0} + \underbrace{1(1-1) (1-p)^1 p}_{=0} + \sum \limits_{k=\textcolor{red}{2}}^\infty k(k-1) (1-p)^k p = \\
+        %
+        = \sum \limits_{k=2}^\infty k(k-1) (1-p)^k p
+        = p (1-p)^2 \sum \limits_{k=2}^\infty k(k-1) (1-p)^{k-2} = \\
+        %
+        = p (1-p)^2 \sum \limits_{k=2}^\infty k \left( - (1-p)^{k-1} \right)'
+        = p (1-p)^2 \sum \limits_{k=2}^\infty \left( (1-p)^k \right)'' = \\
+        %
+        = p (1-p)^2 \left( \sum \limits_{k=2}^\infty (1-p)^k \right)''
+        = p (1-p)^2 \left( \frac{(1-p)^2}{1 - (1-p)} \right)'' = \\
+        %
+        = p (1-p)^2 \left( \frac{1 -2p + p^2}{p} \right)''
+        = p (1-p)^2 \left( \frac{1}{p} - 2 + p \right)'' = \\
+        %
+        = p (1-p)^2 \left( - \frac{1}{p^2} + 1 \right)'
+        = p (1-p)^2 \frac{2}{p^3}
+        = 2 \frac{(1-p)^2}{p^2}
+        = 2 \left( \frac{1-p}{p} \right)^2 .
+    \end{multline*}
+    Вообще говоря, вычислять начальный момент $\expectation{\xi^2}$ ещё сложнее, чем факториальный $\expectation{\xi(\xi-1)}$, но и вычисление факториального
+    момента нельзя назвать особенно лёгким, но уже совсем скоро мы научимся делать это проще, а пока посчитаем дисперсию:
+    \begin{multline*}
+        \variance{\xi}
+        = \expectation{\xi(\xi-1)} + \expectation{\xi} - (\expectation{\xi})^2 = \\
+        = 2 \left( \frac{1-p}{p} \right)^2 + \frac{1-p}{p} - \left( \frac{1-p}{p} \right)^2
+        = \left( \frac{1-p}{p} \right)^2 + \frac{1-p}{p} = \\
+        %
+        = \frac{1-p}{p} \left( \frac{1-p}{p} + 1 \right)
+        = \frac{1-p}{p} \left( \frac{1-p + p}{p} \right)
+        = \frac{1-p}{p} \frac{1}{p}
+        = \frac{1-p}{p^2}
+    \end{multline*}
+\end{example}
+
+\begin{example}
+    Пусть $\xi \sim \poisson{\lambda}$, вычислим математическое ожидание:
+    \begin{multline*}
+        \expectation{\xi}
+        = \sum \limits_{k=0} k \frac{\lambda^k}{k!} e^{-\lambda}
+        = \sum \limits_{k=\textcolor{red}{1}} k \frac{\lambda^k}{k!} e^{-\lambda}
+        = \sum \limits_{k=1} k \frac{\lambda^k}{\textcolor{red}{k} (k-1)!} e^{-\lambda}
+        = \textcolor{red}{\lambda} e^{-\lambda} \sum \limits_{k=1} \frac{\lambda^{\textcolor{red}{k-1}}}{(k-1)!} = \\
+        %
+        = \lambda e^{-\lambda} \sum \limits_{k=\textcolor{red}{0}} \frac{\lambda^k}{k!}
+        = \lambda e^{-\lambda} e^\lambda
+        = \lambda.
+    \end{multline*}
+
+    Теперь вычислим факториальный момент порядка 2:
+    \begin{multline*}
+        \expectation{\xi(\xi-1)}
+        = \sum \limits_{k=0} k(k-1) \frac{\lambda^k}{k!} e^{-\lambda}
+        = \sum \limits_{k=\textcolor{red}{2}} k(k-1) \frac{\lambda^k}{k!} e^{-\lambda} = \\
+        %
+        = \sum \limits_{k=2} k(k-1) \frac{\lambda^{k}}{\textcolor{red}{k (k-1)} (k-2)!} e^{-\lambda}
+        = \textcolor{red}{\lambda^2} e^{-\lambda} \sum \limits_{k=2} \frac{\lambda^{\textcolor{red}{k-2}}}{(k-2)!} = \\
+        %
+        = \lambda^2 e^{-\lambda} \sum \limits_{k=\textcolor{red}{0}} \frac{\lambda^k}{k!}
+        = \lambda^2 e^{-\lambda} e^\lambda
+        = \lambda^2,
+    \end{multline*}
+    и дисперсию
+    \[
+        \variance{\xi}
+        = \expectation{\xi(\xi-1)} + \expectation{\xi} - (\expectation{\xi})^2
+        = \lambda^2 + \lambda - \lambda^2
+        = \lambda .
+    \]
+\end{example}
+
+\subsection{Случайные элементы}
+
+До настоящего момента у нас было вероятностное пространство $(\Omega, \mathcal{A}, \mu)$, из которого мы выделяли измеримое пространство
+$(\Omega, \mathcal{A})$, и брали измеримое пространство $(\real, \borel{\real})$, так получались действительные случайные величины
+$\xi: \Omega \rightarrow \real$. Вообще говоря, можно вместо $(\real, \borel{\real})$ брать любое измеримое пространство $(X, \mathcal{F})$
+и рассматривать функции $\xi: \Omega \rightarrow X$, природа множества $X$ может быть произвольной, для нас существенную роль играет измеримость,
+она нужна, чтобы считать вероятности $\xi \in S$, для $S \in \mathcal{F}$. Такие функции $\xi$ называют \term{случайными элементами}.
+
+Что же обычно используют в качестве измеримого пространства $(X, \mathcal{F})$.
+\begin{center}
+    \begin{tabular}{|c|c|}
+        \hline
+        Пространство                             & Случайный элемент            \\
+        \hline
+        \hline
+        $(\real[n], \borel{\real[n]})$           & случайный вектор             \\
+        \hline
+        $(\real[\infty], \borel{\real[\infty]})$ & случайная последовательность \\
+        \hline
+        $(\real[T], \borel{\real[T]})$           & случайная функция            \\
+        \hline
+    \end{tabular}
+\end{center}
+где $T \subseteq \real$ играет роль времени.
+
+Вместо множества действительных чисел $\real$ можно использовать множество комплексных чисел $\complex$, тогда будут получаться комплексные векторы,
+последовательности и функции. Поскольку каждое комплексную величину $\zeta$ можно представлять двумя действительными величинами:
+\[
+    \zeta = \xi + i \eta,
+\]
+то комплексные величины просто удваивают размерность --- один комплексный вектор представляется двумя действительными, одна комплексная последовательность
+--- двумя действительными последовательностями и одна комплексная функция --- двумя действительными функциями:
+\begin{gather*}
+    \complex[n] \rightarrow \real[n] \times \real[n], \\
+    \complex[\infty] \rightarrow \real[\infty] \times \real[\infty], \\
+    \complex[T] \rightarrow \real[T] \times \real[T] .
+\end{gather*}
+
+\subsection{Производящие функции}
+
+Производящая функция --- общее понятие, которое используется в дискретной математике и в комбинаторике. С помощью производящих функций, например,
+можно выполнять подсчёт комбинаторных объектов и находить решение рекуррентных уравнений.
+
+В теории вероятностей производящие функции имеют много приложений, но в частности используются для вычисления вероятностей и моментов.
+
+\subsubsection{Вероятности}
+
+Пусть $\xi$ --- дискретая случайная величина, которая принимает целочисленные значения $k \in \integer$ с вероятностями:
+\[
+    p_k = \mu(\xi = k).
+\]
+Представляя значений значения $k$ в виде степени $s^k$, некоторой комплексной переменной $s \in \complex$, мы можем составить ряд из степеней и вероятностей:
+\[
+    \dots + p_{-2} \frac{1}{s^2} + p_{-1} \frac{1}{s} + p_0 + p_1 s + p_2 s^2 + \dots
+    = \sum_{k=-\infty}^\infty p_k s^k ,
+\]
+который определяет некоторую функцию комплексной переменной $s$
+\[
+    G_\xi(s)
+    = \sum_{k=-\infty}^\infty p_k s^k
+    = \expectation{s^\xi},
+\]
+которая, как нетрудно заметить, представляет собой математическое ожидание комплексной случайной величины $s^\xi$.
+
+\begin{definition}
+    \term{Производящая функция вероятностей} случайной величины $\xi$ --- это математическое ожидание случайной величины $s^\xi$ как функция переменной $s$:
+    \[
+        G_\xi(z)
+        = \expectation{s^\xi} .
+    \]
+\end{definition}
+
+Идея производящей функции в том, что ряд может иметь закмнутую форму, и тогда производящая функция становится компактным аналитическим представлением
+для последовательности вероятностей, чем-то вроде контейнера, из которого можно извлекать вероятности, поэтому функция и называется порождающей.
+
+\begin{example}
+    Пусть $\xi$ имеет геометрическое распределение $\geometrical{p}$, тогда $\xi$ принимает значения $\integer_{\ge 0}$ с вероятностями:
+    \[
+        p_k
+        = (1-p)^k p.
+    \]
+    Производящая функция вероятностей случайной величины $\xi$
+    \[
+        G_\xi(s)
+        = \sum \limits_{k=0}^\infty p_k s^k
+        = \sum \limits_{k=0}^\infty (1-p)^k p s^k
+        = \sum \limits_{k=0}^\infty ((1-p) s)^k p
+        = \frac{p}{1 - (1-p)s} .
+    \]
+\end{example}
+
+Сейчас мы двигались от вероятностей распределения к производящей функции, но можно двигаться и в обратном направлении: если каким-то образом была
+получена производящая функция, то мы можем получить сразу все вероятности распределения $p_k$ --- они являются коэффициентами разложения функции
+$G_\xi(s)$ в ряд Лорана.
+
+\begin{example}
+    Известно, что у случайной величины $\xi$ производящая функция
+    \[
+        G_\xi(s)
+        = e^{\lambda(s-1)}.
+    \]
+    Какое распределение имеет случайная величина $\xi$?
+
+    Разложим производящую функцию $G_\xi(s)$ в ряд по степеням $s$, используя известное разложение экспоненты:
+    \begin{multline*}
+        G_\xi(s)
+        = e^{\lambda(s-1)}
+        = e^{\lambda s - \lambda}
+        = e^{\lambda s}e^{-\lambda} = \\
+        %
+        = \underbrace{\left( \sum \limits_{k=0}^\infty \frac{(\lambda s)^k}{k!} \right)}_{e^{\lambda s}} e^{-\lambda}
+        = \left( \sum \limits_{k=0}^\infty \frac{\lambda^k}{k!} s^k \right) e^{-\lambda}
+        = \sum \limits_{k=0}^\infty \underbrace{\frac{\lambda^k}{k!} e^{-\lambda}}_{p_k} s^k .
+    \end{multline*}
+    Мы видим, что последовательность коэффициентов
+    \[
+        \mu(\xi = k)
+        = p_k
+        = \frac{\lambda^k}{k!} e^{-\lambda} ,
+    \]
+    соответствуют вероятностям распределения Пуассона $\poisson{\lambda}$, поэтому случайная величина $\xi$ имеет распределение Пуассона
+    $\poisson{\lambda}$.
+\end{example}
+
+Таким образом, получив производяющую функцию $G_\xi(s)$ мы можем определить распределение случайной величины разложив функцию $G_\xi(s)$ в ряд Лорана.
+Если нас интересуют только отдельные вероятности, то можно искать только отдельные коэффициенты ряда Лорана. Наиболее просто вычисляются
+коэффициенты с неотрицательными индексами, поэтому далее рассмотрим только случайные величины, принимающие только неотрицательные значения.
+Для таких величин, оказывается, с помощью производящей функции вероятностей можно дополнительно считать и факториальные моменты.
+
+\begin{statement}{вычисление вероятностей и моментов}
+    Пусть $\xi$ --- случайная величина, принимающая неотрицательные целочисленные значения $k \in \integer_{\ge 0}$ с вероятностями $p_k$, и $G_\xi(s)$
+    --- её производящая функция вероятностей, тогда
+    \begin{enumerate}
+        \item $G_\xi^{(n)}(0) = p_k n!$ ,
+        \item если $\expectation{\xi^{[n]}} < \infty$, тогда $G_\xi^{(m)}(1) = \expectation{\xi^{[m]}}$ для $m \le n$.
+    \end{enumerate}
+    \proof
+    Если $\xi$ --- дискретная случайная величина, принимающая неотрицательные целочисленные значения $k$ с вероятностями $p_k$,
+    тогда $p_k = 0$ для $k < 0$, поэтому в производящей функции $G_\xi(s)$ главная часть ряда Лорана отсутствует, а есть только правильная часть ряда:
+    \[
+        G_\xi(s)
+        = \sum \limits_{k=0}^\infty p_k s^k
+        = p_0 + p_1 s + p_2 s^2 + \dots
+    \]
+    Теперь мы хотели бы вычислять производные
+    \[
+        G_\xi^{(n)}(s)
+        = \derivative{\sum \limits_{k=0}^\infty p_k s^k}{n}
+        \rightarrow \sum \limits_{k=0}^\infty \derivative{p_k s^k}{n}
+    \]
+    путём вычисления ряда, составленного из производных. Посмотрим, как устроен этот ряд:
+    \begin{multline*}
+        \sum \limits_{k=0}^\infty \derivative{p_k s^k}{n}
+        = \sum \limits_{k=0}^\infty p_k \derivative{s^k}{n}
+        = \sum \limits_{k=0}^{n-1} p_k \underbrace{\derivative{s^k}{n}}_0 + \sum \limits_{k=\textcolor{red}{n}}^\infty p_k \derivative{s^k}{n} = \\
+        %
+        = \sum \limits_{k=n}^\infty p_k \underbrace{k(k-1)\dots(k-n+1)}_{k^{[n]}} s^{k-n}
+        = \sum \limits_{k=n}^\infty p_k k^{[n]} s^{k-n}
+        = \frac{1}{s^n} \sum \limits_{k=n}^\infty p_k k^{[n]} s^k
+    \end{multline*}
+    Ряд в правой части мажорируется внутри любого круга $C(r) = \set{s : \modulus{s} < r}$ с $r < 1$:
+    \[
+        \modulus{\sum \limits_{k=n}^\infty p_k k^{[n]} s^{k}}
+        \le \sum \limits_{k=n}^\infty \modulus{p_k k^{[n]} s^{k}}
+        = \sum \limits_{k=n}^\infty p_k k^{[n]} \modulus{s^{k}}
+        \le \sum \limits_{k=n}^\infty p_k k^{[n]} \modulus{r^{k}} ,
+    \]
+    причём числовой ряд в правой части является сходящимся по признаку Коши:
+    \begin{multline*}
+        \lim \limits_{k \rightarrow +\infty} \sqrt[k]{p_k k^{[n]} r^k}
+        \le \lim \limits_{k \rightarrow +\infty} \sqrt[k]{k^{[n]} r^k}
+        \le \lim \limits_{k \rightarrow +\infty} \sqrt[k]{k^{\textcolor{red}{n}} r^k}
+        = \lim \limits_{k \rightarrow +\infty} k^\frac{n}{k} r = \\
+        %
+        = r \lim \limits_{k \rightarrow +\infty} e^{\frac{n}{k} \ln k}
+        = r e^{n \lim \limits_{k \rightarrow +\infty} \frac{\ln k}{k}}
+        = r e^{n \cdot 0}
+        = r
+        < 1 ,
+    \end{multline*}
+    где использовались неравенства $p_k \le 1$ и $k^{[n]} \le k^n$. В силу мажорируемости сходящися числовым рядом исходный функциональный ряд
+    из производных
+    \[
+        \sum \limits_{k=0}^\infty \derivative{p_k s^k}{n}
+        = \frac{1}{s^n} \sum \limits_{k=n}^\infty p_k k^{[n]} s^k
+    \]
+    сходится абсолютно и равномерно внутри любого круга $C(r)$ радиуса $r < 1$.
+
+    Теперь мы можем доказать справедливость равенства
+    \[
+        G_\xi^{(n)}(s)
+        = \sum \limits_{k=0}^\infty \derivative{p_k s^k}{n} ,
+    \]
+    внутри круга $C(r)$ радиуса $r < 1$, используя индукцию, при $n = 0$ оно превращается в исходное выражение для производящей функции
+    \[
+        G_\xi(s)
+        = \sum \limits_{k=0}^\infty p_k s^k .
+    \]
+    Пусть теперь равенство справедливо для $n$, покажем, что оно справедливо и для $n+1$, действительно: ряд
+    $\sum \limits_{k=0}^\infty \derivative{p_k s^k}{n}$ сходится внутри круга $C(r)$, и ряд, составленный из производных,
+    $\sum \limits_{k=0}^\infty \derivative{p_k s^k}{n+1}$ сходится равномерно внутри круга $C(r)$, поэтому можно выполнять дифференцирование ряда:
+    \[
+        G_\xi^{(n+1)}(s)
+        = \derivative{G_\xi^{(n)}(s)}{1}
+        = \derivative{\sum \limits_{k=0}^\infty \derivative{p_k s^k}{n}}{1}
+        = \sum \limits_{k=0}^\infty \derivative{p_k s^k}{n+1} .
+    \]
+    Дальше нам остаётся только вычислить значение производной в нуле:
+    \begin{multline*}
+        \valueof{ G_\xi^{(n)}(s)}_{s=0}
+        = \valueof{ \left( \sum \limits_{k=0}^\infty \derivative{p_k s^{k}}{n} \right)}_{s=0}
+        = \valueof{ \left( \frac{1}{s^n} \sum \limits_{k=n}^\infty p_k k^{[n]} s^{k} \right)}_{s=0} = \\
+        %
+        = \valueof{ \left( \frac{1}{s^n} p_n n^{[n]} s^{n-n} + \frac{1}{s^n} \sum \limits_{k=\textcolor{red}{n+1}}^\infty p_k k^{[n]} s^k \right)}_{s=0}
+        = \valueof{ \left( p_n n^{[n]} + \sum \limits_{k=\textcolor{red}{n+1}}^\infty p_k k^{[n]} s^{k-n} \right)}_{s=0} = \\
+        %
+        = p_n n! + \sum \limits_{k=n+1}^\infty \valueof{ \underbrace{\left( p_k k^{[n]} s^{k-n} \right)}_{s^{k-n} = 0} }_{s=0}
+        = p_n n! .
+    \end{multline*}
+
+    Если дополнительно известно, что существует факториальный момент $\expectation{\xi^{[n]}}$, тогда существуют и все факториальные моменты
+    $\expectation{\xi^{[m]}}$ меньшего порядка
+    \[
+        \expectation{\xi^{[m]}} < \infty ,
+    \]
+    тогда ряды, составленные из производных, по-прежнему мажорируются, но уже в круге $\overline{C}(1) = \set{s: \modulus{s} \le 1}$, включая границу:
+    \[
+        \modulus{\sum \limits_{k=0}^\infty p_k k^{[n]} s^{k}}
+        \le \sum \limits_{k=0}^\infty \modulus{p_k k^{[n]} s^{k}}
+        = \sum \limits_{k=0}^\infty p_k k^{[n]} \modulus{s^{k}}
+        \le \sum \limits_{k=0}^\infty p_k k^{[n]} 1
+        = \expectation{\xi^{[n]}}
+        < \infty,
+    \]
+    тогда точно так же по индукции мы можем распространить справедливость равенства:
+    \[
+        G_\xi^{(m)}(s)
+        = \sum \limits_{k=0}^\infty \derivative{p_k s^k}{m} ,
+    \]
+    для всех $m \le n$ на круг $\overline{C}(1)$ и вычислить значение в 1:
+    \begin{multline*}
+        G_\xi^{(n)}(1)
+        = \valueof{\left( \sum \limits_{k=0}^\infty \derivative{p_k s^k}{n} \right)}_{s=1}
+        = \valueof{\left( \frac{1}{s^n} \sum \limits_{k=n}^\infty p_k k^{[n]} s^k \right)}_{s=1} = \\
+        %
+        = \sum \limits_{k=n}^\infty p_k k^{[n]}
+        = \sum \limits_{k=\textcolor{red}{0}}^\infty p_k k^{[n]}
+        = \expectation{\xi^{[n]}}
+        .
+    \end{multline*}
+\end{statement}
+
+\begin{example}
+    Пусть случайная величина $\xi$ имеет геометрическое распределение $\geometrical{p}$. Как мы уже знаем, производящая функция случайной величины $\xi$
+    \[
+        G_\xi(s)
+        = \frac{p}{1 - (1-p)s}
+    \]
+    Вычисляем вторую производную:
+    \begin{multline*}
+        G_\xi^{(2)}(s)
+        = \derivative{\frac{p}{1 - (1-p)s}}{2} = \\
+        %
+        = \derivative{- \frac{p}{(1 - (1-p)s)^2} (- (1-p))}{1}
+        = \derivative{\frac{p(1-p)}{(1 - (1-p)s)^2}}{1} = \\
+        %
+        = (-2) \frac{p(1-p)}{(1 - (1-p)s)^3} (- (1-p))
+        = 2 \frac{p(1-p)^2}{(1 - (1-p)s)^3}
+    \end{multline*}
+    и её значение в 1:
+    \[
+        \lim \limits_{s \rightarrow 1-0} G_\xi^{(2)}(s)
+        = \lim \limits_{s \rightarrow 1-0}  2 \frac{p(1-p)^2}{(1 - (1-p)s)^3}
+        = 2 \frac{p(1-p)^2}{(1 - (1-p))^3}
+        = 2 \frac{p(1-p)^2}{p^3}
+        = 2 \frac{(1-p)^2}{p^2}
+    \]
+    и вот мы уже у цели:
+    \[
+        \expectation{\xi^{[2]}}
+        = 2 \frac{(1-p)^2}{p^2}
+    \]
+\end{example}
+
+\subsubsection{Моменты}
+
+Пусть $\xi$ --- произвольная случайная величина и $\sequence{m}{k}{0}{\infty}$ --- последовательность её начальных моментов. Рассмотрим производящую
+функцию последовательности, образованной элементами $\frac{m_k}{k!}$,
+\begin{multline*}
+    M_\xi(t)
+    = \sum \limits_{k=0}^\infty \frac{m_k}{k!} t^k
+    = \sum \limits_{k=0}^\infty \frac{\expectation{\xi^k}}{k!} t^k
+    = \sum \limits_{k=0}^\infty \expectation{\frac{\xi^k}{k!} t^k}
+    = \sum \limits_{k=0}^\infty \expectation{\frac{(\xi t)^k}{k!}} = \\
+    %
+    = \lim \limits_{n \rightarrow \infty} \sum \limits_{k=0}^n \expectation{\frac{(\xi t)^k}{k!}}
+    = \lim \limits_{n \rightarrow \infty} \expectation{\sum \limits_{k=0}^n \frac{(\xi t)^k}{k!}}
+    = \expectation{\lim \limits_{n \rightarrow \infty} \sum \limits_{k=0}^n \frac{(\xi t)^k}{k!}}
+    = \expectation{\sum \limits_{k=0}^\infty \frac{(\xi t)^k}{k!}} = \\
+    %
+    = \expectation{e^{t \xi}},
+\end{multline*}
+здесь мы поменяли местами предел $\lim \limits_{n \rightarrow \infty}$ и операцию математического ожидания $\expectation{\cdot}$ (фактически интегрирования),
+так можно делать по теореме Лебега о мажорируемой сходимости, если предельная функция $e^{t \xi}$ является абсолютно интегрируемой
+\[
+    \expectation{\modulus{e^{t \xi}}} < \infty .
+\]
+
+\begin{definition}
+    \term{Производящая функция моментов} случайной величины $\xi$ --- это математическое ожидание случайной величины $e^{t \xi}$
+    как функция переменной $t$:
+    \[
+        M_\xi(t) = \expectation{e^{t \xi}}.
+    \]
+\end{definition}
+Заметим, что для дискретных величин, принимающих целочисленные значения, производящая функция моментов связана с производящей функцией вероятностей:
+\[
+    M_\xi(t)
+    = \expectation{e^{t \xi}}
+    = G_\xi(e^t) .
+\]
+\begin{example}
+    Пусть $\xi$ имеет показательное распределение $\exponential{\lambda}$, тогда производящая функция моментов
+    \begin{multline*}
+        M_\xi(t)
+        = \expectation{e^{t \xi}}
+        = \int \limits_0^\infty e^{t x} \lambda e^{- \lambda x} dx
+        = \lambda \int \limits_0^\infty e^{(t - \lambda) x} dx
+        = \lambda \lim \limits_{a \rightarrow +\infty} \int \limits_0^a e^{(t - \lambda) x} dx = \\
+        %
+        = \lambda
+        \lim \limits_{a \rightarrow +\infty}
+        \left\{
+        \begin{array}{cc}
+            \int \limits_0^a e^{(t - \lambda) x} dx, & t \neq \lambda \\
+            \int \limits_0^a 1 dx,                   & t = \lambda
+        \end{array}
+        \right.
+        = \lambda
+        \lim \limits_{a \rightarrow +\infty}
+        \left\{
+        \begin{array}{cc}
+            \valueof{\frac{e^{(t - \lambda)x}}{t - \lambda}}_0^a, & t \neq \lambda \\
+            a,                                                    & t = \lambda
+        \end{array}
+        \right. = \\
+        %
+        = \lambda
+        \lim \limits_{a \rightarrow +\infty}
+        \left\{
+        \begin{array}{cc}
+            \valueof{\frac{e^{(t - \lambda)a} - 1}{t - \lambda}}_0^a, & t \neq \lambda \\
+            a,                                                        & t = \lambda
+        \end{array}
+        \right.
+        = \lambda
+        \left\{
+        \begin{array}{cc}
+            \infty ,                                 & t > \lambda \\
+            \left( - \frac{1}{t - \lambda} \right) , & t < \lambda \\
+            \infty,                                  & t = \lambda
+        \end{array}
+        \right.
+        = \left\{
+        \begin{array}{cc}
+            \frac{\lambda}{\lambda - t} , & t < \lambda   \\
+            \infty,                       & t \ge \lambda
+        \end{array}
+        \right.
+    \end{multline*}
+\end{example}
+Как мы уже знаем, по производящей функции можно вычислить все элементы последовательности:
+\[
+    \valueof{M_\xi^{(n)}(t)}_{t=0}
+    = \frac{m_n}{n!} \cdot n!
+    = m_n ,
+\]
+\begin{example}
+    Найдём математическое ожидание случайной величины, имеющей показательное распределение $\exponential{\lambda}$, вычислив значение первой
+    производной производящей функции моментов в нуле:
+    \[
+        \valueof{M_\xi^{(1)}(t)}_{t=0}
+        = \valueof{\derivative{\frac{\lambda}{\lambda - t}}{1}}_{t=0}
+        = \valueof{-\frac{\lambda}{(\lambda - t)^2}(-1)}_{t=0}
+        = \frac{\lambda}{\lambda^2}
+        = \frac{1}{\lambda} .
+    \]
+\end{example}
+Кроме того, разложив производящую функцию моментов в нуле, можно получить сразу все начальные моменты, не вычисляя никаких интегралов!
+\begin{example}
+    Разложим производящую функцию моментов случайной величины $\xi \sim \exponential{\lambda}$:
+    \[
+        M_\xi(t)
+        = \frac{\lambda}{\lambda - t}
+        = \frac{1}{1 - \frac{t}{\lambda}}
+        = \sum \limits_{k=0}^\infty \left( \frac{t}{\lambda} \right)^k
+        = \sum \limits_{k=0}^\infty \frac{1}{\lambda^k} t^k
+        = \sum \limits_{k=0}^\infty \frac{k!}{\lambda^k} \frac{1}{k!} t^k
+        = \sum \limits_{k=0}^\infty \frac{\left( \frac{k!}{\lambda^k} \right)}{k!} t^k ,
+    \]
+    откуда следует, что
+    \[
+        \expectation{\xi}
+        = m_k
+        = \frac{k!}{\lambda^k} .
+    \]
+\end{example}
+
+Однако, с производящей функцией моментов может возникнуть проблема, связанная с отсутствием сходимости ряда: нужно чтобы у случайной величины существовали
+все начальные моменты $m_k$, они должны быть конечны, более того, начальные моменты не должны расти слишком быстро. Все эти проблемы можно исключить
+с помощью характеристических функций.
+
+\subsection{Характеристические функции}
+
+Комплексную величину $\zeta$ можно представить в виде суммы:
+\[
+    \zeta = \xi + i \eta,
+\]
+где $\xi$ и $\eta$ --- вещественные случайные величины, а математическое ожидание можно составить из математических ожиданий действительной и
+комплексной частей:
+\[
+    \expectation{\zeta} = \expectation{\xi} + i \expectation{\eta}
+\]
+
+Пусть $\xi$ --- произвольная случайная величина. Функция $e^{i t x}$ являтся борелевской, поэтому $e^{i t \xi}$ является случайной величиной, но уже
+комплексной.
+
+\begin{definition}
+    \term{Характеристическая функция} вещественной случайной величины $\xi$ --- это математическое ожидание случайной величины $e^{i t \xi}$
+    как функция вещественного переменного $t \in \real$:
+    \[
+        \varphi(t) = \expectation{e^{i t \xi}} .
+    \]
+\end{definition}
+
+Для целочисленных случайных величин $\xi$ характеристическая функция совпадает с производящей функцией вероятностей для комплексной переменной
+$s = e^{it}$:
+\[
+    \varphi(t)
+    = \expectation{e^{i t \xi}}
+    = G_\xi(e^{i t}) .
+\]
+
+\begin{statement}{свойства характеристических функций}
+    Пусть $\xi$ --- вещественная случайная величина и $\varphi(t)$ её характеристическая функция.
+    \begin{enumerate}
+        \item $\varphi(0) = 1$,
+        \item $\modulus{\varphi(t)} \le 1$,
+        \item $\varphi(-t) = \conj{\varphi(t)}$,
+        \item Если $\expectation{\modulus{\xi}^n} < \infty$, тогда для $k \le n$:
+              \begin{gather*}
+                  \varphi^{(k)}(t)
+                  = \derivative{\expectation{e^{i t \xi}}}{k}
+                  = \expectation{\derivative{e^{i t \xi}}{k}}
+                  = \expectation{(i\xi)^k e^{i t \xi}} , \\
+                  \varphi^{(k)}(0) = i^k \expectation{\xi^k}.
+              \end{gather*}
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Из определения характеристической функции:
+              \[
+                  \varphi(0)
+                  = \expectation{e^{i 0 \xi}}
+                  = \expectation{1}
+                  = \int \limits_{-\infty}^\infty 1 d F_\xi(x)
+                  = 1 .
+              \]
+
+        \item Из определения характеристической функции:
+              \[
+                  \modulus{\varphi(t)}
+                  = \modulus{\expectation{e^{i t \xi}}}
+                  \le \expectation{\modulus{e^{i t \xi}}}
+                  = \expectation{1}
+                  = 1 .
+              \]
+
+        \item Из определения характеристической функции:
+              \begin{multline*}
+                  \varphi(- t)
+                  = \expectation{e^{- i t \xi}}
+                  = \expectation{\conj{e^{i t \xi}}}
+                  = \expectation{\conj{\cos t \xi + i \sin t \xi}}
+                  = \expectation{\cos t \xi - i \sin t \xi} = \\
+                  %
+                  = \expectation{\cos t \xi} - i \expectation{\sin t \xi}
+                  = \conj{\expectation{\cos t \xi} + i \expectation{\sin t \xi}}
+                  = \conj{\expectation{e^{i t \xi}}}
+                  = \conj{\varphi(t)} .
+              \end{multline*}
+
+        \item Из неравенства Ляпунова при всех $k \le n$:
+              \[
+                  \expectation{\modulus{\xi}^k} \le (\expectation{\modulus{\xi}^n})^\frac{k}{n} < \infty .
+              \]
+
+              Утверждение докажем по индукции, при $k = 0$ формулы справедливы:
+              \begin{gather*}
+                  \varphi^{(0)}(t)
+                  = \varphi(t)
+                  = \expectation{e^{i t \xi}}
+                  = \expectation{(i \xi)^0 e^{i t \xi}} , \\
+                  %
+                  \varphi^{(0)}(0)
+                  = \expectation{e^{i 0 \xi}}
+                  = \expectation{1}
+                  = 1 .
+              \end{gather*}
+              Считая, что для $k$ равенства выполняются, рассмотрим производную порядка $k+1$:
+              \begin{multline*}
+                  \varphi^{(k+1)}(t)
+                  = \lim \limits_{\Delta t \rightarrow 0} \frac{\varphi^{(k)}(t + \Delta t) - \varphi^{(k)}(t)}{\Delta t}
+                  = \lim \limits_{\Delta t \rightarrow 0} \frac{\expectation{(i \xi)^k e^{i (t + \Delta t) \xi}} - \expectation{(i \xi)^k e^{i t \xi}}}{\Delta t} = \\
+                  %
+                  = \lim \limits_{\Delta t \rightarrow 0} \frac{\expectation{(i \xi)^k e^{i (t + \Delta t) \xi} - (i \xi)^k e^{i t \xi}}}{\Delta t}
+                  = \lim \limits_{\Delta t \rightarrow 0} \frac{\expectation{(i \xi)^k e^{i t \xi} \left( e^{i \Delta t \xi} - 1\right)}}{\Delta t} = \\
+                  %
+                  = \lim \limits_{\Delta t \rightarrow 0} \expectation{\frac{(i \xi)^k e^{i t \xi} \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}} .
+              \end{multline*}
+              Теперь мы хотим поменять местами предел и операцию математического ожидания, для этого мы покажем, что выражение, стоящее под знаком
+              математического ожидания мажорируется интегрируемой функцией. Оценим модуль
+              \begin{multline*}
+                  \modulus{\frac{(i \xi)^k e^{i t \xi} \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}}
+                  = \modulus{i}^k \modulus{\xi}^k \modulus{e^{i t \xi}} \frac{\modulus{e^{i \Delta t \xi} - 1}}{\modulus{\Delta t}} = \\
+                  %
+                  = \modulus{\xi}^k \frac{2 \modulus{\sin \frac{\Delta t \xi}{2}}}{\modulus{\Delta t}}
+                  \le \modulus{\xi}^k \frac{2 \modulus{\frac{\Delta t \xi}{2}}}{\modulus{\Delta t}}
+                  \le \modulus{\xi}^k \modulus{\xi}
+                  = \modulus{\xi}^{k+1} ,
+              \end{multline*}
+              где
+              \begin{multline*}
+                  \modulus{e^{i \Delta t \xi} - 1}
+                  = \modulus{\cos(\Delta t \xi) + i \sin(\Delta t \xi) - 1}
+                  = \modulus{\cos(\Delta t \xi) - 1 + i \sin(\Delta t \xi)} = \\
+                  %
+                  = \sqrt{(\cos(\Delta t \xi) - 1)^2 + \sin^2 (\Delta t \xi)}
+                  = \sqrt{\cos^2(\Delta t \xi) - 2 \cos(\Delta t \xi) + 1 + \sin^2 (\Delta t \xi)} = \\
+                  %
+                  = \sqrt{2 - 2 \cos(\Delta t \xi)}
+                  = \sqrt{4 \frac{1 - \cos(\Delta  t \xi))}{2}}
+                  = \sqrt{4 \sin^2 \frac{\Delta t \xi}{2}}
+                  = 2 \modulus{\sin \frac{\Delta t \xi}{2}} .
+              \end{multline*}
+              Поскольку $\expectation{\modulus{\xi}^{k+1}} < \infty$ по условию утверждения, тогда по теореме Лебега о мажорируемой сходимости, можно поменять местами
+              предел и операцию математического ожидания:
+              \begin{multline*}
+                  \lim \limits_{\Delta t \rightarrow 0} \expectation{\frac{(i \xi)^k e^{i t \xi} \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}}
+                  = \expectation{\lim \limits_{\Delta t \rightarrow 0} \frac{(i \xi)^k e^{i t \xi} \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}} = \\
+                  %
+                  = \expectation{(i \xi)^k e^{i t \xi} \lim \limits_{\Delta t \rightarrow 0} \frac{ \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}}
+                  = \expectation{(i \xi)^k e^{i t \xi} \lim \limits_{\Delta t \rightarrow 0} \frac{ \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}} = \\
+                  %
+                  = \expectation{(i \xi)^k e^{i t \xi} \valueof{\derivative{e^{i t \xi}}{1}}_{t=0}}
+                  = \expectation{(i \xi)^k e^{i t \xi} i \xi}.
+              \end{multline*}
+              Таким образом, производная:
+              \[
+                  \varphi^{k+1}(t)
+                  = \expectation{(i \xi)^{k+1} e^{i t \xi}}.
+              \]
+              Значение в нуле:
+              \[
+                  \varphi^{(k+1)}(0)
+                  = \expectation{(i \xi)^{k+1} e^{i 0 \xi}}
+                  = \expectation{(i \xi)^{k+1}}
+                  = i^{k+1} \expectation{\xi^{k+1}}.
+              \]
+    \end{enumerate}
+\end{statement}
+
+\begin{example}
+    Пусть случайная величина $\xi$ имеет биномиальное распределение $\binomial{n}{p}$, вычислим $\expectation{\xi}$ с помощью характеристической функции:
+    \begin{multline*}
+        \varphi(t)
+        = \expectation{e^{i t \xi}} = \\
+        %
+        = \sum \limits_{k=0}^n e^{i t k} C_n^k p^k (1-p)^{n-k}
+        = \sum \limits_{k=0}^n C_n^k (p  e^{i t})^k (1-p)^{n-k} = \\
+        %
+        = (p e^{i t} + (1 - p))^n
+        = (1 - p + p e^{i t})^n .
+    \end{multline*}
+    Вычислим производную
+    \[
+        \varphi'(t)
+        = n (1 - p + p e^{i t})^{n-1} p e^{i t} i
+    \]
+    и значение в нуле
+    \[
+        \varphi'(0)
+        = n (1 - p + p e^{i 0} p)^{n-1} p e^{i 0} i
+        = n (1 - p + p)^{n-1} p i
+        = n p i
+    \]
+    тогда
+    \begin{gather*}
+        i \expectation{\xi} = \varphi'(0) = n p i , \\
+        \expectation{\xi} = n p .
+    \end{gather*}
+\end{example}
+
+Если $\xi$ --- случайная величина с характеристической функцией $\varphi_\xi(t)$, и $\eta = b + a \xi$, где $a, b \in \real$, тогда характеристическая функция
+$\varphi_\eta(t)$ величины $\eta$:
+\begin{equation}
+    \varphi_\eta(t)
+    = \expectation{e^{i \eta t}}
+    = \expectation{e^{i (b + a \xi) t}}
+    = \expectation{e^{i b t + i a t \xi}}
+    = \expectation{e^{i b t} e^{i a t \xi}}
+    = e^{i b t} \expectation{e^{i a t \xi}}
+    = e^{i b t} \varphi_\xi(a t) .
+\end{equation}
+
+\begin{example}
+    Пусть случайная величина $\xi$ имеет стандартное нормальное распределение $\gaussian{0}{1}$, тогда её характеристическая функция:
+    \begin{multline*}
+        \varphi(t)
+        = \expectation{e^{i t \xi}}
+        = \int \limits_{-\infty}^\infty e^{i t x} \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} x^2} dx = \\
+        %
+        = \frac{1}{\sqrt{2 \pi}} \int \limits_{-\infty}^\infty e^{-\frac{1}{2} x^2 + i t x} dx
+        = \frac{1}{\sqrt{2 \pi}} \int \limits_{-\infty}^\infty e^{-\frac{1}{2} ( x^2 - 2 i t x + i^2 t) + \frac{1}{2} i^2 t} dx = \\
+        %
+        = \frac{1}{\sqrt{2 \pi}} \int \limits_{-\infty}^\infty e^{-\frac{1}{2} (x - i t)^2} e^{\frac{1}{2} i^2 t} dx
+        = e^{\frac{1}{2} i^2 t} \frac{1}{\sqrt{2 \pi}} \int \limits_{-\infty}^\infty e^{-\frac{1}{2} (x- i t)^2} dx
+        = e^{\frac{1}{2} i^2 t} \frac{1}{\sqrt{2 \pi}} \sqrt{2 \pi} = \\
+        %
+        = e^{\frac{1}{2} i^2 t}
+        = e^{- \frac{1}{2} t}
+    \end{multline*}
+
+    Рассмотрим случайную величину
+    \[
+        \eta = m + \sigma \xi ,
+    \]
+    легко видеть, что $\eta$ является линейным преобразованием $\xi$, поэтому у $\eta$ такой же нормальный закон распределения, параметры которого легков
+    вычисляются, благодаря свойствам математического ожидания и дисперсии:
+    \begin{gather*}
+        \expectation{\eta}
+        = \expectation{m + \sigma \xi}
+        = m + \sigma \underbrace{\expectation{\xi}}_0
+        = m , \\
+        %
+        \variance{\eta}
+        = \variance{m + \sigma \xi}
+        = \sigma^2 \underbrace{\variance{\xi}}_1
+        = \sigma^2,
+    \end{gather*}
+    поэтому
+    \[
+        \eta \sim \gaussian{m}{\sigma^2}.
+    \]
+    А характеристическая функция $\varphi_\eta(y)$ случайной величины $\eta$
+    \[
+        \varphi_\eta(y)
+        = e^{itm} \varphi_\xi(t \sigma)
+        = e^{itm} e^{-\frac{1}{2} (t \sigma)^2}
+        = e^{i t m - \frac{1}{2} \sigma^2 t^2}
+    \]
+\end{example}
+
+По характеристической функции можно восстановить распределение случайной величины. Если случайная величина дискретная, тогда можно разложить
+характеристическую функцию по степеням $e^{it}$.
+
+\begin{example}
+    Пусть у дискретной случайной величины характеристическая функция $\varphi(t) = \cos^2 t$. Используя формулу Эйлера
+    \[
+        e^{it} = \cos t + i \sin t,
+    \]
+    выразим косинус:
+    \[
+        \cos t = \frac{e^{it} + e^{-it}}{2},
+    \]
+    и преобразуем характеристическую функцию:
+    \begin{multline*}
+        \varphi(t)
+        = \cos^2 t
+        = \left( \frac{e^{it} + e^{-it}}{2} \right)
+        = \frac{e^{it 2} + 2 e^{it - it} + e^{-it 2}}{4} = \\
+        %
+        = \frac{e^{it 2} + 2 + e^{-it 2}}{4}
+        = \frac{1}{4} e^{it 2} + \frac{1}{2} e^{it 0} + \frac{1}{4} e^{-it 2} .
+    \end{multline*}
+    Полученная характеристическая функция соответствует распределению:
+    \begin{center}
+        \begin{tabular}{|c||c|c|c|}
+            \hline
+            $c_i$ & -2            & 0             & 2             \\
+            \hline
+            $p_i$ & $\frac{1}{4}$ & $\frac{1}{2}$ & $\frac{1}{4}$ \\
+            \hline
+        \end{tabular}
+    \end{center}
+\end{example}
+
+Если случайная величина $\xi$ является абсолютно непрерывной, то у функции распределения $F(x)$ случайной величины $\xi$ есть плотность вероятности $f(x)$,
+тогда характеристическая функция:
+\[
+    \varphi(t)
+    = \expectation{e^{i t \xi}}
+    = \int \limits_{-\infty}^\infty e^{i t x} dF(x)
+    = \int \limits_{-\infty}^\infty e^{i t x} f(x) dx
+\]
+является преобразованием Фурье плотности вероятности $f(x)$, что позволяет по заданной характеристической функции $\varphi(t)$ обратным преобразованием
+Фурье восстановить плотность вероятности $f(x)$.
+
+\begin{example}
+    Пусть у абсолютно непрерывной случайной величины характеристическая функция
+    \begin{gather*}
+        \varphi(t) = \frac{\lambda}{\lambda - it} , \\
+        \lambda > 0 .
+    \end{gather*}
+    тогда плотность вероятности
+    \[
+        f(x)
+        = \lim \limits_{r \rightarrow +\infty} \frac{1}{2 \pi} \int \limits_{-r}^r e^{-itx} \varphi(t) dt
+        = \lim \limits_{r \rightarrow +\infty} \frac{1}{2 \pi} \int \limits_{-r}^r e^{-itx} \frac{\lambda}{\lambda - it} dt
+        = \frac{\lambda}{2 \pi} \lim \limits_{r \rightarrow +\infty} \int \limits_{-r}^r \frac{e^{-itx}}{\lambda - it} dt .
+    \]
+    Предел интеграла вычислим с помощью леммы Жордана для функции $\psi(z, x) = \frac{e^{-izx}}{\lambda - iz}$, считая $x$ параметром. Для этого
+    отрезок $[-r, r]$ дополним половиной окружности в верхней либо нижней полуплоскости. Выбор половины окружности нужно сделать таким образом, чтобы
+    функция $\psi(z,x)$ на полуокружности убывала с ростом $r$. Знаменатель функции $\psi(z,x)$ на окружности $\modulus{z} = r$ при $r > \lambda$ можно
+    ограничить снизу:
+    \[
+        \modulus{\lambda - i z}
+        \ge \modulus{\modulus{\lambda} - \modulus{i z}}
+        = \modulus{\lambda - r}
+        = r - \lambda,
+    \]
+    тогда обратная величина ограничена сверху и убывает для любой половины окружности:
+    \[
+        \modulus{\frac{1}{\lambda - i z}}
+        = \frac{1}{\modulus{\lambda - i z}}
+        \le \frac{1}{r - \lambda} .
+    \]
+    А вот функция в числителе ведет себя по-разному в зависимости от знака $x$. Модуль функции в числителе
+    \begin{multline*}
+        \modulus{e^{- i z x}}
+        = \modulus{e^{- i (\realpart{z} + i \imaginarypart{z}) x}}
+        = \modulus{e^{- i \realpart{z} x - i^2 \imaginarypart{z} x}}
+        = \modulus{e^{- i \realpart{z} x + \imaginarypart{z} x}} = \\
+        %
+        = \modulus{e^{- i \realpart{z} x} e^{\imaginarypart{z} x}}
+        = \modulus{e^{- i \realpart{z} x}} \modulus{e^{\imaginarypart{z} x}}
+        = e^{\imaginarypart{z} x}
+    \end{multline*}
+    убывает если произведение $\imaginarypart{z} x < 0$, поэтому при $x>0$ убывает в нижней полуплоскости, где $\imaginarypart{z} < 0$, а при $x < 0$ наоборот в верхней
+    полуплоскости, где $\imaginarypart{z} > 0$, поэтому при интегрировании для $x > 0$ нужно проводить контур в нижней полуплоскости, а при $x<0$ --- в
+    верхней полуплоскости. При $x=0$ числитель функции $\psi(z,x)$ равен 1, поэтому убывание $\psi(z,x)$ обеспечивается знаманателем, поэтому можно
+    замыкать отрезок $[-r, r]$ можно любой половиной окружности, нам будет удобнее выбрать верхнюю. Таким образом,
+    \[
+        \int \limits_{-\infty}^\infty \psi(z, x) dz
+        = 2 \pi i
+        \left \{
+        \begin{array}{cc}
+            \sum \limits_{z_k: Im z_k < 0} \residue{z = z_k}{\psi(z, x)},   & x > 0   \\
+            - \sum \limits_{z_k: Im z_k > 0} \residue{z = z_k}{\psi(z, x)}, & x \le 0 \\
+        \end{array}
+        \right.
+    \]
+    Знак минус при $x < 0$ связан с тем, что при обходе контура, проведённого в нижней полуплоскости, отрезок действительной оси проходится в обратном
+    направлении от $r$ к $-r$, что соотвествует интегрированию от $r$ до $-r$, а нам нужно от $-r$ к $r$.
+
+    У функции $\psi(z,x) = \frac{e^{-itx}}{\lambda - i t}$ в верхней полуплоскости нет особых точек, а в нижней полуплоскости есть только одна особая точка
+    --- полюс первого порядка в точке $z_0 = - i \lambda$, в этой точке
+    \[
+        \lambda - i z_0
+        = \lambda - i (- i \lambda )
+        = \lambda + i^2 \lambda
+        = \lambda - \lambda
+        = 0
+    \]
+    обнуляется знаменатель функции. Таким образом,
+    \[
+        \int \limits_{-\infty}^\infty \psi(z, x) dz
+        = 2 \pi i
+        \left \{
+        \begin{array}{cc}
+            \residue{z = z_0}{\psi(z, x)}, & x > 0   \\
+            0,                             & x \le 0 \\
+        \end{array}
+        \right.
+    \]
+    А вычет в полюcе первого порядка легко вычисляется:
+    \begin{multline*}
+        \residue{z = z_0} \psi(z, x)
+        = \lim \limits_{z \rightarrow z_0} (z - z_0) \psi(z, x) = \\
+        %
+        = \lim \limits_{z \rightarrow - i \lambda} (z - (-i \lambda) \frac{e^{-i z x}}{\lambda - i z}
+        = \lim \limits_{z \rightarrow - i \lambda} (z + i \lambda) \frac{e^{-i z x}}{-i (z + i \lambda)}
+        = \lim \limits_{z \rightarrow - i \lambda} \frac{e^{-i z x}}{-i} = \\
+        %
+        = \frac{e^{-i (- i \lambda) x}}{-i}
+        = - i e^{i^2 \lambda x}
+        = - i e^{- \lambda x} .
+    \end{multline*}
+    Таким образом,
+    \[
+        \int \limits_{-\infty}^\infty \psi(z, x) dz
+        = 2 \pi i
+        \left \{
+        \begin{array}{cc}
+            -i e^{- \lambda x}, & x > 0   \\
+            0,                  & x \le 0 \\
+        \end{array}
+        \right.
+        = 2 \pi
+        \left \{
+        \begin{array}{cc}
+            - i^2 e^{- \lambda x}, & x > 0   \\
+            0,                     & x \le 0 \\
+        \end{array}
+        \right.
+        = 2 \pi
+        \left \{
+        \begin{array}{cc}
+            e^{- \lambda x}, & x > 0   \\
+            0,               & x \le 0 \\
+        \end{array}
+        \right.
+        ,
+    \]
+    а плотность вероятности
+    \[
+        f(x)
+        = \frac{\lambda}{2 \pi} \int \limits_{-\infty}^\infty \psi(z, x) dz
+        = \frac{\lambda}{2 \pi} 2 \pi
+        \left \{
+        \begin{array}{cc}
+            e^{- \lambda x}, & x > 0   \\
+            0,               & x \le 0 \\
+        \end{array}
+        \right.
+        =
+        \left \{
+        \begin{array}{cc}
+            \lambda e^{- \lambda x}, & x > 0   \\
+            0,                       & x \le 0 \\
+        \end{array}
+        \right.
+        .
+    \]
+    Заметим, что $f(x)$ соответствует показательному распределению $\exponential{\lambda}$.
+\end{example}

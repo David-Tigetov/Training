@@ -206,7 +206,7 @@ $A_i \cap A_j = \varnothing$, $i \neq j$, по индукции:
     обладающая свойствами:
     \begin{enumerate}
         \item $\mu$ --- конечно-аддитивная вероятностная мера,
-        \item \term{счетная аддитивность}: если в последовательности $\sequence{A}{i}$ события попарно несовместны, $A_i \cap A_j = \varnothing$, $i \neq j$,
+        \item \term{счетная аддитивность}: если в последовательности $\sequence{A}{i}{1}{\infty}$ события попарно несовместны, $A_i \cap A_j = \varnothing$, $i \neq j$,
               \[
                   \mu \left( \bigcup \limits_{i=1}^\infty A_i \right)
                   = \sum \limits_{i=1}^\infty \mu ( A_i ) .
@@ -340,7 +340,7 @@ $A_i \cap A_j = \varnothing$, $i \neq j$, по индукции:
 \end{corollary}
 
 \begin{statement}{непрерывность меры}
-    Пусть $\sequence{A}{i}$ --- последовательность вложенных событий, $A_i \supseteq A_{i+1}$, и $\bigcap \limits_{i=1}^\infty A_i = A$, тогда:
+    Пусть $\sequence{A}{i}{1}{\infty}$ --- последовательность вложенных событий, $A_i \supseteq A_{i+1}$, и $\bigcap \limits_{i=1}^\infty A_i = A$, тогда:
     \[
         \lim \limits_{n \rightarrow \infty} \mu(A_n) = \mu(A) .
     \]

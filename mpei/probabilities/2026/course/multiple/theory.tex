@@ -1,0 +1,2552 @@
+\section{Случайные векторы}
+
+\subsection{Обобщение}
+
+Пусть $(\Omega, \mathcal{A}, \mu)$ --- вероятностное пространство.
+
+Случайные векторы определяются аналогично случайным величинам, только множество $\real$ действительных чисел нужно заменить на множество $\real[n]$
+векторов действительным чисел размера $n$.
+
+Для множества $\real[n]$ можно определить борелевскую $\sigma$-алгебру $\borel{\real[n]}$ как наименьшую $\sigma$-алгебру,
+содержащую систему множеств $\mathcal{L}$:
+\begin{gather*}
+    \mathcal{L} = \set{U(a): a \in \real[n]} , \\
+    U(a) = \set{\pvector{x}{1}{n}: x_1 < a_1, \dots, x_n < a_n}
+\end{gather*}
+
+Пара $(\real[n], \borel{\real[n]})$ является измеримым пространством.
+
+\begin{definition}
+    \term{Вещественный случайный вектор} $\xi$ --- это числовая функция $\xi: \Omega \rightarrow \real[n]$, которая является
+    $\mathcal{A} / \borel{\real[n]}$-измеримой.
+\end{definition}
+
+Случайный вектор $\xi$ переносит вероятностную меру $\mu$ с $\sigma$-алгебры $\mathcal{A}$ на борелевскую $\sigma$-алгебру $\borel{\real[n]}$,
+порождая распределение для $B \in \borel{\real[n]}$:
+\[
+    \lambda(B) = \mu(\xi^{-1}(B)) .
+\]
+
+\begin{definition}
+    \term{Функция распределения} случайного вектора $\xi$ --- это функция, значениями которой являются вероятности событий
+    $(\xi_1 < x_1, \dots, \xi_n < x_n)$:
+    \[
+        F(x_1, \dots, x_n)
+        = \lambda \left( (-\infty, x_1) \times \dots (-\infty, x_n) \right)
+        = \mu(\set{\omega: \xi_1(\omega) < x_1, \dots, \xi_n(\omega) < x_n })
+    \]
+\end{definition}
+
+\begin{statement}{свойства функции распределения}
+    Пусть $F(x_1, \dots, x_n)$ --- функция распределения, тогда:
+    \begin{enumerate}
+        \item $F(x_1, \dots, x_n)$ неубывающая по каждому аргументу,
+              \[
+                  a \le b: F(x_1, \dots, x_{k-1}, a, x_{k+1}, \dots, x_n) \le F(x_1, \dots, x_{k-1}, b, x_{k+1}, \dots, x_n) ,
+              \]
+        \item $F(x_1, \dots, x_n)$ непрерывна слева по каждому аргументу:
+              \[
+                  F(x_1, \dots, x_{k-1}, a - 0, x_{k+1}, \dots, x_n) = F(x_1, \dots, x_{k-1}, a, x_{k+1}, \dots, x_n),
+              \]
+        \item $\lim \limits_{x_1, \dots, x_n \rightarrow +\infty} F(x_1, \dots, x_n) = 1$,
+        \item $\lim \limits_{x_k \rightarrow -\infty} F(x_1, \dots, x_{k-1}, x_k, x_{k+1}, \dots, x_n) = 0$ .
+    \end{enumerate}
+\end{statement}
+
+Понятия дискретных, сингулярно непрерывных и абсолютно непрерывных случайных векторов, распределений и функций распределения остаются без изменений, только
+лишь увеличивается размерность, в частности для функции распределения и плотности вероятности:
+\[
+    F(x_1, \dots, x_n)
+    = \int \limits_{-\infty}^{x_1} \dots \int \limits_{-\infty}^{x_n} f(t_1, \dots, t_n) dt_1 \dots dt_n .
+\]
+
+\subsection{Маргинальные распределения}
+
+Существенно новым является понятие маргинальных распределений: если для случайного вектора $\pvector{\xi}{1}{n}$ известно его распределение,
+тогда из него можно получить маргинальное распределение любых $k$ компонент $(\xi_{i_1}, \dots, \xi_{i_k})$. Если $\xi_{j_1}$, \dots, $\xi_{j_m}$
+--- все исключаемые компоненты, тогда им нужно предоставить возможность принимать любые возможные значения, и тогда функцию распределения $k$ компонент
+\begin{multline*}
+    F_{\xi_{i_1} \dots \xi_{i_k}}(x_{i_1}, \dots, x_{i_k})
+    = \mu(\xi_{i_1} < x_{i_1}, \dots, \xi_{i_k} < x_{i_k}) = \\
+    %
+    = \mu(\xi_{i_1} < x_{i_1}, \dots, \xi_{i_k} < x_{i_k}, x_{j_1} < + \infty, \dots, x_{j_m} < + \infty)
+    = \lim \limits_{x_{j_1}, \dots, x_{j_m} \rightarrow +\infty} F_n(x_1, \dots, x_n)
+\end{multline*}
+можно получить предельным переходом, что соответствует суммированию вероятностей для дискретных и интегрированию плотности вероятности для абсолютно
+непрерывных случайных векторов по всем исключаемым компонентам.
+
+\begin{example}
+    Пусть $F_{\xi_1 \xi_2 \xi_3}(x_1, x_2, x_3)$ --- функция распределения случайного вектора $(\xi_1, \xi_2, \xi_3)$, тогда маргинальная функция
+    распределения $F_{\xi_1 \xi_3}(x_1, x_3)$ случайного вектора $(\xi_1, \xi_3)$:
+    \[
+        F_{\xi_1 \xi_3}(x_1, x_3)
+        = \lim \limits_{x_2 \rightarrow +\infty} F_\xi(x_1, x_2, x_3) ,
+    \]
+    а маргинальная функция распределения $F_{\xi_3}$ случайной величины $\xi_3$:
+    \[
+        F_{\xi_3}(x_3)
+        = \lim \limits_{x_1 \rightarrow +\infty} \lim \limits_{x_2 \rightarrow +\infty} F_\xi(x_1, x_2, x_3) .
+    \]
+
+    Если $\xi$ --- дискретный случайный вектор, тогда для вычисления вероятности события $(\xi_1 = c_1, \xi_3 = c_3)$ нужно суммировать по всем
+    возможным значениям $\xi_2$:
+    \[
+        \probability{\xi_1 = c_1, \xi_3 = c_3}
+        = \sum \limits_{c_2} \probability{\xi_1 = c_1, \xi_2 = c_2, \xi_3 = c_3} ,
+    \]
+    а для вычисления вероятности события $(\xi_3 = c_3)$ ещё и по всем возможным значениями $\xi_1$:
+    \[
+        \probability{\xi_3 = c_3}
+        = \sum \limits_{c_1} \sum \limits_{c_2} \probability{\xi_1 = c_1, \xi_2 = c_2, \xi_3 = c_3} ,
+    \]
+
+    Если $\xi$ --- абсолютно непрерывный случайный вектор и $f_{\xi_1 \xi_2 \xi_3}(x_1, x_2, x_3)$ --- его плотность вероятности, тогда для вычисления
+    маргинальной плотности вероятности $f_{\xi_1 \xi_3}(x_1, x_3)$ абсолютно непрерывного вектора $(\xi_1, \xi_3)$ нужно интегрировать по всем возможным
+    значениям $\xi_2$:
+    \[
+        f_{\xi_1 \xi_3}(x_1, x_3)
+        = \int \limits_{-\infty}^\infty f_\xi(x_1, x_2, x_3) d x_2 ,
+    \]
+    для получения маргинальной плотности вероятности $f_3(x_3)$ случайной величины $\xi_3$ нужно интегрировать уже по двум аргументам:
+    \[
+        f_{\xi_3}(x_3)
+        = \int \limits_{-\infty}^\infty \int \limits_{-\infty}^\infty f_\xi(x_1, x_2, x_3) d x_1 d x_2 .
+    \]
+\end{example}
+
+\begin{example}
+    Пусть $\xi = (\xi_1, \xi_2)$ --- дискретный случайный вектор, распределение которого задаётся таблицей:
+
+    \begin{center}
+        \begin{tabular}{c|ccc}
+              & 0   & 1   & 2    \\
+            \hline
+            0 & 0.1 & 0.2 & 0.09 \\
+            1 & 0.1 & 0.3 & 0.21
+        \end{tabular}
+    \end{center}
+
+    Производя суммирование в строках получим маргинальное распределение $\xi_1$, например, для $\xi_1 = 0$:
+    \begin{multline*}
+        \mu(\xi_1 = 0)
+        = \mu\left( (\xi_1 = 0, \xi_2 = 0) \cup (\xi_1 = 0, \xi_2 = 1) \cup (\xi_1 = 0, \xi_2 = 3) \right) = \\
+        %
+        = \mu(\xi_1 = 0, \xi_2 = 0) + \mu(\xi_1 = 0, \xi_2 = 1) + \mu(\xi_1 = 0, \xi_2 = 3)
+        = 0.1 + 0.2 + 0.09
+        = 0.39 .
+    \end{multline*}
+    Аналогично, суммируя в столбцах, получим маргинальное распределение $\xi_2$, например, для $\xi_2 = 0$:
+    \begin{multline*}
+        \mu(\xi_2 = 0)
+        = \mu\left( (\xi_1 = 0, \xi_2 = 0) \cup (\xi_1 = 1, \xi_2 = 0) \right) = \\
+        %
+        = \mu(\xi_1 = 0, \xi_2 = 0) + \mu(\xi_1 = 1, \xi_2 = 0)
+        = 0.1 + 0.1
+        = 0.2 .
+    \end{multline*}
+
+    Записав все суммы в таблицу
+    \begin{center}
+        \begin{tabular}{cccccc}
+              & 0            & 1            & 2            &               &      \\
+            0 & 0.1          & 0.2          & 0.09         & $\rightarrow$ & 0.39 \\
+            1 & 0.1          & 0.3          & 0.27         & $\rightarrow$ & 0.61 \\
+              & $\downarrow$ & $\downarrow$ & $\downarrow$ &               &      \\
+              & 0.2          & 0.5          & 0.3          &               &
+        \end{tabular}
+        ,
+    \end{center}
+    получим маргинальные распределения
+
+    \begin{center}
+        \begin{tabular}{c||cc}
+            $\xi_1$ & 0    & 1    \\
+            \hline
+                    & 0.39 & 0.61
+        \end{tabular}
+        ,
+        \begin{tabular}{c||ccc}
+            $\xi_2$ & 0   & 1   & 2   \\
+            \hline
+                    & 0.2 & 0.5 & 0.3
+        \end{tabular}
+        .
+    \end{center}
+
+\end{example}
+
+\begin{example}
+    Случайный вектор $\xi = (\xi_1, \xi_2)$ имеет плотность вероятности:
+    \[
+        f_{\xi_1,\xi_2}(x_1, x_2)
+        = \left\{
+        \begin{array}{cc}
+            \frac{2}{3} x_2^2 e^{-x_1 x_2}, & x_1 \ge 0 \text{ и } x_2 \in [1, 2],     \\
+            0,                              & x_1 < 0 \text{ или } x_2 \notin [1, 2] .
+        \end{array}
+        \right.
+    \]
+    Маргинальная плотность вероятности $f_{\xi_2}(y)$ случайной величины $\xi_2$:
+    \[
+        f_{\xi_2}(x_2)
+        = \int \limits_{-\infty}^{+\infty} f_{\xi_1,\xi_2}(x_1, x_2) dx_1
+    \]
+    для $y \notin [1, 2]$:
+    \[
+        f_{\xi_2}(x_2)
+        = \int \limits_{-\infty}^{+\infty} f_{\xi_1,\xi_2}(x_1, x_2) dx_1
+        = \int \limits_{-\infty}^{+\infty} 0 dx_1
+        = 0,
+    \]
+    для $y \in [1, 2]$:
+    \begin{multline*}
+        f_{\xi_2}(x_2)
+        = \int \limits_{-\infty}^{+\infty} f_{\xi_1,\xi_2}(x_1, x_2) dx_1
+        = \int \limits_0^{+\infty} \frac{2}{3} x_2^2 e^{-x_1 x_2} dx_1
+        = \frac{2}{3} x_2^2 \int \limits_0^{+\infty} e^{-x_1 x_2} dx_1 = \\
+        %
+        = \frac{2}{3} x_2^2 \valueof{\left( \frac{e^{-x_1 x_2}}{-x_2} \right)}_0^{+\infty}
+        = \frac{2}{3} x_2^2 \left( 0 - \frac{1}{-x_2} \right)
+        = \frac{2}{3} x_2 .
+    \end{multline*}
+    Таким образом,
+    \[
+        f_{\xi_2}(x_2)
+        = \left\{
+        \begin{array}{cc}
+            \frac{2}{3} x_2, & x_2 \in [1, 2] ,    \\
+            0,               & x_2 \notin [1, 2] , \\
+        \end{array}
+        \right.
+    \]
+\end{example}
+
+\subsection{Независимость}
+
+\begin{definition}
+    \term{Независимые} случайные величины --- это величины, у которых порождённые $\sigma$-алгебры независимы.
+\end{definition}
+
+\begin{definition}
+    \term{Попарно независимые} случайные величины --- это величины, из которых любые две являются независимыми.
+\end{definition}
+
+Пусть случайные величины $\xi_1$, \dots, $\xi_n$ независимы и $B_1$, \dots, $B_n$ --- произвольные борелевские множества, тогда прообразы
+\begin{gather*}
+    \xi_i^{-1}(B_i) \in \mathcal{A}(\xi_i) ,
+\end{gather*}
+принадлежат порождённым $\sigma$-алгебрам $\mathcal{A}(\xi_i)$, а поскольку они являются независимыми, то вероятность:
+\begin{multline*}
+    \mu(\xi_1 \in B_1, \dots, \xi_n \in B_n)
+    = \mu(\xi_1^{-1}(B_1) \cap \dots \cap \xi_n^{-1}(B_n)) = \\
+    %
+    = \mu(\xi_1^{-1}(B_1)) \dots \mu(\xi_n^{-1}(B_n))
+    = \mu(\xi_1 \in B_1) \dots \mu(\xi_n \in B_n) .
+\end{multline*}
+является произведением вероятностей.
+
+Если в полученном равенстве в качестве $B_i$ подставить интервалы $(-\infty, x_i)$, $x_i \in \real$, то получится функция распределения случайного
+вектора $\xi = \pvector{\xi}{1}{n}$
+\begin{multline*}
+    F_\xi(x_1, \dots, x_n)
+    = \mu(\xi_1 < x_1, \dots, \xi_n < x_n) = \\
+    %
+    = \mu(\xi_1 \in B_1, \dots, \xi_n \in B_n)
+    = \mu(\xi_1 \in B_1) \dots \mu(\xi_n \in B_n) = \\
+    %
+    = \mu(\xi_1 < x_1) \dots \mu(\xi_n < x_n)
+    = F_{\xi_1}(x_1) \dots F_{\xi_n}(x_n).
+\end{multline*}
+является произведением функций распределения $F_{\xi_i}(x)$ случайных величин $\xi_i$.
+
+Если $\xi_i$ --- дискретные случайные величины, тогда:
+\[
+    \mu(\xi_1 = c_1, \dots, \xi_n = c_n)
+    = \mu(\xi_1 = c_1) \dots \mu(\xi_n = c_n).
+\]
+Если $\xi_i$ --- абсолютно непрерывные случайные величины, то существуют функции плотности вероятностей $f_{\xi_i}(t)$:
+\begin{multline*}
+    F_\xi(x_1, \dots, x_n)
+    = F_{\xi_1}(x_1) \dots F_{\xi_n}(x_n) = \\
+    %
+    = \int \limits_{-\infty}^{x_1} f_{\xi_1}(t_1) dt_1 \dots \int \limits_{-\infty}^{x_n} f_{\xi_n}(t_n) dt_n
+    = \int \limits_{-\infty}^{x_1} \dots \int \limits_{-\infty}^{x_n} f_{\xi_1}(t_1) \dots f_{\xi_n}(t_n) dt_1 \dots d t_n ,
+\end{multline*}
+откуда следует, что плотность вероятности случайного вектора $\xi = \pvector{\xi}{1}{n}$:
+\[
+    f_\xi(x_1, \dots, x_n)
+    = f_{\xi_1}(x_1) \dots f_{\xi_n}(x_n)
+\]
+является произведением плотностей вероятностей $f_{\xi_i}(x_i)$ случайных величин $\xi_i$.
+
+\begin{example}
+    Пусть $\xi = (\xi_1, \xi_2)$ --- дискретный случайный вектор, распределение которого задаётся таблицей:
+
+    \begin{center}
+        \begin{tabular}{c|ccc}
+              & 0   & 1   & 2    \\
+            \hline
+            0 & 0.1 & 0.2 & 0.09 \\
+            1 & 0.1 & 0.3 & 0.21
+        \end{tabular}
+    \end{center}
+
+    Являются ли случайные величины $\xi_1$ и $\xi_2$ независимыми?
+
+    Для независимости нужно, чтобы при всех $c_1 \in \set{0, 1}$ и $c_2 \in \set{0, 1, 2}$ выполнялись все равенства:
+    \[
+        \mu(\xi_1 = c_1, \xi_2 = c_2)
+        = \mu(\xi_1 = c_1) \cdot \mu(\xi_2 = c_2),
+    \]
+    где вероятности в правой части определяются маргинальными распределениями, которые мы уже вычислили ранее.
+
+    Мы видим, что уже при $c_1 = 0$ и $c_2 = 0$:
+    \[
+        \mu(\xi_1 = 0, \xi_2 = 0) = 0.1
+        \neq
+        0.39 \cdot 0.2 = \mu(\xi_1 = 0) \cdot \mu(\xi_2 = 0)
+    \]
+    нет равенства, значит случайные величины $\xi_1$ и $\xi_2$ не являются независимыми.
+\end{example}
+
+\begin{example}
+    Случайный вектор $\xi = (\xi_1, \xi_2)$ имеет плотность вероятности
+    \[
+        f_{\xi_1,\xi_2}(x_1,x_2)
+        = \left\{
+        \begin{array}{cc}
+            18 x_1 x_2 e^{-(3 x_1 + x_2^2)}, & x_1 \ge 0 \text{ и } x_2 \ge 0, \\
+            0,                               & x_1 < 0 \text{ или } x_2 < 0 ,  \\
+        \end{array}
+        \right.
+    \]
+    Легко видеть, что для $x_1 \ge 0$ и $x_2 \ge 0$ плотность разделяется на две функции, зависящие от $x_1$ и $x_2$ по отдельности:
+    \[
+        f_{\xi_1,\xi_2}(x_1,x_2)
+        = 18 x_1 x_2 e^{-3 x_1} e^{-x_2^2}
+        = 18 \cdot \underbrace{x_1 e^{-3 x_1}}_{g_1(x_1)} \cdot \underbrace{x_2 e^{-x_2^2}}_{g_2(x_2)} .
+    \]
+    Нам осталось только разделить постоянную 18, чтобы получились две плотности, принимая во внимание условие нормировки:
+    \[
+        \int \limits_0^{+\infty} g_2(x_2) d x_2
+        = \int \limits_0^{+\infty} x_2 e^{-x_2^2} d x_2
+        = \valueof{\frac{1}{2} e^{-x_2^2}}_0^{+\infty}
+        = \frac{1}{2}.
+    \]
+    Это означает, что функцию $g_2(x_2)$ нужно умножить на 2, чтобы получилась плотность $f_{\xi_2}(x_2)$, для которой выполняется условие нормировки:
+    \begin{gather*}
+        f_{\xi_2}(x_2) = 2 g_2(x_2) , \\
+        %
+        \int \limits_0^{+\infty} f_{\xi_2}(x_2) d x_2
+        = \int \limits_0^{+\infty} 2 g_2(x_2) d x_2
+        = 1.
+    \end{gather*}
+    Таким образом, число 18 представляем в виде множителей $9 \cdot 2$ и домножаем выделенные функции $g_1(x_1)$ и $g_2(x_2)$:
+    \[
+        f_{\xi_1,\xi_2}(x_1,x_2)
+        = \underbrace{9 x_1 e^{-3 x_1}}_{f_{\xi_1}(x_1)} \cdot \underbrace{2 x_2 e^{-x_2^2}}_{f_{\xi_2}(x_2)}
+    \]
+    чтобы получились плотности:
+    \begin{gather*}
+        f_{\xi_1}(x_1)
+        = \left\{
+        \begin{array}{cc}
+            9 x_1 e^{-3 x_1}, & x_1 \ge 0 , \\
+            0,                & x_1 < 0 .
+        \end{array}
+        \right. , \\
+        %
+        f_{\xi_2}(x_2)
+        = \left\{
+        \begin{array}{cc}
+            2 x_2 e^{- x_2^2}, & x_2 \ge 0 , \\
+            0,                 & x_2 < 0 .
+        \end{array}
+        \right. ,
+    \end{gather*}
+    тогда
+    \[
+        f_{\xi_1,\xi_2}(x_1, x_2)
+        = f_{\xi_1}(x_1) \cdot f_{\xi_2}(x_2)
+    \]
+    и случайные величины $\xi_1$ и $\xi_2$ являются независимыми.
+\end{example}
+
+Если $\xi_1$, \dots, $\xi_n$ --- независимые случайные величины, и $g_1(x)$, \dots, $g_n(x)$ --- борелевские функции, тогда случайные величины
+\begin{gather*}
+    \eta_1 = g_1(\xi_1) , \\
+    \dots, \\
+    \eta_n = g_n(\xi_n)
+\end{gather*}
+так же являются независимыми. Действительно, для любых борелевских множеств $B_1$, \dots, $B_n$:
+\begin{multline*}
+    \mu(\eta_1 \in B_1, \dots, \eta_n \in B_n)
+    = \mu(g_1(\xi_1) \in B_1, \dots, g_n(\xi_n) \in B_n) = \\
+    %
+    = \mu(\xi_1 \in g_1^{-1}(B_1), \dots, \xi_n \in g_n^{-1}(B_n))
+    = \mu(\xi_1 \in g_1^{-1}(B_1)) \dots \mu(\xi_n \in g_n^{-1}(B_n)) = \\
+    %
+    = \mu(g_1(\xi_1) \in B_1) \dots \mu(g_n^{-1}(\xi_n) \in B_n)
+    = \mu(\eta_1 \in B_1) \dots \mu(\eta_n \in B_n) .
+\end{multline*}
+
+\subsection{Преобразование}
+
+\subsubsection{Распределение}
+
+Если $\xi$ является случайным $n$-мерным вектором и $g(x)$ является $\borel{\real[n]}/\borel{\real[m]}$-измеримой функцией, то результат преобразования
+$g(\xi)$ является случайным $m$-мерным вектором:
+\[
+    \eta = g(\xi)
+    \rightarrow
+    \left \{
+    \begin{array}{c}
+        \eta_1 = g_1(\xi_1, \dots, \xi_n) \\
+        \dots                             \\
+        \eta_m = g_m(\xi_1, \dots, \xi_n)
+    \end{array}
+    \right .
+\]
+
+Распределение $\lambda_\eta$ случайного вектора $\eta$ определяется распределением $\lambda_\xi$ исходного случайного вектора $\xi$ таким же образом,
+как и для случайных величин. Распределение $\lambda_\xi$ разлагается в выпуклую комбинацию дискретного, сингулярно непрерывного и абсолютно непрерывного
+распределений, затем анализирует преобразование этих трёх компонент по отдельности.
+
+Атомы дискретного распределения $\lambda_\xi$ переходят в атомы дискретного распределения $\lambda_\eta$ как и для случайных величин:
+\[
+    \lambda_\eta(d)
+    = \sum \limits_{g(c_i) = d} \lambda_\xi(c_i),
+\]
+с той разницей, что $d \in \real[m]$ и $c_i \in \real[n]$ теперь векторы.
+
+Для непрерывных распределений можно получить соотношение для функции распределения $F_\eta(y)$ случайного вектора $\eta$:
+\[
+    F_\eta(y)
+    = \mu(\eta < y)
+    = \mu(g(\xi) < y) ,
+\]
+где каждое неравенство для векторов обозначают сокращённую запись системы неравенств:
+\[
+    \eta < y
+    \rightarrow
+    \left \{
+    \begin{array}{c}
+        \eta_1 < y_1 , \\
+        \dots          \\
+        \eta_n < y_m
+    \end{array}
+    \right .
+    \;
+    %
+    g(\xi) < y
+    \rightarrow
+    \left \{
+    \begin{array}{c}
+        g_1(\xi_1, \dots, \xi_n) < y_1 , \\
+        \dots                            \\
+        g_m(\xi_1, \dots, \xi_n) < y_m
+    \end{array}
+    \right .
+\]
+
+Если $\xi$ является абсолютно непрерывным случайным вектором, тогда существует функция плотности $f(x)$, где $x = \pvector{x}{1}{n}$, тогда функцию
+распределения $\eta$ можно вычислить интегрированием:
+\[
+    F_\eta(y)
+    = \int \limits_{g(x) < y} f(x) dx ,
+\]
+где $x = (x_1, \dots, x_n)$, $dx = dx_1 \dots dx_n$.
+
+Если у распределения случайного вектора $\eta$ есть абсолютно непрерывная компонента с плотностью вероятности $f_\eta(y)$, то её можно связать с
+плотностью вероятности $f_\xi(x)$ случайного вектора $\xi$:
+\[
+    f_\eta(y)
+    = \sum \limits_{i=1}^k f_\xi(g_i^{-1}(y)) \modulus{\pd{g_i^{-1}(y)}{y}} ,
+\]
+где $g_k^{-1}$ --- функции обратные к функции преобразования $g(x)$ и $\modulus{\pd{g_k^{-1}(y)}{y}}$ --- якобианы функций $g_k^{-1}$.
+Смысл равенства в том, что от точки $y$ можно построить куб $Y$ с ребром $d$, прообраз которого образован множествами $X_1$, \dots, $X_k$:
+\[
+    X_i = g_i^{-1}(Y),
+\]
+тогда в силу эквивалентности событий получим равенство
+\[
+    \mu(\eta \in Y) = \sum \limits_{i=1}^k \mu(\xi \in X_i) ,
+\]
+в котором вероятности выразим с помощью плотностей:
+\begin{gather*}
+    f_\eta(y) V(Y) = \sum \limits_{i=1}^k f_\xi(g_i^{-1}(y)) V(X_i) + \overline{o}(d^n), \\
+    f_\eta(y) = \sum \limits_{i=1}^k f_\xi(g_i^{-1}(y)) \frac{V(X_i)}{V(Y)} + \frac{\overline{o}(d^n)}{V(Y)}.
+\end{gather*}
+где функция $V(\cdot)$ --- вычисляет "объём". Если размер куба $d$ уменьшать, то $X_i$ будут мало отличаться от параллелепипедов и отношение "объёмов"{}
+будет приближаться к якобиану преобразований $g_i^{-1}(y)$:
+\[
+    \frac{V(X_i)}{V(Y)}
+    \rightarrow
+    \modulus{\pd{g_i^{-1}(y)}{y}} .
+\]
+
+\begin{example}
+    Пусть на плоскость случайным образом бросают точку таким образом, что координаты $(\xi_1, \xi_2)$ точки являются случайными величинами $\xi_1$ и $\xi_2$,
+    которые имеют нормальное распределение $\gaussian{0}{\sigma^2}$ и являются независимыми. Какое распределение имеет случайная величина расстояния
+    \[
+        \rho = \sqrt{\xi_1^2 + \xi_2^2}?
+    \]
+    от начала координат до точки?
+
+    Эту задачу можно решать разными способами, мы будем решать её так:
+    \begin{enumerate}
+        \item найдём плотность вероятности $f_{\xi_1, \xi_2}$ случайных декартовых координат $(\xi_1, \xi_2)$,
+        \item установим взаимно однозначное соответствие случайных декартовых координат $(\xi_1, \xi_2)$ и случайных полярных координат $(\rho, \varphi)$,
+        \item преобразуем плотность вероятности $f_{\xi_1, \xi_2}$ в плотность вероятности $f_{\rho, \varphi}$ случайных полярных координат $(\rho, \varphi)$,
+        \item проинтегрируем плотность вероятности $f_{\rho, \varphi}$, чтобы получить маргинальную плотность вероятности $f_\rho$ радиуса $\rho$.
+    \end{enumerate}
+
+    Координаты точки --- это двумерный случайный вектор $\xi = (\xi_1, \xi_2)$, в котором каждая компонента имеет нормальное распределение с плотностью
+    \[
+        g(x)
+        = \frac{1}{\sqrt{2 \pi} \sigma} e^{-\frac{1}{2} \frac{x^2}{\sigma^2}} ,
+    \]
+    причём координаты $\xi_1$ и $\xi_2$ являются независимыми случайными величинами, поэтому их совместная плотность вероятности является произведением:
+    \[
+        f_{\xi_1, \xi_2}(x_1, x_2)
+        = g(x_1) \cdot g(x_2)
+        %
+        = \frac{1}{\sqrt{2 \pi} \sigma} e^{-\frac{1}{2} \frac{x_1^2}{\sigma^2}} \cdot \frac{1}{\sqrt{2 \pi} \sigma} e^{-\frac{1}{2} \frac{x_2^2}{\sigma^2}}
+        = \frac{1}{2 \pi \sigma^2} e^{-\frac{1}{2} \frac{x_1^2 + x_2^2}{\sigma^2}} .
+    \]
+
+    Координаты точки $(\xi_1, \xi_2)$ получаются преобразованием полярными координат $(\rho, \varphi)$
+    \begin{align*}
+        \xi_1 = \rho \cos \varphi , \\
+        \xi_2 = \rho \sin \varphi ,
+    \end{align*}
+    где новый случайный вектор $(\rho, \varphi)$ распределён в полосе:
+    \[
+        \Pi
+        = \set{(r, a): 0 \le r, 0 \le a \le 2 \pi} .
+    \]
+    Каждой точке полосы в полярных координатах соответствует одна точка в плоскости декартовых координат:
+    \begin{align*}
+        x_1(r,a) = r \cos a, \\
+        x_2(r,a) = r \sin a .
+    \end{align*}
+    Эти равенства и задают то самое обратное преобразование $g^{-1}(r, a)$ от полярных координат к декартовым, якобиан преобразования:
+    \[
+        \modulus{\pda{x_1,x_2}{r, a}}
+        = \begin{vmatrix}
+            \cos a & - r \sin a \\
+            \sin a & r \cos a
+        \end{vmatrix}
+        = r,
+    \]
+    поэтому плотность вероятности полярных координат для точек полосы $\Pi$
+    \begin{multline*}
+        f_{\rho,\varphi}(r, a)
+        = f_{\xi_1, \xi_2}(x_1(r,a), x_2(r,a)) \modulus{\pda{x_1,x_2}{r, a}} = \\
+        = \frac{1}{2 \pi \sigma^2} e^{-\frac{1}{2} \frac{r^2 \cos^2 a + r^2 \sin^2 a}{\sigma^2}} r
+        = \frac{1}{2 \pi \sigma^2} e^{-\frac{1}{2} \frac{r^2}{\sigma^2}} r
+        = \frac{1}{2 \pi} \cdot \frac{r}{\sigma^2} e^{-\frac{1}{2} \frac{r^2}{\sigma^2}} .
+    \end{multline*}
+    Таким образом,
+    \[
+        f_{\rho,\varphi}(r, a)
+        = \left\{
+        \begin{array}{cc}
+            \frac{1}{2 \pi} \cdot \frac{r}{\sigma^2} e^{-\frac{1}{2} \frac{r^2}{\sigma^2}}, & (r, a) \in \Pi ,   \\
+            0,                                                                              & (r,a) \notin \Pi .
+        \end{array}
+        \right.
+    \]
+    Теперь чтобы получить плотность величины расстояния $\rho$ нужно проинтегрировать плотность по углу $\varphi$:
+    \[
+        f_\rho(r)
+        = \int \limits_{-\infty}^{+\infty} f_{\rho,\varphi}(r, a) da ,
+    \]
+    для $r < 0$:
+    \[
+        f_\rho(r)
+        = \int \limits_{-\infty}^{+\infty} f_{\rho,\varphi}(r, a) da
+        = \int \limits_{-\infty}^{+\infty} 0 da
+        = 0,
+    \]
+    для $r \ge 0$:
+    \begin{multline*}
+        f_\rho(r)
+        = \int \limits_{-\infty}^{+\infty} f_{\rho,\varphi}(r, a) da
+        = \int \limits_0^{2 \pi} \frac{1}{2 \pi} \frac{r}{\sigma^2} e^{-\frac{1}{2} \frac{r^2}{\sigma^2}} da = \\
+        %
+        = \frac{r}{\sigma^2} e^{-\frac{1}{2} \frac{r^2}{\sigma^2}} \frac{1}{2 \pi} \int \limits_0^{2 \pi} 1 da
+        = \frac{r}{\sigma^2} e^{-\frac{1}{2} \frac{r^2}{\sigma^2}} \frac{1}{2 \pi} 2 \pi
+        = \frac{r}{\sigma^2} e^{-\frac{1}{2} \frac{r^2}{\sigma^2}} ,
+    \end{multline*}
+    тогда
+    \[
+        f_\rho(r)
+        = \left\{
+        \begin{array}{cc}
+            \frac{r}{\sigma^2} e^{-\frac{1}{2} \frac{r^2}{\sigma^2}}, & r \ge 0 , \\
+            0,                                                        & r < 0 .
+        \end{array}
+        \right.
+    \]
+    Это плотность вероятности распределения Релея $\rayleigh{\sigma^2}$.
+\end{example}
+
+\subsubsection{Моменты}
+
+Пусть $\xi$ --- случайный вектор и $g(x)$ --- функция, представляющее собой произведение:
+\[
+    g(x) = g_1(x_1) \dots g_n(x_n) ,
+\]
+где $g_i(x)$ --- некоторые борелевские функции.
+
+Математическое ожидание случайной величины $g(\xi)$:
+\[
+    \expectation{g(\xi)}
+    = \expectation{g_1(\xi_1) \dots g_n(\xi_n)}
+\]
+можно легко вычислить, если величины $\xi_i$ являются независимыми, в этом случае математическое ожидание
+\[
+    \expectation{g_1(\xi_1) \dots g_n(\xi_n)}
+    = \expectation{g_1(\xi_1)} \dots \expectation{g_n(\xi_n)}
+\]
+представляет собой произведение отдельных математических ожиданий. Мы уже знаем, что если исходные величины $\xi_i$ были независимыми, то и величины
+$\eta_i = g_i(\xi_i)$ тоже независимы, и мы можем формулировать свойство проще --- если $\eta_i$ независимые случайные величины, тогда
+\[
+    \expectation{\eta_1 \dots \eta_n}
+    = \expectation{\eta_1} \dots \expectation{\eta_n} .
+\]
+Это свойство называется мультипликативным, мы докажем его для дискретных случайных величин.
+
+\begin{statement}{мультипликативное свойство математического ожидания}
+    Пусть $\eta_1$, \dots, $\eta_n$ --- независимые дискретные случайные величины $\expectation{\modulus{\eta_i}} < \infty$, тогда существует
+    \[
+        \expectation{\eta_1 \dots \eta_n}
+        = \expectation{\eta_1} \dots \expectation{\eta_n} .
+    \]
+    \proof
+    Если все случайные величины $\eta_i$ являются дискретными, то они принимают конечное или счётное множество значений $\set{x_{ij}}$
+    на множествах $A_{ij} = \set{\omega: \eta_i(\omega) = x_{ij}}$, тогда случайная величина произведения $\eta_1 \dots \eta_n$ тоже является
+    дискретной и принимает конечное или счётное множество значений $x_{1{i_1}} \dots x_{n{i_n}}$ на множествах $A_{1{i_1}} \cap \dots \cap A_{n{i_n}}$.
+
+    Случайные величины $\eta_i$ независимы, поэтому $\sigma$-алгебры $\mathcal{A}(\eta_i)$ являются независимыми, поэтому для множеств
+    $A_{ij} \in \mathcal{A}(\eta_i)$:
+    \[
+        \mu(A_{1{i_1}} \cap \dots \cap A_{m{i_n}}) = \mu(A_{1{i_1}}) \dots \mu(A_{m{i_n}}) .
+    \]
+
+    Для существования математического ожидания необходимо показать конечность абсолютного момента
+    \begin{multline*}
+        \expectation{\modulus{\eta_1 \dots \eta_n}}
+        = \sum_{i_1, \dots, i_n} \modulus{x_{1{i_1}} \dots x_{n{i_n}}} \mu(A_{1{i_1}} \cap \dots \cap A_{n{i_n}}) = \\
+        %
+        = \sum_{i_1, \dots, i_n} \modulus{x_{1{i_1}}} \dots \modulus{x_{n{i_n}}} \mu(A_{1{i_1}}) \dots \mu(A_{n{i_n}}) = \\
+        %
+        = \underbrace{\left(\sum_{i_1} \modulus{x_{1{i_1}}} \mu(A_{1{i_1}}) \right)}_{\expectation{\modulus{\eta_1}} < \infty} \dots \underbrace{\left( \sum_{i_n} \modulus{x_{n{i_n}}} \mu(A_{n{i_n}}) \right)}_{\expectation{\modulus{\eta_n}} < \infty}
+        = \expectation{\modulus{\eta_1}} \dots \expectation{\modulus{\eta_n}}
+        < \infty .
+    \end{multline*}
+    Таким образом, существует математическое ожидание, которое в результате аналогичных преобразований принимает вид произведения:
+    \begin{multline*}
+        \expectation{\eta_1 \dots \eta_n}
+        = \sum_{i_1, \dots, i_n} x_{1{i_1}} \dots x_{n{i_n}} \mu(A_{1{i_1}} \cap \dots \cap A_{n{i_n}}) = \\
+        %
+        = \left(\sum_{i_1} x_{1{i_1}} \mu(A_{1{i_1}}) \right) \dots \left( \sum_{i_n} x_{n{i_n}} \mu(A_{n{i_n}}) \right)
+        = \expectation{\eta_1} \dots \expectation{\eta_n} .
+    \end{multline*}
+\end{statement}
+
+Пусть $\eta_1$, \dots, $\eta_n$ --- независимые случайные величины, найдём дисперсию их произведения:
+\begin{multline*}
+    \variance{\eta_1 \dots \eta_n}
+    = \expectation{(\eta_1 \dots \eta_n)^2} - \left( \expectation{\eta_1 \dots \eta_n} \right)^2 = \\
+    %
+    = \expectation{\eta_1^2 \dots \eta_n^2} - \left( \expectation{\eta_1 \dots \eta_n} \right)^2
+    = \expectation{\eta_1^2} \dots \expectation{\eta_n^2} - \left( \expectation{\eta_1} \dots \expectation{\eta_n} \right)^2 = \\
+    %
+    = \expectation{\eta_1^2} \dots \expectation{\eta_n^2} - \left( \expectation{\eta_1} \right)^2 \dots \left( \expectation{\eta_n} \right)^2
+\end{multline*}
+
+\subsection{$\mathcal{L}^p$}
+
+Пусть $\mathcal{L}^p$ --- множество всех случайных величин с конечным абсолютным моментом порядка $p \ge 1$:
+\[
+    \mathcal{L}^p
+    = \set{\xi: \expectation{\modulus{\xi}^p} < \infty}.
+\]
+Оказывается, что это множество $\mathcal{L}^p$ закмнуто относительно умножения на комплесные числа $c \in \complex$:
+\begin{gather*}
+    \expectation{\modulus{c \xi}^p}
+    = \expectation{\modulus{c}^p \modulus{\xi}^p}
+    = \modulus{c}^p \expectation{\modulus{\xi}^p}
+    < \infty , \\
+    c \xi \in \mathcal{L}^p,
+\end{gather*}
+и относительно сложения, если $\xi \in \mathcal{L}^p$ и $\eta \in \mathcal{L}^p$, тогда из неравенства Минковского
+\begin{gather*}
+    \left( \expectation{\modulus{\xi + \eta}^p} \right)^\frac{1}{p}
+    \le \left( \expectation{\modulus{\xi}^p} \right)^\frac{1}{p} + \left( \expectation{\modulus{\eta}^p} \right)^\frac{1}{p}
+    < \infty , \\
+    %
+    \xi + \eta \in \mathcal{L}^p
+\end{gather*}
+сразу получится конечность абсолютного момента. Из замнутости следует, что $\mathcal{L}^p$ --- линейное простраство.
+
+Более того, из неравенства Ляпунова, как мы уже знаем:
+\begin{gather*}
+    \expectation{\modulus{\xi}^q} \le \left( \expectation{\modulus{\xi}^p} \right)^\frac{q}{p} , \\
+    q < p
+\end{gather*}
+поэтому для $q < p$:
+\begin{gather*}
+    \xi \in \mathcal{L}^p
+    \Rightarrow
+    \expectation{\modulus{\xi}^p} < \infty
+    \Rightarrow
+    \expectation{\modulus{\xi}^q} < \infty
+    \Rightarrow
+    \xi \in \mathcal{L}^q , \\
+    %
+    \mathcal{L}^p \subseteq \mathcal{L}^q .
+\end{gather*}
+Таким образом,
+\[
+    \mathcal{L}^1 \supseteq \mathcal{L}^2 \supseteq \mathcal{L}^3 \supseteq \dots \supseteq \mathcal{L}^k \supseteq \dots .
+\]
+
+Мы будем работать только с величинами из $\mathcal{L}^1$ и $\mathcal{L}^2$, проще говоря, с величинами у которых хотя бы есть математическое ожидание,
+а иногда даже и дисперсия.
+
+В прострастве $\mathcal{L}^2$ введем операцию:
+\[
+    \dotp{\xi}{\eta}
+    = \expectation{\xi \conj{\eta}} ,
+\]
+которая обладает свойствами:
+\begin{enumerate}
+    \item $\dotp{\xi}{\xi} = \expectation{\xi \conj{\xi}} = \expectation{\modulus{\xi}^2} \ge 0$,
+    \item $\dotp{\xi}{\xi} = 0 \Leftrightarrow \expectation{\modulus{\xi}^2} = 0 \Leftrightarrow \xi = 0$,
+    \item $\dotp{\lambda \xi}{\eta} = \expectation{\lambda \xi \conj{\eta}} = \lambda \expectation{\xi \conj{\eta}} = \lambda \dotp{\xi}{\eta}$,
+    \item $\dotp{\xi + \psi}{\eta} = \expectation{(\xi + \psi) \conj{\eta}} = \expectation{\xi \conj{\eta}} + \expectation{\psi \conj{\eta}} = \dotp{\xi}{\eta} + \dotp{\psi}{\eta}$,
+    \item $\dotp{\xi}{\eta} = \expectation{\xi \conj{\eta}} = \expectation{\pconj{\conj{\xi} \eta}} = \pconj{\expectation{\eta \conj{\xi}}} = \conj{\dotp{\eta}{\xi}}$.
+\end{enumerate}
+И это означает, что операция $\dotp{\cdot}{\cdot}$ является скалярным произведением в $\mathcal{L}^2$.
+Из приведённых свойств следует, что из второго аргумента постоянные выносятся с сопряжением:
+\[
+    \dotp{\xi}{\lambda \eta}
+    = \conj{\dotp{\lambda \eta}{\xi}}
+    = \pconj{\lambda \dotp{\eta}{\xi}}
+    = \conj{\lambda} \conj{\dotp{\eta}{\xi}}
+    = \conj{\lambda} \dotp{\xi}{\eta} .
+\]
+и есть аддитивность по второму аргументу:
+\[
+    \dotp{\xi}{\eta + \psi}
+    = \conj{\dotp{\eta + \psi}{\xi}}
+    = \pconj{\dotp{\eta}{\xi} + \dotp{\psi}{\xi}}
+    = \conj{\dotp{\eta}{\xi}} + \conj{\dotp{\psi}{\xi}}
+    = \dotp{\xi}{\eta} + \dotp{\xi}{\psi}.
+\]
+
+Для скалярного произведения справедливо неравенство Коши--Буняковского--Шварца:
+\[
+    \modulus{\dotp{\xi}{\eta}}^2
+    \le \dotp{\xi}{\xi} \dotp{\eta}{\eta} ,
+\]
+причём равенство достигается только в случае линейной зависимости:
+\[
+    \modulus{\dotp{\xi}{\eta}}^2 = \dotp{\xi}{\xi} \dotp{\xi}{\xi}
+    \Leftrightarrow
+    \alpha_1 \xi + \alpha_2 \eta = 0 .
+\]
+
+Любая случайная величина $\xi \in \mathcal{L}^1$ раскладывается
+\begin{gather*}
+    \xi
+    = \expectation{\xi} + \underbrace{\pecentered{\xi}}_{\centered{\xi}}
+    = \expectation{\xi} + \centered{\xi} , \\
+    %
+    \expectation{\centered{\xi}} = 0,
+\end{gather*}
+на математическое ожидание $\expectation{\xi}$ и центрированную величину $\centered{\xi}$ с нулевым математическим ожиданием. Математическое ожидание
+из подпространства констант $\complex \subset \mathcal{L}^1$, а центрированная величина из подпространства величин с нулевым математическим ожиданием:
+\[
+    \centered{\mathcal{L}}^1
+    = \set{\centered{\xi}: \expectation{\centered{\xi}} = 0}.
+\]
+Поскольку разложение $\xi$ определяется единственным образом, то всё пространство $\mathcal{L}^1$ разлагается в прямую сумму:
+\[
+    \mathcal{L}^1
+    = \complex \oplus \centered{\mathcal{L}}^1 .
+\]
+Поскольку $\mathcal{L}^2 \subseteq \mathcal{L}^1$, то для $\mathcal{L}^2$ справедливо такое же разложение:
+\[
+    \mathcal{L}^2
+    = \complex \oplus \centered{\mathcal{L}}^2 ,
+\]
+но для $\mathcal{L}^2$ подпространства ещё и ортогональны:
+\[
+    \complex \perp \centered{\mathcal{L}}^2,
+\]
+поскольку
+\[
+    \begin{array}{c}
+        c \in \complex , \\
+        \centered{\xi} \in \centered{\mathcal{L}}^2
+    \end{array}
+    :
+    \dotp{c}{\centered{\xi}}
+    = \expectation{c \conj{\centered{\xi}}}
+    = c \expectation{\conj{\centered{\xi}}}
+    = c \cdot 0
+    = 0.
+\]
+
+Любое скалярное произведение порождает норму:
+\[
+    \norm{\xi}
+    = \sqrt{\dotp{\xi}{\xi}}
+    = \sqrt{\expectation{\modulus{\xi}^2}}
+    = \left( \expectation{\modulus{\xi}^2} \right)^\frac{1}{2} .
+\]
+В подпространстве центрированных величин $\centered{\mathcal{L}}^2$:
+\begin{gather*}
+    \norm{\centered{\xi}}
+    = \sqrt{\dotp{\centered{\xi}}{\centered{\xi}}}
+    = \sqrt{\expectation{\modulus{\centered{\xi}}^2}}
+    = \sqrt{\expectation{\modulus{\xi - \expectation{\xi}}^2}}
+    = \sqrt{\variance{\xi}} , \\
+    %
+    \norm{\centered{\xi}}^2
+    = \dotp{\centered{\xi}}{\centered{\xi}}
+    = \variance{\xi} .
+\end{gather*}
+норма --- это среднеквадратическое отклонение, квадрат нормы --- дисперсия.
+
+\subsection{Ковариация и корреляция}
+
+\begin{definition}
+    \term{Ковариация} случайных величин --- это математическое ожидание произведения центрированных величин:
+    \[
+        \covariance{\xi}{\eta}
+        = \expectation{\pecentered{\xi} \pconj{\ecentered{\eta}}}
+    \]
+\end{definition}
+
+Ковариация величины с самой собой:
+\[
+    \covariance{\xi}{\xi}
+    = \expectation{\pecentered{\xi} \pconj{\ecentered{\xi}}}
+    = \expectation{\modulus{\ecentered{\xi}}^2}
+    = \variance{\xi}
+\]
+--- это дисперсия.
+
+Ковариация независимых случайных величины $\xi$ и $\eta$ по мультипликативному свойству математического ожидания:
+\[
+    \covariance{\xi}{\eta}
+    = \expectation{\pecentered{\xi} \pconj{\ecentered{\eta}}}
+    = \expectation{\pecentered{\xi}} \expectation{\pconj{\ecentered{\eta}}}
+    = 0 \cdot 0
+    = 0.
+\]
+
+Мы уже знаем, что дисперсию удобно вычислять с помощью начальных моментов:
+\[
+    \variance{\xi}
+    = \expectation{\xi^2} - \left( \expectation{\xi} \right)^2.
+\]
+Ковариацию тоже бывает удобнее считать через начальные моменты:
+\begin{multline*}
+    \covariance{\xi}{\eta}
+    = \expectation{\pecentered{\xi} \pconj{\ecentered{\eta}}}
+    = \expectation{\pecentered{\xi} \left( \conj{\eta} - \conj{\expectation{\eta}} \right)} = \\
+    %
+    = \expectation{\xi \conj{\eta} - \xi \conj{\expectation{\eta}} - \expectation{\xi} \conj{\eta} + \expectation{\xi} \conj{\expectation{\eta}}} = \\
+    %
+    = \expectation{\xi \conj{\eta}} - \expectation{\xi} \conj{\expectation{\eta}} - \expectation{\xi} \expectation{\conj{\eta}} + \expectation{\xi} \conj{\expectation{\eta}}
+    = \expectation{\xi \conj{\eta}} - \expectation{\xi} \expectation{\conj{\eta}} .
+\end{multline*}
+
+Заметим, что ковариация --- это скалярное произведение центрированных величин:
+\[
+    \covariance{\xi}{\eta}
+    = \dotp{\centered{\xi}}{\centered{\eta}}.
+\]
+Таким образом, ковариация представляет собой две операции: нужно спроецировать величины на подпространство $\centered{\mathcal{L}}^2$ и вычислить
+их скалярное произведение, поэтому свойства ковариации являются точными аналогами свойств скалярного произведения.
+
+\begin{statement}{свойства ковариации}
+    Если $\xi \in L^2$, $\eta \in L^2$:
+    \begin{enumerate}
+        \item $\alpha_1 \in \complex$, $\beta_1 \in \complex$, $\alpha_2 \in \complex$, $\beta_2 \in \complex$:
+              \[
+                  \covariance{\alpha_1 \xi + \beta_1}{\alpha_2 \eta + \beta_2}
+                  = \alpha_1 \conj{\alpha}_2 \covariance{\xi}{\eta} ,
+              \]
+        \item $\covariance{\xi}{\eta} = \conj{\covariance{\eta}{\xi}}$ ,
+        \item $\modulus{\covariance{\xi}{\eta}}^2 \le \variance{\xi} \variance{\eta},$
+        \item $\modulus{\covariance{\xi}{\eta}}^2 = \variance{\xi} \variance{\eta} \Leftrightarrow \alpha_1 \xi + \alpha_2 \eta + \alpha_3 = 0.$
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Вычислим центрированные случайные величины, используя свойства математического ожидания,
+              \begin{gather*}
+                  \alpha_1 \xi + \beta_1 - \expectation{\alpha_1 \xi + \beta_1}
+                  = \alpha_1 \xi + \beta_1 - \alpha_1 \expectation{\xi} - \beta_1
+                  = \alpha_1 \pecentered{\xi}
+                  = \alpha_1 \centered{\xi} , \\
+                  %
+                  \alpha_2 \eta + \beta_2 - \expectation{\alpha_2 \eta + \beta_2}
+                  = \alpha_2 \centered{\eta}.
+              \end{gather*}
+              Преобразуем ковариацию, используя свойства скалярного произведения
+              \[
+                  \covariance{\alpha_1 \xi + \beta_1}{\alpha_2 \eta + \beta_2}
+                  = \dotp{\alpha_1 \centered{\xi}}{\alpha_2 \centered{\eta}}
+                  = \alpha_1 \conj{\alpha}_2 \dotp{\centered{\xi}}{\centered{\eta}}
+                  = \alpha_1 \conj{\alpha}_2 \covariance{\xi}{\eta}.
+              \]
+
+        \item Из свойства сопряжения при перестановке аргументов в скалярном произведении:
+              \[
+                  \covariance{\xi}{\eta}
+                  = \dotp{\centered{\xi}}{\centered{\eta}}
+                  = \conj{\dotp{\centered{\eta}}{\centered{\xi}}}
+                  = \conj{\covariance{\xi}{\eta}}.
+              \]
+
+        \item Из неравенства Коши--Буняковского--Шварца для скалярного произведения:
+              \[
+                  \modulus{\covariance{\xi}{\eta}}^2
+                  = \modulus{\dotp{\centered{\xi}}{\centered{\eta}}}^2
+                  \le \dotp{\centered{\xi}}{\centered{\xi}} \dotp{\centered{\eta}}{\centered{\eta}}
+                  = \variance{\xi} \variance{\eta} .
+              \]
+
+        \item Из равенства Коши--Буняковского--Шварца для скалярного произведения:
+              \begin{multline*}
+                  \modulus{\covariance{\xi}{\eta}}^2 = \variance{\xi} \variance{\eta} \Leftrightarrow \\
+                  %
+                  \Leftrightarrow \modulus{\dotp{\xi}{\eta}}^2 = \dotp{\centered{\xi}}{\centered{\xi}} \dotp{\centered{\eta}}{\centered{\eta}}
+                  %
+                  \Leftrightarrow \alpha_1 \centered{\xi} + \alpha_2 \centered{\eta} = 0 \Leftrightarrow \\
+                  %
+                  \Leftrightarrow \alpha_1 \pecentered{\xi} + \alpha_2 (\eta - \expectation{\eta}) = 0 \Leftrightarrow \\
+                  %
+                  \Leftrightarrow \alpha_1 \xi + \alpha_2 \eta - \left( \alpha_1 \expectation{\xi} + \alpha_2 \expectation{\eta} \right) = 0 ,
+              \end{multline*}
+              где $\alpha_3 = - \left( \alpha_1 \expectation{\xi} + \alpha_2 \expectation{\eta} \right)$ .
+    \end{enumerate}
+\end{statement}
+
+Ковариация --- это скалярное произведение, а скалярное произведение --- это проекция одной величины на другую, и в силу неравенства
+Коши--Буняковского--Шварца величина проекции не больше произведения длин величин:
+\begin{gather*}
+    \modulus{\dotp{\centered{\xi}}{\centered{\eta}}}^2 \le \dotp{\centered{\xi}}{\centered{\xi}} \dotp{\centered{\eta}}{\centered{\eta}} , \\
+    \modulus{\dotp{\centered{\xi}}{\centered{\eta}}} \le \sqrt{\dotp{\centered{\xi}}{\centered{\xi}}} \sqrt{\dotp{\centered{\eta}}{\centered{\eta}}}
+\end{gather*}
+Значит, можно получить равенство введя некоторый множитель, который по модулю не превосходит 1, поэтому его можно представить косинусом некоторого угла
+$\varphi$:
+\[
+    \dotp{\centered{\xi}}{\centered{\eta}} = \sqrt{\dotp{\centered{\xi}}{\centered{\xi}}} \sqrt{\dotp{\centered{\eta}}{\centered{\eta}}} \cos \varphi .
+\]
+Конечно, никакого угла между случайными величинами нет, но мы можем себе его представить как некоторую меру схожести: если величины похожи, то угол близок
+к нулю, а если различны, то угол близок к $\frac{\pi}{2}$. Проблема в том, что величина скалярного произведения может быть большой из-за больших длин самих величин
+$\sqrt{\dotp{\centered{\xi}}{\centered{\xi}}}$ и $\sqrt{\dotp{\centered{\eta}}{\centered{\eta}}}$, поэтому для выделения признака схожести нужно выполнить
+нормировку:
+\[
+    \cos \varphi
+    = \frac{\dotp{\centered{\xi}}{\centered{\eta}}}{\sqrt{\dotp{\centered{\xi}}{\centered{\xi}}} \sqrt{\dotp{\centered{\eta}}{\centered{\eta}}}}
+    = \frac{\covariance{\xi}{\eta}}{\sqrt{\variance{\xi} \variance{\eta}}} .
+\]
+Величина, которая получалась в правой части отражает меру линейной зависимости величин.
+
+\begin{definition}
+    \term{Коэффициент корреляции} случайных величин --- это нормированная ковариация:
+    \[
+        \rho(\xi, \eta)
+        = \frac{\covariance{\xi}{\eta}}{\sqrt{\variance{\xi} \variance{\eta}}}
+    \]
+\end{definition}
+
+\begin{statement}{свойства коэффициента корреляции}
+    Пусть $\xi \in \mathcal{L}^2$ и $\eta \in \mathcal{L}^2$.
+    \begin{enumerate}
+        \item для $\alpha_1 \in \complex$, $\beta_1 \in \complex$, $\alpha_2 \in \complex$, $\beta_2 \in \complex$:
+              \begin{gather*}
+                  \rho(\alpha_1 \xi + \beta_1, \alpha_2 \eta + \beta_2) = \frac{\alpha_1}{\modulus{\alpha_1}} \frac{\conj{\alpha}_2}{\modulus{\alpha_2}} \rho(\xi, \eta) , \\
+                  \modulus{\rho(\alpha_1 \xi + \beta_1, \alpha_2 \eta + \beta_2)} = \modulus{\rho(\xi, \eta)},
+              \end{gather*}
+        \item $\rho(\xi, \eta) = \conj{\rho(\eta, \xi)}$,
+        \item $\modulus{\rho(\xi, \eta)} \le 1$,
+        \item $\modulus{\rho(\xi, \eta)} = 1 \Leftrightarrow \alpha_1 \xi + \alpha_2 \eta + \alpha_3 = 0$,
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Из свойств ковариации и дисперсии:
+              \begin{multline*}
+                  \rho(\alpha_1 \xi + \beta_1, \alpha_2 \eta + \beta_2)
+                  = \frac{\covariance{\alpha_1 \xi + \beta_1}{\alpha_2 \eta + \beta_2}}{\sqrt{\variance{\alpha_1 \xi + \beta_1} \variance{\alpha_2 \eta + \beta_2}}} = \\
+                  %
+                  = \frac{\alpha_1 \conj{\alpha}_2 \covariance{\xi}{\eta}}{\sqrt{\modulus{\alpha_1}^2 \variance{\xi} \modulus{\alpha_2}^2 \variance{\eta}}}
+                  = \frac{\alpha_1}{\modulus{\alpha_1}} \frac{\conj{\alpha}_2}{\modulus{\alpha_2}} \frac{\covariance{\xi}{\eta}}{\sqrt{\variance{\xi} \variance{\eta}}} = \\
+                  = \frac{\alpha_1}{\modulus{\alpha_1}} \frac{\conj{\alpha}_2}{\modulus{\alpha_2}} \rho(\xi, \eta) .
+              \end{multline*}
+              Откуда
+              \[
+                  \modulus{\rho(\alpha_1 \xi + \beta_1, \alpha_2 \eta + \beta_2)}
+                  = \modulus{\frac{\alpha_1}{\modulus{\alpha_1}} \frac{\conj{\alpha}_2}{\modulus{\alpha_2}} \rho(\xi, \eta)}
+                  = \modulus{\frac{\alpha_1}{\modulus{\alpha_1}}} \modulus{\frac{\conj{\alpha}_2}{\modulus{\alpha_2}}} \modulus{\rho(\xi, \eta)}
+                  = \modulus{\rho(\xi, \eta)} .
+              \]
+        \item Из свойства ковариации:
+              \[
+                  \rho(\xi, \eta)
+                  = \frac{\covariance{\xi}{\eta}}{\sqrt{\variance{\xi} \variance{\eta}}}
+                  = \frac{\conj{\covariance{\eta}{\xi}}}{\sqrt{\variance{\eta} \variance{\xi}}}
+                  = \conj{\left( \frac{\covariance{\eta}{\xi}}{\sqrt{\variance{\eta} \variance{\xi}}} \right)}
+                  = \conj{\rho(\eta, \xi)} .
+              \]
+        \item Из свойств ковариации:
+              \begin{gather*}
+                  \modulus{\covariance{\xi}{\eta}}^2 \le \variance{\xi} \variance{\eta}, \\
+                  \frac{\modulus{\covariance{\xi}{\eta}}^2}{\variance{\xi} \variance{\eta}} \le 1 , \\
+                  \frac{\modulus{\covariance{\xi}{\eta}}}{\sqrt{\variance{\xi} \variance{\eta}}} \le 1 \\
+                  \modulus{\rho(\xi, \eta)} \le 1
+              \end{gather*}
+
+        \item Из свойств ковариации:
+              \[
+                  \modulus{\rho(\xi, \eta)} = 1
+                  \Leftrightarrow \frac{\modulus{\covariance{\xi}{\eta}}}{\sqrt{\variance{\xi} \variance{\eta}}} = 1
+                  \Leftrightarrow \modulus{\covariance{\xi}{\eta}}^2 = \variance{\xi} \variance{\eta}
+                  \Leftrightarrow \alpha_1 \xi + \alpha_2 \eta + \alpha_3 = 0 .
+              \]
+    \end{enumerate}
+\end{statement}
+
+\subsection{Моменты}
+
+\subsubsection{Математическое ожидание}
+
+\begin{definition}
+    \term{Математическое ожидание} случайного вектора --- это вектор математических ожиданий компонент случайного вектора:
+    \[
+        \expectation{\xi}
+        = \begin{pmatrix}
+            \expectation{\xi_1} \\
+            \vdots              \\
+            \expectation{\xi_n}
+        \end{pmatrix} .
+    \]
+\end{definition}
+
+Аналогично, можно собрать матрицу случайных величин:
+\[
+    \Psi
+    = \begin{pmatrix}
+        \xi_{11} & \dots  & \xi_{1m} \\
+        \vdots   & \ddots & \vdots   \\
+        \xi_{n1} & \dots  & \xi_{nm}
+    \end{pmatrix}
+\]
+и определить операцию математического ожидания от матрицы случайных величин:
+\[
+    \expectation{\Psi}
+    = \begin{pmatrix}
+        \expectation{\xi_{11}} & \dots  & \expectation{\xi_{1m}} \\
+        \vdots                 & \ddots & \vdots                 \\
+        \expectation{\xi_{n1}} & \dots  & \expectation{\xi_{nm}}
+    \end{pmatrix} .
+\]
+
+\begin{statement}{свойства математического ожидания}
+    \begin{enumerate}
+        \item Если $\Psi$ --- вектор или матрица случайных величин размера $n \times m$, $A$ и $B$ --- матрицы, тогда:
+              \[
+                  \expectation{A \Psi B} = A \expectation{\Psi} B.
+              \]
+        \item $\Psi$ и $\Phi$ --- векторы или матрицы случайных величин, тогда:
+              \[
+                  \expectation{\Psi + \Phi}
+                  = \expectation{\Psi} + \expectation{\Phi} .
+              \]
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item В силу линейности математического ожидания:
+              \begin{multline*}
+                  \expectation{A \Psi B}
+                  = \expectation{
+                      \begin{pmatrix}
+                                & \vdots                                                    &       \\
+                          \dots & \matrixelement{A}{i\cdot} \Psi \matrixelement{B}{\cdot j} & \dots \\
+                                & \vdots                                                    &
+                      \end{pmatrix}
+                  } = \\
+                  %
+                  = \expectation{
+                      \begin{pmatrix}
+                                & \vdots                                                                                                         &       \\
+                          \dots & \sum \limits_{p=1}^n \sum \limits_{q=1}^m \matrixelement{A}{ip} \matrixelement{\Psi}{pq} \matrixelement{B}{qj} & \dots \\
+                                & \vdots                                                                                                         &
+                      \end{pmatrix}
+                  } = \\
+                  %
+                  = \begin{pmatrix}
+                            & \vdots                                                                                                                       &       \\
+                      \dots & \sum \limits_{p=1}^n \sum \limits_{q=1}^m \matrixelement{A}{ip} \matrixelement{\expectation{\Psi}}{pq} \matrixelement{B}{qj} & \dots \\
+                            & \vdots                                                                                                                       &
+                  \end{pmatrix}
+                  = \\
+                  %
+                  = \begin{pmatrix}
+                            & \vdots                                                                  &       \\
+                      \dots & \matrixelement{A}{i\cdot} \expectation{\Psi} \matrixelement{B}{\cdot j} & \dots \\
+                            & \vdots                                                                  &
+                  \end{pmatrix}
+                  = A \expectation{\Psi} B .
+              \end{multline*}
+        \item В силу аддитивности математического ожидания:
+              \begin{multline*}
+                  \expectation{\Psi + \Phi}
+                  = \expectation{
+                      \begin{pmatrix}
+                                & \vdots                                              &       \\
+                          \dots & \matrixelement{\Psi}{ij} + \matrixelement{\Phi}{ij} & \dots \\
+                                & \vdots                                              &
+                      \end{pmatrix}
+                  }
+                  = \begin{pmatrix}
+                            & \vdots                                                            &       \\
+                      \dots & \expectation{\matrixelement{\Psi}{ij} + \matrixelement{\Phi}{ij}} & \dots \\
+                            & \vdots                                                            &
+                  \end{pmatrix} = \\
+                  %
+                  = \begin{pmatrix}
+                            & \vdots                                                                          &       \\
+                      \dots & \expectation{\matrixelement{\Psi}{ij}} + \expectation{\matrixelement{\Phi}{ij}} & \dots \\
+                            & \vdots                                                                          &
+                  \end{pmatrix}
+                  = \expectation{\Psi} + \expectation{\Phi}.
+              \end{multline*}
+    \end{enumerate}
+\end{statement}
+
+\subsubsection{Ковариационная матрица}
+
+Аналогом дисперсии случайной величины для случайных векторов является ковариационная матрица.
+
+\begin{definition}
+    \term{Ковариационная матрица} случайных векторов --- это матрица ковариаций компонент векторов:
+    \[
+        \covariance{\xi}{\eta}
+        = \expectation{\pecentered{\xi} \conj{(\eta - \expectation{\eta})}} ,
+    \]
+    где $(\cdot)^*$ обозначает операцию сопряжения (транспонирование и комплексное сопряжение).
+\end{definition}
+В развёрнутом виде:
+\begin{multline*}
+    \covariance{\xi}{\eta}
+    = \expectation{
+        \begin{pmatrix}
+                  & \vdots                                        &       \\
+            \dots & \pecentered{\xi_i} \pconj{\ecentered{\eta_j}} & \dots \\
+                  & \vdots                                        &
+        \end{pmatrix}
+    } = \\
+    %
+    = \begin{pmatrix}
+              & \vdots                                                      &       \\
+        \dots & \expectation{\pecentered{\xi_i} \pconj{\ecentered{\eta_j}}} & \dots \\
+              & \vdots                                                      &
+    \end{pmatrix}
+    = \begin{pmatrix}
+              & \vdots                     &       \\
+        \dots & \covariance{\xi_i}{\eta_j} & \dots \\
+              & \vdots                     &
+    \end{pmatrix} .
+\end{multline*}
+
+\begin{statement}{свойства ковариационной матрицы}
+    \begin{enumerate}
+        \item Если $\xi$ и $\eta$ --- случайные векторы, $A_1$ и $A_2$ --- произвольные матрицы и $b_1$ и $b_2$ --- произвольные векторы, тогда:
+              \[
+                  \covariance{A_1 \xi + b_1}{A_2 \eta + b_2} = A_1 \covariance{\xi}{\eta} \conj{A}_2 .
+              \]
+        \item Ковариационная матрица случайного вектора $\xi$ является эрмитовой (самосопряжённой):
+              \[
+                  \conj{[\covariance{\xi}{\xi}]} = \covariance{\xi}{\xi}.
+              \]
+        \item Ковариационная матрица случайного вектора $\xi$ неотрицательно определена:
+              \[
+                  \covariance{\xi}{\xi} \ge 0.
+              \]
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Используя свойства математического ожидания, получим:
+              \begin{multline*}
+                  \covariance{A_1 \xi + b_1}{A_2 \eta + b_2}
+                  = \expectation{(A_1 \xi + b_1 - \expectation{A_1 \xi + b_1}) (A_2 \eta + b_2 - \conj{\expectation{A_2 \xi + b_2})}} = \\
+                  %
+                  = \expectation{(A_1 \xi + b_1 - A_1 \expectation{\xi} - b_1) \conj{(A_2 \eta + b_2 - A_2 \expectation{\xi} + b_2)}} = \\
+                  %
+                  = \expectation{(A_1 \xi - A_1 \expectation{\xi}) \conj{(A_2 \eta - A_2 \expectation{\xi})}}
+                  = \expectation{A_1 (\xi -\expectation{\xi}) \conj{(\eta - \expectation{\xi})} \conj{A_2}} = \\
+                  %
+                  = A_1 \expectation{(\xi -\expectation{\xi}) \conj{(\eta - \expectation{\xi})} } \conj{A_2}
+                  = A_1 \covariance{\xi}{\eta} \conj{A_2} .
+              \end{multline*}
+
+        \item При сопряжении ковариационной матрицы необходимо выполнить транспонирование и поэлементное комплексное сопряжение, которое возвращает исходное
+              порядок аргументов ковариаций:
+              \begin{multline*}
+                  \conj{[\covariance{\xi}{\xi}]}
+                  = \conj{
+                      \begin{pmatrix}
+                           &                           &  &                           &   & \\
+                           &                           &  & \covariance{\xi_j}{\xi_i} &     \\
+                           & \covariance{\xi_i}{\xi_j} &  &                           &     \\
+                           &                           &  &                           &   &
+                      \end{pmatrix}
+                  } = \\
+                  %
+                  = \begin{pmatrix}
+                       &                                      &  &                                      &   & \\
+                       &                                      &  & \overline{\covariance{\xi_i}{\xi_j}} &     \\
+                       & \overline{\covariance{\xi_j}{\xi_i}} &  &                                      &     \\
+                       &                                      &  &                                      &   &
+                  \end{pmatrix}
+                  = \begin{pmatrix}
+                       &                           &  &                           &   & \\
+                       &                           &  & \covariance{\xi_j}{\xi_i} &     \\
+                       & \covariance{\xi_i}{\xi_j} &  &                           &     \\
+                       &                           &  &                           &   &
+                  \end{pmatrix} = \\
+                  %
+                  = \covariance{\xi}{\xi} .
+              \end{multline*}
+
+        \item Пусть $\xi = (\xi_1, \dots, \xi_n)$ и $z = (z_1, \dots, z_n) \in \complex[n]$ --- произвольный комплексный вектор--строка, рассмотрим квадратичную форму, к которой применим свойство из пункта 1,
+              считая, что $z$ является матрицей:
+              \[
+                  z \covariance{\xi}{\xi} \conj{z}
+                  = \covariance{z \xi}{z \xi}
+                  = \variance{z \xi}
+                  \ge 0,
+              \]
+              где $z \xi$ является случайной величиной, представляющей собой линейную комбинацию
+              \[
+                  z \xi = z_1 \xi_1 + \dots + z_n \xi_n .
+              \]
+    \end{enumerate}
+\end{statement}
+
+\subsection{Условное распределение}
+
+Корреляция $\corelation{\xi}{\eta}$ случайных векторов $\xi$ и $\eta$ даёт некоторое представление о зависимости между векторами $\xi$ и $\eta$,
+но полное представление об этой зависимости может дать только распределение, потому что оно показывает какие значения принимает случайный вектор
+и с какими вероятностями, но в данном случае распределения должны быть условными.
+
+Пусть $(\Omega, \mathcal{A}, \mu)$ --- вероятностное пространство, и $A \in \mathcal{A}$ --- событие. Пусть известно, что произошло событие $A$, тогда
+для событий $C \in \mathcal{A}$, как мы уже знаем, нам нужно считать условные вероятности:
+\[
+    \cprobability{C}{A}
+    = \frac{\probability{C \cap A}}{\probability{A}}.
+\]
+Более того, мы уже знаем, что при фиксированном $A$ выражение $\cprobability{C}{A}$ как функция $C$ является вероятностной мерой, и мы будем называть
+ей условной мерой относительно $A$.
+
+Если $C$ является событием вида $\xi \in X$, где $\xi$ --- случайная величина или вектор, а $X$ --- борелевское множество, тогда мы можем определить
+распределение:
+\[
+    \cdistribution{X}{A}
+    = \cprobability{\xi \in X}{A},
+\]
+и теперь это будет условное распределение $\xi$ относительно $A$. У распределения $\cdistribution{B}{A}$ есть условная функция распределения:
+\[
+    \ccumulative{x}{A}
+    = \cdistribution{(-\infty, x)}{A}
+    = \cprobability{\xi < x}{A} .
+\]
+Если условная функция распределения $\ccumulative{x}{A}$ является абсолютно непрерывной, то есть и условная плотность $\cdensity{x}{A}$:
+\[
+    \ccumulative{x}{A}
+    = \int \limits_{-\infty}^x \cdensity{t}{A} dt .
+\]
+
+Пусть теперь событие $A$ предстваляет собой событие $\eta \in Y$, тогда
+\[
+    \cdistribution{X}{\eta \in Y}
+    = \cprobability{\xi \in X}{\eta \in Y}
+\]
+является условным распределением $\xi$ относительно $\eta \in Y$.
+
+Если $\xi$ и $\eta$ --- дискретные, тогда условное распределение определяется значениями:
+\[
+    \cprobability{\xi = x}{\eta = y}
+    = \frac{\probability{\xi = x, \eta = y}}{\probability{\eta = y}} .
+\]
+
+Если $\xi$ и $\eta$ --- абсолютно непрерывные, тогда условная плотность вероятности:
+\[
+    \cdensity[\xi|\eta]{x}{y}
+    = \left\{
+    \begin{array}{cc}
+        \frac{\density[\xi,\eta]{x,y}}{\density[\eta]{y}}, & \density[\eta]{y} \neq 0, \\
+        0,                                                 & \density[\eta]{y} = 0 .
+    \end{array}
+    \right.
+\]
+
+\begin{example}
+    В ящике лежат три монеты: у первой вероятность выпадения герба $p_1 = 0.3$, у второй --- $p_2 = 0.4$ и у третьей --- $p_3 = 0.8$. Первую монету
+    вынимают с вероятностью $q_1 = 0.5$, вторую --- с вероятностью $q_2 = 0.2$ и третью --- с вероятностью $q_3 = 0.3$. Если вынули первую монету, то
+    её подбрасывают $n_1 = 2$ раза, если вторую --- $n_2 = 3$ раза и третью --- $n_3 = 3$ раза. По итогам эксперимента записывают величину
+    $\xi \in \set{1, 2, 3}$ --- номер монеты, которую вытащили, и величину $\eta \in {0, 1, 2, 3}$ --- количество выпавших гербов.
+
+    Ясно, что количество гербов $\eta$ имеет биномиальное распределение $\binomial{n_i}{p_i}$, но оно разное и зависит от того, какую монету вытащили,
+    то есть от значения величины $\xi$, формально мы можем считать, что
+    \[
+        \eta \sim \binomial{n_\xi}{p_\xi}.
+    \]
+
+    $\xi = 1$:
+    \begin{tabular}{c||c|c|c}
+        $j$                      & 0    & 1    & 2    \\
+        \hline
+        $\probability{\eta = j}$ & 0.49 & 0.42 & 0.09
+    \end{tabular}
+
+    $\xi = 2$:
+    \begin{tabular}{c||c|c|c|c}
+        $j$                      & 0     & 1     & 2     & 3     \\
+        \hline
+        $\probability{\eta = j}$ & 0.216 & 0.432 & 0.288 & 0.064
+    \end{tabular}
+
+    $\xi = 3$:
+    \begin{tabular}{c||c|c|c|c}
+        $j$                      & 0     & 1     & 2     & 3     \\
+        \hline
+        $\probability{\eta = j}$ & 0.008 & 0.096 & 0.384 & 0.512
+    \end{tabular}
+
+    Все эти распределения являются условными относительно событий $\xi = 1$, $\xi = 2$ и $\xi = 3$, и вероятности в этих распределениях тоже условные:
+    \[
+        \cprobability{\eta = j}{\xi = i} = C_{n_i}^i p_i^i (1 - p_i)^{n_i - j} ,
+    \]
+    тогда безусловные вероятности совместного распределения:
+    \[
+        \probability{\xi = i, \eta = j}
+        = \probability{\xi = i} \cdot \cprobability{\eta = j}{\xi = i} .
+    \]
+
+    Теперь мы можем выписать таблицу распределения дискретного случайного вектора $(\xi, \eta)$:
+
+    \begin{center}
+        \begin{tabular}{c|cccccc}
+                                     & 0            & 1            & 2            & 3            &               & $\probability{\xi = i}$ \\
+            \hline
+            1                        & 0.245        & 0.21         & 0.045        & 0            & $\rightarrow$ & 0.5                     \\
+            2                        & 0.0432       & 0.0864       & 0.0576       & 0.0128       & $\rightarrow$ & 0.2                     \\
+            3                        & 0.0024       & 0.0288       & 0.1152       & 0.1536       & $\rightarrow$ & 0.3                     \\
+                                     & $\downarrow$ & $\downarrow$ & $\downarrow$ & $\downarrow$ &                                         \\
+            $\probability{\eta = j}$ & 0.2906       & 0.3252       & 0.2178       & 0.1664
+        \end{tabular}
+    \end{center}
+
+    Естественно, мы можем снова получить условные распределения $\eta$, для этого нужно фиксировать значения $\xi$, суммировать вероятности в строках,
+    так мы получим вероятности $\probability{\xi = i}$ маргинального распределения $\xi$, и нормировать вероятности в строках,
+    чтобы получились условные распределения $\eta$.
+
+    \begin{center}
+        \begin{tabular}{c|cccc}
+            $\eta$    & 0     & 1     & 2     & 3     \\
+            \hline
+            $\xi = 1$ & 0.49  & 0.42  & 0.09  & 0     \\
+            $\xi = 2$ & 0.216 & 0.432 & 0.288 & 0.064 \\
+            $\xi = 3$ & 0.008 & 0.096 & 0.384 & 0.512 \\
+        \end{tabular}
+    \end{center}
+
+    Но теперь мы можем посмотреть на эксперимент с другой стороны: выпало $\eta$ гербов, каковы условные вероятности, что была выбрана монета 1,
+    2 и 3? Теперь нам нужно фиксировать значения $\eta$ суммировать вероятности в стобцах и потом их нормировать:
+
+    \begin{center}
+        \begin{tabular}{c|cccc|c}
+            $\xi$ & $\eta = 0$ & $\eta = 1$ & $\eta = 2$ & $\eta = 3$ & $\probability{\xi = i}$ \\
+            \hline
+            1     & 0.843      & 0.646      & 0.207      & 0          & 0.5                     \\
+            2     & 0.149      & 0.266      & 0.264      & 0.08       & 0.2                     \\
+            3     & 0.008      & 0.088      & 0.529      & 0.92       & 0.3                     \\
+        \end{tabular}
+    \end{center}
+
+    Получились условные распределения выбора монеты при фиксированном количестве выпавших гербов: если выпало мало гербов, $\eta = 0$ или $\eta = 1$,
+    то скорее всего бросали первую монету, там и количество бросков малое и вероятность выпадения герба маленькая, а если выпало много гербов,
+    $\eta = 2$ или $\eta = 3$, то скорее всего бросали третью монету, там больше бросков, но главное там большая вероятность выпадения герба.
+
+    Читатель с хорошей памятью может припомнить, что это те самые апостериорные вероятности из формулы Байеса:
+    \[
+        \cprobability{\xi = i}{\eta = j}
+        = \frac{\cprobability{\eta = j}{\xi = i} \probability{\xi = i}}{\probability{\eta = j}},
+    \]
+    которые описывают распределение номера монеты после выпадения заданного количества гербов, а маргинальное распределение $\xi$ --- априорное распределение монет.
+\end{example}
+
+\subsection{Условное математическое ожидание}
+
+\subsubsection{Относительно $\sigma$-алгебры}
+
+Если есть условное распределение случайного вектора $\xi$ относительно события $A$, $\probability{A} > 0$, то мы можем вычислить и условное математическое
+ожидание:
+\[
+    \cexpectation{\xi}{A}
+    = \int \limits_A \xi(\omega) d \cprobability{\omega}{A}
+    = \int \limits_{-\infty}^\infty x \cdistribution{x}{A}
+    = \int \limits_{-\infty}^\infty x d \ccumulative{x}{A} ,
+\]
+которое показывает среднее значение $\xi$ на множестве исходов $A$.
+
+Пусть события $A_1$, \dots, $A_n$ образуют полную группу событий, тогда мы можем вычислить условные математические ожидания для каждого события:
+\[
+    \cexpectation{\xi}{A_k}
+    = \int \limits_{A_k} \xi(\omega) d \cprobability{\omega}{A_k} .
+\]
+Используя вычисленные значения $\cexpectation{\xi}{A_k}$ мы можем сформировать новую случайную величину, которая принимает значения
+$\cexpectation{\xi}{A_k}$ на множествах $A_k$. Более точно, мы возьмём наименьшую $\sigma$-алгебру $\mathcal{F} = \algebra{A_1, \dots, A_n}$,
+содержащую события $A_i$ полной группы и определим функцию:
+\[
+    \cexpectation{\xi}{\mathcal{F}}(\omega)
+    = \cexpectation{\xi}{A_k}, \omega \in A_k .
+\]
+
+Во-первых, мы заметим, что наша новая случайная величина $\cexpectation{\xi}{\mathcal{F}}$ на множествах $A_k$ принимает фиксированное значение,
+а исходная величина $\xi$, вообще говоря, может принимать разные значения. Это означает, что величина $\cexpectation{\xi}{\mathcal{F}}$
+является $\mathcal{F}$-измеримой, а исходная величина $\xi$ является $\mathcal{A}$-измеримой, но не обязательно $\mathcal{F}$-измеримой из-за того,
+что в общем случае $\mathcal{F} \subset A$, то есть $\mathcal{F}$ не обязательно совпадает с $\mathcal{A}$.
+
+Во-вторых, оказывается, что новая случайная величина $\cexpectation{\xi}{\mathcal{F}}$ сохраняет интегральные значения исходной величины $\xi$
+на множествах $A_k$:
+\begin{multline*}
+    \int \limits_{A_k} \xi d \probability{\omega}
+    = \int \limits_{A_k} \xi d \probability{\omega} \frac{\probability{A_k}}{\probability{A_k}} = \\
+    %
+    = \int \limits_{A_k} \xi d \left( \frac{\probability{\omega}}{\probability{A_k}} \right) \cdot \probability{A_k}
+    = \int \limits_{A_k} \xi d \cprobability{\omega}{A_k} \cdot \probability{A_k}
+    = \cexpectation{\xi}{A_k} \cdot \probability{A_k} = \\
+    %
+    = \cexpectation{\xi}{A_k} \cdot \int \limits_{A_k} d \probability{\omega}
+    = \int \limits_{A_k} \cexpectation{\xi}{A_k} d \probability{\omega} .
+\end{multline*}
+Это равенство распространяется вообще на все множества из $\mathcal{F}$, поскольку любое множество $A \in \mathcal{F}$ можно разложить:
+\[
+    A = A_{i_1} \cup \dots \cup A_{i_k},
+\]
+тогда
+\begin{multline*}
+    \int \limits_A \xi(\omega) d \probability{\omega}
+    = \int \limits_{A_{i_1} \cup \dots \cup A_{i_k}} \xi(\omega) d \probability{\omega} = \\
+    %
+    = \int \limits_{A_{i_1}} \xi(\omega) d \probability{\omega} + \dots + \int \limits_{A_{i_k}} \xi(\omega) d \probability{\omega}
+    = \int \limits_{A_{i_1}} \cexpectation{\xi}{\mathcal{F}} d \probability{\omega} + \dots + \int \limits_{A_{i_k}} \cexpectation{\xi}{\mathcal{F}} d \probability{\omega} = \\
+    %
+    = \int \limits_{A_{i_1} \cup \dots \cup A_{i_k}} \cexpectation{\xi}{\mathcal{F}} d \probability{\omega}
+    = \int \limits_A \cexpectation{\xi}{\mathcal{F}} d \probability{\omega} .
+\end{multline*}
+
+\begin{definition}
+    \term{Условное математическое ожидание} $\cexpectation{\xi}{\mathcal{F}}(\omega)$ случайной величины $\xi$ относительно $\sigma$-алгебры $\mathcal{F}$
+    --- это измеримая случайная величина, сохраняющая интегральные значения:
+    \begin{enumerate}
+        \item $\cexpectation{\xi}{\mathcal{F}}$ является $\mathcal{F}$-измеримой,
+        \item для любого события $A \in \mathcal{F}$:
+              \[
+                  \int \limits_A \cexpectation{\xi}{\mathcal{F}} d \mu = \int \limits_A \xi d \mu .
+              \]
+    \end{enumerate}
+\end{definition}
+
+Заметим, что если исходная величина $\xi$ является $\mathcal{F}$-измеримой, то ничего вообще не нужно делать, потому что $\xi$ и будет
+условным математическим ожиданием:
+\[
+    \cexpectation{\xi}{\mathcal{F}} = \xi,
+\]
+поскольку есть измеримость, а сохранение интегральных значений очевидна.
+
+Если $\xi$ не является $\mathcal{F}$-измеримой, то условное математическое ожидание $\cexpectation{\xi}{\mathcal{F}}$ представляет собой редуцированную,
+упрощённую форму исходной величины $\xi$, её проекцию на множество всех $\mathcal{F}$-измеримых величин. Чем прощё устроена $\sigma$-алгебра
+$\mathcal{F}$, тем более упрощённым становит представление величины $\xi$ её условным математическим ожиданием $\cexpectation{\xi}{\mathcal{F}}$.
+В самом простом случае, когда $\mathcal{F}$ --- тривиальная $\sigma$-алгебра:
+\[
+    \mathcal{F} = \set{\varnothing, \Omega},
+\]
+условное математическое ожидание может принимать только одно значение $\cexpectation{\xi}{\Omega}$ и оно определяется требованием
+сохранения интегрального значения:
+\begin{gather*}
+    \int \limits_\Omega \cexpectation{\xi}{\mathcal{F}}(\omega) d \probability{\omega}
+    = \int \limits_\Omega \xi(\omega) d \probability{\omega} , \\
+    %
+    \int \limits_\Omega \cexpectation{\xi}{\Omega} d \probability{\omega}
+    = \expectation{\xi} , \\
+    %
+    \cexpectation{\xi}{\Omega} = \expectation{\xi}.
+\end{gather*}
+Всё разнообразие значений случайной величины $\xi(\omega)$ редуцируется до постоянного значения математического ожидания $\expectation{\xi}$.
+
+\begin{statement}{свойства математического ожидания}
+    Пусть случайные величины $\xi \in \mathcal{L}^1$ и $\eta \in \mathcal{L}^1$ и $\mathcal{F}$ и $\mathcal{G}$ являются $\sigma$-алгебрами.
+    \begin{enumerate}
+        \item $\cexpectation{\xi + \eta}{\mathcal{F}} = \cexpectation{\xi}{\mathcal{F}} + \cexpectation{\eta}{\mathcal{F}}$.
+        \item Если $\xi$ является $\mathcal{F}$-измеримой: $\cexpectation{\xi \eta}{\mathcal{F}} = \xi \cdot \cexpectation{\eta}{\mathcal{F}}$.
+        \item $\expectation{\cexpectation{\xi}{\mathcal{F}}} = \expectation{\xi}$.
+    \end{enumerate}
+    \proof
+    \begin{enumerate}
+        \item Условные математические ожидания $\cexpectation{\xi}{\mathcal{F}}$ и $\cexpectation{\eta}{\mathcal{F}}$ являются
+              $\mathcal{F}$-измеримыми, поэтому сумма $\cexpectation{\xi}{\mathcal{F}} + \cexpectation{\eta}{\mathcal{F}}$ является
+              $\mathcal{F}$-измеримой случайной величиной. Остаётся проверить сохранение интегральных значений для $A \in \mathcal{F}$:
+              \begin{multline*}
+                  \int \limits_A \left( \cexpectation{\xi}{\mathcal{F}} + \cexpectation{\eta}{\mathcal{F}} \right) d \mu
+                  = \int \limits_A \cexpectation{\xi}{\mathcal{F}} d \mu + \int \limits_A \cexpectation{\eta}{\mathcal{F}} d \mu = \\
+                  %
+                  = \int \limits_A \xi d \mu + \int \limits_A \eta d \mu
+                  = \int \limits_A \left( \xi + \eta \right) d \mu .
+              \end{multline*}
+              Таким образом, сумма $\cexpectation{\xi}{\mathcal{F}} + \cexpectation{\eta}{\mathcal{F}}$ является условным математическим ожиданием суммы $\xi + \eta$.
+
+        \item Доказательство только для случая дискретной случайной величины $\xi$.
+
+              Если $\xi$ является дискретной случайной величиной и принимает значения $\sequence{x}{i}{1}{\infty}$ на множествах $\sequence{A}{i}{1}{\infty}$, тогда
+              $A_i \in \mathcal{F}$, поскольку $\xi$ является $\mathcal{F}$-измеримой, и для любого события $A \in \mathcal{F}$:
+              \begin{multline*}
+                  \int \limits_A \cexpectation{\xi \eta}{\mathcal{F}} d \mu
+                  = \int \limits_A \xi \eta d \mu
+                  = \sum_{i=1}^\infty \int \limits_{A \cap A_i} \xi \eta d \mu = \\
+                  %
+                  = \sum_{i=1}^\infty \int \limits_{A \cap A_i} x_i \eta d \mu
+                  = \sum_{i=1}^\infty x_i \int \limits_{A \cap A_i} \eta d \mu
+                  = \sum_{i=1}^\infty x_i \int \limits_{A \cap A_i} \cexpectation{\eta}{\mathcal{F}} d \mu = \\
+                  %
+                  = \sum_{i=1}^\infty \int \limits_{A \cap A_i} x_i \cexpectation{\eta}{\mathcal{F}} d \mu
+                  = \sum_{i=1}^\infty \int \limits_{A \cap A_i} \xi \cexpectation{\eta}{\mathcal{F}} d \mu
+                  = \int \limits_A \xi \cexpectation{\eta}{\mathcal{F}} d \mu .
+              \end{multline*}
+
+        \item В пункте 2 определения условного математического ожидания возьмем $A = \Omega$:
+              \begin{gather*}
+                  \int \limits_\Omega \cexpectation{\xi}{\mathcal{F}} d \mu = \int \limits_\Omega \xi d \mu , \\
+                  \expectation{\cexpectation{\xi}{\mathcal{F}}} = \expectation{\xi} .
+              \end{gather*}
+    \end{enumerate}
+\end{statement}
+
+Выражение
+\[
+    \expectation{\xi} = \expectation{\cexpectation{\xi}{\mathcal{F}}}
+\]
+имеет простую и понятную интерпретацию, если $\mathcal{F} = \algebra{A_1, \dots, A_n}$ порождается полной группой событий $A_k$, тогда
+условное математическое ожидание $\cexpectation{\xi}{\mathcal{F}}$ является дискретной случайной величиной, которая принимает значения
+$\cexpectation{\xi}{A_k}$ на множествах $A_k$ и правая часть представляет собой сумму:
+\[
+    \expectation{\xi}
+    = \sum \limits_{k=1}^n \cexpectation{\xi}{A_k} \mu(A_k)
+\]
+Идею этого равенства легко понять из следующего примера.
+\begin{example}
+    Есть пять чисел 1, 2, 3, 4, 5. Среднее арифметическое этих чисел
+    \[
+        \underbrace{\frac{1 + 2 + 3 + 4+ 5}{5}}_{\expectation{\xi}}
+        = \frac{15}{5}
+        = 3 .
+    \]
+    Но среднее мы можем посчитать и по-другому, мы можем разбить числа на две группы $A_1 = \set{1, 2}$ и $A_2 = \set{3, 4, 5}$, затем посчитать средние в каждой группе
+    и усреднить с учётом количества чисел:
+    \begin{multline*}
+        \frac{1 + 2 + 3 + 4+ 5}{5}
+        = \frac{1 + 2}{5} + \frac{3 + 4 + 5}{5} = \\
+        %
+        = \underbrace{\frac{1 + 2}{2}}_{\cexpectation{\xi}{A_1}} \cdot \underbrace{\frac{2}{5}}_{\probability{A_1}}
+        + \underbrace{\frac{3 + 4 + 5}{3}}_{\cexpectation{\xi}{A_2}} \cdot \underbrace{\frac{3}{5}}_{\probability{A_2}}
+        = 1.5 \cdot \frac{2}{5} + 4 \cdot \frac{3}{5}
+        = \frac{15}{5}
+        = 3.
+    \end{multline*}
+\end{example}
+
+\begin{statement}{независимость условного математического ожидания}
+    Пусть $\xi \in \mathcal{L}^1$ --- случайная величина и $\mathcal{F}$ --- $\sigma$-алгебра. Если $\mathcal{A}(\xi)$ и $\mathcal{F}$ независимы, тогда:
+    \[
+        \cexpectation{\xi}{\mathcal{F}} = \expectation{\xi}.
+    \]
+    \proof
+    Постоянная случайная величина, равная математическому ожиданию $\expectation{\xi}$, является $\mathcal{F}/\borel{\complex}$-измеримой случайной величиной,
+    поскольку прообразами постоянной случайной величиной могут быть $\varnothing \in \mathcal{F}$ или $\Omega \in \mathcal{F}$, поэтому первое условие определения
+    условного математического ожидания для $\expectation{\xi}$ выполнено.
+
+    Проверим выполнение второго условия определения математического ожидания. Пусть $A \in \mathcal{F}$ --- произвольное множество и $I_A$ --- индикаторная
+    функция множества $A$, тогда:
+    \[
+        \int \limits_A \xi(\omega) d \probability{\omega}
+        = \int \limits_\Omega \xi(\omega) \cdot I_A(\omega) d \probability{\omega}
+        = \expectation{\xi \cdot I_A} ,
+    \]
+    Случайная величина $I_A$ порождает $\sigma$-алгебру $\mathcal{A}(I_A)$, причём $I_A \in \set{0, 1}$ принимает всего два значения, поэтому все
+    возможные полные прообразы борелевских множеств $B \in \borel{\complex}$:
+    \[
+        I_A^{-1}(B)
+        = \left \{
+        \begin{array}{cl}
+            \varnothing,  & 0 \notin B, 1 \notin B \\
+            \overline{A}, & 0 \in B, 1 \notin B ,  \\
+            A,            & 0 \notin B, 1 \in B ,  \\
+            \Omega,       & 0 \in B, 1 \in B .
+        \end{array}
+        \right .
+        \in \mathcal{F}, \\
+    \]
+    поэтому
+    \begin{gather*}
+        \mathcal{A}(I[A]) \subseteq \mathcal{F} ,
+    \end{gather*}
+    Поскольку $\mathcal{A}(\xi)$ и $\mathcal{F}$ являются независимыми, тогда $\mathcal{A}(\xi)$ и $\mathcal{A}(I_A)$ также являются независимыми:
+    \begin{gather*}
+        A_1 \in \mathcal{A}(\xi), A_2 \in \mathcal{A}(I_A)
+        \Rightarrow
+        A_1 \in \mathcal{A}(\xi), A_2 \in \mathcal{F}:
+        \mu(A_1 \cap A_2) = \mu(A_1) \cdot \mu(A_2) ,
+    \end{gather*}
+    тогда случайные величины $\xi$ и $I_A$ являются независимыми. Используя свойство мультипликативности математического ожидания, получим:
+    \[
+        \expectation{\xi \cdot I_A}
+        = \expectation{\xi} \cdot \expectation{I_A} ,
+    \]
+    тогда
+    \[
+        \int \limits_A \xi d \mu
+        = \expectation{\xi} \cdot \expectation{I_A}
+        = \expectation{\xi} \int \limits_\Omega I_A d \mu
+        = \int \limits_\Omega \expectation{\xi} \cdot I_A d \mu
+        = \int \limits_A \expectation{\xi} d \mu .
+    \]
+    Таким образом, и второе условие условного математического ожидания выполнено и $\expectation{\xi}$ является условным математическим 
+    ожиданием $\cexpectation{\xi}{\mathcal{F}}$.
+\end{statement}
+
+\subsubsection{Относительно случайной величины}
+
+Пусть теперь $\sigma$-алгебра $\mathcal{F}$ является $\sigma$-алгеброй $\algebra{\eta}$, порождаемой случайной величиной $\eta$, тогда мы сможем
+считать условные математические ожидания относительно случайной величин $\eta$.
+
+\begin{definition}
+    \term{Условное математическое ожидание случайной величины $\xi$ относительно случайной величины $\eta$} --- это условное математическое ожидание
+    случайной величины $\xi$ относительно $\sigma$-алгебры $\algebra{\eta}$, порождаемой случайной величиной $\eta$:
+    \[
+        \cexpectation{\xi}{\eta} = \cexpectation{\xi}{\algebra{\eta}} .
+    \]
+\end{definition}
+
+Пусть $y$ --- значение случайной величины $\eta$, тогда у значения $y$ есть полный прообраз --- это событие $A = \set{\omega: \eta(\omega) = y}$, и этот
+полный прообраз входит в состав $\sigma$-алгебры $\algebra{\eta}$ и условное математическое ожидание $\cexpectation{\xi}{\eta}(\omega)$ как функция
+исхода $\omega$ имеет одно постоянное значение на множестве $A$, потому что условное математическое ожидание $\cexpectation{\xi}{\eta}(\omega)$
+должно быть $\algebra{\eta}$-измеримым (если оно принимает два и более значений, то перестанет быть $\algebra{\eta}$-измеримым). Таким образом,
+условное математическое ожидание $\cexpectation{\xi}{\eta}$ сохраняет своё значение, если сохраняет значение величина $\eta$:
+\begin{gather*}
+    \cexpectation{\xi}{\eta}(\omega) = g(y), \\
+    \omega \in (\eta = y)
+\end{gather*}
+Перебирая все значения величины $\eta$ убеждаемся, что условное математическое ожидание
+\[
+    \cexpectation{\xi}{\eta}(\omega) = g(\eta(\omega))
+\]
+является некоторой функцией от $\eta$, поэтому значения условного математического ожидания можно указывать с помощью значений $y$ величины $\eta$,
+выражение $\cexpectation{\xi}{\eta = y}$ будет обозначать значение условного математического ожидания $\cexpectation{\xi}{\eta}(\omega)$ на множестве
+$\omega \in (\eta = y)$.
+
+Оказывается, что вычислять значения $\cexpectation{\xi}{\eta = y}$ можно с помощью условных распределений. Если $\xi$ и $\eta$ --- дискретные величины,
+тогда
+\[
+    \cexpectation{\xi}{\eta = y}
+    = \sum \limits_{x} x \cprobability{\xi = c}{\eta = y},
+\]
+а если абсолютно непрерывные, тогда:
+\[
+    \cexpectation{\xi}{\eta = y}
+    = \int \limits_{-\infty}^\infty x \cdensity[\xi|\eta]{x}{y} dx .
+\]
+
+\begin{example}
+    В примере с тремя монетами мы уже получили условные распределения, посчитаем теперь условные математические ожидания.
+
+    Вероятности условного распределения $\eta$ относительно $\xi$:
+    \begin{center}
+        \begin{tabular}{c|cccc|c}
+            $\eta$    & 0     & 1     & 2     & 3     & $\cexpectation{\eta}{\xi = i}$ \\
+            \hline
+            $\xi = 1$ & 0.49  & 0.42  & 0.09  & 0     & 0.6                            \\
+            $\xi = 2$ & 0.216 & 0.432 & 0.288 & 0.064 & 1.2                            \\
+            $\xi = 3$ & 0.008 & 0.096 & 0.384 & 0.512 & 2.4                            \\
+        \end{tabular}
+    \end{center}
+    Значения условного математического ожидания $\cexpectation{\eta}{\xi}$:
+    \begin{gather*}
+        \cexpectation{\eta}{\xi = 1} = 0 \cdot 0.49 + 1 \cdot 0.42 + 2 \cdot 0.09 = 0.6 = 2 \cdot 0.3 = n_1 \cdot p_1, \\
+        \cexpectation{\eta}{\xi = 2} = 0 \cdot 0.216 + 1 \cdot 0.432 + 2 \cdot 0.288 + 3 \cdot 0.064 = 1.2 = 3 \cdot 0.4 = n_2 \cdot p_2, \\
+        \cexpectation{\eta}{\xi = 3} = 0 \cdot 0.008 + 1 \cdot 0.096 + 2 \cdot 0.384 + 3 \cdot 0.512 = 2.4 = 3 \cdot 0.8 = n_3 \cdot p_3 .
+    \end{gather*}
+
+    Вероятности условного распределения $\xi$ относительно $\eta$:
+    \begin{center}
+        \begin{tabular}{c|cccc|c}
+            $\xi$ & $\eta = 0$ & $\eta = 1$ & $\eta = 2$ & $\eta = 3$ & $\probability{\xi = i}$ \\
+            \hline
+            1     & 0.843      & 0.646      & 0.207      & 0          & 0.5                     \\
+            2     & 0.149      & 0.266      & 0.264      & 0.08       & 0.2                     \\
+            3     & 0.008      & 0.088      & 0.529      & 0.92       & 0.3                     \\
+        \end{tabular}
+    \end{center}
+    Значения условного математического ожидания $\cexpectation{\xi}{\eta}$:
+    \begin{gather*}
+        \cexpectation{\xi}{\eta = 0} = 1 \cdot 0.843 + 2 \cdot 0.149 + 3 \cdot 0.008 \approx 1.165, \\
+        \cexpectation{\xi}{\eta = 1} = 1 \cdot 0.646 + 2 \cdot 0.266 + 3 \cdot 0.088 \approx 1.442, \\
+        \cexpectation{\xi}{\eta = 2} = 1 \cdot 0.207 + 2 \cdot 0.264 + 3 \cdot 0.529 \approx 2.322, \\
+        \cexpectation{\xi}{\eta = 3} = 1 \cdot 0 + 2 \cdot 0.08 + 3 \cdot 0.92 \approx 2.923 .
+    \end{gather*}
+\end{example}
+
+\subsection{Условная вероятность}
+
+Пусть $\sigma$-абгебра $\mathcal{F} = \algebra{A_1, \dots, A_n}$ порождается полной группой событий $A_k$, тогда из свойств условного математического
+ожидания:
+\[
+    \expectation{\xi}
+    = \expectation{\cexpectation{\xi}{\mathcal{F}}}
+    = \sum \limits_{k=1}^n \cexpectation{\xi}{A_k} \mu(A_k)
+\]
+и это выражение разительно напоминает формулу полной вероятности, более точно это равенство является обобщением формулы полной вероятности.
+
+Действительно, возьмём в качестве случайной величины $\xi$ индикаторную функцию некоторого события $A$:
+\[
+    I_A(\omega)
+    = \left\{
+    \begin{array}{cc}
+        1, & \omega \in A,     \\
+        0, & \omega \notin A .
+    \end{array}
+    \right.
+\]
+Вычислим левую часть --- математическое ожидание:
+\[
+    \expectation{I_A}
+    = 1 \cdot \probability{A} + 0 \cdot \probability{\overline{A}}
+    = \probability{A}.
+\]
+Теперь посчитаем значения условного математического ожидания $\cexpectation{I_A}{\mathcal{F}}$ из условия сохранения интегральных значений:
+\begin{gather*}
+    \int \limits_{A_k} \cexpectation{I_A}{\mathcal{F}}(\omega) d \probability{\omega}
+    = \int \limits_{A_k} I_A(\omega) d \probability{\omega} , \\
+    %
+    \cexpectation{I_A}{A_k} \int \limits_{A_k} d \probability{\omega}
+    = \int \limits_{A_k \cap A} d \probability{\omega} , \\
+    %
+    \cexpectation{I_A}{A_k} \probability{A_k}
+    = \probability{A_k \cap A} , \\
+    %
+    \cexpectation{I_A}{A_k}
+    = \frac{\probability{A_k \cap A}}{\probability{A_k}} , \\
+    %
+    \cexpectation{I_A}{A_k}
+    = \cprobability{A}{A_k} .
+\end{gather*}
+Таким образом, равенство
+\[
+    \expectation{\xi} = \sum \limits_{k=1}^n \cexpectation{\xi}{A_k} \mu(A_k) ,
+\]
+переходит в равенство:
+\[
+    \probability{A} = \sum \limits_{k=1}^n \cprobability{A}{A_k} \mu(A_k)
+\]
+а это формула полной вероятности.
+
+Попутно, мы получили новое понятие.
+\begin{example}
+    \term{Условная вероятность события $A$ относительно $\sigma$-алгебры $\mathcal{F}$} --- это условное математическое ожидание индикаторной функции
+    события $A$:
+    \[
+        \cprobability{A}{\mathcal{F}}
+        = \cexpectation{I_A}{\mathcal{F}}.
+    \]
+\end{example}
+Условная вероятность $\cprobability{A}{\mathcal{F}}(\omega)$ --- это случайная величина, значения которой равны условным вероятностям события $A$
+относительно событий $\sigma$-алгебры $\mathcal{F}$. Если $\sigma$-алгебра $\mathcal{F} = \algebra{A_1, \dots, A_n}$ порождается полной группой событий
+$A_i$, тогда условная вероятность $A$ относительно $\mathcal{F}$:
+\[
+    \cprobability{A}{\mathcal{F}}(\omega)
+    = \left\{
+    \begin{array}{cc}
+        \cprobability{A}{A_1}, & \omega \in A_1 \\
+        \dots                  &                \\
+        \cprobability{A}{A_n}, & \omega \in A_n
+    \end{array}
+    \right.
+\]
+содержит весь набор условных вероятностей $A$ относительно всех событий $A_i$ сразу.
+
+
+
+\subsection{$\mathcal{L}_n^p$}
+
+В пространстве комплексных векторов $\complex[n]$ размера $n$ можно рассматривать понятия скалярного произведения $\dotp{\cdot}{\cdot}$,
+нормы $\norm{\cdot}$ и метрики $\metric{\cdot}{\cdot}$.
+
+\begin{center}
+    \begin{tabular}{l|l|l}
+        $\dotp{x}{x} \ge 0$                           & $\norm{x} \ge 0$                                 & $\metric{x}{y} \ge 0$                             \\
+        $\dotp{x}{x} = 0 \Leftrightarrow x = 0$       & $\norm{x} = 0 \Leftrightarrow x = 0$             & $\metric{x}{y} = 0 \Leftrightarrow x = y$         \\
+        $\dotp{x}{\lambda y} = \lambda \dotp{x}{y}$   & $\norm{\lambda x} = \modulus{\lambda} \norm{x} $ &                                                   \\
+        $\dotp{x}{y + z} = \dotp{x}{y} + \dotp{x}{z}$ & $\norm{x + y} \le \norm{x} + \norm{y}$           & $\metric{x}{y} \le \metric{x}{z} + \metric{z}{y}$ \\
+        $\dotp{x}{y} = \conj{\dotp{y}{x}}$            &                                                  & $\metric{x}{y} = \metric{y}{x}$
+    \end{tabular}
+\end{center}
+
+Все три понятия могут определяться совершенно независимо. Иногда, впрочем, их задают в согласовнной форме, известно, что скалярное произведение порождает
+норму:
+\[
+    \norm{x} = \sqrt{\dotp{x}{x}},
+\]
+а норма порождает метрику:
+\[
+    \metric{x}{y} = \norm{x - y}.
+\]
+
+Теперь мы хотим перенсти понятия скалярного произведения, нормы и метрики на случайные векторы. Если мы просто применим операции произведения,
+нормы и метрики к случайным векторам $\xi$ и $\eta$, то получим случайные величины $\dotp{\xi(\omega)}{\eta(\omega)}$,
+$\norm{\xi(\omega)}$ и $\metric{\xi(\omega)}{\eta(\omega)}$, а нам нужны числа, поэтому мы просто будем брать средние значения этих величин:
+\begin{align*}
+    \iproduct{\xi}{\eta} & = \expectation{\dotp{\xi(\omega)}{\eta(\omega)}} ,   \\
+    \norm{\xi}           & = \expectation{\norm{\xi(\omega)}} ,                 \\
+    \metric{\xi}{\eta}   & = \expectation{\metric{\xi(\omega)}{\eta(\omega)}} .
+\end{align*}
+Математическое ожидание сохранит все свойства этих трёх операций.
+
+Теперь мы можем собрать множество $\mathcal{L}_n^p$ всех случайных векторов $\xi$ размера $n$ с конечной $p$-нормой, $p \ge 1$:
+\[
+    \mathcal{L}_n^p
+    = \set{\xi: \expectation{\norm{\xi}^p} < \infty} .
+\]
+И оказывается, что это множество $\mathcal{L}_n^p$ замкнуто относительно умножения на комплексные числа и сложения векторов, в силу неравенства
+Минковского:
+\[
+    \left( \expectation{\norm{\xi + \eta}^p} \right)^\frac{1}{p}
+    = \left( \expectation{\norm{\xi}^p} \right)^\frac{1}{p}
+    + \left( \expectation{\norm{\eta}^p} \right)^\frac{1}{p} .
+\]
+
+Для числовых векторов $x \in \complex[n]$ и $y \in \complex[m]$, мы можем определить две операции произведения.
+
+\term{Внутреннее произведение}:
+\[
+    \iproduct{x}{y}
+    = \conj{x} W y
+    = \begin{pmatrix}
+        \conj{x_1} \dots \conj{x_n}
+    \end{pmatrix}
+    \begin{pmatrix}
+        a_{11} & \dots  & a_{1m} \\
+        \vdots & \ddots & \vdots \\
+        a_{n1} & \dots  & a_{nm}
+    \end{pmatrix}
+    \begin{pmatrix}
+        y_1    \\
+        \vdots \\
+        y_m
+    \end{pmatrix}
+    ,
+\]
+где $W \in \complex[n \times m]$ --- матрица размера $n \times m$.
+
+\term{Внешнее произведение}:
+\[
+    \oproduct{x}{y}
+    = x \conj{y}
+    = \begin{pmatrix}
+        x_1    \\
+        \vdots \\
+        x_n
+    \end{pmatrix}
+    \begin{pmatrix}
+        \conj{y_1} \dots \conj{y_m}
+    \end{pmatrix}
+    = \begin{pmatrix}
+        x_1 \conj{y}_1 & \dots  & x_1 \conj{y}_m \\
+        \vdots         & \ddots & \vdots         \\
+        x_n \conj{y}_1 & \dots  & x_n \conj{y}_m
+    \end{pmatrix}
+    .
+\]
+
+Результатом внутреннего произведения является число, а внешнего --- матрица.
+
+Оказывается, что все скалярные произведения в $\complex[n]$ представляются в форме внутренего произведения с положительно определённой матрицей
+$W > 0$, только эта матрица разная у разных скалярных произведений, её элементы показывают скалярные произведения базисных векторов в $\complex[n]$.
+
+Аналогичные операции для случайных векторов будут получаться путём усреднения:
+\begin{align*}
+    \iproduct{\xi}{\eta} & = \expectation{\conj{\xi} W \eta} , \\
+    \oproduct{\xi}{\eta} & = \expectation{\xi \conj{\eta}}.
+\end{align*}
+
+\subsection{Оценивание}
+
+Рассмотрим задачу стохастического оценивания: для случайной величины $\xi \in \mathcal{E}$ нужно найти случайную величину $\widehat{\xi} \in \mathcal{M}$
+с наименьшим расстоянием:
+\[
+    \widehat{\xi} = \argmin{\psi \in \mathcal{M}} \metric{\xi}{\psi} ,
+\]
+
+Конечно, решение задачи существенным образом зависит от множеств $\mathcal{E}$ и $\mathcal{M}$ и принятой метрики $\metric{\cdot}{\cdot}$.
+
+Если $\mathcal{M}$ --- линейное пространство, а метрика порождается скалярным произведением:
+\begin{gather*}
+    \metric{\xi}{\psi}
+    = \norm{\xi - \psi}^2
+    = \expectation{\modulus{\xi - \psi}^2}
+    = \dotp{\xi - \psi}{\xi - \psi},
+\end{gather*}
+тогда оптимальной оценкой $\widehat{\xi}$ является ортогональная проекция $\xi$ на $\mathcal{M}$, которая определяется условиями:
+\begin{enumerate}
+    \item проекция $\widehat{\xi} \in \mathcal{M}$ ,
+    \item перпендикуляр $\xi - \widehat{\xi} \perp \mathcal{M}$:
+          \[
+              \forall \psi \in \mathcal{M}: (\xi - \widehat{\xi}, \psi) = 0 .
+          \]
+\end{enumerate}
+
+Действительно, преобразуем значение метрики, используя свойства скалярного произведения:
+\begin{multline*}
+    \metric{\xi}{\psi}
+    = \dotp{\xi - \psi}{\xi - \psi}
+    = \dotp{\xi - \widehat{\xi} + \widehat{\xi} - \psi}{\xi - \widehat{\xi} + \widehat{\xi} - \psi} = \\
+    %
+    = \dotp{\xi - \widehat{\xi}}{\xi - \widehat{\xi}}
+    + \dotp{\xi - \widehat{\xi}}{\widehat{\xi} - \psi}
+    + \dotp{\widehat{\xi} - \psi}{\xi - \widehat{\xi}}
+    + \dotp{\widehat{\xi} - \psi}{\widehat{\xi} - \psi}
+\end{multline*}
+Поскольку проекция $\widehat{\xi} \in \mathcal{M}$ и $\psi \in \mathcal{M}$, a $\mathcal{M}$ --- линейное подпространство, то
+\[
+    \widehat{\xi} - \psi \in \mathcal{M} ,
+\]
+тогда в силу ортогональности перпендикуляра $\xi - \widehat{\xi} \perp \mathcal{M}$ второе и третье слагаемые равны нулю:
+\begin{gather*}
+    (\xi - \widehat{\xi}, \widehat{\xi} - \psi) = 0 , \\
+    (\widehat{\xi} - \psi, \xi - \widehat{\xi}) = 0 ,
+\end{gather*}
+тогда
+\[
+    \metric{\xi}{\psi}
+    = \dotp{\xi - \widehat{\xi}}{\xi - \widehat{\xi}} + \dotp{\widehat{\xi} - \psi}{\widehat{\xi} - \psi}
+    = \norm{\xi - \widehat{\xi}}^2 + \underbrace{\norm{\widehat{\xi} - \psi}^2}_{\ge 0}
+    \ge \norm{\xi - \widehat{\xi}}^2 ,
+\]
+поэтому наименьшее значение расстояние принимает для величины $\widehat{\xi}$ --- ортогональной проекции $\xi$ на $\mathcal{M}$:
+\[
+    \widehat{\xi}
+    = \projection{\xi}{\mathcal{M}}.
+\]
+
+Если $\mathcal{M}$ является линейной оболочкой случайных величин $\varphi = \pvector{\varphi}{1}{m}$:
+\[
+    \mathcal{M}
+    = \lspace{\varphi_1, \dots, \varphi_m}
+    = \set{\psi: \psi = \alpha_1 \varphi_1 + \dots + \alpha_m \varphi_m},
+\]
+тогда проекция
+\[
+    \widehat{\xi}
+    = \widehat{\alpha}_1 \varphi_1 + \dots + \widehat{\alpha}_m \varphi_m
+    = \widehat{\alpha} \varphi,
+\]
+и мы можем найти коэффициенты разложения $\widehat{\alpha}_i$, используя требование ортогональности:
+\begin{gather*}
+    \dotp{\xi - \widehat{\xi}}{\psi} = 0 , \\
+    \dotp{\xi}{\psi} - \dotp{\widehat{\xi}}{\psi} = 0 .
+\end{gather*}
+Теперь, последовательно подставляя случайные величины $\varphi_i$ вместо $\psi$, получим систему равенств:
+\begin{gather*}
+    \dotp{\xi}{\varphi_1} - \dotp{\widehat{\xi}}{\varphi_1} = 0 , \\
+    \dots \\
+    \dotp{\xi}{\varphi_n} - \dotp{\widehat{\xi}}{\varphi_n} = 0 .
+\end{gather*}
+Располагая равенства в виде одной строки получим матричную форму:
+\[
+    \begin{pmatrix}
+        \dotp{\xi}{\varphi_1} & \dots & \dotp{\xi}{\varphi_n}
+    \end{pmatrix}
+    -
+    \begin{pmatrix}
+        \dotp{\widehat{\xi}}{\varphi_1} & \dots & \dotp{\widehat{\xi}}{\varphi_n}
+    \end{pmatrix}
+    = 0 ,
+\]
+или с помощью внешнего произведения:
+\[
+    \oproduct{\xi}{\varphi} - \oproduct{\widehat{\xi}}{\varphi} = 0 .
+\]
+Вспоминая, что проекция $\widehat{\xi} = \widehat{\alpha} \varphi$, получим:
+\begin{gather*}
+    \oproduct{\xi}{\varphi} - \oproduct{\widehat{\alpha} \varphi}{\varphi} = 0 , \\
+    \oproduct{\xi}{\varphi} - \widehat{\alpha} \oproduct{\varphi}{\varphi} = 0 .
+\end{gather*}
+Если матрица внешнего произведения $\oproduct{\varphi}{\varphi}$ невырождена, тогда умножая на обратную матрицу справа, получим:
+\begin{gather*}
+    \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} - \widehat{\alpha} = 0 , \\
+    \widehat{\alpha} = \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} .
+\end{gather*}
+Таким образом, оптимальная оценка:
+\[
+    \widehat{\xi}
+    = \projection{\xi}{\lspace{\varphi}}
+    = \oproduct{\xi}{\varphi} \inverse{\oproduct{\varphi}{\varphi}} \varphi .
+\]
+
+\subsubsection{Постоянные}
+
+Пусть в качестве оценки случайной величины $\xi$ можно использовать только число. Каким нужно выбрать это число?
+
+В данном случае пространство
+\[
+    \mathcal{M}
+    = \complex
+    = \lspace{1}
+    = \set{\psi: \psi = \alpha_1 \cdot 1} ,
+\]
+тогда $\varphi = (1)$. Считаем внешние произведения:
+\begin{gather*}
+    \oproduct{\xi}{1}
+    = \expectation{\xi \conj{1}}
+    = \expectation{\xi}, \\
+    %
+    \oproduct{\varphi}{\varphi}
+    = \expectation{1 \conj{1}}
+    = 1,
+\end{gather*}
+тогда оптимальная оценка:
+\[
+    \widehat{\xi}
+    = \projection{\xi}{\complex}
+    = \expectation{\xi} \cdot 1 \cdot 1
+    = \expectation{\xi} .
+\]
+
+Средняя значение ошибки:
+\[
+    \expectation{\xi - \widehat{\xi}}
+    = \expectation{\xi - \expectation{\xi}}
+    = \expectation{\xi} - \expectation{\xi}
+    = 0.
+\]
+Дисперия ошибки:
+\[
+    \variance{\xi - \widehat{\xi}}
+    = \variance{\xi - \expectation{\xi}}
+    = \variance{\xi} .
+\]
+
+\begin{example}
+    Представьте, что Вас привели в комнату, которая разделена ширмой на две части. Вы стоите в одной части, а в другой части некие тёмные личности,
+    назовём их экспериментаторы, проводят эксперимент с тремя монетами, а потом выходят к Вам и предлагают угадать количество выпавших гербов.
+
+    Таким образом, Вы не располагаете никакой информацией, кроме описания схемы эксперимента. Делать нечего --- придётся оценивать
+    количество гербов математическим ожиданием. Вот маргинальное распределение количества гербов, которые мы уже посчитали из совместного распределения:
+
+    \begin{center}
+        \begin{tabular}{c|cccc}
+            $j$                      & 0      & 1      & 2      & 3      \\
+            $\probability{\eta = j}$ & 0.2906 & 0.3252 & 0.2178 & 0.1664
+        \end{tabular}
+    \end{center}
+    А вот его математическое ожидание:
+    \[
+        \expectation{\eta}
+        = 0 \cdot 0.2906 + 1 \cdot 0.3252 + 2 \cdot 0.2178 + 3 \cdot 0.1664
+        \approx 1.26 ,
+    \]
+    поэтому, чуть подумав, Вы заявляете, что выпало 1.26 гербов:
+    \[
+        \widehat{\eta} = 1.26.
+    \]
+    Конечно, ни один нормальный человек так никогда не скажет, потому что количество гербов должно быть целым, поэтому скорее всего Вы услышите
+    дружный смех экспериментаторов. Ну тогда, Вы открываете лекции на разделе оптимальных в среднеквадратическом смысле оценок в линейных пространствах
+    и наблюдаете, как с лиц экспериментаторов медленно сползают улыбки, а потом на них появляется легкое изумление, переходящее в панический ужас,
+    когда подавленные они падают ниц, перед сокрушительной мощью Теории вероятностей, в это время вся Ваша фигура озаряется ослепительным светом,
+    с небес спускается хор ангелов и поёт "Ave Maria"{}. Слегка оправившись, экспериментаторы, поднимаясь с пола и отряхивая одежду, спрашивают,
+    что там насчёт номер монеты. Ну что же, Вы и это можете.
+
+    Маргинальное распределение номера монеты:
+    \begin{center}
+        \begin{tabular}{c|c}
+            $j$ & $\probability{\xi = j}$ \\
+            \hline
+            1   & 0.5                     \\
+            2   & 0.2                     \\
+            3   & 0.3
+        \end{tabular}
+    \end{center}
+    имеет математическое ожидание
+    \[
+        \expectation{\xi} = 1 \cdot 0.5 + 2 \cdot 0.2 + 3 \cdot 0.3 = 1.8,
+    \]
+    поэтому бросали монету с номером 1.8:
+    \[
+        \widehat{\xi} = 1.8,
+    \]
+    странно, но теперь уже никто не смеётся.
+\end{example}
+
+\subsubsection{Линейные}
+
+Пусть для оценки случайной величины $\xi$ можно использовать постоянные и линейные комбинации величин случайного вектора
+$\eta = \pvector{\eta}{1}{n}$.
+
+В данном случае $\mathcal{M}$ --- линейное многообразие:
+\begin{gather*}
+    \mathcal{M}
+    = \set{\psi: \psi = \alpha_0 \cdot 1 + \alpha_1 \eta_1 + \dots + \alpha_n \eta_n, \alpha_i \in \complex, \beta \in \complex}
+    = \lspace{\varphi}, \\
+    %
+    \varphi = (1, \eta_1, \dots, \eta_n) .
+\end{gather*}
+
+Заметим, что величины из $\mathcal{M}$ единственным образом представляются в виде разложения:
+\[
+    \psi
+    = \underbrace{\alpha_0 + \alpha_1 \expectation{\eta_1} + \dots + \alpha_n \expectation{\eta_n}}_{\in \complex}
+    + \underbrace{\alpha_1 \pecentered{\eta_1} + \dots + \alpha_n \pecentered{\eta_n}}_{\in \mathcal{L}(\eta)} ,
+\]
+поэтому $\mathcal{M}$ раскаладывается в сумму
+\[
+    \mathcal{M}
+    = \complex \oplus \lspace{\centered{\eta}},
+\]
+где $\lspace{\centered{\eta}}$ --- линейная оболочка
+\[
+    \lspace{\centered{\eta}}
+    = \set{\centered{\psi}: \centered{\psi} = \alpha_1 \centered{\eta_1} + \dots + \alpha_n \centered{\eta_n}}
+\]
+вектора центрированных величин
+\[
+    \centered{\eta}
+    = \begin{pmatrix}
+        \centered{\eta}_1 \\
+        \dots             \\
+        \centered{\eta}_n
+    \end{pmatrix}
+    = \begin{pmatrix}
+        \eta_1 - \expectation{\eta}_1 \\
+        \dots                         \\
+        \eta_n - \expectation{\eta}_n
+    \end{pmatrix} .
+\]
+Причём, как мы выяснили ранее, пространства в прямой сумме ортогональны:
+\[
+    \complex \perp \lspace{\centered{\eta}},
+\]
+что позволяет находить ортогональную проекцию как сумму ортогональных проекций:
+\[
+    \projection{\xi}{\mathcal{M}}
+    = \projection{\xi}{\complex} + \projection{\xi}{\lspace{\centered{\eta}}} ,
+\]
+причём первую проекцию мы уже находили ранее --- это математическое ожидание:
+\[
+    \projection{\xi}{\complex} = \expectation{\xi},
+\]
+а вторая проекция:
+\[
+    \projection{\xi}{\lspace{\centered{\eta}}}
+    = \oproduct{\xi}{\centered{\eta}} \inverse{\oproduct{\centered{\eta}}{\centered{\eta}}} \centered{\eta} .
+\]
+Таким образом, оптимальная оценка:
+\[
+    \widehat{\xi}
+    = \expectation{\xi}
+    + \oproduct{\xi}{\centered{\eta}} \inverse{\oproduct{\centered{\eta}}{\centered{\eta}}} \centered{\eta},
+\]
+где внешние произведения являются ковариационными матрицами:
+\begin{gather*}
+    \oproduct{\xi}{\centered{\eta}}
+    = \oproduct{\centered{\xi}}{\centered{\eta}}
+    = \covariance{\xi}{\eta} , \\
+    %
+    \oproduct{\centered{\eta}}{\centered{\eta}}
+    = \covariance{\eta}{\eta},
+\end{gather*}
+тогда
+\[
+    \widehat{\xi}
+    = \expectation{\xi}
+    + \covariance{\xi}{\eta} \pinverse{\covariance{\eta}{\eta}} \left( \eta - \expectation{\eta} \right) .
+\]
+
+Средняя величина ошибки:
+\begin{multline*}
+    \expectation{\xi - \widehat{\xi}}
+    = \expectation{\xi} - \expectation{\widehat{\xi}}
+    = \expectation{\xi} - \expectation{\expectation{\xi} + \covariance{\xi}{\eta} \pinverse{\covariance{\eta}{\eta}} \left( \eta - \expectation{\eta} \right)} = \\
+    = \expectation{\xi} - \expectation{\xi} + \covariance{\xi}{\eta} \pinverse{\covariance{\eta}{\eta}} \left( \expectation{\eta} - \expectation{\eta} \right)
+    = 0 ,
+\end{multline*}
+а дисперсия ошибки:
+\[
+    \variance{\xi - \widehat{\xi}}
+    = \covariance{\xi - \widehat{\xi}}{\xi - \widehat{\xi}}
+    = \underbrace{\covariance{\xi}{\xi}}_{\variance{\xi}} - \underbrace{\covariance{\xi}{\eta} \pinverse{\covariance{\eta}{\eta}} \covariance{\eta}{\xi}}_{\ge 0} \le \variance{\xi} .
+\]
+
+\begin{example}
+    Всё та же комната, и те же экспериментаторы, но на этот раз Вам сообщат какую монету в итоге бросали, а Вам нужно определить количество гербов.
+    Вы не хотите долго думать и много считать, поэтому решили построить оценку оптимальную только в классе линейных оценок:
+    \[
+        \widehat{\eta}
+        = \expectation{\eta} + \covariance{\eta}{\xi} \inverse{\covariance{\xi}{\xi}} \pecentered{\xi}
+        = \expectation{\eta} + \frac{\covariance{\eta}{\xi}}{\variance{\xi}} \pecentered{\xi} .
+    \]
+    Нужно вычислить ковариацию:
+    \[
+        \covariance{\eta}{\xi}
+        = \expectation{\eta \cdot \xi} - \expectation{\eta} \cdot \expectation{\xi}
+        = 2.94 - 1.26 \cdot 1.8
+        = 0.672
+    \]
+    по совместному распределению:
+    \begin{center}
+        \begin{tabular}{c|cccc}
+            $\probability{}$ & 0      & 1      & 2      & 3      \\
+            \hline
+            1                & 0.245  & 0.21   & 0.045  & 0      \\
+            2                & 0.0432 & 0.0864 & 0.0576 & 0.0128 \\
+            3                & 0.0024 & 0.0288 & 0.1152 & 0.1536 \\
+        \end{tabular}
+        $\otimes$
+        \begin{tabular}{c|cccc}
+            $\xi \cdot \eta$ & 0           & 1           & 2           & 3           \\
+            \hline
+            1                & $1 \cdot 0$ & $1 \cdot 1$ & $1 \cdot 2$ & $1 \cdot 3$ \\
+            2                & $2 \cdot 0$ & $2 \cdot 1$ & $2 \cdot 2$ & $2 \cdot 3$ \\
+            3                & $3 \cdot 0$ & $3 \cdot 1$ & $3 \cdot 2$ & $3 \cdot 3$
+        \end{tabular}
+    \end{center}
+    и дисперсию:
+    \[
+        \variance{\xi}
+        = \expectation{\xi^2} - \left( \expectation{\xi} \right)^2
+        = 4 - 1.8^2
+        = 0.76
+    \]
+
+    Таким образом, оценка
+    \[
+        \widehat{\eta}
+        = 1.26 + \frac{0.672}{0.76} (\xi - 1.8)
+    \]
+    и её значения:
+    \begin{center}
+        \begin{tabular}{c||ccc}
+            $\xi$            & 1     & 2     & 3    \\
+            \hline
+            $\widehat{\eta}$ & 0.553 & 1.436 & 2.32 \\
+        \end{tabular}
+    \end{center}
+
+    Если напротив, по количеству выпавших гербов, нужно определить номер монеты, тогда оптимальная линейная оценка:
+    \[
+        \widehat{\xi}
+        = \expectation{\xi} + \covariance{\xi}{\eta} \inverse{\covariance{\eta}{\eta}} \pecentered{\eta}
+        = \expectation{\xi} + \frac{\covariance{\xi}{\eta}}{\variance{\eta}} \pecentered{\eta} .
+    \]
+    Ковариацию мы уже вычислили, значит осталась только дисперсия:
+    \[
+        \variance{\eta}
+        = \expectation{\eta^2} - \left( \expectation{\eta} \right)^2
+        = 2.694 - 1.26^2
+        = 1.1064
+    \]
+    Таким образом, оценка:
+    \[
+        \widehat{\xi}
+        = 1.26 + \frac{0.672}{1.1064} (\xi - 1.26)
+    \]
+    Значения оценки:
+    \begin{center}
+        \begin{tabular}{c||cccc}
+            $\eta$          & 0     & 1    & 2    & 3    \\
+            \hline
+            $\widehat{\xi}$ & 1.035 & 1.64 & 2.25 & 2.86 \\
+        \end{tabular}
+    \end{center}
+\end{example}
+
+\subsubsection{Измеримые}
+
+Пусть для оценки случайной величины $\xi$ можно использовать любые борелевские функции от величин случайного вектора $\eta = \pvector{\eta}{1}{n}$
+\[
+    \mathcal{M}
+    = \set{\psi : \psi = g(\eta)} .
+\]
+Пусть $\mathcal{F}$ --- $\sigma$-алгебра, порожденная случайных вектором $\eta$:
+\[
+    \mathcal{F} = \mathcal{A}(\eta),
+\]
+тогда $\mathcal{M}$ --- множество случайных величины, измеримых относительно $\sigma$-алгебры $\mathcal{F}$:
+\[
+    \mathcal{M} = \set{\psi: \psi \text{ является } \mathcal{F} \text{-измеримой}} .
+\]
+Множество $\mathcal{M}$ является линейным пространством, поскольку при сложении измеримых функций получается измеримая функия:
+\[
+    \begin{array}{c}
+        \psi_1 \in \mathcal{M} , \\
+        \psi_2 \in \mathcal{M}
+    \end{array}
+    \Rightarrow
+    \psi_1 + \psi_2 \in \mathcal{M}
+\]
+и при умножении на число тоже получается измеримая функция:
+\[
+    \begin{array}{c}
+        \psi_1 \in \mathcal{M} , \\
+        \alpha \in \complex
+    \end{array}
+    \Rightarrow
+    \alpha \psi \in \mathcal{M} .
+\]
+
+Поскольку $\mathcal{M}$ --- линейное подпространство, то оптимальной оценкой $\xi$ является ортогональная проекция случайной величин $\xi$
+на $\mathcal{M}$ и оказывается, что такой проекцией является условное математическое ожидание:
+\[
+    \projection{\xi}{\mathcal{M}}
+    = \cexpectation{\xi}{\mathcal{F}}
+\]
+
+Действительно, условное математическое ожидание $\cexpectation{\xi}{\mathcal{F}}$ является $\mathcal{F}$-измеримой случайной величиной
+\[
+    \cexpectation{\xi}{\mathcal{F}} \in \mathcal{M} ,
+\]
+и ортогонально всем случайным величинам $\psi \in \mathcal{F}$:
+\begin{multline*}
+    \dotp{\xi - \cexpectation{\xi}{\mathcal{F}}}{\psi}
+    = \expectation{(\xi - \cexpectation{\xi}{\mathcal{F}}) \cdot \psi} = \\
+    %
+    = \expectation{\cexpectation{(\xi - \cexpectation{\xi}{\mathcal{F}}) \cdot \psi}{\mathcal{F}}}
+    = \expectation{\cexpectation{(\xi - \cexpectation{\xi}{\mathcal{F}})}{\mathcal{F}} \cdot \psi} = \\
+    %
+    = \expectation{(\cexpectation{\xi}{\mathcal{F}} - \cexpectation{\xi}{\mathcal{F}}) \cdot \psi}
+    = \expectation{0 \cdot \psi}
+    = 0 .
+\end{multline*}
+
+Таким образом, оптимальной оценкой является условное математическое ожидание
+\[
+    \widehat{\xi}
+    = \cexpectation{\xi}{\mathcal{F}} .
+\]
+
+\begin{example}
+    В эсперименте с монетами мы можем вычислить оптимальные оценки, ими являются условные математические ожидания.
+
+    Если нужно по номеру монеты оценить количество выпавших гербов, тогда нужно использовать условное математическое ожидание
+    $\cexpectation{\eta}{\xi}$:
+
+    \begin{center}
+        \begin{tabular}{c||ccc}
+            $\xi$            & 1   & 2   & 3   \\
+            \hline
+            $\widehat{\eta}$ & 0.6 & 1.2 & 2.4 \\
+        \end{tabular}
+    \end{center}
+
+    \begin{figure}
+        \centering
+        \begin{tikzpicture}[scale=2]
+            \draw [->] (0, 0) -- (4, 0) node [below] at (4, 0) {$\xi$};
+            \draw [->] (0, 0) -- (0, 3) node [left] at (0, 3) {$\eta$};
+
+            \draw plot[mark=+] coordinates {(1, 0.553) (2, 1.436) (3, 2.32)};
+            \draw plot[mark=x] coordinates {(1, 0.6) (2, 1.2) (3, 2.4)};
+        \end{tikzpicture}
+        \caption{Оценки $\eta$ по $\xi$.}
+    \end{figure}
+
+    Если нужно по количеству гербов определить номер монеты, тогда нужно использовать условное математическое ожидание
+    $\cexpectation{\xi}{\eta}$:
+    \begin{center}
+        \begin{tabular}{c||cccc}
+            $\eta$          & 0     & 1     & 2     & 3    \\
+            \hline
+            $\widehat{\xi}$ & 1.165 & 1.442 & 2.322 & 2.92 \\
+        \end{tabular}
+    \end{center}
+
+
+    \begin{figure}
+        \centering
+        \begin{tikzpicture}[scale=2]
+            \draw [->] (0, 0) -- (4, 0) node [below] at (4, 0) {$\eta$};
+            \draw [->] (0, 0) -- (0, 3) node [left] at (0, 3) {$\xi$};
+
+            \draw plot[mark=+] coordinates {(0, 1.035) (1, 1.64) (2, 2.25) (3, 2.86)};
+            \draw plot[mark=x] coordinates {(0, 1.165) (1, 1.442) (2, 2.322) (3, 2.92)};
+        \end{tikzpicture}
+        \caption{Оценки $\xi$ по $\eta$.}
+    \end{figure}
+\end{example}
+
+Теперь нам нужно определить характеристики оценки. В силу свойства сохранения математического ожидания:
+\[
+    \expectation{\widehat{\xi}}
+    = \expectation{\cexpectation{\xi}{\mathcal{F}}}
+    = \expectation{\xi},
+\]
+у оценки $\widehat{\xi}$ нет смещения:
+\[
+    \expectation{\widehat{\xi}} - \expectation{\xi} = 0.
+\]
+
+А для для определения дисперсии ошибки нам потребуется новое понятие.
+
+\subsubsection{Условная дисперсия}
+
+\begin{definition}
+    \term{Условная дисперсия случайной величины $\xi$ относительно $\sigma$-алгебры $\mathcal{F}$} --- это условное математическое ожидание величины
+    $\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2$ относительно $\sigma$-алгебры $\mathcal{F}$:
+    \[
+        \cvariance{\xi}{\mathcal{F}} = \cexpectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2}{\mathcal{F}} .
+    \]
+\end{definition}
+
+\begin{statement}{разложение дисперсии}
+    Пусть случайная величина $\xi \in \mathcal{L}^2$ и $\mathcal{F}$ --- $\sigma$-алгебра, тогда:
+    \[
+        \variance{\xi} = \expectation{\cvariance{\xi}{\mathcal{F}}} + \variance{\cexpectation{\xi}{\mathcal{F}}} .
+    \]
+    \proof
+    Представим дисперсию с помощью нормы:
+    \[
+        \variance{\xi}
+        = \norm{\xi - \expectation{\xi}}^2
+    \]
+    а норму с помощью скалярных произведений:
+    \begin{multline*}
+        \norm{\xi - \expectation{\xi}}^2
+        = \dotp{\xi - \expectation{\xi}}{\xi - \expectation{\xi}} = \\
+        %
+        = \dotp{\xi - \cexpectation{\xi}{\mathcal{F}} + \cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}}{\xi - \cexpectation{\xi}{\mathcal{F}} + \cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}} = \\
+        %
+        \shoveleft{
+            = \dotp{\xi - \cexpectation{\xi}{\mathcal{F}}}{\xi - \cexpectation{\xi}{\mathcal{F}}}
+            + \dotp{\xi - \cexpectation{\xi}{\mathcal{F}}}{\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}}
+            + } \\
+        + \dotp{\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}}{\xi - \cexpectation{\xi}{\mathcal{F}}}
+        + \dotp{\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}}{\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}} .
+    \end{multline*}
+    Поскольку $\cexpectation{\xi}{\mathcal{F}}$ и $\expectation{\xi}$ являются $\mathcal{F}$-измеримыми случайными величинами, то
+    разность $\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}$ тоже является $\mathcal{F}$-измеримой случайной величиной, и тогда по свойству
+    ортогональности условного математического ожидания:
+    \begin{gather*}
+        \dotp{\xi - \cexpectation{\xi}{\mathcal{F}}}{\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}} = 0 , \\
+        \dotp{\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}}{\xi - \cexpectation{\xi}{\mathcal{F}}} = 0 .
+    \end{gather*}
+    Таким образом,
+    \begin{gather*}
+        \norm{\xi - \expectation{\xi}}^2
+        = (\xi - \cexpectation{\xi}{\mathcal{F}}, \xi - \cexpectation{\xi}{\mathcal{F}})
+        + (\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}, \cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}) , \\
+        %
+        \norm{\xi - \expectation{\xi}}^2
+        = \norm{\xi - \cexpectation{\xi}{\mathcal{F}}}^2 + \norm{\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}}^2 .
+    \end{gather*}
+    Представляя нормы через математические ожидания, получим:
+    \[
+        \variance{\xi}
+        = \expectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2} + \expectation{\modulus{\cexpectation{\xi}{\mathcal{F}} - \expectation{\xi}}^2} ,
+    \]
+    где согласно свойствам условного математического ожидания:
+    \begin{gather*}
+        \expectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2} = \expectation{\cexpectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2}{\mathcal{F}}} , \\
+        \expectation{\cexpectation{\xi}{\mathcal{F}}} = \expectation{\xi} ,
+    \end{gather*}
+    тогда
+    \begin{gather*}
+        \variance{\xi}
+        = \expectation{\cexpectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2}{\mathcal{F}}} + \expectation{\modulus{\cexpectation{\xi}{\mathcal{F}} - \expectation{\cexpectation{\xi}{\mathcal{F}}}}^2} , \\
+        %
+        \variance{\xi}
+        = \expectation{\cvariance{\xi}{\mathcal{F}}} + \variance{\cexpectation{\xi}{\mathcal{F}}} .
+    \end{gather*}
+\end{statement}
+
+\subsubsection{Коэффициент детерминации}
+
+Теперь мы можем вернуться к оптимальной оценке $\cexpectation{\xi}{\mathcal{F}}$ и заметить, что из-за отсутствия смещения
+\begin{gather*}
+    \expectation{\widehat{\xi}} = \expectation{\xi}, \\
+    \expectation{\xi - \widehat{\xi}} = 0, \\
+\end{gather*}
+ошибка $\xi - \widehat{\xi}$ имеет нулевое математическое ожидание, тогда дисперсия ошибки
+\begin{multline*}
+    \variance{\xi - \widehat{\xi}}
+    = \expectation{\modulus{\xi - \widehat{\xi} - \expectation{\xi - \widehat{\xi}}}^2}
+    = \expectation{\modulus{\xi - \widehat{\xi}}^2} = \\
+    %
+    = \expectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2}
+    = \expectation{\cexpectation{\modulus{\xi - \cexpectation{\xi}{\mathcal{F}}}^2}{\mathcal{F}}}
+    = \expectation{\cvariance{\xi}{\mathcal{F}}}
+\end{multline*}
+совпадает с математическим ожиданием условной дисперсии. Согласно разложению дисперсии:
+\[
+    \variance{\xi}
+    = \expectation{\cvariance{\xi}{\mathcal{F}}} + \variance{\cexpectation{\xi}{\mathcal{F}}} .
+\]
+Поскольку в правой части слагаемые неотрицательные, то:
+\[
+    0 \le \expectation{\cvariance{\xi}{\mathcal{F}}} \le \variance{\xi}
+\]
+и математическое ожидание условной дисперсии может меняться в пределах дисперсии исходной величины $\xi$, поэтому необходимо использовать относительные величины:
+\begin{gather*}
+    0 \le \expectation{\cvariance{\xi}{\mathcal{F}}} \le \variance{\xi} , \\
+    0 \le \frac{\expectation{\cvariance{\xi}{\mathcal{F}}}}{\variance{\xi}} \le 1 , \\
+    -1 \le - \frac{\expectation{\cvariance{\xi}{\mathcal{F}}}}{\variance{\xi}} \le 0 , \\
+    0 \le 1 - \frac{\expectation{\cvariance{\xi}{\mathcal{F}}}}{\variance{\xi}} \le 1 .
+\end{gather*}
+
+\begin{definition}
+    \term{Коэффициент детерминации $R^2$} --- показатель качества оценки:
+    \[
+        R^2 = 1 - \frac{\expectation{\cvariance{\xi}{\mathcal{F}}}}{\variance{\xi}} .
+    \]
+\end{definition}
+
+У хорошей оценки отклонение --- математическое ожидание условной дисперсии --- является величиной близкой к 0, поэтому коэффициент детерминации является
+величиной близкой к 1, и наборот, у плохой оценки отклонение является величиной близкой к 1, а коэффициент детерминации близок к 0.
+
+
+
+
+
+% \subsection{Суммы}
+
+% Математическое ожидание и дисперсия суммы.
+
+% Распределение суммы.
+
+% Характеристическая функция суммы.
+
+% Кумулянтная функция.
+
+% Композиционная устойчивость.
+
+% Безгранично делимые распределения.
+
+% Математическое ожидание и дисперсия суммы случайного количества слагаемых.

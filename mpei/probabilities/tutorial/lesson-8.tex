@@ -251,36 +251,38 @@ $E_X(t) = e^{itc - \modulus{t} a}$.
     = \frac{1}{2 \pi} \left ( \int \limits_{-1}^1 e^{-itx} dt - \int \limits_{-1}^1 e^{-itx} \modulus{t} dt \right )
 \end{multline}
 Первый интеграл:
-\begin{equation}
+\begin{multline}
     \int \limits_{-1}^1 e^{-itx} dt
     = \left . \frac{e^{-itx}}{-ix} \right |_{-1}^1
     = \frac{e^{-ix} - e^{ix}}{-ix}
-    = \frac{e^{ix} - e^{-ix}}{ix}
-    = 2 \frac{\sh \left ( ix \right )}{ix}
-\end{equation}
+    = \frac{e^{ix} - e^{-ix}}{ix} = \\
+    %
+    = \frac{\cos x + i \sin x - (\cos(-x) + i \sin (-x))}{ix}
+    = \frac{2 i \sin x}{ix}
+    = 2 \frac{\sin x}{x}
+\end{multline}
 Второй интеграл преобразуем к виду:
 \begin{multline}
     \int \limits_{-1}^1 \modulus{t} e^{-itx} dt
     = \int \limits_{-1}^0 (-t) e^{-itx} dt + \int \limits_0^1 t e^{-itx} dt
-    = - \int \limits_{-1}^0 t e^{itx} dt + \int \limits_0^1 t e^{-itx} dt = \\
+    = - \int \limits_1^0 t e^{itx} dt + \int \limits_0^1 t e^{-itx} dt = \\
     %
     = \int \limits_0^1 t e^{itx} dt + \int \limits_0^1 t e^{-itx} dt
-    = \int \limits_0^1 t \left ( e^{itx} + e^{-itx} \right ) dt
-    = 2 \int \limits_0^1 t \ch \left ( itx \right ) dt = \\
+    = \int \limits_0^1 t \left ( e^{itx} + e^{-itx} \right ) dt = \\
     %
-    = 2 \left ( \left . t \frac{\sh \left ( itx \right )}{ix} \right |_0^1 - \left . \frac{\ch \left ( itx \right )}{\left ( ix \right )^2} \right |_0^1 \right )
-    = 2 \left ( \frac{\sh \left ( ix \right )}{ix} - \frac{\ch \left ( ix \right ) - 1}{\left ( ix \right )^2} \right ) .
+    = \int \limits_0^1 t \left ( \cos tx + i \sin tx + \cos (-tx) + i \sin (-tx) \right ) dt
+    = \int \limits_0^1 2 t \cos tx dt = \\
+    %
+    = 2 \left ( \left . t \frac{\sin tx}{x} \right |_0^1 - \left ( \left . \frac{- \cos tx}{x^2} \right ) \right |_0^1 \right )
+    = 2 \left ( \frac{\sin x}{x} + \frac{\cos x - 1}{x^2} \right ) .
 \end{multline}
 В результате получим:
 \begin{multline}
     f_X(x)
-    = \frac{1}{2 \pi} \left ( 2 \frac{\sh \left ( ix \right )}{ix} - 2 \left ( \frac{\sh \left ( ix \right )}{ix} - \frac{\ch \left ( ix \right ) - 1}{\left ( ix \right )^2} \right ) \right )
-    = \frac{1}{2 \pi} 2 \frac{\ch \left ( ix \right ) - 1}{\left ( ix \right )^2} = \\
+    = \frac{1}{2 \pi} \left(2 \frac{\sin x}{x} - 2 \left ( \frac{\sin x}{x} + \frac{\cos x - 1}{x^2} \right ) \right) = \\
     %
-    = \frac{1}{\pi} \frac{\ch \left ( ix \right ) - 1}{\left ( -1 \right ) x^2}
-    = \frac{1 - \ch \left ( ix \right )}{\pi x^2}
-    = \frac{1 - \cos \left ( i \cdot ix \right )}{\pi x^2}
-    = \frac{1 - \cos \left ( -x \right )}{\pi x^2}
+    = \frac{1}{2 \pi} \left(2 \frac{\sin x}{x} - 2 \frac{\sin x}{x} - 2 \frac{\cos x - 1}{x^2} \right)
+    = \frac{1}{2 \pi} 2 \frac{1 - \cos x}{x^2}
     = \frac{1 - \cos x}{\pi x^2} .
 \end{multline}
 
