@@ -9,6 +9,9 @@
 \newif\ifexam
 \examfalse
 
+\newif\ifsolutions
+\solutionsfalse
+
 \newcounter{task}
 \renewcommand{\thetask}{\thesection.\themesymbol.\arabic{task}}
 
@@ -98,6 +101,17 @@
     \par
 }
 
+\newcommand{\solution}[1]
+{
+        \ifsolutions
+        $\star$
+        \par
+        #1
+        $\diamond$
+        \par
+        \fi
+}
+
 \begin{document}
 
 \ifexam\else
@@ -128,6 +142,10 @@
 \input{course/single/problems}
 
 \examination{4}
+\questions
+\input{course/multiple/questions}
+\problems
+\input{course/multiple/problems}
 
 \examination{5}
 \problems
@@ -139,7 +157,7 @@
     \bibitem{Zaharov} Захаров В. К., Севастьянов Б. А., Чистяков В. П. - Теория вероятностей / М.: Наука, 1983. -- 160 с .
     \bibitem{Zelentsov} Зеленцов Б. П., Тутынина О. И. Теория вероятностей в познавательных и забавных задачах / М.: Ленанд, 2019. -- 128 с. 
     \bibitem{Korshunov} Коршунов Д. А., Фосс С. Г. - Сборник задач и упражнений по теории вероятностей / Н.: НГУ, 2003. -- 119 с.
-    \bibitem{Sevastyanov} Севастьянов Б. А. Курс теории вероятностей и математической статистик / М.: Наука, 1982. -- 256 с.
+    \bibitem{Sevastyanov} Севастьянов Б. А. Курс теории вероятностей и математической статистики / М.: Наука, 1982. -- 256 с.
 \end{thebibliography}
 
 \end{document}

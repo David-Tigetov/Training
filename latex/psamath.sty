@@ -19,8 +19,9 @@
 
 % производные
 \newcommand{\fd}[1]{\frac{d}{d#1}}
-\newcommand{\derivative}[2]{\left( #1 \right)^{(#2)}}
-\newcommand{\pd}[2]{\frac{\partial #1)}{\partial #2 }}
+\newcommand{\derivative}[2]{#1^{(#2)}}
+\newcommand{\pderivative}[2]{\left( #1 \right)^{(#2)}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2 }}
 \newcommand{\pda}[2]{\frac{\partial \left( #1 \right)}{\partial \left( #2 \right)}}
 
 % распределения
@@ -34,7 +35,7 @@
 \newcommand{\gaussian}[2]{\mathcal{N} \left( #1, #2 \right)}
 \newcommand{\geometrical}[1]{G \left( #1 \right)}
 \newcommand{\hypergeometrical}[2]{HG \left( #1, #2 \right)}
-\newcommand{\laplace}[1]{L \left( #1 \right)}
+\newcommand{\laplace}[2]{L \left( #1, #2 \right)}
 \newcommand{\multihypergeometrical}[2]{MHG \left( #1, #2 \right)}
 \newcommand{\multinomial}[2]{MN \left( #1, #2 \right)}
 \newcommand{\negativebinomial}[2]{NB \left( #1, #2 \right)}
@@ -65,6 +66,12 @@
 \newcommand{\covariance}[2]{\mathtt{cov} \left( #1, #2 \right)}
 % корреляция
 \newcommand{\corelation}[2]{\mathtt{cor} \left( #1, #2 \right)}
+% начальный момент
+\newcommand{\imoment}[1]{m_{#1}}
+% центральный момент
+\newcommand{\cmoment}[1]{\mu_{#1}}
+% кумулянт
+\newcommand{\cumulant}[1]{\nu_{#1}}
 
 % пространства
 \newcommand{\complex}[1][]{%

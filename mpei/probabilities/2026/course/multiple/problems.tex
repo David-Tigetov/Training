@@ -1,6 +1,605 @@
-\theme{C}{Суммы}
+\theme{Д}{Распределения}
 
 \problem{
-Грани куба раскрашены двумя цветами: 3 грани белые, 2 грани чёрные и 1 грань в черно-белую полоску. Куб бросают 5 раз
-и записывают цвета на верхней грани. Случайная величина $X$ равна разности количеств выпадения белого и черного цветов. Найдите $\expectation{X}$.
+\cite[10.2]{Korshunov}
+Случайный вектор $(\xi,\eta)$ имеет распределение:
+\begin{tabular}{c|ccc}
+               & $\eta = -1$    & $\eta = 0$     & $\eta = 1$      \\
+    \hline
+    $\xi = -1$ & $\frac{1}{8}$  & $\frac{1}{12}$ & $\frac{7}{24} $ \\
+    $\xi = 1$  & $\frac{5}{24}$ & $\frac{1}{6}$  & $\frac{1}{8} $  \\
+\end{tabular}
+Найдите совместное распределение случайного вектора $(\xi + \eta, \xi \eta)$.
+}
+
+\problem{
+\cite[10.20]{Korshunov}
+Случайный вектор $(\xi,\eta)$ имеет плотность вероятности:
+$
+    f_{\xi,\eta}(x,y)
+    = \left\{
+    \begin{array}{cc}
+        e^{-x - y}, & 0 \le x, 0 \le y, \\
+        0,          & \text{иначе} .
+    \end{array}
+    \right.
+$
+Случайные величины $\zeta = \xi + \eta$, $\tau = \frac{\xi}{\eta}$. Найдите плотность вероятности $g(z,t)$ случайного вектора $(\zeta, \tau)$.
+}
+
+\problem{
+\cite[10.60]{Korshunov}
+Случайные величины $\xi$, $\eta$, $\zeta$ независимы и имеют показательное распределение $\exponential{\alpha}$. Найдите плотность вероятности
+$h(y,z)$ случайного вектора $(\eta - \xi, \zeta - \xi)$.
+}
+
+\theme{В}{Вероятности}
+
+\problem{
+\cite[10.5]{Korshunov}
+На отрезок $[0,a]$ наудачу и независимо выбирают две точки. Найдите функцию распределения расстояния между точками.
+}
+
+\problem{
+\cite[10.10]{Korshunov}
+Независимые случайные величины $\xi$ и $\eta$ имеют показательные распределения $\exponential{\alpha}$ и $\exponential{\beta}$.
+Найдите вероятность $\probability{\xi < \eta}$.
+}
+
+\problem{
+\cite[10.10]{Korshunov}
+Случайная величина имеет плотность вероятности $f(x)$. Найдите функцию распределения случайного вектора $(\xi, \xi^2)$.
+}
+
+\problem{
+\cite[10.21]{Korshunov}
+Независимые случайные величины $(\xi,\eta)$ имеют стандартное нормальное распределение $\gaussian{0}{\sigma^2}$. Найдите вероятность
+$\probability{(\xi,\eta) \in C}$ попадания точки $(\xi,\eta)$ в множество $C = \set{(x,y): 2 \le \sqrt{x^2 + y^2} \le 3}$.
+}
+
+\problem{
+\cite[10.31]{Korshunov}
+Независимые случайные величины $\xi$ и $\eta$ имеют распределение Бернулли $\bernulli{p}$. Случайная величина
+$
+    \zeta
+    = \left\{
+    \begin{array}{cc}
+        0, & \xi + \eta \text{ - чётная},  \\
+        1, & \xi + \eta \text{ - нечётная} .
+    \end{array}
+    \right.
+$
+При каких значениях $p$ случайные величины $\xi$ и $\zeta$ независимы?
+}
+
+\problem{
+\cite[10.34]{Korshunov}
+Независимые в совокупности случайные величины $\xi$, $\eta$, $\zeta$ имеют геометрическое распределение $\geometrical{p}$. Найдите вероятность
+$\probability{\xi + \eta \le \zeta}$.
+}
+
+\problem{
+Независимые в совокупности случайные величины $\xi$, $\eta$, $\zeta$ имеют нормальные распределения $\gaussian{0}{4}$, $\gaussian{-2}{9}$,
+$\gaussian{3}{1}$. Найдите вероятность $\probability{-1 < 2 \xi - \eta + 3 \zeta < 2}$.
+}
+
+\theme{С}{Суммы}
+
+\problem{
+\cite[10.43]{Korshunov}
+Независимые случайные величины $\xi_1$ и $\xi_2$ имеют нормальные распределения $\gaussian{m_1}{\sigma_1^2}$ и $\gaussian{m_2}{\sigma_2^2}$.
+Найдите распределение случайной величины $\zeta = \xi_1 + \xi_2$.
+}
+
+\problem{
+\cite[10.45]{Korshunov}
+Независимые случайные величины $\xi_1$ и $\xi_2$ имеют гамма-распределения $\gammad{\alpha_1}{\beta}$ и $\gammad{\alpha_2}{\beta}$.
+Найдите распределение случайной величины $\zeta = \xi_1 + \xi_2$.
+}
+
+\problem{
+\cite[10.47]{Korshunov}
+Независимые случайные величины $\xi_1$ и $\xi_2$ и имеют показательные распределения $\gammad{\lambda_1}{\beta}$ и $\gammad{\lambda_2}{\beta}$.
+Найдите распределение случайной величины $\zeta = \xi_1 + \xi_2$.
+}
+
+\problem{
+\cite[10.47]{Korshunov}
+Независимые случайные величины $\xi_1$ и $\xi_2$ имеют распределения Лапласа $\laplace{\alpha_1}{\beta_1}$ и $\laplace{\alpha_2}{\beta_2}$.
+Найдите распределение случайной величины $\zeta = \xi_1 + \xi_2$.
+}
+
+\problem{
+\cite[10.47]{Korshunov}
+Независимые случайные величины $\xi_1$ и $\xi_2$ имеют распределения Коши $\cauchy{a_1}{b_1}$ и $\cauchy{a_2}{b_2}$.
+Найдите распределение случайной величины $\zeta = \xi_1 + \xi_2$.
+}
+
+\problem{
+\cite[10.52]{Korshunov}
+Независимые случайные величины $\xi_1$ и $\xi_2$ имеют равномерные распределения $\uniform{a_1}{b_1}$ и $\uniform{a_2}{b_2}$.
+Найдите распределение случайной величины $\zeta = \xi_1 + \xi_2$.
+}
+
+\problem{
+\cite[10.55]{Korshunov}
+Независимые случайные величины $\xi$ и $\eta$ имеют равномерное распределение $\uniform{0}{a}$. Найдите функцию распределения $H(z)$
+и плотность вероятности $h(z)$ случайной величины $\zeta = \modulus{\xi - \eta}$.
+}
+
+\problem{
+\cite[10.55]{Korshunov}
+Случайные величины $\xi$ и $\eta$ независимы и имеют равномерное распределение $\uniform{0}{a}$. Найдите функцию распределения $H(z)$
+и плотность вероятности $h(z)$ случайной величины $\zeta = \modulus{\xi - \eta^2}$.
+}
+
+\problem{
+\cite[10.53]{Korshunov}
+Случайные величины $\xi$ и $\eta$ независимы и имеют равномерные распределения $\uniform{0}{a}$ и $\uniform{0}{b}$. Найдите плотность вероятности
+$h(z)$ случайной величины $\zeta = \frac{\xi}{\eta}$.
+}
+
+\problem{
+\cite[10.53]{Korshunov}
+Случайные величины $\xi$ и $\eta$ независимы и имеют показательные распределения $\exponential{\alpha}$ и $\exponential{\beta}$. Найдите плотность
+вероятности $h(z)$ случайной величины $\zeta = \frac{\xi}{\eta}$.
+}
+
+\problem{
+\cite[10.53]{Korshunov}
+Случайные величины $\xi$ и $\eta$ независимы и имеют нормальные распределения $\gaussian{0}{\sigma^2}$ и $\gaussian{0}{\delta^2}$. Найдите плотность
+вероятности $h(z)$ случайной величины $\zeta = \frac{\xi}{\eta}$.
+}
+
+\problem{
+\cite[10.54]{Korshunov}
+Случайные величины $\xi$ и $\eta$ независимы и имеют равномерное распределение $\uniform{-a}{a}$. Найдите плотность вероятности
+$h(z)$ случайной величины $\zeta = \xi \eta$.
+}
+
+\theme{И}{Минимум и максимум}
+
+\problem{
+\cite[10.15]{Korshunov}
+Случайный вектор $(\xi,\eta)$ имеет плотность вероятности:
+$
+    f_{\xi,\eta}(x,y)
+    = \left\{
+    \begin{array}{cc}
+        x + y, & 0 \le x \le 1, 0 \le y \le 1, \\
+        0,     & \text{иначе} .
+    \end{array}
+    \right.
+$
+Найдите плотность вероятности $g(z)$ случайной величины $\zeta = \max \set{\xi, \eta}$.
+}
+
+\problem{
+\cite[10.35]{Korshunov}
+Независимые случайные величины $\xi$ и $\eta$ имеют геометрическое распределение $\geometrical{p}$. Найдите распределение случайной величины
+$\zeta = \min \set{\xi, \eta}$.
+}
+
+\problem{
+\cite[10.36]{Korshunov}
+Независимые случайные величины $\xi$ и $\eta$ независимы и имеют показательное распределение $\exponential{\lambda}$. Найдите плотность вероятности $g(z)$
+случайной величины $\zeta = \min \set{\xi, \eta}$.
+}
+
+\problem{
+\cite[10.57]{Korshunov}
+Случайные величины $\xi$ и $\eta$ независимы и имеют функции распределения $F(x)$ и $G(y)$. Найдите функцию распределения $H(z)$ случайной величины
+$\zeta = \min \set{3 \xi, \eta^3}$.
+}
+
+\problem{
+\cite[10.57]{Korshunov}
+Случайные величины $\xi$ и $\eta$ независимы и имеют функции распределения $F(x)$ и $G(y)$. Найдите функцию распределения $H(z)$ случайной величины
+$\zeta = \max \set{3 \xi, \eta^3}$.
+}
+
+\theme{П}{Преобразование}
+
+\problem{
+\cite[10.18]{Korshunov}
+Случайный вектор $(\xi,\eta)$ имеет плотность вероятности:
+$
+    f_{\xi,\eta}(x,y)
+    = \left\{
+    \begin{array}{cc}
+        \frac{2}{\pi (x^2 + y^2)^3}, & x^2 + y^2 \ge 1, \\
+        0,                           & \text{иначе} .
+    \end{array}
+    \right.
+$
+Найдите плотность вероятности $g(z)$ случайной величины $\zeta = \sqrt{\xi^2 + \eta^2}$.
+}
+
+\problem{
+\cite[10.19]{Korshunov}
+Случайный вектор $(\xi,\eta)$ имеет плотность вероятности:
+$
+    f_{\xi,\eta}(x,y)
+    = \frac{1}{\pi} e^{- \frac{x^2 + 2xy + 5y^2}{2}}.
+$
+Найдите плотность вероятности $g(z)$ случайной величины $\zeta = \xi + \eta$.
+}
+
+\problem{
+\cite[10.32]{Korshunov}
+Случайный вектор $(\xi,\eta,\zeta)$ имеет плотность вероятности:
+$
+    f_{\xi,\eta,\zeta}(x,y,z)
+    = \left\{
+    \begin{array}{cc}
+        \frac{6}{(1 + x + y + z)^4}, & 0 < x, 0 < y, 0 < z \\
+        0,                           & \text{иначе} .
+    \end{array}
+    \right.
+$
+Найдите плотность вероятности $h(t)$ случайной величины $\tau = \xi + \eta + \zeta$.
+}
+
+\problem{
+\cite[10.37]{Korshunov}
+Независимые случайные величины $\xi$ и $\eta$ имеют распределение Бернулли $\bernulli{p}$ и равномерное распределение $\uniform{0}{1}$.
+Найдите функцию распределение $G(z)$ случайной величины $\zeta = \frac{\xi}{2} + \eta$.
+}
+
+\problem{
+\cite[10.60]{Korshunov}
+Случайные величины $\xi$ и $\eta$ независимы и имеют показательное $\exponential{\alpha}$ и равномерное $\uniform{0}{a}$ распределения. Найдите
+плотность вероятности $h(z)$ случайной величины $\zeta = \xi + \eta$.
+}
+
+\problem{
+\cite[10.60]{Korshunov}
+Случайные величины $\xi$ и $\eta$ независимы и имеют показательное $\exponential{\alpha}$ и равномерное $\uniform{0}{a}$ распределения. Найдите
+плотность вероятности $h(z)$ случайной величины $\zeta = \xi - \eta$.
+}
+
+\problem{
+\cite[10.60]{Korshunov}
+Случайные величины $\xi$ и $\eta$ независимы и имеют показательное распределение $\exponential{\alpha}$. Найдите плотность вероятности $h(z)$
+случайной величины $\zeta = \frac{\xi + \eta}{\xi}$.
+}
+
+\problem{
+\cite[10.60]{Korshunov}
+Случайные величины $\xi$, $\eta$, $\zeta$ независимы и имеют показательное распределение $\exponential{\alpha}$. Найдите плотность вероятности $h(t)$
+случайной величины $\tau = \frac{\xi + \eta}{\zeta}$.
+}
+
+\problem{
+\cite[10.72]{Korshunov}
+Независимые случайные величины $\xi_1$, \dots, $\xi_n$ имеют равномерное распределение $\uniform{0}{1}$. Найдите плотность вероятности случайной
+величины $\eta = \prod \limits_{i=1}^n \xi_i$.
+}
+
+\problem{
+\cite[10.78]{Korshunov}
+Независимые случайные величины $\xi$ и $\eta$ имеют показательное распределение $\exponential{1}$. Найдите плотность вероятности $h(z)$ случайной
+величины $\zeta = \frac{\xi}{\xi + \eta}$.
+}
+
+\problem{
+    Независимые случайные величины $\xi$ и $\eta$ имеют показательные распределения $\exponential{a}$ и $\exponential{b}$. Найдите плотность вероятности
+    $h(z)$ случайной величины $\zeta = \xi e^{\eta}$.
+}
+
+\theme{М}{Моменты}
+
+\problem{
+Случайный вектор $\xi = \pvector{\xi}{1}{3}$ имеет математическое ожидание
+$
+    \begin{pmatrix}
+        -1 &
+        2  &
+        1
+    \end{pmatrix}
+$
+и ковариационную матрицу
+$
+    \begin{pmatrix}
+        3  & -2 & 1  \\
+        -2 & 4  & -1 \\
+        1  & -1 & 1
+    \end{pmatrix}
+    .
+$
+
+Найдите коэффициент корреляции $\corelation{2 \xi_1 - \xi_3}{3 \xi_3 - 2 \xi_2}$.
+}
+
+\problem{
+Случайный вектор $(\xi, \eta)$ имеет распределение
+
+\hfil
+\begin{tabular}{c|ccc}
+          & $\eta=1$ & $\eta=2$ & $\eta=3$ \\
+    \hline
+    $\xi=1$ & 0.2   & 0.3   & 0     \\
+    $\xi=2$ & 0.1   & 0.1   & 0.3   \\
+\end{tabular}
+\hfil
+
+Найдите ковариацию $\covariance{2 \xi - 3}{1 - \eta}$.
+}
+
+\problem{
+    \cite[11.25]{Korshunov}
+    
+    Случайный вектор $(\xi, \eta)$ имеет распределение:
+    \begin{tabular}{c|ccc}
+    & $\eta = -1$ & $\eta = 0$ & $\eta = 1$ \\
+    \hline
+    $\xi = -1$ & $\frac{1}{8}$ & $\frac{1}{12}$ & $\frac{7}{24}$ \\
+    $\xi = 1$ & $\frac{5}{24}$ & $\frac{1}{6}$ & $\frac{1}{8}$ \\
+    \end{tabular}
+
+    Найдите $\variance{2 \xi - 3 \eta}$.
+}
+
+\problem{
+    \cite[11.29]{Korshunov}
+    Случайный вектор $(\xi,\eta)$ имеет равномерное распределение в квадрате
+    $S = \set{(x,y): \modulus{x} + \modulus{y} \le \sqrt{2}}$. Найдите $\covariance{\xi}{\eta}$.
+}
+
+\problem{
+    \cite[11.31]{Korshunov}
+    Случайный вектор $(\xi,\eta)$ имеет равномерное распределение в квадрате
+    $S = \set{(x,y): 0 \le x \le 1, 0 \le y \le 1}$. Найдите $\variance{\max \set{\xi,\eta}}$.    
+}
+
+\problem{
+    \cite[11.59]{Korshunov}
+    На отрезок $(0,a)$ наудачу бросают две точки. Найдите дисперсию расстояния между точками.
+}
+
+\problem{
+Случайный вектор $(\xi,\eta)$ имеет равномерное распределение в круге радиуса $R$ с центром в начале координат. Найдите математическое ожидание
+расстояния от начала координат до точки $(\xi,\eta)$.
+}
+
+
+\problem{
+    \cite[11.62]{Korshunov}
+    Случайные величины $\xi_i$ попарно независимы и имеют распределение Бернулли $\bernulli{p}$.
+    Случайные величины $\eta_i = \xi_i \xi_{i+1}$, найдите дисперсию суммы $s_n = \eta_1 + \dots + \eta_n$.
+}
+
+\problem{
+    \cite[11.74]{Korshunov}
+    Случайные величины $\xi$ и $\eta$ независимы и имеют распределения
+    
+    \hfil
+    \begin{tabular}{c|cc}
+        $\xi$ & $-1$ & $1$ \\
+        \hline
+        & $\frac{1}{2}$ & $\frac{1}{2}$
+    \end{tabular}    
+    \hfil
+    \begin{tabular}{c|ccc}
+        $\eta$ & $-1$ & $0$ & $1$ \\
+        \hline
+        & $\frac{1}{4}$ & $\frac{1}{2}$ & $\frac{1}{4}$
+    \end{tabular}
+    \hfil
+
+    Найдите коэффициент корреляции $\corelation{\xi \eta}{\eta}$.
+}
+
+\theme{У}{Условное математическое ожидание}
+
+\problem{
+Случайный вектор $(\xi, \eta)$ имеет распределение
+
+\hfil
+\begin{tabular}{c|ccc}
+          & $\eta=1$ & $\eta=2$ & $\eta=3$ \\
+    \hline
+    $\xi=1$ & 0.2   & 0.3   & 0     \\
+    $\xi=2$ & 0.1   & 0.1   & 0.3   \\
+\end{tabular}
+\hfil
+
+Найдите значения условных математических ожиданий $\cexpectation{\xi}{\eta=1}$, $\cexpectation{\eta}{\xi=2}$.
+}
+
+\problem{
+    \cite[26.2]{Korshunov}
+    Случайный вектор $(\xi, \eta)$ имеет распределение:
+
+    \hfil
+    \begin{tabular}{c|ccc}
+    & $\eta = -1$ & $\eta = 0$ & $\eta = 1$ \\
+    \hline
+    $\xi = -1$ & $\frac{1}{8}$ & $\frac{1}{12}$ & $\frac{7}{24}$ \\
+    $\xi = 1$ & $\frac{5}{24}$ & $\frac{1}{6}$ & $\frac{1}{8}$ \\
+    \end{tabular}
+    \hfil
+
+    Найдите $\cexpectation{\xi}{\eta^2}$.
+}
+
+\problem{
+    \cite[26.2]{Korshunov}
+    Случайный вектор $(\xi, \eta)$ имеет распределение:
+
+    \hfil
+    \begin{tabular}{c|ccc}
+    & $\eta = -1$ & $\eta = 0$ & $\eta = 1$ \\
+    \hline
+    $\xi = -1$ & $\frac{1}{8}$ & $\frac{1}{12}$ & $\frac{7}{24}$ \\
+    $\xi = 1$ & $\frac{5}{24}$ & $\frac{1}{6}$ & $\frac{1}{8}$ \\
+    \end{tabular}
+    \hfil
+
+    Найдите $\cexpectation{\eta}{\xi^2}$.
+}
+
+\problem{
+    \cite[26.7]{Korshunov}
+    В вероятностном пространстве $(\Omega,\mathcal{A},\lambda)$, $\Omega = [0,1]$, $\mathcal{A}$ --- $\sigma$-алгебра
+    борелевских подмножеств $\Omega$, $\lambda$ --- линейная мера. Случайная величина $\xi = \omega^2$,
+    $
+        \eta(\omega)
+        = \left\{
+            \begin{array}{cc}
+                -1, & \omega < \frac{1}{2} \\
+                1, & \omega \ge \frac{1}{2}
+            \end{array}
+        \right.
+        .
+    $
+    Найдите $\cexpectation{\xi}{\eta}(\omega)$ и постройте его график.
+}
+
+\problem{
+    \cite[26.7]{Korshunov}
+    Независимые случайные величины $\xi$ и $\eta$ имеют геометрическое распределение $\geometrical{p}$.
+    Найдите условное распределение $\cprobability{\xi = k}{\xi + \eta = n}$ случайной величины $\xi$ относительно события
+    $\xi + \eta = n$.
+}
+
+\problem{
+    \cite[26.16]{Korshunov}
+    Независимые случайные величины $\xi$ и $\eta$ имеют распределение Пуассона $\poisson{\lambda}$.
+    Найдите условное распределение $\cprobability{\xi = k}{\xi + \eta = n}$ случайной величины $\xi$ относительно события
+    $\xi + \eta = n$.
+}
+
+\problem{
+    \cite[26.18]{Korshunov}
+    Независимые случайные величины $\xi$ и $\eta$ имеют биномиальное распределение $\binomial{n}{p}$.
+    Найдите условное распределение $\cprobability{\xi = k}{\xi + \eta = 6}$ случайной величины $\xi$ относительно события
+    $\xi + \eta = 6$.
+}
+
+\problem{
+    \cite[26.17]{Korshunov}
+    Независимые случайные величины $\xi$ и $\eta$ имеют распределение Пуассона $\poisson{\lambda}$.
+    Найдите значение условного математического ожидания $\cexpectation{\xi^2}{\xi + \eta =n}$ случайной величины
+    $\xi^2$ относительно суммы $\xi + \eta$, которая принимает значение $n$.
+}
+
+\problem{
+    \cite[26.18]{Korshunov}
+    Независимые случайные величины $\xi$ и $\eta$ имеют биномиальное распределение $\binomial{n}{p}$.
+    Найдите значение условного математического ожидания $\cexpectation{\xi^2}{\xi + \eta = 6}$ случайной величины
+    $\xi^2$ относительно суммы $\xi + \eta$, которая принимает значение $6$.
+}
+
+\problem{
+    \cite[26.21]{Korshunov}
+    Независимые случайные величины $\xi$ и $\eta$ имеют равномерное распределение $\uniform{0}{1}$.
+    Найдите условное математическое ожидание $\cexpectation{\xi}{\xi + \eta}$ случайной величины $\xi$ относительно
+    суммы $\xi + \eta$.
+}
+
+\problem{
+    \cite[26.21]{Korshunov}
+    Независимые случайные величины $\xi$ и $\eta$ имеют равномерное распределение $\uniform{0}{1}$.
+    Найдите условное математическое ожидание $\cexpectation{\xi - \eta}{\xi + \eta}$ разности $\xi - \eta$ относительно
+    суммы $\xi + \eta$.
+}
+
+\problem{
+    \cite[26.24]{Korshunov}
+    Случайный вектор $(\xi,\eta)$ имеет плотность вероятности
+    \[
+        f(x,y)
+        = \left\{
+        \begin{array}{cc}
+            2ye^{-x} + 2 e^{-2x}, & x \ge 0, 0 \le y \le 1, \\
+            0, & \text{иначе}
+        \end{array}
+        \right.
+        .
+    \]
+    Найдите $\cexpectation{\xi}{\eta}$.
+}
+
+\problem{
+    \cite[26.24]{Korshunov}
+    Случайный вектор $(\xi,\eta)$ имеет плотность вероятности
+    \[
+        f(x,y)
+        = \left\{
+        \begin{array}{cc}
+            \frac{1 + 9 x^2 y^2}{8}, & x \ge 0, 0 \le y \le 1, \\
+            0, & \text{иначе}
+        \end{array}
+        \right.
+        .
+    \]
+    Найдите $\cexpectation{\xi}{\eta}$.
+}
+
+\problem{
+    \cite[26.25]{Korshunov}
+    Случайный вектор $(\xi,\eta)$ имеет плотность вероятности:
+    $
+        f(x,y)
+        = \left\{
+        \begin{array}{cc}
+            x e^{-x(y+1)}, & x \ge 0, y \ge 0, \\
+            0, & \text{иначе}
+        \end{array}
+        \right.
+        .
+    $
+    Найдите условные плотности вероятности $f_{\xi|\eta}(x|y)$ величины $\xi$ относительно $\eta$ и
+    $f_{\eta|\xi}(y|x)$ величины $\eta$ относительно $\xi$.    
+}
+
+\problem{
+Случайный вектор $(\xi,\eta)$ имеет плотность вероятности:
+\[
+    f(x,y)
+    = \left \{
+    \begin{array}{ll}
+        \frac{1}{2} \sin(x+y), & x,y \in \left( 0, \frac{\pi}{2} \right) \\
+        0,                     & \text{иначе}
+    \end{array}
+    \right. .
+\]
+Найдите $\cexpectation{\xi+\eta}{\xi}$.
+}
+\solution{
+        $\cexpectation{\xi+\eta}{\eta} = \cexpectation{\xi}{\eta} + \eta$, где:
+        \[
+            \cexpectation{\xi}{\eta}
+            = \int \limits_0^\frac{\pi}{2} x f_{\xi|\eta}(x|y) dx
+            = \int \limits_0^\frac{\pi}{2} x \frac{f(x,y)}{g(y)} dx
+            = \frac{\int \limits_0^\frac{\pi}{2} x f(x,y) dx}{\int \limits_0^\frac{\pi}{2} f(x,y) dx} .
+        \]
+
+        Плотность вероятности $g(y)$ случайной величины $\eta$:
+        \begin{multline*}
+            g(y)
+            = \int \limits_0^\frac{\pi}{2} \frac{1}{2} \sin(x+y) dx
+            = \frac{1}{2} \left( \substitution{-\cos(x + y)}{0}{\frac{\pi}{2}} \right) = \\
+            %
+            = \frac{1}{2} \left( \cos y  - \cos \left( \frac{\pi}{2} + y \right) \right)
+            = \frac{1}{2} ( \cos y  + \sin y ).
+        \end{multline*}
+        Интеграл:
+        \begin{multline*}
+            \int \limits_0^\frac{\pi}{2} x f(x,y) dx
+            = \int \limits_0^\frac{\pi}{2} x \frac{1}{2} \sin(x + y) dx = \\
+            %
+            = \frac{1}{2} \left( \substitution{x (-\cos(x+y))}{0}{\frac{\pi}{2}} - \substitution{(-\sin(x+y))}{0}{\frac{\pi}{2}} \right) = \\
+            %
+            = \frac{1}{2} \left( - \frac{\pi}{2} \cos \left( \frac{\pi}{2} + y \right) + \sin \left( \frac{\pi}{2} + y \right) - \sin y \right) = \\
+            %
+            = \frac{1}{2} \left( \frac{\pi}{2} \sin y + \cos y - \sin y \right)
+            = \frac{1}{2} \left( \cos y + \left( \frac{\pi}{2} - 1 \right) \sin y \right).
+        \end{multline*}
+        Условное математическое ожидание:
+        \[
+            \cexpectation{\xi+\eta}{\eta}(y)
+            = \frac{\cos y + \left( \frac{\pi}{2} - 1 \right) \sin y}{\cos y  + \sin y} + y .
+        \]
 }

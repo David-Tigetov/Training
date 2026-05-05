@@ -755,7 +755,7 @@ $\eta_i = g_i(\xi_i)$ тоже независимы, и мы можем форм
 \]
 причём равенство достигается только в случае линейной зависимости:
 \[
-    \modulus{\dotp{\xi}{\eta}}^2 = \dotp{\xi}{\xi} \dotp{\xi}{\xi}
+    \modulus{\dotp{\xi}{\eta}}^2 = \dotp{\xi}{\xi} \dotp{\eta}{\eta}
     \Leftrightarrow
     \alpha_1 \xi + \alpha_2 \eta = 0 .
 \]
@@ -1191,7 +1191,7 @@ $\sqrt{\dotp{\centered{\xi}}{\centered{\xi}}}$ и $\sqrt{\dotp{\centered{\eta}}{
                   \covariance{A_1 \xi + b_1}{A_2 \eta + b_2}
                   = \expectation{(A_1 \xi + b_1 - \expectation{A_1 \xi + b_1}) (A_2 \eta + b_2 - \conj{\expectation{A_2 \xi + b_2})}} = \\
                   %
-                  = \expectation{(A_1 \xi + b_1 - A_1 \expectation{\xi} - b_1) \conj{(A_2 \eta + b_2 - A_2 \expectation{\xi} + b_2)}} = \\
+                  = \expectation{(A_1 \xi + b_1 - A_1 \expectation{\xi} - b_1) \conj{(A_2 \eta + b_2 - A_2 \expectation{\xi} - b_2)}} = \\
                   %
                   = \expectation{(A_1 \xi - A_1 \expectation{\xi}) \conj{(A_2 \eta - A_2 \expectation{\xi})}}
                   = \expectation{A_1 (\xi -\expectation{\xi}) \conj{(\eta - \expectation{\xi})} \conj{A_2}} = \\
@@ -1243,6 +1243,16 @@ $\sqrt{\dotp{\centered{\xi}}{\centered{\xi}}}$ и $\sqrt{\dotp{\centered{\eta}}{
               \]
     \end{enumerate}
 \end{statement}
+
+Кроме ковариационной матрицы на практике используется корреляционная матрица, образованная коэффициентами корреляции:
+\[
+    \corelation{\xi}{\eta}
+    = \begin{pmatrix}
+              & \vdots                     &       \\
+        \dots & \corelation{\xi_i}{\eta_j} & \dots \\
+              & \vdots                     &
+    \end{pmatrix} .
+\]
 
 \subsection{Условное распределение}
 
@@ -1305,7 +1315,7 @@ $\sqrt{\dotp{\centered{\xi}}{\centered{\xi}}}$ и $\sqrt{\dotp{\centered{\eta}}{
     В ящике лежат три монеты: у первой вероятность выпадения герба $p_1 = 0.3$, у второй --- $p_2 = 0.4$ и у третьей --- $p_3 = 0.8$. Первую монету
     вынимают с вероятностью $q_1 = 0.5$, вторую --- с вероятностью $q_2 = 0.2$ и третью --- с вероятностью $q_3 = 0.3$. Если вынули первую монету, то
     её подбрасывают $n_1 = 2$ раза, если вторую --- $n_2 = 3$ раза и третью --- $n_3 = 3$ раза. По итогам эксперимента записывают величину
-    $\xi \in \set{1, 2, 3}$ --- номер монеты, которую вытащили, и величину $\eta \in {0, 1, 2, 3}$ --- количество выпавших гербов.
+    $\xi \in \set{1, 2, 3}$ --- номер монеты, которую вытащили, и величину $\eta \in \set{0, 1, 2, 3}$ --- количество выпавших гербов.
 
     Ясно, что количество гербов $\eta$ имеет биномиальное распределение $\binomial{n_i}{p_i}$, но оно разное и зависит от того, какую монету вытащили,
     то есть от значения величины $\xi$, формально мы можем считать, что
@@ -1459,7 +1469,7 @@ $\cexpectation{\xi}{A_k}$ на множествах $A_k$. Более точно
 \end{multline*}
 
 \begin{definition}
-    \term{Условное математическое ожидание} $\cexpectation{\xi}{\mathcal{F}}(\omega)$ случайной величины $\xi$ относительно $\sigma$-алгебры $\mathcal{F}$
+    \term{Условное математическое ожидание $\cexpectation{\xi}{\mathcal{F}}(\omega)$ случайной величины $\xi$ относительно $\sigma$-алгебры $\mathcal{F}$}
     --- это измеримая случайная величина, сохраняющая интегральные значения:
     \begin{enumerate}
         \item $\cexpectation{\xi}{\mathcal{F}}$ является $\mathcal{F}$-измеримой,
@@ -1498,7 +1508,7 @@ $\mathcal{F}$, тем более упрощённым становит пред�
 Всё разнообразие значений случайной величины $\xi(\omega)$ редуцируется до постоянного значения математического ожидания $\expectation{\xi}$.
 
 \begin{statement}{свойства математического ожидания}
-    Пусть случайные величины $\xi \in \mathcal{L}^1$ и $\eta \in \mathcal{L}^1$ и $\mathcal{F}$ и $\mathcal{G}$ являются $\sigma$-алгебрами.
+    Пусть случайные величины $\xi \in \mathcal{L}^1$ и $\eta \in \mathcal{L}^1$ и $\mathcal{F}$ --- $\sigma$-алгебра.
     \begin{enumerate}
         \item $\cexpectation{\xi + \eta}{\mathcal{F}} = \cexpectation{\xi}{\mathcal{F}} + \cexpectation{\eta}{\mathcal{F}}$.
         \item Если $\xi$ является $\mathcal{F}$-измеримой: $\cexpectation{\xi \eta}{\mathcal{F}} = \xi \cdot \cexpectation{\eta}{\mathcal{F}}$.
@@ -1520,19 +1530,19 @@ $\mathcal{F}$, тем более упрощённым становит пред�
 
         \item Доказательство только для случая дискретной случайной величины $\xi$.
 
-              Если $\xi$ является дискретной случайной величиной и принимает значения $\sequence{x}{i}{1}{\infty}$ на множествах $\sequence{A}{i}{1}{\infty}$, тогда
-              $A_i \in \mathcal{F}$, поскольку $\xi$ является $\mathcal{F}$-измеримой, и для любого события $A \in \mathcal{F}$:
+              Если $\xi$ является дискретной случайной величиной и принимает значения $x_i$ на множествах $A_i$, для конечного или счётного набора индексов $i \in I$
+              тогда $A_i \in \mathcal{F}$, поскольку $\xi$ является $\mathcal{F}$-измеримой, и для любого события $A \in \mathcal{F}$:
               \begin{multline*}
                   \int \limits_A \cexpectation{\xi \eta}{\mathcal{F}} d \mu
                   = \int \limits_A \xi \eta d \mu
-                  = \sum_{i=1}^\infty \int \limits_{A \cap A_i} \xi \eta d \mu = \\
+                  = \sum_{i \in I} \int \limits_{A \cap A_i} \xi \eta d \mu = \\
                   %
-                  = \sum_{i=1}^\infty \int \limits_{A \cap A_i} x_i \eta d \mu
-                  = \sum_{i=1}^\infty x_i \int \limits_{A \cap A_i} \eta d \mu
-                  = \sum_{i=1}^\infty x_i \int \limits_{A \cap A_i} \cexpectation{\eta}{\mathcal{F}} d \mu = \\
+                  = \sum_{i \in I} \int \limits_{A \cap A_i} x_i \eta d \mu
+                  = \sum_{i \in I} x_i \int \limits_{A \cap A_i} \eta d \mu
+                  = \sum_{i \in I} x_i \int \limits_{A \cap A_i} \cexpectation{\eta}{\mathcal{F}} d \mu = \\
                   %
-                  = \sum_{i=1}^\infty \int \limits_{A \cap A_i} x_i \cexpectation{\eta}{\mathcal{F}} d \mu
-                  = \sum_{i=1}^\infty \int \limits_{A \cap A_i} \xi \cexpectation{\eta}{\mathcal{F}} d \mu
+                  = \sum_{i \in I} \int \limits_{A \cap A_i} x_i \cexpectation{\eta}{\mathcal{F}} d \mu
+                  = \sum_{i \in I} \int \limits_{A \cap A_i} \xi \cexpectation{\eta}{\mathcal{F}} d \mu
                   = \int \limits_A \xi \cexpectation{\eta}{\mathcal{F}} d \mu .
               \end{multline*}
 
@@ -1632,7 +1642,7 @@ $\cexpectation{\xi}{A_k}$ на множествах $A_k$ и правая час
         = \int \limits_\Omega \expectation{\xi} \cdot I_A d \mu
         = \int \limits_A \expectation{\xi} d \mu .
     \]
-    Таким образом, и второе условие условного математического ожидания выполнено и $\expectation{\xi}$ является условным математическим 
+    Таким образом, и второе условие условного математического ожидания выполнено и $\expectation{\xi}$ является условным математическим
     ожиданием $\cexpectation{\xi}{\mathcal{F}}$.
 \end{statement}
 
@@ -1670,7 +1680,7 @@ $\omega \in (\eta = y)$.
 тогда
 \[
     \cexpectation{\xi}{\eta = y}
-    = \sum \limits_{x} x \cprobability{\xi = c}{\eta = y},
+    = \sum \limits_{x} x \cprobability{\xi = x}{\eta = y},
 \]
 а если абсолютно непрерывные, тогда:
 \[
@@ -1700,12 +1710,14 @@ $\omega \in (\eta = y)$.
 
     Вероятности условного распределения $\xi$ относительно $\eta$:
     \begin{center}
-        \begin{tabular}{c|cccc|c}
-            $\xi$ & $\eta = 0$ & $\eta = 1$ & $\eta = 2$ & $\eta = 3$ & $\probability{\xi = i}$ \\
+        \begin{tabular}{c|cccc}
+            $\xi$                          & $\eta = 0$ & $\eta = 1$ & $\eta = 2$ & $\eta = 3$ \\
             \hline
-            1     & 0.843      & 0.646      & 0.207      & 0          & 0.5                     \\
-            2     & 0.149      & 0.266      & 0.264      & 0.08       & 0.2                     \\
-            3     & 0.008      & 0.088      & 0.529      & 0.92       & 0.3                     \\
+            1                              & 0.843      & 0.646      & 0.207      & 0          \\
+            2                              & 0.149      & 0.266      & 0.264      & 0.08       \\
+            3                              & 0.008      & 0.088      & 0.529      & 0.92       \\
+            \hline
+            $\cexpectation{\xi}{\eta = j}$ & 1.165      & 1.442      & 2.322      & 2.923
         \end{tabular}
     \end{center}
     Значения условного математического ожидания $\cexpectation{\xi}{\eta}$:
@@ -1772,14 +1784,14 @@ $\omega \in (\eta = y)$.
 а это формула полной вероятности.
 
 Попутно, мы получили новое понятие.
-\begin{example}
+\begin{definition}
     \term{Условная вероятность события $A$ относительно $\sigma$-алгебры $\mathcal{F}$} --- это условное математическое ожидание индикаторной функции
     события $A$:
     \[
         \cprobability{A}{\mathcal{F}}
         = \cexpectation{I_A}{\mathcal{F}}.
     \]
-\end{example}
+\end{definition}
 Условная вероятность $\cprobability{A}{\mathcal{F}}(\omega)$ --- это случайная величина, значения которой равны условным вероятностям события $A$
 относительно событий $\sigma$-алгебры $\mathcal{F}$. Если $\sigma$-алгебра $\mathcal{F} = \algebra{A_1, \dots, A_n}$ порождается полной группой событий
 $A_i$, тогда условная вероятность $A$ относительно $\mathcal{F}$:
@@ -2080,11 +2092,11 @@ $W > 0$, только эта матрица разная у разных ска�
         \widehat{\eta} = 1.26.
     \]
     Конечно, ни один нормальный человек так никогда не скажет, потому что количество гербов должно быть целым, поэтому скорее всего Вы услышите
-    дружный смех экспериментаторов. Ну тогда, Вы открываете лекции на разделе оптимальных в среднеквадратическом смысле оценок в линейных пространствах
+    дружный смех экспериментаторов. Ну, тогда Вы открываете лекции на разделе оптимальных в среднеквадратическом смысле оценок в линейных пространствах
     и наблюдаете, как с лиц экспериментаторов медленно сползают улыбки, а потом на них появляется легкое изумление, переходящее в панический ужас,
     когда подавленные они падают ниц, перед сокрушительной мощью Теории вероятностей, в это время вся Ваша фигура озаряется ослепительным светом,
     с небес спускается хор ангелов и поёт "Ave Maria"{}. Слегка оправившись, экспериментаторы, поднимаясь с пола и отряхивая одежду, спрашивают,
-    что там насчёт номер монеты. Ну что же, Вы и это можете.
+    что там насчёт номера монеты. Ну что же, Вы и это можете.
 
     Маргинальное распределение номера монеты:
     \begin{center}
@@ -2112,7 +2124,7 @@ $W > 0$, только эта матрица разная у разных ска�
 Пусть для оценки случайной величины $\xi$ можно использовать постоянные и линейные комбинации величин случайного вектора
 $\eta = \pvector{\eta}{1}{n}$.
 
-В данном случае $\mathcal{M}$ --- линейное многообразие:
+В данном случае $\mathcal{M}$ --- линейная оболочка:
 \begin{gather*}
     \mathcal{M}
     = \set{\psi: \psi = \alpha_0 \cdot 1 + \alpha_1 \eta_1 + \dots + \alpha_n \eta_n, \alpha_i \in \complex, \beta \in \complex}
@@ -2334,16 +2346,16 @@ $\eta = \pvector{\eta}{1}{n}$.
 \[
     \cexpectation{\xi}{\mathcal{F}} \in \mathcal{M} ,
 \]
-и ортогонально всем случайным величинам $\psi \in \mathcal{F}$:
+и ортогонально всем случайным величинам $\psi \in \mathcal{M}$:
 \begin{multline*}
     \dotp{\xi - \cexpectation{\xi}{\mathcal{F}}}{\psi}
-    = \expectation{(\xi - \cexpectation{\xi}{\mathcal{F}}) \cdot \psi} = \\
+    = \expectation{(\xi - \cexpectation{\xi}{\mathcal{F}}) \cdot \conj{\psi}} = \\
     %
-    = \expectation{\cexpectation{(\xi - \cexpectation{\xi}{\mathcal{F}}) \cdot \psi}{\mathcal{F}}}
-    = \expectation{\cexpectation{(\xi - \cexpectation{\xi}{\mathcal{F}})}{\mathcal{F}} \cdot \psi} = \\
+    = \expectation{\cexpectation{(\xi - \cexpectation{\xi}{\mathcal{F}}) \cdot \conj{\psi}}{\mathcal{F}}}
+    = \expectation{\cexpectation{(\xi - \cexpectation{\xi}{\mathcal{F}})}{\mathcal{F}} \cdot \conj{\psi}} = \\
     %
-    = \expectation{(\cexpectation{\xi}{\mathcal{F}} - \cexpectation{\xi}{\mathcal{F}}) \cdot \psi}
-    = \expectation{0 \cdot \psi}
+    = \expectation{(\cexpectation{\xi}{\mathcal{F}} - \cexpectation{\xi}{\mathcal{F}}) \cdot \conj{\psi}}
+    = \expectation{0 \cdot \conj{\psi}}
     = 0 .
 \end{multline*}
 
@@ -2492,7 +2504,7 @@ $\eta = \pvector{\eta}{1}{n}$.
 Теперь мы можем вернуться к оптимальной оценке $\cexpectation{\xi}{\mathcal{F}}$ и заметить, что из-за отсутствия смещения
 \begin{gather*}
     \expectation{\widehat{\xi}} = \expectation{\xi}, \\
-    \expectation{\xi - \widehat{\xi}} = 0, \\
+    \expectation{\xi - \widehat{\xi}} = 0
 \end{gather*}
 ошибка $\xi - \widehat{\xi}$ имеет нулевое математическое ожидание, тогда дисперсия ошибки
 \begin{multline*}
@@ -2531,6 +2543,1141 @@ $\eta = \pvector{\eta}{1}{n}$.
 У хорошей оценки отклонение --- математическое ожидание условной дисперсии --- является величиной близкой к 0, поэтому коэффициент детерминации является
 величиной близкой к 1, и наборот, у плохой оценки отклонение является величиной близкой к 1, а коэффициент детерминации близок к 0.
 
+\subsection{$\gaussian{m}{K}$}
+
+Случайный вектор $\xi = \pvector{\xi}{1}{n}$ имеет нормальное распределение $\gaussian{m}{K}$, если его плотность вероятности:
+\begin{gather*}
+    f_\xi(x)
+    = \frac{1}{(2 \pi)^\frac{n}{2} \sqrt{\modulus{K}}} e^{-\frac{1}{2} \pconj{x - m} \inverse{K} (x - m)} , \\
+    %
+    x = \pvector{x}{1}{n} ,
+\end{gather*}
+где $m$ --- числовой вектор размера $n$ и $K$ --- эрмитова, положительно определенная, матрица порядка $n$.
+
+Оказывается, что смысл параметров $m$ и $K$ такой же, как у одномерного нормального распределения:
+\begin{gather*}
+    \expectation{\xi} = m, \\
+    \covariance{\xi}{\xi} = K .
+\end{gather*}
+
+Легко видеть, что плотность остаётся постоянной, если постоянной остаётся показатель:
+\[
+    E(C)
+    = \set{x : \pconj{x - m} \inverse{K} (x-m) = C}.
+\]
+Поскольку $K > 0$, то $\inverse{K} > 0$, то множество точек $E(C)$ является эллипсоидом, он называется \term{эллипсоидом равной плотности},
+внутренняя часть называется \term{эллипсом рассеивания}, а центр эллипсоида $m$ называется $\term{центром рассеивания}$.
+
+Если компоненты случайного вектора $\xi$ некоррелированы:
+\begin{gather*}
+    \covariance{\xi_i}{\xi_j} = 0, \\
+    i \neq j ,
+\end{gather*}
+тогда ковариационная матрица становится диагональной:
+\[
+    K
+    = \covariance{\xi}{\xi}
+    = \begin{pmatrix}
+        \sigma_1^2 & \dots  & 0          \\
+        \vdots     & \ddots & \vdots     \\
+        0          & \dots  & \sigma_n^2
+    \end{pmatrix} ,
+\]
+тогда плотность
+\begin{multline*}
+    f_\xi(x)
+    = \frac{1}{(2 \pi)^\frac{n}{2} \sqrt{\sigma_1^2 \dots \sigma_n^2}} e^{-\frac{1}{2} \left( \frac{\modulus{x_1 - m_1}^2}{\sigma_1^2} + \dots + \frac{\modulus{x_n - m_n}^2}{\sigma_n^2} \right)} = \\
+    %
+    = \frac{1}{\sqrt{2 \pi} \sigma_1} e^{-\frac{1}{2} \frac{\modulus{x_1 - m_1}^2}{\sigma_1^2}}
+    \dots
+    \frac{1}{\sqrt{2 \pi} \sigma_n} e^{-\frac{1}{2} \frac{\modulus{x_n - m_n}^2}{\sigma_1^2}}
+    = f_{\xi_1}(x_1) \dots f_{\xi_n}(x_n)
+\end{multline*}
+распадается в произведение нормальный плотностей и величины $\xi_1$, \dots, $\xi_n$ становится независимыми. В общем случае, из некоррелированности
+величин не следует их независимость, но если совместное распределение величини нормальное и они некоррелированы, тогда они становятся независимыми.
+
+Ещё более простую форму плотности можно получить приведением квадратичной формы в показателе к каноническому виду. Поскольку $K$ является эрмитовой,
+то у неё есть спектральное разложение:
+\[
+    K
+    = \conj{U} \Lambda U,
+\]
+где $U$ --- унитарная матрица собственных векторов и $\Lambda$ --- диагональная матрица собственных чисел
+\begin{gather*}
+    \conj{U} U = U \conj{U} = I, \\
+    \Lambda
+    = \begin{pmatrix}
+        \sigma_1^2 & \dots  & 0          \\
+        \vdots     & \ddots & \vdots     \\
+        0          & \dots  & \sigma_n^2
+    \end{pmatrix}
+\end{gather*}
+тогда обратная матрица:
+\[
+    \inverse{K}
+    = \conj{U} \inverse{\Lambda} U.
+\]
+В результате линейного преобразования
+\[
+    g(x)
+    = U (\xi - m)
+    \leftrightarrow
+    \inverse{g}(y)
+    = \conj{U} y + m
+\]
+образуется новый случайный вектор
+\[
+    \eta
+    = g(\xi)
+    = U (\xi - m),
+\]
+c плотностью вероятности
+\begin{multline*}
+    f_\eta(y)
+    = f_\xi (\inverse{g}(y)) \modulus{\pd{\inverse{g}(y)}{y}}
+    = f_\xi (\conj{U} y + m) \modulus{\conj{U}} = \\
+    %
+    = \frac{1}{(2 \pi)^\frac{n}{2} \sqrt{\modulus{\conj{U} \Lambda U}}} e^{-\frac{1}{2} \pconj{\conj{U} y + m - m} \conj{U} \inverse{\Lambda} U (\conj{U} y + m - m)} = \\
+    %
+    = \frac{1}{(2 \pi)^\frac{n}{2} \sqrt{\modulus{\conj{U}} \modulus{\Lambda} \modulus{U}}} e^{-\frac{1}{2} \conj{y} U \conj{U} \inverse{\Lambda} U \conj{U} y} = \\
+    %
+    = \frac{1}{(2 \pi)^\frac{n}{2} \sqrt{\modulus{\Lambda}}} e^{-\frac{1}{2} \conj{y} \inverse{\Lambda} y}
+    = \frac{1}{(2 \pi)^\frac{n}{2} \sqrt{\sigma_1^2 \dots \sigma_n^2}} e^{-\frac{1}{2} \left( \frac{\modulus{y_1}^2}{\sigma_1^2} + \dots + \frac{\modulus{y_n}^2}{\sigma_n^2} \right)} .
+\end{multline*}
+Форма плотности вероятности $f_\eta(y)$ называется \term{канонической}. Кстати, она распадается в произведение:
+\[
+    f_\eta(y)
+    = \frac{1}{\sqrt{2 \pi} \sigma_1} e^{-\frac{1}{2} \frac{\modulus{y_1}^2}{\sigma_1^2}}
+    \dots
+    \frac{1}{\sqrt{2 \pi} \sigma_n} e^{-\frac{1}{2} \frac{\modulus{y_n}^2}{\sigma_1^n}} ,
+\]
+откуда следует, что линейное преобразование
+\[
+    \eta = U \xi + m
+\]
+выполняет центрирование и декорреляцию компонент случайного вектора $\xi$, и следовательно, как мы уже выяснили, приводит к независимым случайным
+величинам $\eta$.
+
+Можно получить и ещё более простую форму плотности. В силу положительной определённости $K > 0$ все величины $\sigma_i > 0$, тогда можно взять матрицу
+\[
+    \Lambda^\frac{1}{2}
+    = \begin{pmatrix}
+        \sigma_1 & \dots  & 0          \\
+        \vdots     & \ddots & \vdots     \\
+        0          & \dots  & \sigma_n
+    \end{pmatrix}
+    ,
+    \Lambda^{-\frac{1}{2}}
+    = \begin{pmatrix}
+        \frac{1}{\sigma_1} & \dots  & 0          \\
+        \vdots     & \ddots & \vdots     \\
+        0          & \dots  & \frac{1}{\sigma_n}
+    \end{pmatrix}
+\]
+и определить ещё одно преобразование:
+\[
+    h(y) = \Lambda^{-\frac{1}{2}} y
+    \leftrightarrow
+    \inverse{h}(z) = \Lambda^\frac{1}{2} z,
+\]
+в результате которого образуется новый случайный вектор
+\[
+    \zeta
+    = h(\eta)
+    = \Lambda^{-\frac{1}{2}} \eta
+    = \Lambda^{-\frac{1}{2}} U \left( \xi + m \right)
+\]
+с плотностью вероятности:
+\begin{multline*}
+    f_\zeta(z)
+    = f_\eta \left( \Lambda^\frac{1}{2} z \right) \modulus{\pd{\inverse{h}(z)}{z}} = \\
+    %
+    = \frac{1}{(2 \pi)^\frac{n}{2} \sqrt{\modulus{\Lambda}}} e^{-\frac{1}{2} \conj{z} \pconj{\Lambda^\frac{1}{2}} \inverse{\Lambda} \Lambda^\frac{1}{2} z} \modulus{\Lambda^\frac{1}{2}} = \\
+    %
+    = \frac{1}{(2 \pi)^\frac{n}{2} \sqrt{\sigma_1^2 \dots \sigma_n^2}} e^{-\frac{1}{2} \conj{z} z} \modulus{\sigma_1 \dots \sigma_n}
+    = \frac{1}{(2 \pi)^\frac{n}{2}} e^{-\frac{1}{2} \left( \modulus{z_1}^2 + \dots + \modulus{z_n}^2 \right)}
+\end{multline*}
+
+Пусть случайный вектор $(\xi_1, \dots, \xi_n, \eta_1, \dots, \eta_m)$ имеет нормальное распределение, выделим в нём две части
+$\xi = \pvector{\xi}{1}{n}$, $\eta = \pvector{\eta}{1}{m}$ и отметим без доказательства следующие свойства нормального распределения:
+\begin{enumerate}
+    \item Маргинальные распределения $f_\xi(x)$ и $f_\eta(y)$ являются нормальными.
+    \item Условное распределение $f_{\xi | \eta}(x | y)$ является нормальным
+    \item Оптимальная в среднеквадратическом смысле оценка $\xi$ по $\eta$ будет совпадать с линейной оценкой:
+    \[
+        \widehat{\xi}
+        = \expectation{\xi}
+        + \covariance{\xi}{\eta}
+        \pinverse{\covariance{\eta}{\eta}}
+        \pecentered{\eta} .
+    \]
+\end{enumerate}
+
+\begin{example}
+Пусть вещественный случайный вектор $\xi = (\xi_1, \xi_2)$ имеет нормальное распределение $\gaussian{m}{K}$, где математическое ожидание
+\[
+    m
+    = \begin{pmatrix}
+        m_1 \\
+        m_2
+    \end{pmatrix} ,
+\]
+а ковариационная матрица
+\[
+    K
+    = \begin{pmatrix}
+        \covariance{\xi_1}{\xi_1} & \covariance{\xi_1}{\xi_2} \\
+        \covariance{\xi_2}{\xi_1} & \covariance{\xi_2}{\xi_2}
+    \end{pmatrix}
+    %
+    = \begin{pmatrix}
+        \sigma_1^2                    & \rho \sigma_1 \sigma_2 \\
+        \rho \sigma_1 \sigma_2 & \sigma_2^2
+    \end{pmatrix},
+\]
+и $\sigma_1$ и $\sigma_2$ --- среднеквадратические отклонения $\xi_1$ и $\xi_2$, а $\rho$ --- коэффициент корреляции, тогда определитель
+\[
+    \modulus{K}
+    = \sigma_1^2 \sigma_2^2 - \rho^2 \sigma_1^2 \sigma_2^2
+    = \sigma_1^2 \sigma_2^2 (1 - \rho^2) ,
+\]
+и обратная матрица
+\[
+    \inverse{K}
+    = \frac{1}{\modulus{K}}
+    \begin{pmatrix}
+        \sigma_2^2               & - \rho \sigma_1 \sigma_2 \\
+        - \rho \sigma_1 \sigma_2 & \sigma_1^2
+    \end{pmatrix}
+    = \frac{1}{1 - \modulus{\rho}^2}
+    \begin{pmatrix}
+        \frac{1}{\sigma_1^2}                    & - \frac{\rho}{\sigma_1 \sigma_2} \\
+        - \frac{\rho}{\sigma_1 \sigma_2} & \frac{1}{\sigma_2^2} ,
+    \end{pmatrix}
+\]
+а двумерная плотность нормального распределения:
+\[
+    f_{\xi_1, \xi_2}(x_1, x_2)
+    = \frac{1}{2 \pi \sigma_1 \sigma_2 \sqrt{1 - \rho^2}}
+    e^{-\frac{1}{2}
+    \frac{1}{1 - \rho^2}
+    \left(
+    \frac{(x_1 - m_1)^2}{\sigma_1^2}
+    - 2 \frac{\rho (x_1 - m_1) (x_2 - m_2)}{\sigma_1 \sigma_2}
+    + \frac{(x_2 - m_2)^2}{\sigma_2^2}
+    \right)
+    }
+\]
+\end{example}
+
+\subsection{Суммы}
+
+\subsubsection{Моменты}
+
+Пусть $\xi = \pvector{\xi}{1}{n}$ --- случайный вектор и $\alpha = \pvector{\alpha}{1}{n}$ --- постоянный вектор и
+\[
+    \zeta
+    = \alpha_1 \xi_1 + \dots + \alpha_n \xi_n
+\]
+--- линейная комбинация.
+
+Используя свойства линейности математическое ожидания, получим выражение для математического ожидания линейной кобинации:
+\[
+    \expectation{\zeta}
+    = \expectation{\alpha_1 \xi_1 + \dots + \alpha_n \xi_n}
+    = \alpha_1 \expectation{\xi_1} + \dots + \alpha_n \expectation{\xi_n}.
+\]
+Используя свойства ковариационной матрицы, получим дисперсию:
+\[
+    \variance{\zeta}
+    = \variance{\alpha_1 \xi_1 + \dots + \alpha_n \xi_n}
+    = \covariance{\alpha \xi}{ \alpha \xi}
+    = \alpha \covariance{\xi}{\xi} \alpha^*
+\]
+в виде квадратичной формы с ковариационной матрицей вектора $\xi$. Если компоненты случайного вектора $\xi$ попарно независимы, тогда
+\begin{gather*}
+    \covariance{\xi_i}{\xi_j} = 0, \\
+    i \neq j,
+\end{gather*}
+тогда ковариационная матрица является диагональной
+\[
+    \covariance{\xi}{\xi}
+    = \begin{pmatrix}
+        \variance{\xi_1} & 0                & \dots  & 0                \\
+        0                & \variance{\xi_2} & \dots  & 0                \\
+        \vdots           & \vdots           & \ddots & \vdots           \\
+        0                & 0                & \dots  & \variance{\xi_n}
+    \end{pmatrix},
+\]
+и квадратичная форма преобразуется в линейную комбинацию дисперсий:
+\[
+    \variance{\alpha_1 \xi_1 + \dots \alpha_n \xi_n}
+    = \modulus{\alpha_1}^2 \variance{\xi_1} + \dots + \modulus{\alpha_n}^2 \variance{\xi_n} .
+\]
+
+С остальными моментами дело обстоит куда как сложнее
+\begin{multline*}
+    \expectation{\zeta^n}
+    = \expectation{\left( \alpha_1 \xi_1 + \dots + \alpha_n \xi_n \right)^n}
+    = \expectation{\sum \limits_{k_1 + \dots + k_n = n} \frac{n!}{k_1! \dots k_n!} \alpha_1^{k_1} \xi_1^{k_1} \dots \alpha_n^{k_n} \xi_n^{k_n} } = \\
+    %
+    = \sum \limits_{k_1 + \dots + k_n = n} \frac{n!}{k_1! \dots k_n!} \alpha_1^{k_1} \dots \alpha_n^{k_n} \expectation{\xi_1^{k_1} \dots \xi_n^{k_n}} .
+\end{multline*}
+и если случайные величины $\xi_1$, \dots, $\xi_n$ независимы, тогда по мультипликативному свойству математического ожидания:
+\[
+    \expectation{\xi_1^{k_1} \dots \xi_n^{k_n}}
+    = \expectation{\xi_1^{k_1}} \dots \expectation{\xi_n^{k_n}} .
+\]
+
+\subsubsection{Композиция и свёртка}
+
+Распределение величины $\zeta$ определяется в сооветствии с правилами преобразования случайных векторов. Еесли $\xi$ --- дискретный случайный вектор,
+тогда нужно определить все возможные значения $c_i$ величины $\zeta$ и вычислить их вероятности:
+\[
+    \probability{\zeta = c_i}
+    = \sum \limits_{x: \alpha_1 x_1 + \dots + \alpha_n x_n = c_i} \probability{\xi = x} ,
+\]
+если $\xi$ --- непрерывный вектор, тогда нужно вычислить значения функции распределения $F_\zeta(z)$:
+\[
+    F_\zeta(z)
+    = \int \limits_{\alpha_1 x_1 + \dots + \alpha_n x_n < z} d F_\xi(x),
+\]
+
+Рассмотрим простой случай суммы двух величин:
+\[
+    \zeta = \xi + \eta ,
+\]
+где $(\xi, \eta)$ --- вещественный случайный вектор и $F_{\xi \eta}(x,y)$ --- его функция распределения:
+\[
+    F_{\xi \eta}(x,y) = \mu(\xi < x, \eta < y).
+\]
+Функция распределения $F_\zeta(z)$ суммы $\zeta$:
+\[
+    F_\zeta(z)
+    = \mu(\zeta < z)
+    = \mu(\xi + \eta < z)
+    = \iint \limits_{x + y < z} d F_{\xi \eta}(x,y) .
+\]
+С помощью индикаторной функции:
+\[
+    I[x+y < z](x,y)
+    = \left \{
+    \begin{array}{ll}
+        1, & x + y < z ,   \\
+        0, & x + y \ge z ,
+    \end{array}
+    \right .
+\]
+получим выражение для функции распределения
+\[
+    F_\zeta(z)
+    = \iint \limits_{\real[2]} I[x + y < z](x,y) d F_{\xi \eta}(x,y)
+\]
+Если случайные величины $\xi$ и $\eta$ являются независимыми, тогда:
+\[
+    F_{\xi \eta}(x,y) = F_\xi(x) \cdot F_\eta(y).
+\]
+где $F_\xi(x)$ --- функция распределения $\xi$ и $F_\eta(y)$ --- функция распределения $\eta$, и по теореме Фубини о равенстве кратного
+интеграла повторному:
+\begin{multline*}
+    F_\zeta(z)
+    = \int \limits_{-\infty}^\infty \left( \int \limits_{-\infty}^{\infty} I[x+y<z](x,y) d F_\eta(y) \right) d F_\xi(x) = \\
+    %
+    = \int \limits_{-\infty}^\infty \left( \int \limits_{-\infty}^{\infty} I[y<z-x](x,y) d F_\eta(y) \right) d F_\xi(x)
+    = \int \limits_{-\infty}^\infty \left( \int \limits_{-\infty}^{z-x} d F_\eta(y) \right) d F_\xi(x) = \\
+    %
+    = \int \limits_{-\infty}^\infty F_\eta(z-x) d F_\xi(x) ,
+\end{multline*}
+
+Таким образом,
+\[
+    F_\zeta(z)
+    = \int \limits_{-\infty}^\infty F_\eta(z-x) d F_\xi(x) .
+\]
+Аналочным образом, поменяв местами $x$ и $y$, получим выражение:
+\[
+    F_\zeta(z)
+    = \int \limits_{-\infty}^\infty F_\xi(z-y) d F_\eta(y) ,
+\]
+Полученные выражения называются \term{формулами композиции функций распределения}.
+
+Если $(\xi, \eta)$ --- абсолютно непрерывный случайный вектор и $f_{\xi \eta}(x,y)$ --- функция плотности вероятности, тогда:
+\[
+    F_\zeta(z)
+    = \iint \limits_{x+y<z} d F_{\xi \eta}
+    = \iint \limits_{x+y<z} f_{\xi \eta}(x,y) dxdy
+\]
+По теореме Фубуни представим кратный интеграл повторным, сделаем замену переменной, поменяем порядок интегрирования:
+\begin{multline*}
+    F_{\zeta}(z)
+    = \int \limits_{-\infty}^\infty \left( \int \limits_{-\infty}^{z-x} f_{\xi \eta}(x,y) dy \right) dx = \\
+    %
+    = \substitution{\begin{array}{c} y = t - x \\ dy = d t \end{array}}
+    = \int \limits_{-\infty}^\infty \left( \int \limits_{-\infty}^z f_{\xi \eta}(x,t - x) du \right) dx
+    = \int \limits_{-\infty}^z \left( \int \limits_{-\infty}^\infty f_{\xi \eta}(x,t - x) dx \right) du
+\end{multline*}
+В соответствии с определением функции плотности вероятности, выражение, полученное во внутреннем интеграле, является плотностью вероятности
+$f_\zeta(z)$ величины $\zeta$:
+\[
+    f_\zeta(t)
+    = \int \limits_{-\infty}^\infty f_{\xi \eta}(x,t - x) dx.
+\]
+Аналогичным образом, получим выражение:
+\[
+    f_\zeta(t)
+    = \int \limits_{-\infty}^\infty f_{\xi \eta}(t-y,y) dy.
+\]
+Обе формулы называются \term{формулами свёртки функций плотности вероятности}.
+
+\begin{example}
+    Пусть случайные величины $\xi$ и $\eta$ независимы и имеют равномерное распределение $\uniform{0}{1}$, случайная величина
+    \[
+        \zeta = \xi + \eta .
+    \]
+
+    Плотности $f_\xi(x)$ и $f_\eta(x)$ величин $\xi$ и $\eta$ одинаковы:
+    \[
+        f_\xi(x)
+        = f_\eta(x)
+        = \left\{
+        \begin{array}{cc}
+            1, & x \in [0, 1] ,    \\
+            0, & x \notin [0, 1] .
+        \end{array}
+        \right.
+    \]
+    Совместная плотность вероятности $f_{\xi \eta}(x,y)$ в силу независимости случайных величин $\xi$ и $\eta$:
+    \[
+        f_{\xi \eta}(x,y)
+        = f_\xi(x) \cdot f_\eta(y).
+    \]
+
+    Плотность вероятности $f_\zeta(z)$ случайной величины $\zeta$ определяется формулой свёртки:
+    \[
+        f_\zeta(z)
+        = \int \limits_{-\infty}^\infty f_\eta(z - x) f_\xi(x) dx ,
+    \]
+    где интегрируемая функция не обращается в ноль при условии, что обе плотности ненулевые:
+    \[
+        \left\{
+        \begin{array}{c}
+            f_\xi(x) \neq 0, \\
+            f_\eta(z - x) \neq 0 ,
+        \end{array}
+        \right.
+        \Leftrightarrow
+        \left\{
+        \begin{array}{c}
+            0 \le x \le 1, \\
+            0 \le z - x \le 1 ,
+        \end{array}
+        \right.
+        \Leftrightarrow
+        \left\{
+        \begin{array}{c}
+            0 \le x \le 1, \\
+            -1 \le x - z \le 0 ,
+        \end{array}
+        \right.
+        \Leftrightarrow
+        \left\{
+        \begin{array}{c}
+            0 \le x \le 1, \\
+            z - 1 \le x \le z .
+        \end{array}
+        \right.
+    \]
+\end{example}
+Получили два отрезка: $[0, 1]$ и $[z-1, z]$. Если $z < 0$ или $2 < z$, то отрезки не пересекаются, поэтому
+при всех значениях $x$ произведение $f_\eta(z - x) f_\xi(x)$ равно нулю, а если $0 \le z \le 2$, тогда:
+\[
+    \left\{
+    \begin{array}{c}
+        f_\xi(x) \neq 0, \\
+        f_\eta(z - x) \neq 0 ,
+    \end{array}
+    \right.
+    \Leftrightarrow
+    \left\{
+    \begin{array}{cc}
+        x \in [0, z],   & 0 \le z \le 1 , \\
+        x \in [z-1, 1], & 1 \le z \le 2 ,
+    \end{array}
+    \right.
+\]
+Таким образом:
+\[
+    f_\zeta(z)
+    = \left \{
+    \begin{array}{cc}
+        0,                                 & z < 0 ,         \\
+        \int \limits_0^z 1 \cdot 1 dx,     & 0 \le z \le 1 , \\
+        \int \limits_{z-1}^1 1 \cdot 1 dx, & 1 \le z \le 2 , \\
+        0,                                 & 2 < z
+    \end{array}
+    \right.
+    = \left \{
+    \begin{array}{cc}
+        0,     & z < 0 ,         \\
+        z,     & 0 \le z \le 1 , \\
+        2 - z, & 1 \le z \le 2 , \\
+        0,     & 2 < z
+    \end{array}
+    \right.
+\]
+Распределение $\zeta$ имеет треугольную плотность вероятности.
+
+\begin{example}
+    Пусть случайные величины $\xi_1$, \dots, $\xi_n$ независимы и имеют показательное распределение $\exponential{\lambda}$. Определим распределение
+    суммы:
+    \[
+        \zeta_n = \xi_1 + \dots + \xi_n.
+    \]
+
+    Все величины $\xi_i$ имеют одинаковую плотность вероятности
+    \[
+        f_1(z)
+        = \left\{
+        \begin{array}{cc}
+            \lambda e^{-\lambda x}, & x \ge 0 , \\
+            0,                      & x < 0 .
+        \end{array}
+        \right.
+    \]
+    Эта плотность из семейства гамма-распределений $\gammad{\alpha}{\beta}$ с плотностью вероятности:
+    \[
+        \gamma(x)
+        = \left \{
+        \begin{array}{cc}
+            \beta \frac{(\beta x)^{\alpha-1}}{\Gamma(\alpha)} e^{-\beta x}, & x \ge 0 , \\
+            0,                                                              & x < 0 .
+        \end{array}
+        \right.
+    \]
+    Плотность вероятности $f_1(z)$ получается при $\alpha=1$, $\beta = \lambda$.
+
+    Теперь установим по индукции, что случайные величины
+    \[
+        \zeta_k = \xi_1 + \dots + \xi_k \sim \gammad{k}{\lambda}
+    \]
+    имееют гамма-распределение $\gammad{k}{\lambda}$. При $k = 1$, как мы уже убедились
+    \[
+        \zeta_1 = \xi_1 \sim \gammad{1}{\lambda}.
+    \]
+    Представим случайную величину $\zeta_{k+1}$ в виде суммы:
+    \[
+        \zeta_{k+1} = \zeta_k + \xi_{k+1},
+    \]
+    где $\zeta_k \sim \gammad{k}{\lambda}$, а $\xi_{k+1} \sim \exponential{\lambda}$ и величины $\zeta_k$ и $\xi_{k+1}$ являются независимыми, поскольку
+    $\zeta_k$ является функцией только $\xi_1$, \dots, $\xi_k$, а они независимы с $\xi_{k+1}$, поэтому совместная плотность вероятности:
+    \[
+        f_{\zeta_k \xi_{k+1}}(z, x)
+        = f_k(z) \cdot f_1(x) ,
+    \]
+    тогда плотность вероятности $f_{k+1}(z)$ случайной величины $\xi_{k+1}$ определяется формулой свёртки:
+    \[
+        f_{k+1}(z)
+        = \int \limits_{-\infty}^\infty f_k(x) f_1(z - x) dx .
+    \]
+    Определим значения $x$, для которых произведение плотностней ненулевое:
+    \[
+        \left\{
+        \begin{array}{c}
+            f_1(x) \neq 0, \\
+            f_k(z - x) \neq 0 ,
+        \end{array}
+        \right.
+        \Leftrightarrow
+        \left\{
+        \begin{array}{c}
+            0 \le x, \\
+            0 \le z - x,
+        \end{array}
+        \right.
+        \Leftrightarrow
+        \left\{
+        \begin{array}{c}
+            0 \le x, \\
+            x \le z,
+        \end{array}
+        \right.
+    \]
+    Если $z < 0$, тогда нет значений $x$ при которых произведение плотностей ненулевое, поэтому интеграл равен нулю, а при $0 \le z$ значения $x \in [0, z]$, тогда
+    \begin{multline*}
+        \int \limits_{-\infty}^\infty f_k(x) f_1(z - x) dx
+        = \int \limits_0^z \lambda \frac{(\lambda x)^{k-1}}{\Gamma(k)} e^{-\lambda x} \cdot \lambda e^{-\lambda (z - x)} dx
+        = \int \limits_0^z \frac{\lambda^k x^{k-1} \lambda}{\Gamma(k)} e^{-\lambda x - \lambda z + \lambda x} dx = \\
+        %
+        = \frac{\lambda^{k+1}}{\Gamma(k)} e^{- \lambda z} \int \limits_0^z x^{k-1} dx
+        = \frac{\lambda^{k+1}}{\Gamma(k)} e^{- \lambda z} \valueof{\frac{x^k}{k}}_0^z
+        = \frac{\lambda^{k+1}}{\Gamma(k)} e^{- \lambda z} \frac{z^k}{k}
+        = \frac{\lambda^{k+1} z^k}{\Gamma(k) \cdot k} e^{- \lambda z}
+        = \lambda \frac{(\lambda z)^k}{\Gamma(k+1)} e^{- \lambda z}.
+    \end{multline*}
+    Таким образом, плотность вероятности
+    \[
+        f_{k+1}(z)
+        = \left \{
+        \begin{array}{cc}
+            \lambda \frac{(\lambda z)^k}{\Gamma(k+1)} e^{- \lambda z} , & 0 \le z \\
+            0,                                                          & z < 0 ,
+        \end{array}
+        \right.
+    \]
+    соответствует гамма-распределению $\gammad{k+1}{\lambda}$.
+
+    Таким образом, по индукции доказано, что все частничные суммы:
+    \[
+        \xi_1 + \dots + \xi_k \sim \gammad{k}{\lambda}
+    \]
+    имеют гамма-распределение $\gammad{k}{\lambda}$, которое называется распределением Эрланга порядка $k$.
+
+\end{example}
+
+\subsubsection{Независимость}
+
+Пусть $\xi_1$, \dots, $\xi_n$ являются независимыми действительными случайными величинами и
+\[
+    \zeta = \xi_1 + \dots + \xi_n.
+\]
+Характеристическая функция $\varphi_\zeta(t)$ случайной величины $\zeta$:
+\[
+    \varphi_\zeta(t)
+    = \expectation{e^{it\zeta}}
+    = \expectation{e^{it (\xi_1 + \dots + \xi_n)}}
+    = \expectation{e^{it \xi_1 + \dots + it \xi_n}}
+    = \expectation{e^{it \xi_1} \dots e^{it \xi_n}}
+\]
+Поскольку случайные величины $\xi_1$, \dots, $\xi_n$ являются независимыми, тогда случайные величины $e^{it\xi_1}$, \dots, $e^{it\xi_n}$ также являются
+независимыми, тогда в силу мультипликативного свойства математического ожидания:
+\[
+    \varphi_\zeta(t)
+    = \expectation{e^{it \xi_1}} \dots \expectation{e^{it \xi_n}}
+    = \varphi_{\xi_1}(t) \dots \varphi_{\xi_n}(t) ,
+\]
+где $\varphi_{\xi_i}(t)$ --- характеристические функции случайных величин $\xi_i$.
+
+Полученное равенство можно использовать для вычисления моментов и распределения суммы.
+
+\subsubsection{Кумулянтные функции}
+
+Выражение для характеристической функции суммы
+\[
+    \varphi_\zeta(t)
+    = \varphi_{\xi_1}(t) \dots \varphi_{\xi_n}(t) ,
+\]
+можно использовать для вычисления моментов суммы через производные характеристической функции:
+\[
+    \derivative{\varphi_\zeta}{p}(0)
+    = i^p \expectation{\zeta^p} ,
+\]
+но при дифференцировании произведения в правой части возникает большое количество слагаемых
+\[
+    \derivative{\varphi_\zeta}{p}(0)
+    = \sum \limits_{k_1 + \dots + k_n = p} \frac{p!}{k_1! \dots k_n!} \derivative{\varphi_{\xi_1}}{k_1}(0) \dots \derivative{\varphi_{\xi_n}}{k_n}(0)
+\]
+и это неудобно,
+поэтому равенство логарифмируют:
+\[
+    \ln \varphi_\zeta(t)
+    = \ln \varphi_{\xi_1}(t) + \dots + \ln \varphi_{\xi_n}(t) ,
+\]
+тогда в правой части появляется сумма, которую дифференцировать проще, чем произведение, но теперь у нас появлись логарифмы от характеристических функций.
+
+\begin{definition}
+    \term{Кумулянтная функция $\kappa(t)$ случайной величины $\xi$} --- это логарифм характеристической функции $\varphi(t)$ случайной величины $\xi$:
+    \[
+        \kappa(t)
+        = \ln \varphi(t)
+        = \ln \expectation{e^{it\xi}}.
+    \]
+\end{definition}
+Если у случайной величины конечны все абсолютные начальные моменты, тогда кумулянтная функция разлагается в ряд Маклорена:
+\[
+    \kappa(t)
+    = \sum_{p=0}^\infty \frac{(it)^p}{p!} \cumulant{p}
+\]
+и коэффициенты разложения $\cumulant{p}$ называются \term{кумулянтами порядка $p$}. Поскольку
+\[
+    \kappa(0)
+    = \ln \varphi(0)
+    = \ln 1
+    = 0,
+\]
+то в разложении всегда
+\[
+    \cumulant{0} = 0.
+\]
+Если для случайной величины $\xi$ абсолютный момент $\expectation{\modulus{\xi}^m} < \infty$ является конечным, тогда кумулянтная функция разлагается
+в сумму с остатком:
+\[
+    \kappa(t)
+    = \sum_{p=0}^m \frac{(it)^p}{p!} \cumulant{p} + \overline{o}(\modulus{t}^m) ,
+\]
+Кумулянты связаны с производными кумулянтной функции:
+\[
+    \derivative{\kappa}{p}(0)
+    = i^p \cumulant{p}.
+\]
+
+Возвращаемся к нашей сумме, как мы уже выяснили,
+\begin{gather*}
+    \ln \varphi_\zeta(t) = \ln \varphi_{\xi_1}(t) + \dots + \ln \varphi_{\xi_n}(t) , \\
+    \kappa_\zeta(t) = \kappa_{\xi_1}(t) + \dots + \kappa_{\xi_n}(t)
+\end{gather*}
+кумулянтная функция $\kappa_\zeta(t)$ суммы $\zeta$ независимых случайных величин является суммой кумулянтных функций $\kappa_{\xi_i}(t)$ слагаемых
+$\xi_i$. Отсюда мы получим равенство для производных, если они существуют, и их значений в нуле, которые связаны с кумулянтами:
+\begin{gather*}
+    \derivative{\kappa_\zeta}{p}(0) = \derivative{\kappa_{\xi_1}}{p}(0) + \dots + \derivative{\kappa_{\xi_n}}{p}(0) , \\
+    %
+    i^p \nu_\zeta^{(p)} = i^p \nu_{\xi_1}^{(p)} + \dots + i^p \nu_{\xi_n}^{(p)}, \\
+    %
+    \nu_\zeta^{(p)} = \nu_{\xi_1}^{(p)} + \dots + \nu_{\xi_n}^{(p)}.
+\end{gather*}
+
+Таким образом, кумулянты суммы являются суммой кумулянтов слагаемых и легко вычисляются, но нам нужны не кумулянты, а моменты.
+Теперь нам осталось только установить связь между кумулянтами $\nu_\xi^{(p)}$ и моментами $m_k$.
+
+Из определения кумулянтной функции, посчитаем первую производную:
+\begin{gather*}
+    \derivative{\kappa}{1}(t)
+    = \pderivative{\ln \varphi(t)}{1}
+    = \frac{\derivative{\varphi}{1}(t)}{\varphi(t)} , \\
+    %
+    \derivative{\kappa}{1}(t) \varphi(t) = \derivative{\varphi}{1}(t) .
+\end{gather*}
+Подставляя $t = 0$, получим:
+\begin{gather*}
+    \derivative{\kappa}{1}(t) \varphi(t) = \derivative{\varphi}{1}(t) , \\
+    %
+    \derivative{\kappa}{1}(0) \varphi(0) = \derivative{\varphi}{1}(0) , \\
+    %
+    i \cumulant{1} \cdot 1 = i \imoment{1} \\
+    %
+    \cumulant{1} = \imoment{1} .
+\end{gather*}
+Первый кумулянт --- это математическое ожидание.
+
+Для получения других кумулятов нужно производить дифференцирование, используя в левой части формулу Лейбница для производной произведения:
+\begin{gather*}
+    \pderivative{\derivative{\kappa}{1}(t) \varphi(t)}{n} = \pderivative{\derivative{\varphi}{1}(t)}{n} , \\
+    \sum \limits_{p=0}^n C_n^m \derivative{\kappa}{1 + p}(t) \derivative{\varphi}{n-p}(t) = \derivative{\varphi}{1+n}(t) .
+\end{gather*}
+Теперь подставляя $t=0$:
+\begin{gather*}
+    \sum \limits_{p=0}^n C_n^p \derivative{\kappa}{1 + p}(0) \derivative{\varphi}{n-p}(0) = \derivative{\varphi}{1+n}(0) , \\
+    \sum \limits_{p=0}^n C_n^p i^{1+p} \cumulant{1 + p} i^{n-p} \imoment{n-p} = i^{1+n} \imoment{1+n} , \\
+    \sum \limits_{p=0}^n C_n^p \cumulant{1 + p} \imoment{n-p} = \imoment{1+n} .
+\end{gather*}
+При $n=1$
+\begin{gather*}
+    \cumulant{1} \imoment{1} + \cumulant{2} \imoment{0} = \imoment{2} , \\
+    \cumulant{1} \imoment{1} + \cumulant{2} = \imoment{2} , \\
+    \left.
+    \begin{array}{c}
+        \cumulant{1}^2 + \cumulant{2} = \imoment{2}
+    \end{array}
+    \right|
+    \begin{array}{c}
+        \cumulant{2} = \imoment{2} - \imoment{1}^2 = \cmoment{2}
+    \end{array}
+\end{gather*}
+Второй кумулянт ---- дисперсия.
+
+При $n = 2$:
+\begin{gather*}
+    \cumulant{1} \imoment{2} + 2 \cumulant{2} \imoment{1} + \cumulant{3} \imoment{0} = \imoment{3} , \\
+    %
+    \begin{array}{c}
+        \cumulant{1} (\cumulant{1}^2 + \cumulant{2}) + 2 \cumulant{2} \cumulant{1} + \cumulant{3} = \imoment{3} , \\
+        \cumulant{1}^3 + 3 \cumulant{2} \cumulant{1} + \cumulant{3} = \imoment{3}
+    \end{array}
+    \left|
+    \begin{array}{c}
+        \cumulant{3} = \imoment{3} - \cumulant{1} \imoment{2} - 2 \cumulant{2} \imoment{1} ,                  \\
+        \cumulant{3} = \imoment{3} - \imoment{1} \imoment{2} - 2 (\imoment{2} - \imoment{1}^2) \imoment{1} ,  \\
+        \cumulant{3} = \imoment{3} - 3 \imoment{2} \imoment{1} + 2 \imoment{1}^3 ,                            \\
+        \cumulant{3} = \imoment{3} - 3 \imoment{2} \imoment{1} + 3 \imoment{1} \imoment{1}^2 - \imoment{1}^3, \\
+        \cumulant{3} = \cmoment{3}
+    \end{array}
+    \right.
+\end{gather*}
+Кумулянт третьего порядка --- центральный момент третьего порядка.
+
+При $n=3$:
+\[
+    \cumulant{1} \imoment{3} + 3 \cumulant{2} \imoment{2} + 3 \cumulant{3} \imoment{1} + \cumulant{4} \imoment{0} = \imoment{4} , \\
+\]
+Откуда
+\begin{gather*}
+    \cumulant{1} (\cumulant{1}^3 + 3 \cumulant{2} \cumulant{1} + \cumulant{3}) + 3 \cumulant{2} (\cumulant{2} + \cumulant{1}^2) + 3 \cumulant{3} \cumulant{1} + \cumulant{4} = \imoment{4} \\
+    \cumulant{1}^4 + 3 \cumulant{2} \cumulant{1}^2 + \cumulant{3} \cumulant{1} + 3 \cumulant{2}^2 + 3 \cumulant{2} \cumulant{1}^2 + 3 \cumulant{3} \cumulant{1} + \cumulant{4} = \imoment{4} \\
+    \cumulant{1}^4 + 6 \cumulant{2} \cumulant{1}^2 + 3 \cumulant{2}^2 + 4 \cumulant{3} \cumulant{1} + \cumulant{4} = \imoment{4} \\
+\end{gather*}
+и
+\begin{align*}
+    \cumulant{4} & = \imoment{4} - \cumulant{1} \imoment{3} - 3 \cumulant{2} \imoment{2} - 3 \cumulant{3} \imoment{1} ,                                                                                                               \\
+    \cumulant{4} & = \imoment{4} - \imoment{1} \imoment{3} - 3 (\imoment{2} - \imoment{1}^2) \imoment{2} - 3 (\imoment{3} - 3 \imoment{2} \imoment{1} + 2 \imoment{1}^3) \imoment{1} ,                                                \\
+    \cumulant{4} & = \imoment{4} - \imoment{1} \imoment{3} - 3 \imoment{2}^2 + 3 \imoment{2} \imoment{1}^2 - 3 \imoment{3} \imoment{1} + 9 \imoment{2} \imoment{1}^2 - 6 \imoment{1}^4 ,                                              \\
+    \cumulant{4} & = \imoment{4} - 4 \imoment{1} \imoment{3} - 3 \imoment{2}^2 + 12 \imoment{2} \imoment{1}^2 - 6 \imoment{1}^4,                                                                                                      \\
+    \cumulant{4} & = \imoment{4} - 4 \imoment{1} \imoment{3} + 12 \imoment{2} \imoment{1}^2 - 6 \imoment{1}^4 - 3 \imoment{2}^2,                                                                                                      \\
+    \cumulant{4} & = \imoment{4} - 4 \imoment{1} \imoment{3} + 6 \imoment{2} \imoment{1}^2 - 3 \imoment{1}^4 - 3 \imoment{2}^2 + 6 \imoment{2} \imoment{1}^2 - 3 \imoment{1}^4,                                                       \\
+    \cumulant{4} & = \imoment{4} - 4 \imoment{3} \imoment{1} + 6 \imoment{2} \imoment{1}^2 - 4 \imoment{1} \imoment{1}^3 + \imoment{1}^4 - 3 ( \imoment{2} - \imoment{1}^2 )^2,                                                       \\
+    \cumulant{4} & = \underbrace{\imoment{4} - 4 \imoment{3} \imoment{1} + 6 \imoment{2} \imoment{1}^2 - 4 \imoment{1} \imoment{1}^3 + \imoment{1}^4}_{\cmoment{4}} - 3 ( \underbrace{\imoment{2} - \imoment{1}^2}_{\cmoment{2}} )^2, \\
+    \cumulant{4} & = \cmoment{4} - 3 \cmoment{2}^2 .
+\end{align*}
+Отсюда коэффициент эксцесса --- это нормированный кумулянт 4-го порядка:
+\[
+    \gamma_4
+    = \frac{\cmoment{4}}{\cmoment{2}^2} - 3
+    = \frac{\cumulant{4} + 3 \cmoment{2}^2}{\cmoment{2}^2} - 3
+    = \frac{\cumulant{4}}{\cmoment{2}^2} + 3 - 3
+    = \frac{\cumulant{4}}{\cmoment{2}^2}.
+\]
+
+При линейном преобразовании случайных величин
+\[
+    \eta = a \xi + b,
+\]
+характеристическая функция $\varphi_\eta(t)$ случайной величины $\eta$ выражается через характеристическую функцию $\varphi_\xi(t)$ случайной
+величины $\xi$:
+\[
+    \varphi_\eta(t) = \varphi_\xi(a t) e^{ibt} ,
+\]
+тогда кумулянтная функция $\kappa_\eta(t)$ выражается через кумулянтную функцию $\kappa_\xi(t)$ путём логарифмирования равенства:
+\begin{gather*}
+    \ln \varphi_\eta(t)
+    = \ln \left( \varphi_\xi (a t) e^{ibt} \right)
+    = \ln \varphi_\xi (a t) + i b t, \\
+    %
+    \kappa_\eta(t) = \kappa_\xi(at) + i b t,
+\end{gather*}
+тогда первый кумулянт:
+\begin{gather*}
+    \derivative{\kappa_\eta}{1}(t) = a \derivative{\kappa_\xi}{1}(at) + i b , \\
+    \derivative{\kappa_\eta}{1}(0) = a \derivative{\kappa_\xi}{1}(0) + i b , \\
+    i \kappa_\eta^{(1)} = a i \kappa_\xi^{(1)} + i b, \\
+    \kappa_\eta^{(1)} = a \kappa_\xi^{(1)} + b,
+\end{gather*}
+является линейным преобразованием, а остальные кумулянты $n \ge 2$:
+\begin{gather*}
+    \derivative{\kappa_\eta}{n}(t) = a^n \derivative{\kappa_\xi}{n}(at), \\
+    \derivative{\kappa_\eta}{n}(0) = a^n \derivative{\kappa_\xi}{n}(0) , \\
+    i^n \kappa_\eta^{(n)} = a^n i^n \kappa_\xi^{(n)}, \\
+    \kappa_\eta^{(n)} = a^n \kappa_\xi^{(n)}
+\end{gather*}
+являются однородными по $a$, но не содержат $b$, поэтому не изменяются при изменении коэффициента $b$, то есть инвариантны относительно $b$,п
+поэтому кумулянты иногда называют \term{семиинвариантами} или \term{полуинвариантами}.
+
+\begin{example}
+    У случайной величины, имеющей номальной распределение $\gaussian{m}{\sigma^2}$, характеристическая функция:
+    \[
+        \varphi(t)
+        = e^{itm - \frac{1}{2} t^2 \sigma^2},
+    \]
+    поэтому кумулянтная функция:
+    \[
+        \kappa(t)
+        = \ln \varphi(t)
+        = itm - \frac{1}{2} t^2 \sigma^2
+        = \frac{it}{1!} m + \frac{(it)^2}{2} \sigma^2,
+    \]
+    откуда следует, что ненулевыми являются только первые два кумулянта
+    \begin{gather*}
+        \cumulant{1} = m, \\
+        \cumulant{2} = \sigma^2, \\
+        \cumulant{2+p} = 0 ,
+    \end{gather*}
+    а эксцесс нормального распределения --- ноль:
+    \[
+        \gamma_4
+        = \frac{\cumulant{4}}{\cmoment{2}^2}
+        = 0 .
+    \]
+\end{example}
+
+\begin{example}
+    У случайной величины, имеющей распределение Пуассона $\poisson{\lambda}$, характеристическая функция:
+    \[
+        \varphi(t)
+        = e^{\lambda (e^{it} - 1)},
+    \]
+    а кумулянтная функция:
+    \[
+        \kappa(t)
+        = \ln \varphi(t)
+        = \lambda (e^{it} - 1)
+        = \lambda \left( \sum \limits_{p=0}^\infty \frac{(it)^p}{p!} - 1 \right)
+        = \lambda \sum \limits_{p=\textcolor{red}{1}}^\infty \frac{(it)^p}{p!}
+        = \sum \limits_{p=1}^\infty \frac{(it)^p}{p!} \lambda,
+    \]
+    откуда следует, что все кумулянты равны параметру распределения:
+    \[
+        \cumulant{p} = \lambda .
+    \]
+    и мы легко находим центральные моменты:
+    \begin{align*}
+        \cmoment{2} & = \cumulant{2} = \lambda,                                  \\
+        \cmoment{3} & = \cumulant{3} = \lambda,                                  \\
+        \cmoment{4} & = \cumulant{4} + 3 \cmoment{2}^2 = \lambda + 3 \lambda^2 .
+    \end{align*}
+\end{example}
+
+
+\subsubsection{Распределение}
+
+Равенство для характиристической функции суммы:
+\[
+    \varphi_\zeta(t)
+    = \expectation{e^{it \xi_1}} \dots \expectation{e^{it \xi_n}}
+    = \varphi_{\xi_1}(t) \dots \varphi_{\xi_n}(t) ,
+\]
+можно использовать для определения распределения случайной величины суммы $\zeta$: нужно найти характеристические функции слагаемых $\varphi_{\xi_i}$
+прямым преобразованием Фурье, потом взять их произведение, и выполнить обратное преобразование Фурье, чтобы получить распределение случайной
+величины суммы $\zeta$.
+
+\begin{example}
+    Пусть случайные величины $\xi_1$, \dots, $\xi_n$ являются независимыми и имеют стандартное нормальное распределение $\gaussian{0}{1}$.
+    Рассмотрим сумму квадратов величин:
+    \[
+        \zeta_n = \xi_1^2 + \dots + \xi_n^2.
+    \]
+    У всех величин $\xi_k$ одинаковая плотность вероятности:
+    \[
+        f_\xi(x)
+        = \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} x^2},
+    \]
+    поэтому у всех квадратов величин $\xi_k^2$ тоже одинаковая плотность вероятности $f_{\xi^2}(x)$:
+    \begin{multline*}
+        f_{\xi^2}(x)
+        = f_\xi(-\sqrt{x}) \modulus{- \frac{1}{2 \sqrt{x}}} + f_\xi(\sqrt{x}) \modulus{\frac{1}{2 \sqrt{x}}} = \\
+        %
+        = \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} (- \sqrt{x})^2} \frac{1}{2 \sqrt{x}} + \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} (\sqrt{x})^2} \frac{1}{2 \sqrt{x}}
+        = \frac{1}{\sqrt{2 \pi} \sqrt{x}} e^{-\frac{1}{2} x} = \\
+        %
+        = \frac{ x^{-\frac{1}{2}}}{\sqrt{2} \sqrt{\pi}} e^{-\frac{1}{2} x}
+        = \frac{\sqrt{2}}{2} \frac{x^{- \frac{1}{2}}}{\sqrt{\pi}} e^{-\frac{1}{2} x}
+        = \frac{1}{2} \frac{ \left( \frac{1}{2} \right)^{-\frac{1}{2}} x^{- \frac{1}{2}}}{\sqrt{\pi}} e^{-\frac{1}{2} x}
+        = \frac{1}{2} \frac{ \left( \frac{1}{2} x \right)^{-\frac{1}{2}}}{\sqrt{\pi}} e^{-\frac{1}{2} x}
+        = \frac{1}{2} \frac{\left( \frac{1}{2} x \right)^{\frac{1}{2} - 1}}{\Gamma \left(\frac{1}{2} \right)} e^{-\frac{1}{2} x} .
+    \end{multline*}
+    Заметим, что плотность $f_{\xi^2}(x)$ соответствует гамма-распределению $\gammad{\frac{1}{2}}{\frac{1}{2}}$.
+
+    Найдём характеристическую функцию $\varphi_\gamma(t)$ общего гамма-распределения $\gammad{\alpha}{\beta}$:
+    \begin{multline*}
+        \varphi_\gamma(t)
+        = \int \limits_{-\infty}^\infty e^{itx} p_\xi(x) dx
+        = \int \limits_0^\infty e^{itx} \beta \frac{(\beta x)^{\alpha-1}}{\Gamma(\alpha)} e^{- \beta x} dx
+        = \frac{\beta^\alpha}{\Gamma(\alpha)} \int \limits_0^\infty x^{\alpha-1} e^{- \left ( \beta - it \right ) x} dx = \\
+        %
+        = \frac{\beta^\alpha}{\Gamma(\alpha)} \int \limits_0^\infty \frac{\left ( \beta - it \right )^{\alpha-1}}{\left ( \beta - it \right )^{\alpha-1}} x^{\alpha-1} e^{- \left ( \beta - it \right ) x} dx = \\
+        %
+        = \frac{\beta^\alpha}{\Gamma(\alpha)} \frac{1}{\left ( \beta - it \right )^{\alpha-1}} \int \limits_0^\infty \left ( \left ( \beta - it \right ) x \right )^{\alpha-1} e^{- (\beta - it) x} dx = \\
+        %
+        = \frac{\beta^\alpha}{\Gamma(\alpha)} \frac{1}{\left ( \beta - it \right )^{\alpha-1}} \int \limits_0^\infty \left ( \left ( \beta - it \right ) x \right )^{\alpha-1} e^{- (\beta - it) x} \frac{d \left ( \beta - it \right )x}{\beta - it} = \\
+        %
+        = \frac{\beta^\alpha}{\Gamma(\alpha)} \frac{1}{\left ( \beta - it \right )^{\alpha-1}} \frac{1}{\left ( \beta - it \right )} \int \limits_0^\infty \left ( \left ( \beta - it \right ) x \right )^{\alpha-1} e^{- (\beta - it) x} d \left ( \beta - it \right )x = \\
+        %
+        = \frac{\beta^\alpha}{\Gamma(\alpha)} \frac{1}{\left ( \beta - it \right )^\alpha} \cdot \Gamma(\alpha)
+        = \frac{\beta^\alpha}{\left ( \beta - it \right )^\alpha}
+        = \left( \frac{\beta}{\beta - it} \right)^\alpha
+        = \left( \frac{1}{1 - \frac{it}{\beta}} \right)^\alpha
+        = \left ( 1 - \frac{i t}{\beta} \right )^{-\alpha} .
+    \end{multline*}
+    Поскольку $\xi_k^2 \sim \gammad{\frac{1}{2}}{\frac{1}{2}}$, то у одной случайной величины $\xi_k^2$ характеристическая функция:
+    \[
+        \varphi_{\xi^2}(t)
+        = \left(1 - 2 i t\right)^{-\frac{1}{2}} .
+    \]
+    Поскольку случайные величины $\xi_1$, \dots, $\xi_n$ независимы, то их квадраты $\xi_1^2$, \dots, $\xi_n^2$ тоже являются независимыми, поэтому
+    характеристическая функция суммы $\zeta_n$:
+    \[
+        \psi_n(t)
+        = \varphi_{\xi^2}(t) \dots \varphi_{\xi^2}(t)
+        = \left( \varphi_{\xi^2}(t) \right)^n
+        = \left(1 - 2 i t\right)^{-\frac{n}{2}} .
+    \]
+    Заметим, что характеристическая функция $\psi_n(t)$ совпадает с характеристической функцией гамма-распределения $\gammad{\frac{n}{2}}{\frac{1}{2}}$,
+    отсюда следует, что сумма $\zeta$ имеет гамма-распределение $\gammad{\frac{n}{2}}{\frac{1}{2}}$ с плотностью вероятности:
+    \[
+        f_{\zeta_n}(x)
+        = \left\{
+        \begin{array}{cc}
+            \frac{1}{2} \frac{\left( \frac{1}{2} x \right)^{-\frac{1}{2}}}{\Gamma \left( \frac{n}{2} \right)} e^{-\frac{1}{2} x}, & x \ge 0, \\
+            0,                                                                                                                               \\ x < 0 .
+        \end{array}
+        \right.
+    \]
+    Такое распределение называется $\chi$-квадрат распределение с $n$ степенями свободы, им обладает сумма квадратов независимых случайных величин,
+    имеющих стандартное нормальное распределение:
+    \[
+        \xi_1^2 + \dots + \xi_n^2 \sim \chi^2(n) .
+    \]
+\end{example}
+
+Попутно в этом примере нам попался один интересный результат. Оказывается, что если $\gamma_1$, \dots, $\gamma_n$ независимые случайные величины,
+имеющие гамма-распределения $\gammad{\alpha_k}{\beta}$ соответственно, тогда их характеристические функции:
+\[
+    \varphi_k(t)
+    = \left(1 - \frac{i t}{\beta} \right)^{\alpha_k} ,
+\]
+тогда у их суммы
+\[
+    \zeta_n
+    = \gamma_1 + \dots + \gamma_n
+\]
+характеристическая функция:
+\[
+    \psi_n(t)
+    = \varphi_1(t) \dots \varphi_n(t)
+    = \left(1 - \frac{i t}{\beta} \right)^{\alpha_1}  \dots \left(1 - \frac{i t}{\beta} \right)^{\alpha_n}
+    = \left(1 - \frac{i t}{\beta} \right)^{\alpha_1 + \dots + \alpha_n},
+\]
+и значит сумма тоже имеет гамма-распределение:
+\[
+    \zeta_n \sim \gammad{\alpha_1 + \dots + \alpha_n}{\beta} .
+\]
+
+Таким образом, в результате суммирования независимых случайных величин, имеющих гамма-распределения с одинаковым параметром $\beta$,
+снова получается случайная величина с гамма-распределением. Такое свойство семества распределений называется \term{композиционной устойчивостью}.
+Оказывается, что семейство гамма-распределений не единственное семейство, обладающее таким свойством, композиционной устойчивостью обладают, например,
+семейства биномиальных распределений, нормальных распределений и распределений Пуассона.
+
+\begin{example}
+    Пусть случайные величины $\xi_1$, \dots, $\xi_n$ независимы и каждая имеет распределение Пуассона:
+    \[
+        \xi_k \sim \poisson{\lambda_k}.
+    \]
+    Найдём распределение суммы:
+    \[
+        \zeta_n = \xi_1 + \dots + \xi_n .
+    \]
+
+    Характеристическая функция $\varphi_k(t)$ случайной величины $\xi_k$:
+    \[
+        \varphi_k(t)
+        = e^{\lambda_k (e^{it} - 1)}
+    \]
+    В силу независимости случайных величины $\xi_k$ характеристическая функция $\psi_n(t)$ их суммы $\zeta_n$:
+    \[
+        \psi_n(t)
+        = \varphi_1(t) \dots \varphi_n(t)
+        = e^{\lambda_1 (e^{it} - 1)} \dots e^{\lambda_n (e^{it} - 1)}
+        = e^{(\lambda_1 + \dots + \lambda_n) (e^{it} - 1)} ,
+    \]
+    и она соответсвует характеристической функции распределения Пуассона $\poisson{\lambda_1 + \dots + \lambda_n}$.
+\end{example}
+
+\subsubsection{Случайное количество}
+
+Пусть $\sequence{\xi}{i}{1}{\infty}$ --- последовательность случайный величин, $\nu$ --- случайная величина, принимающая целые и неотрицательные значения.
+Определим случайную величину суммы случайного количества слагаемых:
+\[
+    \zeta(\omega)
+    = \sum_{k=1}^{\nu(\omega)} \xi_i(\omega)
+    = \left \{
+    \begin{array}{cl}
+        \xi_1(\omega) + \dots + \xi_\nu(\omega), & \nu(\omega) \ge 1 , \\
+        0,                                       & \nu(\omega) = 0 .
+    \end{array}
+    \right .
+\]
+
+\begin{statement}{числовые характеристики суммы}
+    Если
+    \begin{enumerate}
+        \item случайные величины $\nu$ и $\xi_n$ являются независимыми,
+        \item случайные величины $\xi_i \in \mathcal{L}^1$ и имеют одинаковое математическое ожидание, $\expectation{\xi_i} = \expectation{\xi_1}$,
+    \end{enumerate}
+    тогда
+    \[
+        \expectation{\zeta} = \expectation{\nu} \cdot \expectation{\xi_1} .
+    \]
+    Если дополнительно
+    \begin{enumerate}[resume]
+        \item случайные величины $\xi_i \in \mathcal{L}^2$ и имеют одинаковый второй абсолютный моммент, $\expectation{\modulus{\xi_i}^2} = \expectation{\modulus{\xi_1}^2}$,
+        \item случайные величины $\xi_i$ попарно независимы,
+    \end{enumerate}
+    тогда
+    \[
+        \variance{\zeta} = \expectation{\nu} \variance{\xi_1} + \variance{\nu} \modulus{\expectation{\xi_1}}^2 .
+    \]
+    \proof
+    \begin{enumerate}
+        \item Вычислим математическое ожидание с помощью условного математического ожидания:
+              \[
+                  \expectation{\zeta}
+                  = \expectation{\cexpectation{\zeta}{\nu}}
+                  = \expectation{\cexpectation{\xi_1 + \dots + \xi_\nu}{\nu}}
+                  = \expectation{\cexpectation{\xi_1}{\nu} + \dots + \cexpectation{\xi_\nu}{\nu}} .
+              \]
+              Поскольку случайные величины $\xi$ и $\nu$ являются независимыми, то:
+              \[
+                  \cexpectation{\xi_i}{\nu} = \expectation{\xi_i} ,
+              \]
+              тогда
+              \[
+                  \expectation{\zeta}
+                  = \expectation{\expectation{\xi_1} + \dots + \expectation{\xi_\nu}}
+                  = \expectation{\nu \cdot \expectation{\xi_1}}
+                  = \expectation{\nu} \cdot \expectation{\xi_1}.
+              \]
+        \item Выразим дисперсию через абсолютные моменты:
+              \[
+                  \variance{\zeta}
+                  = \expectation{\modulus{\zeta}^2} - \modulus{\expectation{\zeta}}^2 .
+              \]
+              Вычислим второй момент с помощью условного математического ожидания:
+              \begin{multline*}
+                  \expectation{\modulus{\zeta}^2}
+                  = \expectation{\zeta \overline{\zeta}}
+                  = \expectation{\cexpectation{\zeta \overline{\zeta}}{\nu}}
+                  = \expectation{\cexpectation{(\xi_1 + \dots + \xi_\nu) \overline{(\xi_1 + \dots + \xi_\nu)}}{\nu}} = \\
+                  %
+                  = \expectation{\cexpectation{(\xi_1 + \dots + \xi_\nu) (\overline{\xi_1} + \dots + \overline{\xi_\nu})}{\nu}} = \\
+                  %
+                  = \expectation{\cexpectation{\sum_{i=1}^\nu \sum_{j=1}^\nu \xi_i \overline{\xi_j}}{\nu}}
+                  = \expectation{\sum_{i=1}^\nu \sum_{j=1}^\nu \cexpectation{\xi_i \overline{\xi_j}}{\nu}}
+              \end{multline*}
+              Поскольку пары случайных величин $\xi_i$ и $\nu$ и $\xi_j$ и $\nu$ являются независимыми, то произведение $\xi_i \overline{\xi_j}$ и $\nu$
+              тоже являются независимыми случайными величинами, тогда:
+              \[
+                  \cexpectation{\xi_i \overline{\xi_j}}{\nu}
+                  = \expectation{\xi_i \overline{\xi_j}} ,
+              \]
+              и в силу независимости случайных величин $\xi_i$ и $\xi_j$:
+              \[
+                  i \neq j:
+                  \expectation{\xi_i \overline{\xi_j}}
+                  = \expectation{\xi_i} \expectation{\overline{\xi_j}} ,
+              \]
+              тогда
+              \begin{multline*}
+                  \expectation{\modulus{\zeta}^2}
+                  = \expectation{\sum_{i=1}^\nu \sum_{j=1}^\nu \expectation{\xi_i \overline{\xi_j}}}
+                  = \expectation{\sum_{i=1}^\nu \expectation{\xi_i \overline{\xi_i}} + \sum_{i=1}^\nu \sum_{j \neq i}^\nu \expectation{\xi_i} \expectation{\overline{\xi_j}}} = \\
+                  %
+                  = \expectation{\sum_{i=1}^\nu \expectation{\modulus{\xi_i}^2} + \sum_{i=1}^\nu \sum_{j \neq i}^\nu \expectation{\xi_i} \expectation{\overline{\xi_j}}}
+                  = \expectation{\nu \expectation{\modulus{\xi_1}^2} + \nu (\nu - 1) \expectation{\xi_1} \expectation{\overline{\xi_1}}} = \\
+                  %
+                  = \expectation{\nu \expectation{\modulus{\xi_1}^2} + (\nu^2 - \nu) \modulus{\expectation{\xi_1}}^2}
+                  = \expectation{\nu} \expectation{\modulus{\xi_1}^2} + (\expectation{\nu^2} - \expectation{\nu}) \modulus{\expectation{\xi_1}}^2.
+              \end{multline*}
+              Таким образом, дисперсия:
+              \begin{multline*}
+                  \variance{\zeta}
+                  = \expectation{\nu} \expectation{\modulus{\xi_1}^2} + (\expectation{\nu^2} - \expectation{\nu}) \modulus{\expectation{\xi_1}}^2
+                  - \modulus{\expectation{\nu} \expectation{\xi_1}}^2 = \\
+                  %
+                  = \expectation{\nu} \expectation{\modulus{\xi_1}^2} + \expectation{\nu^2} \modulus{\expectation{\xi_1}}^2 - \expectation{\nu} \modulus{\expectation{\xi_1}}^2
+                  - \expectation{\nu}^2 \modulus{\expectation{\xi_1}}^2 = \\
+                  %
+                  = \expectation{\nu} ( \expectation{\modulus{\xi_1}^2} - \modulus{\expectation{\xi_1}}^2 )
+                  + ( \expectation{\nu^2} - \expectation{\nu}^2 ) \modulus{\expectation{\xi_1}}^2 = \\
+                  = \expectation{\nu} \variance{\xi_1} + \variance{\nu} \modulus{\expectation{\xi_1}}^2
+              \end{multline*}
+    \end{enumerate}
+\end{statement}
 
 
 

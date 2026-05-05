@@ -2940,14 +2940,14 @@ $G_\xi(s)$ в ряд Лорана.
     Теперь мы хотели бы вычислять производные
     \[
         G_\xi^{(n)}(s)
-        = \derivative{\sum \limits_{k=0}^\infty p_k s^k}{n}
-        \rightarrow \sum \limits_{k=0}^\infty \derivative{p_k s^k}{n}
+        = \pderivative{\sum \limits_{k=0}^\infty p_k s^k}{n}
+        \rightarrow \sum \limits_{k=0}^\infty \pderivative{p_k s^k}{n}
     \]
     путём вычисления ряда, составленного из производных. Посмотрим, как устроен этот ряд:
     \begin{multline*}
-        \sum \limits_{k=0}^\infty \derivative{p_k s^k}{n}
-        = \sum \limits_{k=0}^\infty p_k \derivative{s^k}{n}
-        = \sum \limits_{k=0}^{n-1} p_k \underbrace{\derivative{s^k}{n}}_0 + \sum \limits_{k=\textcolor{red}{n}}^\infty p_k \derivative{s^k}{n} = \\
+        \sum \limits_{k=0}^\infty \pderivative{p_k s^k}{n}
+        = \sum \limits_{k=0}^\infty p_k \pderivative{s^k}{n}
+        = \sum \limits_{k=0}^{n-1} p_k \underbrace{\pderivative{s^k}{n}}_0 + \sum \limits_{k=\textcolor{red}{n}}^\infty p_k \pderivative{s^k}{n} = \\
         %
         = \sum \limits_{k=n}^\infty p_k \underbrace{k(k-1)\dots(k-n+1)}_{k^{[n]}} s^{k-n}
         = \sum \limits_{k=n}^\infty p_k k^{[n]} s^{k-n}
@@ -2976,7 +2976,7 @@ $G_\xi(s)$ в ряд Лорана.
     где использовались неравенства $p_k \le 1$ и $k^{[n]} \le k^n$. В силу мажорируемости сходящися числовым рядом исходный функциональный ряд
     из производных
     \[
-        \sum \limits_{k=0}^\infty \derivative{p_k s^k}{n}
+        \sum \limits_{k=0}^\infty \pderivative{p_k s^k}{n}
         = \frac{1}{s^n} \sum \limits_{k=n}^\infty p_k k^{[n]} s^k
     \]
     сходится абсолютно и равномерно внутри любого круга $C(r)$ радиуса $r < 1$.
@@ -2984,7 +2984,7 @@ $G_\xi(s)$ в ряд Лорана.
     Теперь мы можем доказать справедливость равенства
     \[
         G_\xi^{(n)}(s)
-        = \sum \limits_{k=0}^\infty \derivative{p_k s^k}{n} ,
+        = \sum \limits_{k=0}^\infty \pderivative{p_k s^k}{n} ,
     \]
     внутри круга $C(r)$ радиуса $r < 1$, используя индукцию, при $n = 0$ оно превращается в исходное выражение для производящей функции
     \[
@@ -2992,18 +2992,18 @@ $G_\xi(s)$ в ряд Лорана.
         = \sum \limits_{k=0}^\infty p_k s^k .
     \]
     Пусть теперь равенство справедливо для $n$, покажем, что оно справедливо и для $n+1$, действительно: ряд
-    $\sum \limits_{k=0}^\infty \derivative{p_k s^k}{n}$ сходится внутри круга $C(r)$, и ряд, составленный из производных,
-    $\sum \limits_{k=0}^\infty \derivative{p_k s^k}{n+1}$ сходится равномерно внутри круга $C(r)$, поэтому можно выполнять дифференцирование ряда:
+    $\sum \limits_{k=0}^\infty \pderivative{p_k s^k}{n}$ сходится внутри круга $C(r)$, и ряд, составленный из производных,
+    $\sum \limits_{k=0}^\infty \pderivative{p_k s^k}{n+1}$ сходится равномерно внутри круга $C(r)$, поэтому можно выполнять дифференцирование ряда:
     \[
         G_\xi^{(n+1)}(s)
-        = \derivative{G_\xi^{(n)}(s)}{1}
-        = \derivative{\sum \limits_{k=0}^\infty \derivative{p_k s^k}{n}}{1}
-        = \sum \limits_{k=0}^\infty \derivative{p_k s^k}{n+1} .
+        = \pderivative{G_\xi^{(n)}(s)}{1}
+        = \pderivative{\sum \limits_{k=0}^\infty \pderivative{p_k s^k}{n}}{1}
+        = \sum \limits_{k=0}^\infty \pderivative{p_k s^k}{n+1} .
     \]
     Дальше нам остаётся только вычислить значение производной в нуле:
     \begin{multline*}
         \valueof{ G_\xi^{(n)}(s)}_{s=0}
-        = \valueof{ \left( \sum \limits_{k=0}^\infty \derivative{p_k s^{k}}{n} \right)}_{s=0}
+        = \valueof{ \left( \sum \limits_{k=0}^\infty \pderivative{p_k s^{k}}{n} \right)}_{s=0}
         = \valueof{ \left( \frac{1}{s^n} \sum \limits_{k=n}^\infty p_k k^{[n]} s^{k} \right)}_{s=0} = \\
         %
         = \valueof{ \left( \frac{1}{s^n} p_n n^{[n]} s^{n-n} + \frac{1}{s^n} \sum \limits_{k=\textcolor{red}{n+1}}^\infty p_k k^{[n]} s^k \right)}_{s=0}
@@ -3030,12 +3030,12 @@ $G_\xi(s)$ в ряд Лорана.
     тогда точно так же по индукции мы можем распространить справедливость равенства:
     \[
         G_\xi^{(m)}(s)
-        = \sum \limits_{k=0}^\infty \derivative{p_k s^k}{m} ,
+        = \sum \limits_{k=0}^\infty \pderivative{p_k s^k}{m} ,
     \]
     для всех $m \le n$ на круг $\overline{C}(1)$ и вычислить значение в 1:
     \begin{multline*}
         G_\xi^{(n)}(1)
-        = \valueof{\left( \sum \limits_{k=0}^\infty \derivative{p_k s^k}{n} \right)}_{s=1}
+        = \valueof{\left( \sum \limits_{k=0}^\infty \pderivative{p_k s^k}{n} \right)}_{s=1}
         = \valueof{\left( \frac{1}{s^n} \sum \limits_{k=n}^\infty p_k k^{[n]} s^k \right)}_{s=1} = \\
         %
         = \sum \limits_{k=n}^\infty p_k k^{[n]}
@@ -3054,10 +3054,10 @@ $G_\xi(s)$ в ряд Лорана.
     Вычисляем вторую производную:
     \begin{multline*}
         G_\xi^{(2)}(s)
-        = \derivative{\frac{p}{1 - (1-p)s}}{2} = \\
+        = \pderivative{\frac{p}{1 - (1-p)s}}{2} = \\
         %
-        = \derivative{- \frac{p}{(1 - (1-p)s)^2} (- (1-p))}{1}
-        = \derivative{\frac{p(1-p)}{(1 - (1-p)s)^2}}{1} = \\
+        = \pderivative{- \frac{p}{(1 - (1-p)s)^2} (- (1-p))}{1}
+        = \pderivative{\frac{p(1-p)}{(1 - (1-p)s)^2}}{1} = \\
         %
         = (-2) \frac{p(1-p)}{(1 - (1-p)s)^3} (- (1-p))
         = 2 \frac{p(1-p)^2}{(1 - (1-p)s)^3}
@@ -3175,7 +3175,7 @@ $G_\xi(s)$ в ряд Лорана.
     производной производящей функции моментов в нуле:
     \[
         \valueof{M_\xi^{(1)}(t)}_{t=0}
-        = \valueof{\derivative{\frac{\lambda}{\lambda - t}}{1}}_{t=0}
+        = \valueof{\pderivative{\frac{\lambda}{\lambda - t}}{1}}_{t=0}
         = \valueof{-\frac{\lambda}{(\lambda - t)^2}(-1)}_{t=0}
         = \frac{\lambda}{\lambda^2}
         = \frac{1}{\lambda} .
@@ -3245,8 +3245,8 @@ $s = e^{it}$:
         \item Если $\expectation{\modulus{\xi}^n} < \infty$, тогда для $k \le n$:
               \begin{gather*}
                   \varphi^{(k)}(t)
-                  = \derivative{\expectation{e^{i t \xi}}}{k}
-                  = \expectation{\derivative{e^{i t \xi}}{k}}
+                  = \pderivative{\expectation{e^{i t \xi}}}{k}
+                  = \expectation{\pderivative{e^{i t \xi}}{k}}
                   = \expectation{(i\xi)^k e^{i t \xi}} , \\
                   \varphi^{(k)}(0) = i^k \expectation{\xi^k}.
               \end{gather*}
@@ -3347,7 +3347,7 @@ $s = e^{it}$:
                   = \expectation{(i \xi)^k e^{i t \xi} \lim \limits_{\Delta t \rightarrow 0} \frac{ \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}}
                   = \expectation{(i \xi)^k e^{i t \xi} \lim \limits_{\Delta t \rightarrow 0} \frac{ \left( e^{i \Delta t \xi} - 1\right)}{\Delta t}} = \\
                   %
-                  = \expectation{(i \xi)^k e^{i t \xi} \valueof{\derivative{e^{i t \xi}}{1}}_{t=0}}
+                  = \expectation{(i \xi)^k e^{i t \xi} \valueof{\pderivative{e^{i t \xi}}{1}}_{t=0}}
                   = \expectation{(i \xi)^k e^{i t \xi} i \xi}.
               \end{multline*}
               Таким образом, производная:
