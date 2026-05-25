@@ -1,0 +1,2770 @@
+\section{Сходимости}
+
+Последовательность случайных величин $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ является последовательностью функций $\xi_n(\omega)$. С целью определения передела
+последовательности функций $\xi$ каждой функции $\xi_n(\omega)$ некоторым образом сопоставляется число $a_n$ и тогда предел последовательности функций определяется через
+известное определение передела числовой последовательности $\sequence{a}{n}{1}{\infty}$:
+\[
+    \begin{array}{ccccccc}
+        \xi_1, & \xi_2, & \dots & \xi_n, & \dots & \rightarrow & \xi \\
+        a_1,   & a_2,   & \dots & a_n,   & \dots & \rightarrow & a
+    \end{array}
+\]
+Вопрос только в том, каким образом функциям $\xi_i(\omega)$ сопоставляются числа $a_i$, отсюда происходят разные виды сходимости.
+
+Например, можно выбрать произвольное положительное число $\varepsilon > 0$ и каждой величине $\xi_n$ сопоставить вероятность отклонения от предельной величины
+$\xi$:
+\[
+    a_n = \mu(\modulus{\xi_n - \xi} \ge \varepsilon) ,
+\]
+тогда получится сходимость по вероятности.
+
+\begin{definition}
+    \term{Последовательность случайных величин $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ сходится к случайной величине $\xi$ по вероятности}:
+    \[
+        \xi_n \pconverge{n} \xi,
+    \]
+    если для любого $\varepsilon > 0$:
+    \[
+        \lim \limits_{n \rightarrow \infty} \mu \left( \set{\omega: \modulus{\xi_n(\omega) - \xi(\omega)} \ge \varepsilon } \right) = 0 .
+    \]
+\end{definition}
+
+Можно сопоставить каждой случайной величине $\xi_n$ среднее значение отклонения:
+\[
+    a_n = \expectation{\modulus{\xi_n - \xi}^p}.
+\]
+тогда получится сходимость в среднем порядка $p$.
+
+\begin{definition}
+    \term{Последовательность случайных величин $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ сходится к случайной величине $\xi$ в среднем порядка $p$, $1 \le p < \infty$}:
+    \[
+        \xi_n \lpconverge{p}{n} \xi,
+    \]
+    если:
+    \[
+        \lim \limits_{n \rightarrow \infty} \expectation{\modulus{\xi_n - \xi}^p} = 0
+    \]
+\end{definition}
+
+При $p = 1$ сходимость называют "в среднем"{}, а при $p=2$ --- "в среднеквадратичном"{}.
+
+Можно рассмотреть функции распределения $F_n(x)$ случайных величин $\xi_n$ и функцию распределения $F(x)$ предельной случайной величины $\xi$. Зафиксировав
+$x \in \real$ получим последовательность значений функций распределения:
+\[
+    a_n = F_n(x)
+\]
+тогда получится сходимость по распределению.
+
+\begin{definition}
+    \term{Последовательность случайных величин $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ сходится к случайной величине $\xi$ по распределению}:
+    \[
+        \xi_n \dconverge{n} \xi,
+    \]
+    если для функций распределения $F_n(x)$ и $F(x)$ случайных величин $\xi_n$ и $\xi$ соответственно в каждой точке $x$, в которой $F(x)$ непрерывна:
+    \[
+        \lim \limits_{n \rightarrow \infty} F_n(x) = F(x) .
+    \]
+\end{definition}
+
+Наконец, можно зафиксировать элементарное событие $\omega^* \in \Omega$ и рассмотреть значения случайных величин $\xi_n$ в фиксированном $\omega^*$:
+\[
+    a_n = \xi_n(\omega^*) ,
+\]
+тогда можно выделить все $\omega^*$, в которых числовая последовательность $\xi(\omega^*)$ сходится и посчитать его меру.
+
+\begin{definition}
+    \term{Последовательность случайных величин $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ сходится к случайной величине $\xi$ почти наверное}:
+    \[
+        \xi_n \aconverge{n} \xi,
+    \]
+    если:
+    \[
+        \mu \left( \set{ \omega: \lim \limits_{n \rightarrow \infty} \xi_n(\omega) = \xi(\omega) } \right) = 1.
+    \]
+\end{definition}
+
+Между разными видами сходимости существует следующая взаимосвязь:
+
+\begin{center}
+    \begin{tikzcd}
+        \xi_n \aconverge{n} \xi \arrow[rd] & & \xi_n \lpconverge{p}{n} \xi \arrow[ld] \\
+        & \xi_n \pconverge{n} \xi \arrow[d] & \\
+        & \xi_n \dconverge{n} \xi &
+    \end{tikzcd}
+\end{center}
+
+Например, легко доказать, что из сходимости в среднем порядка $p$ следует сходимость по вероятности:
+\[
+    \xi_n \lpconverge{p}{n} \xi
+    \Rightarrow
+    \xi_n \pconverge{n} \xi
+    .
+\]
+Согласно неравенству Чебышёва для произвольного $\varepsilon > 0$:
+\[
+    0 \le \mu(\modulus{\xi_n - \xi} \ge \varepsilon) \le \frac{\expectation{\modulus{\xi_n - \xi}^p}}{\varepsilon^p} ,
+\]
+тогда
+\[
+    0 \le \lim \limits_{n \rightarrow \infty} \mu(\modulus{\xi_n - \xi} \ge \varepsilon) \le \lim \limits_{n \rightarrow \infty} \frac{\expectation{\modulus{\xi_n - \xi}^p}}{\varepsilon^p} = \frac{\lim \limits_{n \rightarrow \infty} \expectation{\modulus{\xi_n - \xi}^p}}{\varepsilon^p} = 0,
+\]
+поскольку $\xi_n \lpconverge{p}{n} \xi$. Таким образом,
+\[
+    \lim \limits_{n \rightarrow \infty} \mu(\modulus{\xi_n - \xi} \ge \varepsilon) = 0 ,
+\]
+откуда по определению сходимости по вероятности:
+\[
+    \xi_n \pconverge{n} \xi
+\]
+
+\begin{example}
+    Пусть в вероятностном пространстве $(\Omega, \mathcal{A}, \mu)$, множество исходов $\Omega = [0, 1]$, $\mathcal{A} = \borel{[0,1]}$ ---
+    $\sigma$-алгебра борелевских подмножеств отрезка $[0,1]$, $\mu$ --- линейная мера.
+
+    В последовательности случайных величин $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ случайные величины:
+    \[
+        \xi_n(\omega)
+        = \left\{
+        \begin{array}{cc}
+            \sqrt{n}, & \omega \in \left[ 0, \frac{1}{n} \right],  \\
+            0,        & \omega \in \left( \frac{1}{n}, 1 \right] .
+        \end{array}
+        \right.
+    \]
+
+    Построив графики функций $\xi_n(\omega)$ можно догадаться, что последовательность случайных величины $\xi_n$ сходится почти наверное к случайной
+    величине $\xi(\omega) = 0$
+    \[
+        \xi_n \aconverge{n} \xi
+    \]
+    Действительно, какой бы исход $\omega^* \in (0, 1]$ мы не выбрали, за исключением 0, всегда найдётся натуральное
+    число $m$ такое, что:
+    \[
+        \frac{1}{m+1} < \omega \le \frac{1}{m},
+    \]
+    и тогда последовательность значений случайных величин $\xi_n(\omega^*)$ будет выглядеть так:
+    \[
+        \begin{array}{ccccccc}
+            \xi_1(\omega^*) & \xi_2(\omega^*) & \dots & \xi_m(\omega^*) & \xi_{m+1}(\omega^*) & \xi_{m+2}(\omega^*) & \dots \\
+            \sqrt{1}        & \sqrt{2}        & \dots & \sqrt{m}        & 0                   & 0                   & \dots
+        \end{array}
+    \]
+    и тогда
+    \[
+        \lim \limits_{n \rightarrow \infty} \xi_n(\omega^*) = 0 = \xi(\omega^*),
+    \]
+    Теперь соберём все такие $\omega^*$ в одно множество
+    \[
+        \Omega^*
+        = \set{\omega^*: \lim \limits_{n \rightarrow \infty} \xi_n(\omega^*) = \xi(\omega^*)}
+        = (0, 1]
+    \]
+    и посчитаем его меру:
+    \[
+        \probability{\Omega^*}
+        = \probability{(0, 1]}
+        = 1.
+    \]
+    Да, в множестве $\Omega^*$ нет 0, поэтому и говорят, про сходимость "почти всюду"{} или "почти наверное".
+
+    Проверим сходимости в среднем порядка $p$, для этого вычислим момент отклонения порядка $p$:
+    \begin{multline*}
+        \expectation{\modulus{\xi_n - \xi}^p}
+        = \expectation{\modulus{\xi_n}^p}
+        = \int \limits_\Omega \modulus{\xi_n}^p d \mu = \\
+        %
+        = \int \limits_{\left[ 0, \frac{1}{n} \right]} \left( \sqrt{n} \right)^p d \mu
+        + \int \limits_{\left( \frac{1}{n}, 1 \right]} 0 d \mu
+        = n^\frac{p}{2} \int \limits_{\left[ 0, \frac{1}{n} \right]} d \mu + 0
+        = n^\frac{p}{2} \frac{1}{n}
+        = n^{\frac{p}{2} - 1}.
+    \end{multline*}
+    Таким образом,
+    \[
+        \expectation{\modulus{\xi_n - \xi}^p}
+        = \left\{
+        \begin{array}{cc}
+            \frac{1}{\sqrt{n}},  & p = 1,    \\
+            1,                   & p = 2,    \\
+            n^{\frac{p}{2} - 1}, & p \ge 3 ,
+        \end{array}
+        \right.
+    \]
+    и последовательности случайных величин сопоставляются разные числовые последовательности:
+    \[
+        \begin{array}{ccccccc}
+                  & \xi_1              & \xi_2              & \xi_3              & \dots &             &        \\
+            p = 1 & \frac{1}{\sqrt{1}} & \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{3}} & \dots & \rightarrow & 0      \\
+            p = 2 & 1                  & 1                  & 1                  & \dots & \rightarrow & 1      \\
+            p = 3 & \sqrt{1}           & \sqrt{2}           & \sqrt{3}           & \dots & \rightarrow & \infty
+        \end{array}
+    \]
+    поэтому предел:
+    \[
+        \lim \limits_{n \rightarrow \infty} \expectation{\modulus{\xi_n - \xi}^p}
+        = \left\{
+        \begin{array}{cc}
+            0,      & p = 1,    \\
+            1,      & p = 2,    \\
+            \infty, & p \ge 3 ,
+        \end{array}
+        \right.
+    \]
+    откуда следует, что последовательность случайных величин $\xi_n$ сходится в среднем:
+    \[
+        \xi_n \lpconverge{1}{n} \xi,
+    \]
+    А вот в среднеквадратичном уже не сходится, потому что предел равен 1, а должен быть 0, и нет сходимости ни для какого порядка $p \ge 3$ тоже,
+    потому что даже и предела нет.
+
+    Проверим сходимость по вероятности. Легко видеть, что все случайные величины $\xi_n$ являются дискретными и каждая принимает всего два значения ---
+    0 и $\sqrt{n}$ с вероятностями:
+    \begin{align*}
+        \probability{\xi_n = \sqrt{n}} & = \probability{\left( \frac{1}{n}, 1 \right]} = 1 - \frac{1}{n}, \\
+        \probability{\xi_n = \sqrt{n}} & = \probability{\left[ 0, \frac{1}{n} \right]} = \frac{1}{n},
+    \end{align*}
+    поэтому распределение случайных величин $\xi_n$:
+
+    \begin{center}
+        \begin{tabular}{c|cc}
+            $\xi_n$ & 0                 & $\sqrt{n}$    \\
+            \hline
+                    & $1 - \frac{1}{n}$ & $\frac{1}{n}$
+        \end{tabular}
+    \end{center}
+
+    Пусть $\varepsilon > 0$ --- прозвольно выбранное положительное число, вычислим вероятность отклонения:
+    \[
+        p_n
+        = \probability{\modulus{\xi_n - \xi} \ge \varepsilon}
+        = \probability{\modulus{\xi_n} \ge \varepsilon}
+        = \left\{
+        \begin{array}{cc}
+            0,           & \sqrt{n} < \varepsilon ,   \\
+            \frac{1}{n}, & \sqrt{n} \ge \varepsilon .
+        \end{array}
+        \right.
+    \]
+    Таким образом, если $m$ такое число, что
+    \[
+        m \le \varepsilon < m + 1,
+    \]
+    тогда последовательность вероятностей отклонений:
+    \[
+        \begin{array}{ccccccccc}
+            \xi_1 & \xi_2 & \dots & \xi_m       & \xi_{m+1}     & \xi_{m+2}     & \dots &                 \\
+            p_1   & p_2   & \dots & p_m         & p_{m+1}       & p_{m+2}       & \dots &                 \\
+            0     & 0     & \dots & \frac{1}{m} & \frac{1}{m+1} & \frac{1}{m+2} & \dots & \rightarrow & 0
+        \end{array}
+    \]
+    откуда предел
+    \[
+        \lim \limits_{n \rightarrow \infty} p_n
+        = \lim \limits_{n \rightarrow \infty} \probability{\modulus{\xi_n - \xi} \ge \varepsilon} = 0
+    \]
+    поэтому последовательность $\xi_n$ сходится по вероятности:
+    \[
+        \xi_n \pconverge{n} \xi.
+    \]
+
+    И осталась сходимость по распределению. Исходя из распределений случайных величин $\xi_n$ их функции распределения
+    \[
+        F_n(x)
+        = \left\{
+        \begin{array}{cc}
+            0,               & x \le 0 ,            \\
+            1 - \frac{1}{n}, & 0 < x \le \sqrt{n} , \\
+            1,               & \sqrt{n} < x
+        \end{array}
+        \right.
+    \]
+    А у предельной величины $\xi$ функция распределения
+    \[
+        F(x)
+        = \left\{
+        \begin{array}{cc}
+            0, & x \le 0 , \\
+            1, & 0 < x
+        \end{array}
+        \right.
+    \]
+    является непрерывной на всей числовой прямой за ислючением нуля, $\real \setminus \set{0}$. Пусть произвольное значение
+    $x_0 \in \real \setminus \set{0}$. Если $x_0 < 0$, тогда последовательность значений функций распределения:
+    \[
+        \begin{array}{cccccc}
+            \xi_1    & \xi_2    & \xi_3    & \dots &             &   \\
+            F_1(x_0) & F_2(x_0) & F_3(x_0) & \dots &             &   \\
+            0        & 0        & 0        & \dots & \rightarrow & 0
+        \end{array}
+    \]
+    Если $x_0 > 0$, тогда найдём $m$ такое, что $m \le x_0 < m + 1$
+    \[
+        \begin{array}{ccccccccc}
+            \xi_1    & \xi_2    & \dots & \xi_m           & \xi_{m+1}         & \xi_{m+2}         & \dots &                 \\
+            F_1(x_0) & F_2(x_0) & \dots & F_m(x_0)        & F_{m+1}(x_0)      & F_{m+2}(x_0)      & \dots &                 \\
+            1        & 1        & \dots & 1 - \frac{1}{m} & 1 - \frac{1}{m+1} & 1 - \frac{1}{m+2} & \dots & \rightarrow & 1
+        \end{array}
+    \]
+\end{example}
+
+\section{Суммы}
+
+Весьма часто в теории вероятностей встречаются суммы
+\[
+    \zeta_n = \xi_1 + \dots + \xi_n
+\]
+некоторой совокупности случайных величин $\xi_1$, \dots, $\xi_n$. Мы уже знаем, что для нахождения распределения суммы $\zeta_n$ нужно вычислять
+композицию совместной функции распределения или же свёртку совместной плотности вероятности слагаемых $\xi_i$, входящих в сумму, но мы не знаем,
+хотя вполне можем себе представить, во что всё это выльется, когда количество слагаемых начнет приближаться к нескольким сотням, и потому у нас
+возникает вполне осознанное желание отказаться от попыток установить точное распределение суммы.
+
+Что же тогда нам делать?
+
+Мы могли бы рассматривать конечную совокупность случайных величин $\xi_1$, \dots, $\xi_n$ как начальную часть бесконечной последовательности
+$\sequence{\xi}{k}{1}{\infty}$ и сформировать последовательность сумм $\sequence{\zeta}{k}{1}{\infty}$:
+\[
+    \zeta_k = \xi_1 + \dots + \xi_k,
+\]
+тогда мы могли бы найти предельную величину суммы $\zeta$ в каком-нибудь смысле, исходя из определений сходимости, которые мы уже знаем
+\[
+    \zeta_k \rightarrow \zeta,
+\]
+а затем использовать распределение предела $\zeta$ в качестве распределений сумм $\zeta_n$, считая что они мало отличаются друг от друга.
+Конечно, всё это весьма условно и приближенно.
+
+В попытках установить величину предела сумм $\zeta$ в теории вероятности было получено много разных результатов, которые называются
+\term{предельными теоремами}. Они подразделяются на две большие группы, которые называются \term{закон больших чисел} и
+\term{центральная предельная теорема}. Мы рассмотрим некоторые наиболее простые формы предельных теорем из этих двух групп.
+
+\section{Закон больших чисел}
+
+\begin{definition}
+    \term{Последовательность случайных величин $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$, $\xi_i \in \mathcal{L}^1$, удовлетворяет закону больших чисел}, если:
+    \[
+        \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}
+    \]
+\end{definition}
+
+Закон больших чисел утверждает, что среднее арифметическое случайных величин можно заменить числом, равным среднему арифметическому их математических
+ожиданий, потому что среднее арифметическое случайных величин весьма мало от него отличается при больших $n$. Так происходит из-за того, что
+отрицательные и положительные отклонения случайных величин $\xi_i$ от своих математических ожиданий $\expectation{\xi_i}$ взаимно компенсируют друг
+друга при сложении, ведь мы всегда можем разложить случайную величину на математическое ожидание и центрированную случайную величину:
+\[
+    \xi_i = \expectation{\xi_i} + \centered{\xi}_i ,
+\]
+тогда при усреднении:
+\[
+    \frac{\xi_1 + \dots + \xi_n}{n}
+    = \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}
+    + \frac{\centered{\xi}_1 + \dots + \centered{\xi}_n}{n},
+\]
+будут усредняться математические ожидания, а во втором слагаемом отклонения будут взаимно вычитаться и поделённые на $n$ будут уменьшаться с ростом $n$.
+
+Конечно, так будет происходить не с любыми последовательностями $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$, а только с теми, которые удовлетворяют некоторому
+набору достаточных условий, но нет единого набора достаточных условний, все они разные, потому у закона больших чисел много разных форм.
+
+\begin{example}
+    Пусть в последовательности $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ все величины независимы и имеют одинаковое распределение Коши $\cauchy{a}{b}$.
+    Характеристическая функция $\varphi_\xi(t)$ у всех величин одинаковая:
+    \[
+        \varphi_\xi(t)
+        = e^{iat - b \modulus{t}},
+    \]
+    тогда у сумм
+    \[
+        \zeta_n
+        = \xi_1 + \dots + \xi_n,
+    \]
+    характеристическая функция в силу независимости слагаемых
+    \[
+        \varphi_{\zeta_n}
+        = \varphi_\xi(t) \dots \varphi_\xi(t)
+        = \left( \varphi_\xi(t) \right)^n
+        = \left( e^{iat - b \modulus{t}} \right)^n
+        = e^{iant - b n \modulus{t}},
+    \]
+    тогда у средних
+    \[
+        \alpha_n
+        = \frac{\zeta_n}{n}
+        = \frac{\xi_1 + \dots + \xi_n}{n}
+    \]
+    характеристические функции:
+    \[
+        \varphi_{\alpha_n}
+        = \varphi_{\zeta_n} \left( \frac{t}{n} \right)
+        = e^{ian \frac{t}{n} - b n \modulus{\frac{t}{n}}}
+        = e^{iat - b \modulus{t}}
+    \]
+    откуда следует, что среднее арифметическое опять имеет распределение Коши
+    \[
+        \alpha_n
+        = \frac{\xi_1 + \dots + \xi_n}{n}
+        \sim \cauchy{a}{b}.
+    \]
+    Вот такое интересное распределение, у которого средние арифметические никуда не собираються сходится и остаются абсолютно таким же, как и слагаемые.
+\end{example}
+
+\subsection{Формы Чебышева, Маркова и Бернулли}
+
+\begin{statement}{закон больших чисел в форме Чебышёва}
+    Пусть в последовательности $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$:
+    \begin{enumerate}
+        \item $\xi_n$ попарно независимы,
+        \item дисперсии равномерно ограничены, $\variance{\xi_n} < c < \infty$,
+    \end{enumerate}
+    тогда $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ удовлетворяет закону больших чисел:
+    \[
+        \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}.
+    \]
+    \proof
+    Пусть $\varepsilon > 0$ --- произвольное число, тогда, используя неравенство Чебышёва, получим оценку вероятности отклонения:
+    \[
+        \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \expectation{\frac{\xi_1 + \dots + \xi_n}{n}}} \ge \varepsilon \right) \le \frac{\variance{\frac{\xi_1 + \dots + \xi_n}{n}}}{\varepsilon^2}
+    \]
+    где в силу попарной независимости и ограниченности дисперсий:
+    \begin{multline*}
+        \variance{\frac{\xi_1 + \dots + \xi_n}{n}}
+        = \frac{1}{n^2} \variance{\xi_1 + \dots + \xi_n}
+        = \frac{1}{n^2} (\variance{\xi_1} + \dots + \variance{\xi_n}) \le \\
+        %
+        \le \frac{1}{n^2} (c + \dots + c)
+        = \frac{c \cdot n}{n^2}
+        = \frac{c}{n} .
+    \end{multline*}
+    Таким образом,
+    \begin{gather*}
+        0 \le \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}} \ge \varepsilon \right) \le \frac{c}{n} , \\
+    \end{gather*}
+    Откуда
+    \[
+        0 \le \lim \limits_{n \rightarrow \infty} \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}} \ge \varepsilon \right) \le \lim \limits_{n \rightarrow \infty} \frac{c}{n} = 0 ,
+    \]
+    поэтому
+    \[
+        \lim \limits_{n \rightarrow \infty} \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}} \ge \varepsilon \right) = 0
+    \]
+    и по определению сходимости по вероятности
+    \[
+        \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n} .
+    \]
+\end{statement}
+
+\begin{statement}{закон больших чисел в форме Маркова}
+    Пусть для последовательности $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$:
+    \[
+        \lim \limits_{n \rightarrow \infty} \frac{1}{n^2} \variance{\sum_{k=1}^n \xi_k} = 0,
+    \]
+    тогда $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ удовлетворяет закону больших чисел:
+    \[
+        \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}.
+    \]
+    \proof
+    Для произвольного $\varepsilon > 0$ запишем неравенство Чебышёва:
+    \[
+        0 \le \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \expectation{\frac{\xi_1 + \dots + \xi_n}{n}}} \ge \varepsilon \right) \le \frac{\variance{\frac{\xi_1 + \dots + \xi_n}{n}}}{\varepsilon^2} = \frac{\frac{1}{n^2} \variance{\sum \limits_{k=1}^n \xi_k}}{\varepsilon^2}
+    \]
+    где предел числителя в правой части равен нулю по условиям утверждения:
+    \[
+        0 \le \lim \limits_{n \rightarrow \infty} \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}} \ge \varepsilon \right) \le \frac{\lim \limits_{n \rightarrow \infty} \frac{1}{n^2} \variance{\sum \limits_{k=1}^n \xi_k}}{\varepsilon^2} = \frac{0}{\varepsilon^2},
+    \]
+    поэтому
+    \[
+        \lim \limits_{n \rightarrow \infty} \mu \left( \modulus{\frac{\xi_1 + \dots + \xi_n}{n} - \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}} \ge \varepsilon \right) = 0
+    \]
+    откуда
+    \[
+        \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n} .
+    \]
+\end{statement}
+
+\begin{statement}{закон больших чисел в форме Бернулли}
+    Пусть в последовательности $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$:
+    \begin{enumerate}
+        \item $\xi_n$ попарно независимы,
+        \item $\xi_n$ имеют распределение Бернулли $\bernulli{p}$, $0 < p < 1$,
+    \end{enumerate}
+    тогда последовательность относительных частот $\sequence{\nu}{n}{1}{\infty}$:
+    \[
+        \nu_n = \frac{\xi_1 + \dots + \xi_n}{n},
+    \]
+    сходится по вероятности к вероятности $p$:
+    \[
+        \nu_n \pconverge{n} p .
+    \]
+    \proof
+    К последовательности $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ применим закон больших чисел в форме Чебышёва, поскольку случайные величины $\xi_n$ попарно
+    независимы, а их дисперсии одинаковы и ограничены:
+    \[
+        \variance{\xi_n} = p(1-p) \le \frac{1}{4}
+    \]
+    тогда
+    \[
+        \nu_n = \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n} = p ,
+    \]
+    поскольку для случайных величин $\xi_n$, имеющих распределение Бернулли $\bernulli{p}$:
+    \[
+        \expectation{\xi_n} = p .
+    \]
+\end{statement}
+
+\subsection{Форма Хинчина}
+
+\begin{statement}{закон больших чисел в форме Хинчина}
+    Пусть в последовательности $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$:
+    \begin{enumerate}
+        \item $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$,
+        \item $\xi_n$ имеют одинаковое распределение,
+        \item $\expectation{\modulus{\xi_n}} < \infty$, $\expectation{\xi_n} = m$,
+    \end{enumerate}
+    тогда $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ удовлетворяет закону больших чисел:
+    \[
+        \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n} = m .
+    \]
+    \proof
+    Пусть $\varphi(t)$ --- характеристическая функция случайных величин $\xi_n$:
+    \[
+        \varphi_\xi(t)
+        = \expectation{e^{i t \xi_n}} ,
+    \]
+    тогда характеристическая функция суммы:
+    \[
+        s_n = \xi_1 + \dots + \xi_n ,
+    \]
+    в силу независимости в совокупности случайных величин $\xi_1$, \dots, $\xi_n$ равна произведению:
+    \[
+        \varphi_{s_n}(t)
+        = \varphi_\xi(t) \dots \varphi_\xi(t)
+        = \left( \varphi_\xi(t) \right)^n .
+    \]
+    Для среднего арифметического:
+    \[
+        a_n
+        = \frac{s_n}{n}
+        = \frac{\xi_1 + \dots + \xi_n}{n} ,
+    \]
+    характеристическая функция:
+    \[
+        \varphi_{a_n}(t)
+        = \varphi_{s_n} \left( \frac{t}{n} \right)
+        = \left( \varphi_\xi \left( \frac{t}{n} \right) \right)^n
+        .
+    \]
+    Поскольку $\expectation{\modulus{\xi_n}} < \infty$, то существует разложение характеристической функции:
+    \[
+        \varphi_\xi(t)
+        = 1 + i t m + \overline{o}(\modulus{t}) ,
+    \]
+    тогда
+    \[
+        \varphi_{a_n}(t)
+        = \left( \varphi_\xi \left( \frac{t}{n} \right) \right)^n
+        = \left( 1 + i \frac{t}{n} m + \overline{o} \left( \frac{\modulus{t}}{n} \right) \right)^n .
+    \]
+    Поскольку последнее слагаемое в скобках является бесконечно малой по сравнению с $\frac{1}{n}$, то
+    \[
+        \lim \limits_{n \rightarrow \infty} \varphi_{a_n}(t)
+        = \lim \limits_{n \rightarrow \infty} \left( 1 + \frac{i t m}{n} + o \left( \frac{1}{n} \right) \right)^n
+        = e^{itm} .
+    \]
+    Функция $e^{itm}$ переменной $t$ является характеристической функцией случайной величины $\zeta$, которая принимает постоянной значение $m$ с вероятностью 1:
+    \begin{gather*}
+        \mu(\zeta = 1) = 1 , \\
+        \varphi_\zeta(t) = \expectation{e^{i t \zeta}} = e^{i t m}.
+    \end{gather*}
+    Функция распределения $F_\zeta(x)$:
+    \[
+        F_\zeta(x)
+        = \left \{
+        \begin{array}{cc}
+            0, & x \le m , \\
+            1, & m < x
+        \end{array}
+        \right .
+    \]
+    Из сходимости характеристических функций $\varphi_{a_n}(t)$ к $\varphi_\zeta(t)$ следует, что функции распределения $F_{a_n}(x)$:
+    \[
+        F_{a_n}(x) = \mu(a_n < x),
+    \]
+    сходятся к функции распределения $F_\zeta(x)$ в точках непрерывности $F_\zeta(x)$:
+    \[
+        \lim \limits_{n \rightarrow \infty} F_{a_n}(x) = F_\zeta(x) ,
+    \]
+    тогда
+    \[
+        a_n \dconverge{n} \zeta ,
+    \]
+    но $\zeta$ --- это постоянная $m$, а сходимость по распределению к постоянной равносильна сходимости по вероятности к постоянной, поэтому
+    тип сходимости можно заменить:
+    \begin{align*}
+        a_n                             & \pconverge{n} \zeta , \\
+        \frac{\xi_1 + \dots + \xi_n}{n} & \pconverge{n} m
+    \end{align*}
+\end{statement}
+
+\section{Схема Бернулли}
+
+Вычисление вероятностей биномиального распределения $C_n^k p^k (1-p)^{n-k}$ при больших $n$ способно вызывать такие же большие трудности, поскольку
+число сочетаний $C_n^k$ оказывается очень велико, а множители $p^k$ и $(1-p)^{n-k}$ наоборот малы, а вероятности считать надо, поэтому при
+вычислениях используют приближённые асимптотические формулы. Их две --- одна для случая, когда $n$ и $np$ большие:
+\begin{gather*}
+    \begin{array}{c}
+        n \rightarrow \infty \\
+        n p \rightarrow \infty
+    \end{array}
+    :
+    \binomial{n}{p} \approx \gaussian{np}{np(1-p)} , \\
+    %
+    \text{(локальная теорема Муавра--Лапласа)}
+\end{gather*}
+а другая для случая когда $n$ большое, а $p$ маленькая:
+\begin{gather*}
+    \begin{array}{c}
+        n \rightarrow \infty \\
+        n p \rightarrow \lambda
+    \end{array}
+    :
+    \binomial{n}{p} \approx \poisson{\lambda} , \\
+    %
+    \text{(теорема Пуассона)}
+\end{gather*}
+
+\begin{statement}{локальная теорема Муавра--Лапласа}
+    Пусть в последовательности $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$:
+    \begin{enumerate}
+        \item $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$,
+        \item $\xi_n$ имеет распределение Бернулли $\bernulli{p}$, $0 < p < 1$,
+    \end{enumerate}
+    а в последовательности $\sequence{\zeta}{n}{1}{\infty}$ каждая случайная величина является суммой:
+    \[
+        \zeta_n = \xi_1 + \dots + \xi_n ,
+    \]
+    и представляет собой количество "успехов"{} в схеме Бернулли из $n$ независимых испытаний и вероятностью успеха $p$, тогда:
+    \begin{gather*}
+        \mu \left( \zeta_n = k \right) = \frac{1}{\sqrt{2 \pi} \sigma_n} e^{-\frac{x^2}{2}} (1 + o(1) ) , \\
+        x = \frac{k - np}{\sigma_n} , \sigma_n = \sqrt{np(1-p)}
+    \end{gather*}
+    равномерно для всех значений $k$, для которых $x \in [-c, c]$ при некотором $c < \infty$.
+\end{statement}
+
+\begin{example}
+    На острове Комсомолец живут 100 тюленей, из которых 40 тюленей читают "Комсомольскую правду"{}, 20 тюленей --- газету "Известия"{}, а остальные
+    ничего не читают, потому что читать не умеют. Зоологи наудачу вылавливают $n=50$ тюленей. Какова вероятность, что среди них будет
+    $k = 27$ читающих тюленей?
+
+    Из 100 тюленей 60 читающих, значит вероятность выловить читающего тюленя $p = 0.6$. Будем считать, что зоологи сразу отпускают пойманного тюленя,
+    так что они могут снова его же и выловить, поэтому случайные величины $\xi_i$, показывающие, что $i$-ый пойманный тюлень умеет читать, имеют
+    распределение Бернулли и независимы в совокупности:
+    \[
+        \xi_i \sim \bernulli{p}.
+    \]
+    Количество читающих тюленей --- это сумма:
+    \[
+        \zeta_n
+        = \xi_1 + \dots + \xi_n
+        \sim \binomial{n}{p} ,
+    \]
+    которая имеет биномиальное распределение. Нам нужно вычислить вероятность:
+    \begin{align*}
+        \probability{\zeta_n = k}
+        = C_n^k p^k (1 - p)^{n - k}
+         & \approx \frac{1}{\sqrt{2 \pi} \sqrt{np(1-p)}} e^{-\frac{1}{2} \left( \frac{k - np}{np(1-p)} \right)^2} ,                                                  \\
+        %
+        \probability{\zeta_{50} = 27}
+        = C_{50}^{27} 0.6^{27} (1 - 0.6)^{50 - 27}
+         & \approx \frac{1}{\sqrt{2 \pi} \sqrt{50 \cdot 0.6 \cdot (1-0.6)}} e^{-\frac{1}{2} \left( \frac{27 - 50 \cdot 0.6}{50 \cdot 0.6 \cdot (1-0.6)} \right)^2} , \\
+        %
+        \probability{\zeta_{50} = 27}
+        = 0.0778
+         & \approx 0.0792
+    \end{align*}
+
+    Конечно, с развитием вычислительной техники проблема вычисления биномиальных вероятностей уже не кажется такой уж страшной, но в 1812 году, когда
+    Пьер-Симон Лаплас обобщил асимптотическую формулу Абрахама де Муавра для случая $p = \frac{1}{2}$, это всё таки представляло некоторые трудности.
+\end{example}
+
+\begin{statement}{теорема Пуассона}
+    Пусть в последовательности $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ каждая случайная величина имеет биномиальное распределение:
+    \[
+        \xi_n \sim Bi(n, p_n) .
+    \]
+    Если
+    \begin{gather*}
+        \lim \limits_{n \rightarrow \infty} p_n = 0 , \\
+        \lim \limits_{n \rightarrow \infty} n p_n = \lambda > 0,
+    \end{gather*}
+    тогда последовательность $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ сходится по распределению к случайной величине, имеющей распределение Пуассона с параметром $\lambda$:
+    \[
+        \xi_n \dconverge{n} \mathcal{P}(\lambda) .
+    \]
+    \proof
+    Вычислим характеристические функции $\varphi_{\xi_n}(t)$ случайных величин $\xi_n$:
+    \begin{multline*}
+        \varphi_{\xi_n}(t)
+        = \expectation{e^{i t \xi_n}}
+        = \sum_{k=1}^n e^{i t k} \mu(\xi_n = k) = \\
+        %
+        = \sum_{k=1}^n e^{i t k} C_n^k p_n^k (1-p_n)^{n-k}
+        = \sum_{k=1}^n C_n^k \left( p_n e^{i t} \right)^k (1-p_n)^{n-k} = \\
+        %
+        = \left( 1 - p_n + p_n e^{i t} \right)^n
+        = \left( 1 + p_n (e^{i t} - 1) \right)^n,
+    \end{multline*}
+    тогда при фиксированном $t$ предел характеристических функций:
+    \begin{multline*}
+        \lim \limits_{n \rightarrow \infty} \varphi_{\xi_n}(t)
+        = \lim \limits_{n \rightarrow \infty} \left( 1 + p_n (e^{i t} - 1) \right)^n = \\
+        %
+        = \lim \limits_{n \rightarrow \infty} \left( 1 + \frac{p_n n (e^{i t} - 1)}{n} \right)^n
+        = e^{\lim \limits_{n \rightarrow \infty} p_n n (e^{i t} - 1) }
+        = e^{\lambda (e^{i t} - 1)} .
+    \end{multline*}
+    Пределом является характеристическая функция $\varphi_{\mathcal{P}}(t)$ случайной величины, имеющей распределение Пуассона с параметром $\lambda$:
+    \[
+        \varphi_{\mathcal{P}}(t)
+        = \sum_{k=0}^\infty e^{i t k} \frac{\lambda^k}{k!} e^{-\lambda}
+        = e^{-\lambda} \sum_{k=0}^\infty \frac{\left( \lambda e^{i t}\right)^k}{k!}
+        = e^{-\lambda} e^{\lambda e^{i t}}
+        = e^{\lambda e^{i t} - \lambda}
+        = e^{\lambda ( e^{i t} - 1)} .
+    \]
+    Таким образом, при всяком $t$
+    \[
+        \lim \limits_{n \rightarrow \infty} \varphi_{\xi_n}(t)
+        = \varphi_{\mathcal{P}}(t) ,
+    \]
+    откуда следует, что функции распределения $F_{\xi_n}(x)$ случайных величин $\xi_n$ сходятся к функции распределения $F_{\mathcal{P}}(x)$:
+    \[
+        \lim \limits_{n \rightarrow \infty} F_{\xi_n}(x)
+        = F_{\mathcal{P}}(x) ,
+    \]
+    откуда по определению сходимости по распределению:
+    \[
+        \xi_n \dconverge{n} \mathcal{P}(\lambda).
+    \]
+\end{statement}
+\begin{example}
+    Через 100 лет на острове Комсомолец было уже 1000 тюленей, а Почта России перестала присылать подписные листы, поэтому тюлени постепенно стали
+    утрачивать древнее искусство чтения, и теперь на острове оставалось всего 5 читающих тюленей. Уже внуки тех зоологов приплыли на остров, чтобы вновь
+    определить численность читающих тюленей, и опять выловили $n = 50$ тюленей. Какова вероятность, что среди них будет ровно $k = 1$ читающий тюлень?
+
+    Теперь вероятность выловить читающего тюленя всего $p = 0.0005$, всё остальное осталось как раньше, и нам нужно вычислить вероятность:
+    \begin{align*}
+        \probability{\zeta_n = k}
+        = C_n^k p^k (1 - p)^{n - k}
+         & \approx \frac{(np)^k}{k!} e^{-np} ,                           \\
+        %
+        \probability{\zeta_{50} = 1}
+        = C_{50}^{2} 0.0005 (1 - 0.0005)^{50 - 1}
+         & \approx \frac{1000 \cdot 0.0005}{1!} e^{-1000 \cdot 0.0005} , \\
+        %
+        \probability{\zeta_{50} = 1}
+        = 0.0243947
+         & \approx 0.0243827 .
+    \end{align*}
+    Кстати, вероятность не поймать ни одного читающего тюленя 0.9753, и о чём только думает минобрнауки.
+\end{example}
+
+\section{Центральная предельная теорема}
+
+Если для последовательности $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ выполняется закон больших чисел, тогда:
+\[
+    \frac{\xi_1 + \dots + \xi_n}{n} \pconverge{n} \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n}
+\]
+отсюда следует, что центрированные величины
+\begin{gather*}
+    \frac{\xi_1 + \dots + \xi_n}{n} - \frac{\expectation{\xi_1} + \dots + \expectation{\xi_n}}{n} \pconverge{n} 0 , \\
+    %
+    \frac{\left( \xi_1 - \expectation{\xi_1} \right) + \dots + \left( \xi_n - \expectation{\xi_n} \right)}{n} \pconverge{n} 0 ,
+\end{gather*}
+при усреднении дают ноль, потому что знаменатель $n$ растёт слишком быстро. А вот если поделить на что-нибудь не столь быстро растущее, например на
+$\sqrt{n}$, то можно разглядеть распределение предельной величины:
+\[
+    \frac{\left( \xi_1 - \expectation{\xi_1} \right) + \dots + \left( \xi_n - \expectation{\xi_n} \right)}{\sqrt{n}} \dconverge{n} \zeta \sim \gaussian{0}{D} ,
+\]
+и что самое удивительное, что для многих последовательностей $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ предельные величины имеют нормальное распределение.
+
+Существует много разных теорем, указывающих достаточные условия, налагаемые на случайные величины $\xi_n$, при которых происходит сходимость к нормальному
+распределению. Все эти теоремы объединяются в группу под называнием центральная предельная теорема. Исторически первой теоремой в этой большой группе
+была интегральная теорема Муавра--Лапласа для случайных величин, имеющих распределение Бернулли, затем при появлении аппарата характеристических функций,
+были найдены многие другие примеры, достаточно общими достаточными условиями центральной предельной теоремы считаются условия Линдеберга.
+
+\begin{statement}{интегральная теорема Муавра-Лапласа}
+    Пусть в последовательности $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$:
+    \begin{enumerate}
+        \item $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$,
+        \item $\xi_n$ имеет распределение Бернулли $\bernulli{p}$, $0 < p < 1$,
+    \end{enumerate}
+    а в последовательности $\sequence{\zeta}{n}{1}{\infty}$ каждая случайная величина является суммой:
+    \[
+        \zeta_n = \xi_1 + \dots + \xi_n ,
+    \]
+    и представляет собой количество "успехов"{} в схеме Бернулли из $n$ независимых испытаний и вероятностью успеха $p$, тогда последовательность
+    центрированных и нормированных сумм сходится по распределению к стандартной нормальной случайной величине:
+    \[
+        \frac{\zeta_n - np}{\sqrt{np(1-p)}} \dconverge{n} \mathcal{N}(0,1) .
+    \]
+\end{statement}
+
+\begin{example}
+    Вернёмся к нашим тюленям в те благословенные дни, когда читающих было 60 из 100. Теперь нам нужно определить вероятность, что из $n = 50$
+    тюленей читающих будет от $k_1 = 27$ до $k_2 = 30$.
+
+    В обозначениях предыдущих примеров:
+    \begin{align*}
+        \probability{k_1 \le \zeta_n \le k_2}
+         & = \sum \limits_{k=k_1}^{k_2} C_n^k p^k (1-p)^{n-k}
+        = 0.3974,                                                                                                                                                                    \\
+        %
+        \probability{k_1 \le \zeta_n \le k_2}
+         & = \probability{\frac{k_1 - np}{\sqrt{np(1-p)}} \le \underbrace{\frac{\zeta_n - np}{\sqrt{np(1-p)}}}_{\sim \gaussian{0}{1}} \le \frac{k_2 - np}{\sqrt{np(1-p)}}} \approx   \\
+         & \approx \Phi \left( \frac{k_2 - np}{\sqrt{np(1-p)}} \right) - \Phi \left( \frac{k_1 - np}{\sqrt{np(1-p)}} \right) =                                                       \\
+         & \approx \Phi \left( \frac{30 - 50 \cdot 0.6}{\sqrt{50 \cdot 0.6 \cdot (1-0.6)}} \right) - \Phi \left( \frac{27 - 50 \cdot 0.6}{\sqrt{50 \cdot 0.6 \cdot (1-0.6)}} \right) \\
+         & \approx 0.3068
+    \end{align*}
+\end{example}
+
+\begin{statement}{центральная предельная теорема для одинаково распределённых случайных величин}
+    Пусть $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ --- последовательность случайных величин и $\sequence{\zeta}{n}{1}{\infty}$ --- последовательность,
+    образованная суммами:
+    \[
+        \zeta_n = \xi_1 + \dots + \xi_n .
+    \]
+    Если
+    \begin{enumerate}
+        \item $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$,
+        \item $\xi_n$ имеют одинаковое распределение,
+        \item $0 < \variance{\xi_n} < \infty$ .
+    \end{enumerate}
+    тогда последовательность центрированных и нормированных сумм сходится по распределению к стандартной нормальной случайной величине:
+    \[
+        \frac{\zeta_n - \expectation{\zeta_n}}{\sqrt{\variance{\zeta_n}}} \dconverge{n} \gaussian{0}{1} .
+    \]
+    \proof
+    Пусть $\sequence{\tau}{n}{1}{\infty}$ --- последовательность центрированных и нормированных сумм:
+    \[
+        \tau_n
+        = \frac{\zeta_n - \expectation{\zeta_n}}{\sqrt{\variance{\zeta_n}}}.
+    \]
+    Введём обозначения
+    \[
+        m = \expectation{\xi_n}, \sigma^2 = \variance{\xi_n},
+    \]
+    тогда математическое ожидание суммы
+    \[
+        \expectation{\zeta_n}
+        = \expectation{\xi_1} + \dots + \expectation{\xi_n}
+        = m + \dots + m
+        = n m,
+    \]
+    а дисперсия суммы, в силу независимости случайных величин $\xi_n$,
+    \[
+        \variance{\zeta_n}
+        = \variance{\xi_1 + \dots + \xi_n}
+        = \variance{\xi_1} + \dots + \variance{\xi_n}
+        = \sigma^2 + \dots + \sigma^2
+        = n \sigma^2,
+    \]
+    тогда выражение для центрированной и нормированной суммы:
+    \begin{multline*}
+        \tau_n
+        = \frac{\xi_1 + \dots + \xi_n - n m}{\sqrt{n \sigma^2}}
+        = \frac{\xi_1 + \dots + \xi_n - n m}{\sqrt{n \sigma^2}} = \\
+        %
+        = \frac{\xi_1 - m + \dots + \xi_n - m}{\sqrt{n} \sigma}
+        = \frac{\frac{\xi_1 - m}{\sigma} + \dots + \frac{\xi_n - m}{\sigma}}{\sqrt{n}}
+    \end{multline*}
+    Пусть $\eta_n$ --- центрированные и нормированные случайные величины:
+    \[
+        \eta_n = \frac{\xi_n - m}{\sigma} ,
+    \]
+    и $\varphi_\eta(t)$ --- характеристическая функция случайных величин $\eta_n$:
+    \[
+        \eta_n \rightarrow \varphi_\eta(t)
+    \]
+    тогда в силу независимости случайных величин $\xi_n$ случайные величины $\eta_n$ тоже независимы, тогда характеристическая функция суммы
+    --- произведение характеристических функций:
+    \[
+        \eta_1 + \dots + \eta_n
+        \rightarrow
+        \left( \varphi_\eta(t) \right)^n,
+    \]
+    и характеристическая функция случайных величин $\tau_n$:
+    \[
+        \varphi_{\tau_n}(t)
+        = \left( \varphi_\eta \left( \frac{t}{\sqrt{n}} \right) \right)^n.
+    \]
+    Заметим, что моменты случайных величин
+    \begin{gather*}
+        \expectation{\eta_n}
+        = \expectation{\frac{\xi_n - m}{\sigma}}
+        = \frac{\expectation{\xi_n} - m}{\sigma}
+        = \frac{m - m}{\sigma}
+        = 0 , \\
+        %
+        \expectation{\eta_n^2}
+        = \expectation{\left( \frac{\xi_n - m}{\sigma} \right)^2}
+        = \frac{\expectation{(\xi_n - m)^2}}{\sigma^2}
+        = \frac{\variance{\xi_n}}{\sigma^2}
+        = \frac{\sigma^2}{\sigma^2}
+        = 1,
+    \end{gather*}
+    поэтому характеристическую функция $\varphi_\eta(t)$ можно разложить:
+    \[
+        \varphi_\eta(t)
+        = 1 + it \expectation{\eta_n} + \frac{(it)^2}{2} \expectation{\eta^2} + \overline{o}(\modulus{t}^2)
+        = 1 + i t \cdot 0 - \frac{t^2}{2} \cdot 1 + \overline{o}(\modulus{t}^2)
+        = 1 - \frac{t^2}{2} + \overline{o}(\modulus{t}^2)
+    \]
+    Подставим разложение в характеристические функции случайных величин $\tau_n$:
+    \[
+        \varphi_{\tau_n}(t)
+        = \left( 1 - \frac{\left( \frac{t}{\sqrt{n}} \right)^2}{2} + \overline{o} \left( \modulus{\frac{t}{\sqrt{n}}}^2 \right) \right)^n
+        = \left( 1 - \frac{t^2}{2} \frac{1}{n} + \overline{o} \left( \frac{\modulus{t}^2}{n} \right) \right)^n
+        .
+    \]
+    Предел характеристических функций:
+    \[
+        \lim \limits_{n \rightarrow \infty} \varphi_{\tau_n}(t)
+        = \lim \limits_{n \rightarrow \infty} \left( 1 - \frac{t^2}{2} \frac{1}{n} + \overline{o} \left( \frac{\modulus{t}^2}{n} \right) \right)^n
+        = e^{-\frac{t^2}{2}}
+        = e^{i t \cdot 0 - \frac{1}{2} t^2} ,
+    \]
+    равен характеристической функции случайной величины, имеющей стандартное нормальное распределение $\gaussian{0}{1}$. Из сходимости характеристических
+    функций $\varphi_{\tau_n}(t)$ следует сходимость функций распределения $F_{\tau_n}(x)$ случайных величин $\tau_n$:
+    \[
+        \lim \limits_{n \rightarrow \infty} F_{\tau_n}(x)
+        = \Phi(x),
+    \]
+    откуда следует сходимость по распределению величин $\tau_n$:
+    \[
+        \tau_n
+        = \frac{\zeta_n - \expectation{\zeta_n}}{\sqrt{\variance{\zeta_n}}}
+        \dconverge{n} \gaussian{0}{1} .
+    \]
+\end{statement}
+
+\begin{statement}{центральная предельная теорема с условием Линдеберга}
+    Пусть $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ --- последовательность случайных величин и $\sequence{\zeta}{n}{1}{\infty}$ --- последовательность сумм:
+    \[
+        \zeta_n = \xi_1 + \dots + \xi_n .
+    \]
+    Если
+    \begin{enumerate}
+        \item $\xi_1$, \dots, $\xi_n$ независимы в совокупности при любом $n$.
+        \item $\variance{\xi_n} > 0$,
+        \item для любого $\varepsilon > 0$:
+              \[
+                  \lim \limits_{n \rightarrow \infty} \frac{\sum \limits_{k=1}^n \int \limits_{\modulus{x - \expectation{\xi_k}} \ge \varepsilon D_n} (x - \expectation{\xi_k})^2 d F_k(x)}{\variance{\xi_1} + \dots + \variance{\xi_n}} = 0 , \\
+              \]
+              где $F_k(x)$ --- функция распределения $\xi_k$, $D_n^2 = \variance{\xi_1} + \dots + \variance{\xi_n}$.
+    \end{enumerate}
+    тогда последовательность центрированных и нормированных сумм сходится по распределению к стандартной нормальной случайной величине:
+    \[
+        \frac{\zeta_n - \expectation{S_n}}{\sqrt{\variance{S_n}}} \dconverge{n} \mathcal{N}(0, 1).
+    \]
+\end{statement}
+
+Доказательство центральной предельной теоремы в такой форме достаточно трудоёмкое, но идея такая же --- характеристические функции слагаемых,
+из разложение и вычисление предела характеристической функции суммы слагаемых. Обратимся к основному условию: в числителе стоит сумма кусочков
+дисперсий $\variance{\xi_k}$, причём в интегрировании учитываются только два "хвоста"{} распределений, и условие требует, чтобы в "хвостах"{}
+распределений не содержалось слишком много вероятности, а большая часть была сосредоточена вокруг математических ожиданий $\expectation{\xi_k}$.
+
+\section{Блуждания}
+
+\begin{definition}
+    \term{Блуждание} --- это последовательность случайных величин $\sequence{\xi}{n}{1}{\infty}{0}{\infty}$, образованных суммами независимых и одинаково
+    распределённых случайных величин $\sequence{\eta}{n}{1}{\infty}$:
+    \begin{gather*}
+        \xi_0 = 0, \\
+        \xi_n = \eta_1 + \dots + \eta_n .
+    \end{gather*}
+\end{definition}
+
+Наиболее простые варианты блужданий получаются, когда величины $\eta_k$ принимают значения $\set{-1, 0, 1}$ с вероятностями $q$, $r$ и $p$:
+\begin{center}
+    \begin{tabular}{c|ccc}
+        $\eta$ & $-1$ & $0$ & $1$ \\
+        \hline
+               & $q$  & $r$ & $p$
+    \end{tabular}
+\end{center}
+
+В этом случае можно представить, что некоторая частица, выходя из нуля, перемещается по целочисленным точкам числовой оси $\integer$, при этом
+графически блуждания можно представлять множеством траекторий, которые выходят из нуля, и проходят по точкам $\xi_k$ в моменты дискретного времени $k$.
+
+\subsection{Распределение}
+
+Предположим, нас интересует условная вероятность оказаться в точке $b$ в момент времени $k + n$ при условии, что в момент времени $k$ мы находились
+в точке $a$, то есть нужно за $n$ шагов перейти от уровня $a$ на уровень $b$:
+\begin{multline*}
+    \cprobability{\xi_{k + n} = b}{\xi_k = a} = \\
+    %
+    = \cprobability{\xi_k + \eta_{k+1} + \dots + \eta_{k+n} = b}{\xi_k = a} = \\
+    %
+    = \cprobability{\eta_{k+1} + \dots + \eta_{k+n} = b - a}{\xi_k = a} = \\
+    %
+    = \cprobability{\eta_{k+1} + \dots + \eta_{k+n} = b - a}{\eta_1 + \dots + \eta_k = a} = \\
+    %
+    = \probability{\eta_{k+1} + \dots + \eta_{k+n} = b - a} = \\
+    %
+    = \probability{\eta_1 + \dots + \eta_n = b - a} = \\
+    %
+    = \probability{\xi_n = b - a}.
+\end{multline*}
+Оказывается, что эта вероятность такая же, как и вероятность, выйдя из нуля, попасть за $n$ шагов на уровень $b - a$.
+
+Вычислим вероятность того, частица, выйдя из нуля, через $n$ шагов окажется на уровне $a$:
+\begin{gather*}
+    \xi_n = a , \\
+    \eta_1 + \dots + \eta_n = a .
+\end{gather*}
+В сумме случайных величин $\eta_1$, \dots, $\eta_n$ может быть $u$ --- -1, $v$ --- 0, $w$ --- 1{}, при этом их суммарное количество равно количеству шагов
+$n$:
+\[
+    u + v + w = n
+\]
+а ещё нам нужно, чтобы в сумме получалось $a$:
+\begin{gather*}
+    (-1) \cdot u + 0 \cdot v + 1 \cdot w = a, \\
+    w - u = a
+\end{gather*}
+поэтому
+\[
+    \probability{\xi_n = a}
+    = \sum \limits_{\begin{array}{c} u + v + w = n, \\ w - u = a \end{array}} \probability{A(u,v,w)},
+\]
+где $A(u,v,w)$ --- событие, состоящие из таких исходов $\omega$, при которых в траектории $u$ раз встречается $-1$, $v$ раз --- 0, и $w$ раз --- 1.
+Все такие исходы и траектории имеют одинаковую вероятность, поэтому
+\[
+    \probability{A(u,v,w)}
+    = \cardinality{A(u,v,w)} q^u r^v p^w
+    = \frac{n!}{u!v!w!} q^u r^v p^w ,
+\]
+поскольку все траектории в $A(u,v,w)$ отличаются только местами $-1$, 0 и $1$. Таким образом,
+\[
+    \probability{\xi_n = a}
+    = \sum \limits_{\begin{array}{c} u + v + w = n, \\ w - u = a \end{array}} \frac{n!}{u!w!v!} q^u r^v p^w .
+\]
+
+Мы использовали комбинаторный метод вычисления вероятности, как при анализе серий испытаний, но это же выражение можно получить с помощью
+производящих функций, но сперва мы установим рекуррентное выражение для вероятностей. Пусть
+\[
+    p_n(k) = \probability{\xi = k}.
+\]
+Заметим, что в точку $\xi_n$ мы попадаем из точки $\xi_{n-1}$:
+\[
+    \xi_n = \xi_{n-1} + \eta_n,
+\]
+причём $\eta_n \in \set{-1, 0, 1}$, поэтому в точку $a$ в момент времени $n$ можно попасть только если $\xi_{n-1} \in \set{a-1, a, a+1}$, тогда
+по формуле полной вероятности:
+\begin{multline*}
+    p_n(k)
+    = \probability{\xi_n = k} = \\
+    %
+    \shoveleft{= \cprobability{\xi_n = k}{\xi_{n-1} = k-1} \probability{\xi_{n-1} = k-1} + } \\
+    + \cprobability{\xi_n = a}{\xi_{n-1} = k} \probability{\xi_{n-1} = k} + \\
+    \shoveright{+ \cprobability{\xi_n = k}{\xi_{n-1} = k+1} \probability{\xi_{n-1} = k+1} } \\
+    %
+    = \probability{\eta_n = 1} p_{n-1}(k-1)
+    + \probability{\eta_n = 0} p_{n-1}(k)
+    + \probability{\eta_n = -1} p_{n-1}(k+1) \\
+    %
+    = p p_{n-1}(k-1) + r p_{n-1}(k) + q p_{n-1}(k+1) .
+\end{multline*}
+Рекуррентное выражение для вероятностей
+\[
+    p_n(k)
+    = p p_{n-1}(k-1) + r p_{n-1}(k) + q p_{n-1}(k+1) ,
+\]
+можно преобразовать в рекуррентное выражение для производящих функций. Пусть
+\[
+    G_n(s)
+    = \sum \limits_{k = -\infty}^\infty p_n(k) s^k
+\]
+--- производящая функция вероятностей случайной величины $\xi_n$, тогда из рекуррентного уравнения для вероятностей
+\[
+    p_n(k) s^k = p p_{n-1}(k-1) s^k + r p_{n-1}(k) s^k + q p_{n-1}(k+1) s^k,
+\]
+складывая все уравнения при всех $k$ получим:
+\begin{gather*}
+    \sum \limits_{k=-\infty}^\infty p_n(k) s^k
+    = \sum \limits_{k=-\infty}^\infty p p_{n-1}(k-1) s^k
+    + \sum \limits_{k=-\infty}^\infty r p_{n-1}(k) s^k
+    + \sum \limits_{k=-\infty}^\infty q p_{n-1}(k+1) s^k , \\
+    %
+    \sum \limits_{k=-\infty}^\infty p_n(k) s^k
+    = p s \sum \limits_{k=-\infty}^\infty p_{n-1}(k-1) s^{k-1}
+    + \sum \limits_{k=-\infty}^\infty p_{n-1}(k) s^k
+    + q \frac{1}{s} \sum \limits_{k=-\infty}^\infty p_{n-1}(k+1) s^{k+1},
+\end{gather*}
+откуда
+\begin{gather*}
+    G_n(s)
+    = p s G_{n-1}(s) + r G_{n-1}(s) + q \frac{1}{s} G_{n-1}(s) , \\
+    %
+    G_n(s)
+    = \left( p s + r + \frac{q}{s} \right) G_{n-1}(s) .
+\end{gather*}
+Причём равенство справедливо для всех $n$, поэтому:
+\[
+    G_{n-1}(s)
+    = \left( p s + r + \frac{q}{s} \right) G_{n-2}(s),
+\]
+тогда по индукции:
+\begin{align*}
+    G_n(s)
+     & = \left( p s + r + \frac{q}{s} \right) G_{n-1}(s)   \\
+     & = \left( p s + r + \frac{q}{s} \right)^2 G_{n-2}(s) \\
+     & = \dots                                             \\
+     & = \left( p s + r + \frac{q}{s} \right)^n G_0(s),
+\end{align*}
+где $G_0(s)$ --- производящаяя функция $\xi_0 = 0$, поэтому
+\[
+    G_0(s)
+    = 1 \cdot s^0
+    = 1,
+\]
+тогда окончательно
+\[
+    G_n(s)
+    = \left( \frac{q}{s} + r + p s \right)^n .
+\]
+Теперь нужно разложить $G_n(s)$ по степеням $s$, для этого достаточно возвести в степень $n$ полином в скобках:
+\begin{multline*}
+    G_n(s)
+    = \sum \limits_{u + v + w = n} \frac{n!}{u!v!w!} \left( \frac{q}{s} \right)^u r^v (ps)^w = \\
+    %
+    = \sum \limits_{u + v + w = n} \frac{n!}{u!v!w!} q^u r^v p^w s^{w-u} = \\
+    %
+    = \sum \limits_{a = -n}^n \sum \limits_{\begin{array}{c} u + v + w = n, \\ w - u = a \end{array}} \frac{n!}{u!v!w!} q^u r^v p^w s^a .
+\end{multline*}
+Коэффициент при $s^a$ является вероятностью:
+\[
+    \probability{\xi_n = a} = p_n(a) = \sum \limits_{\begin{array}{c} u + v + w = n, \\ w - u = a \end{array}} \frac{n!}{u!v!w!} q^u r^v p^w , \\
+\]
+Общее выражение выглядит сложным, но в частным случаях принимает простой вид.
+\begin{example}
+    В частности, если случайные величины $\eta_k \sim \bernulli{p}$ имеют распределение Бернулли:
+    \begin{center}
+        \begin{tabular}{c|ccc}
+            $\eta$ & $-1$ & $0$   & $1$ \\
+            \hline
+                   & $0$  & $1-p$ & $p$
+        \end{tabular}
+    \end{center}
+    тогда должно получаться биномиальное распределение:
+    \[
+        \xi_n = \eta_1 + \dots + \eta_n \sim \binomial{n}{p}.
+    \]
+    Действительно, $-1$ вообще не может быть, поэтому $u = 0$ всегда, а тогда:
+    \[
+        \left\{
+        \begin{array}{c}
+            u = 0         \\
+            u + v + w = n \\
+            w - u = a
+        \end{array}
+        \right.
+        \Leftrightarrow
+        \left\{
+        \begin{array}{c}
+            u = 0     \\
+            v = n - a \\
+            w = a
+        \end{array}
+        \right.
+    \]
+    и в сумме остаётся только одно слагаемое:
+    \[
+        \probability{\xi_n = a}
+        = \frac{n!}{0!(n-a)!w!} 0^u (1-p)^{(n-a)} p^a
+        = C_n^a p^a (1-p)^{(n-a)} .
+    \]
+    Ура! Работает!
+\end{example}
+
+\subsection{Возвращение}
+
+Пусть в блуждании $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$
+\begin{gather*}
+    \xi_0 = 0, \\
+    \xi_n = \eta_1 + \dots + \eta_n,
+\end{gather*}
+случайный величины $\eta_k$ имеют распределение:
+\begin{center}
+    \begin{tabular}{c|ccc}
+        $\eta$ & $-1$ &  & $1$ \\
+        \hline
+               & $q$  &  & $p$
+    \end{tabular}
+\end{center}
+Такие блуждания называются \term{простыми}.
+
+В простых блужданиях, после первого шага частица может оказаться в точках $\pm 1$, а после первого и второго шагов --- в точках $\set{0, \pm 2}$, и вообще,
+после нечётного количества переходов частица может находится только в нечётных точках, а после чётного --- только в чётных:
+\begin{gather*}
+    \xi_{2k} \in \set{0, \pm 2, \pm 4, \dots } , \\
+    \xi_{2k+1} \in \set{\pm 1, \pm 3, \dots } .
+\end{gather*}
+Мы уже умеет считать вероятности оказаться в $a$ за $n$ шагов, причём в данном случае количество нулей $v = 0$:
+\[
+    \left\{
+    \begin{array}{c}
+        v = 0         \\
+        u + v + w = n \\
+        w - u = a
+    \end{array}
+    \right.
+    \Leftrightarrow
+    \left\{
+    \begin{array}{c}
+        v = 0     \\
+        u + w = n \\
+        w - u = a
+    \end{array}
+    \right.
+    \Leftrightarrow
+    \left\{
+    \begin{array}{c}
+        v = 0     \\
+        u = n - w \\
+        w  = \frac{n+a}{2}
+    \end{array}
+    \right.
+    ,
+\]
+и в сумме остаётся только одно слагаемое, поэтому:
+\[
+    \probability{\xi_n = a}
+    = \frac{n!}{\left( n - \frac{n+a}{2} \right)! 0! \left( \frac{n+a}{2} \right)!} q^{n - \frac{n+a}{2}} p^\frac{n+a}{2}
+    = C_n^{\frac{n+a}{2}} q^\frac{n-a}{2} p^\frac{n+a}{2},
+\]
+где $n$ и $a$ одновременно нечётные либо чётные, а если их чётность не совпадает, то вероятность 0.
+
+Если $a = 0$, а $n = 2k$ --- чётное, то вероятность оказаться в нуле после $2k$ переходов:
+\[
+    \probability{\xi_{2k} = 0}
+    = C_{2k}^\frac{2k + 0}{2} q^\frac{2k - 0}{2} p^\frac{2k + 0}{2}
+    = C_{2k}^k q^k p^k .
+\]
+
+Если в простом блуждании
+\[
+    q = p = \frac{1}{2},
+\]
+то получается \term{простое симметричное} блуждание.
+
+Для простого симметричного блуждания вероятность оказаться в нуле в момент $2k$:
+\[
+    \probability{\xi_{2k} = 0}
+    = C_{2k}^k \left( \frac{1}{2} \right)^k \left( \frac{1}{2} \right)^k
+    = C_{2k}^k \frac{1}{2^{2k}},
+\]
+но это не обязательно первое возвращение в ноль.
+
+Определим теперь новую случайную величину $\tau$, равную моменту времени первого возвращения в точку 0:
+\[
+    \tau(\omega)
+    = \min \set{k: \xi_k = 0} ,
+\]
+это дискретная случайная величина, принимающая значения из множества чётных чисел $\set{2, 4, \dots}$, поскольку в 0 можно вернуться только
+за чётное количество шагов, с вероятностями:
+\[
+    \probability{\tau = 2k}
+    = \probability{\xi_1 \neq 0, \dots, \xi_{2k-1} \neq 0, \xi_{2k} = 0}.
+\]
+В силу симметрии количество траекторий выходящих из нуля и остающихся "положительными"{} столько же, сколько и траекторий, выходящих из нуля и
+остающихся "отрицательными"{}, поэтому
+\[
+    \probability{\tau = 2k}
+    = 2 \probability{\xi_1 > 0, \dots, \xi_{2k-1} > 0, \xi_{2k} = 0}.
+\]
+Для того, чтобы выполнялось $\xi_1 > 0$, нужно из нуля первым шагом перейти в 1:
+\[
+    \xi_1 \neq 0 \Leftrightarrow \xi_1 = 1 ,
+\]
+а для того, чтобы выполнялось условние $\xi_{2k} = 0$, нужно $\xi_{2k-1} = 1$
+\[
+    \xi_{2k-1} \neq 0, \xi_{2k} = 0 \Leftrightarrow \xi_{2k-1} = 1, \xi_{2k} = 0 ,
+\]
+тогда
+\[
+    \probability{\tau = 2k}
+    = 2 \probability{\xi_1 = 1, \xi_2 > 0, \dots, \xi_{2k-2} > 0, \xi_{2k-1} = 1, \xi_{2k} = 0}.
+\]
+Поскольку при простом симметричном блуждании все траектории, сосотоящие из $2k$ шагов, имеют равные вероятности $\frac{1}{2^{2k}}$, то
+\[
+    \probability{\tau = 2k}
+    = 2 K_{2k-2}^{>0}(1,1) \frac{1}{2^{2k}},
+\]
+где $K_{2k-2}^{>0}(1,1)$ --- количество траекторий, которые за $2k - 2$ шага переходят из 1 в 1 и при этом ни в одной точке не равны 0.
+
+Рассмотрим более общую задачу, ввёдём количества траекторий, ведущих из $a$ и $b$ за $n$ шагов:
+
+\begin{center}
+    \begin{tabular}{cc}
+        $K_n(a,b)$       & все           \\
+        $K_n^{>0}(a,b)$  & положительные \\
+        $K_n^{= 0}(a,b)$ & содержащие 0  \\
+    \end{tabular}
+\end{center}
+
+Множество всех траекторий, которые ведут из $a$ и $b$ за $n$ шагов разбивается на два непересекающихся множества: в одном --- траекторий, которые
+остаются положительными, в другом --- траекторий, которые касаются или пересекают ноль. Отсюда получим равенство для количеств:
+\begin{gather*}
+    K_n(a,b)
+    = K_n^{>0}(a,b) + K_n^{= 0}(a,b) , \\
+    %
+    K_n^{>0}(a,b) = K_n(a,b) - K_n^{= 0}(a,b)
+\end{gather*}
+
+Количество траекторий, содержащих 0, вычислим из принципа отражения
+\begin{statement}{принцип отражения}
+    Пусть $a \in \integer_{> 0}$, $b \in \integer_{> 0}$, $n \in \integer_{> 0}$, тогда
+    \[
+        K_{n}^{=0}(a,b)
+        = K_{n}(-a,b)
+    \]
+    \proof
+
+    Пусть траектория $(a, x_1, \dots, x_i, \dots, x_{n-1}, b)$, содержащая 0, первый раз достигает 0 в момент $i$, то есть $x_i$ --- первый ноль слева,
+    тогда ей взаимно однозначно можно сопоставить траекторию $(-a, -x_1, \dots, -x_i, \dots, x_{n-1}, b)$, которая выходит из $-a$ и достигает $b$ за $n$
+    шагов, путём отражения части исходной траектории от $a$ до $x_i$. Поскольку соответствие траеторий взаимно однозначное, то есть является биекцией,
+    то количество траекторий одинаково, тогда:
+    \[
+        K_n^{= 0}(a,b)
+        = K_n(-a,b).
+    \]
+\end{statement}
+
+Таким образом,
+\[
+    K_n^{>0}(a,b) = K_n(a,b) - K_n(-a,b) .
+\]
+
+Чтобы из $a$ попасть в $b$ за $n$ шагов нужно, чтобы $w$ было больше $u$ на $b-a$:
+\[
+    \left\{
+    \begin{array}{c}
+        u + w = n \\
+        w - u = b - a
+    \end{array}
+    \right.
+    \Rightarrow
+    w  = \frac{n+(b-a)}{2},
+\]
+поэтому количество траекторий:
+\[
+    K_n(a,b)
+    = C_n^w
+    = C_n^{\frac{n + (b-a)}{2}} .
+\]
+Аналогичным образом,
+\[
+    K_n(-a,b)
+    = C_n^{\frac{n + (b+a)}{2}} ,
+\]
+и в итоге
+\[
+    K_n^{>0}(a,b)
+    = C_n^{\frac{n + (b-a)}{2}} - C_n^{\frac{n + (b+a)}{2}} .
+\]
+
+Теперь подставим $a=1$, $b=1$, $n = 2k - 2$:
+\begin{multline*}
+    K_{2k-2}^{>0}(1,1)
+    = C_{2k-2}^{\frac{2k - 2 + 0}{2}} - C_{2k-2}^{\frac{2k - 2 + 2}{2}}
+    = C_{2k-2}^{k-1} - C_{2k-2}^k = \\
+    %
+    = \frac{(2k-2)!}{(k-1)!(2k-2-k+1)!} - \frac{(2k-2)!}{k!(2k-2-k)!} = \\
+    %
+    = \frac{(2k-2)!}{(k-1)!(2k-2-k+1)!} \left( 1 - \frac{2k - 2 - k + 1}{k} \right) = \\
+    %
+    = C_{2k-2}^{k-1} \left( 1 - \frac{k - 1}{k} \right)
+    = C_{2k-2}^{k-1} \frac{k - k + 1}{k}
+    = \frac{1}{k} C_{2(k-1)}^{k-1} ,
+\end{multline*}
+тогда вероятность:
+\[
+    \probability{\tau = 2k}
+    = \frac{2}{k} C_{2k-2}^{k-1} \frac{1}{2^{2k}} .
+\]
+
+\section{Цепи Маркова}
+
+Пусть все случайные величины последовательности $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$ принимают значения из множества $X$, которое обычно называется
+\term{пространством состояний}.
+
+\begin{definition}
+    \term{Простая цепь Маркова} --- это последовательность случайных величины $\sequence{\xi}{n}{1}{\infty}{1}{\infty}$, для которой
+    \begin{gather*}
+        \cprobability{\xi_{k+1} = x_{k+1}}{\xi_k = x_k, \xi_{k-1} = x_{k-1}, \dots, \xi_1 = x_1}
+        = \cprobability{\xi_{k+1} = x_{k+1}}{\xi_k = x_k} , \\
+        x_i \in X.
+    \end{gather*}
+\end{definition}
+
+Если момент $k+1$ считать будущим, $k$ --- настоящим, а $k-1$, \dots, 1 --- прошлым, то согласно определениею будущее цепи $\xi_{k+1}$
+определяется только настоящим $\xi_k$ и не зависит от прошлого $\xi_{k-1}$, \dots, $\xi_1$. Цепь не помнит всего своего прошлого, точнее всё прошлое
+уже собрано в настоящем.
+
+\begin{example}
+    Самый яркий пример цепи Маркова --- жизнь человека.
+
+    Всё Ваше прошлое, всё, чему Вы научились, и всё, что Вы успели забыть, всё аккумулировано в Вашем состоянии в текущий момент времени. Все Ваши
+    траектории будущего проходят через текущий момент времени, и все Ваше прошлое оказывает влияние на Ваше будущее, только через Ваше текущее состояние.
+\end{example}
+
+Возьмём моменты времени $n$, \dots, $k+1$ из будущего и моменты $k-1$, \dots, 1 из прошлого, пусть $A$ --- событие из будущего, а $B$ --- из прошлого:
+\begin{align*}
+    A & = \left( \xi_{n} = x_n, \dots, \xi_{k+1} = x_{k+1} \right) , \\
+    B & = \left( \xi_{k-1} = x_{k-1}, \dots, \xi_1 = x_1 \right),
+\end{align*}
+тогда по формуле умножения для условных вероятностей и определения цепи Маркова:
+\[
+    \cprobability{A B}{\xi_k = x_k}
+    = \cprobability{A}{\xi_k = x_k, B} \cdot \cprobability{B}{\xi_k = k}
+    = \cprobability{A}{\xi_k = x_k} \cdot \cprobability{B}{\xi_k = k}
+\]
+и значит при фиксированном настоящем $\xi_k = x_k$ будущее $A$ и прошлое $B$ являются независимыми событиями.
+
+Если множество состояний $X$ конечное либо счётное, то все величины последовательности являются дискретными, и цепь называется \term{дискретной}.
+Если множество $X$ конечное, то и цепь называют \term{конечной}.
+
+Везде далее цепи считаются дискретными, а элементы множества $X$ являются натуральными числами.
+
+\subsection{Вероятности}
+
+Пусть у нас есть распределение величины $\xi_0$:
+\[
+    p_0(i) = \probability{\xi_0 = i}.
+\]
+Вычислим распределения остальных случайных величин:
+\[
+    p_{n+1}(j) = \probability{\xi_{n+1} = j}
+\]
+Будем действовать по индукции, пусть у нас уже есть распределение $p_n(x)$, тогда по формуле полной вероятности:
+\[
+    p_{n+1}(j)
+    = \probability{\xi_{n+1} = j}
+    = \sum \limits_{i} \probability{\xi_n = i} \cprobability{\xi_{n+1} = j}{\xi_n = i}
+    = \sum \limits_{i} p_n(i) \cprobability{\xi_{n+1} = j}{\xi_n = i} .
+\]
+Пусть $p_n$ --- вектор--строка вероятностей распределения $\xi_n$
+\[
+    p_n = \begin{pmatrix}
+        p_n(1) & p_n(2) & \dots
+    \end{pmatrix}
+\]
+а $\Pi_n$ --- матрица условных вероятностей:
+\[
+    \matrixelement{\Pi_n}{ij}
+    = \cprobability{\xi_{n+1} = j}{\xi_n = i},
+\]
+тогда, объединяя все равенства по $j$, получим:
+\begin{align*}
+    p_{n+1}
+     & = p_n \Pi_n                         \\
+     & = p_{n-1} \Pi_{n-1} \Pi_n           \\
+     & = p_{n-2} \Pi_{n-2} \Pi_{n-1} \Pi_n \\
+     & \dots                               \\
+     & = p_0 \Pi_0 \dots \Pi_n .
+\end{align*}
+Таким образом, все распределения определяются начальным распределением $p_0$ и матрицами $\Pi_k$.
+
+Матрицы $\Pi_k$ называются \term{матрицами переходных вероятностей}. Если все матрицы одинаковы
+\[
+    \Pi_k = \Pi,
+\]
+тогда цепь называется \term{однородной}, а для вычисления распределений
+\[
+    p_n = p_0 \Pi^n
+\]
+необходимо вычислить степень $n$ матрицы переходных вероятностей. Обычно, для возведения в степень используют форму Жордана, к которой можно
+перейти преобразованием подобия $S$:
+\[
+    \Pi
+    = S J S^{-1},
+\]
+тогда
+\[
+    \Pi^n
+    = \Pi \cdot \Pi \cdot \dots \Pi
+    = S J S^{-1} \cdot S J S^{-1} \cdot \dots S J S^{-1}
+    = S J \cdot J \cdot \dots J S^{-1}
+    = S J^n S^{-1},
+\]
+где $J^n$ иногда вычислить проще, чем $\Pi^n$.
+
+\begin{example}
+    Пусть в цепи Маркова начальное распределение
+    \[
+        p_0 = \begin{pmatrix}
+            0.3 & 0.7
+        \end{pmatrix}
+    \]
+    и матрица переходных вероятностей:
+    \[
+        \Pi
+        = \begin{pmatrix}
+            0.8 & 0.2 \\
+            0.1 & 0.9
+        \end{pmatrix} ,
+    \]
+    тогда распределение после одного шага:
+    \[
+        p_1
+        = p_0 \Pi
+        = \begin{pmatrix}
+            0.3 & 0.7
+        \end{pmatrix}
+        \begin{pmatrix}
+            0.8 & 0.2 \\
+            0.1 & 0.9
+        \end{pmatrix}
+        = \begin{pmatrix}
+            0.24 + 0.07 & 0.06 + 0.63
+        \end{pmatrix}
+        = \begin{pmatrix}
+            0.31 & 0.69
+        \end{pmatrix}
+        .
+    \]
+    Матрица переходных вероятностей за два шага
+    \[
+        \Pi^2
+        = \Pi \Pi
+        = \begin{pmatrix}
+            0.8 & 0.2 \\
+            0.1 & 0.9
+        \end{pmatrix}
+        \begin{pmatrix}
+            0.8 & 0.2 \\
+            0.1 & 0.9
+        \end{pmatrix}
+        = \begin{pmatrix}
+            0.64 + 0.02 & 0.16 + 0.18 \\
+            0.08 + 0.09 & 0.02 + 0.81
+        \end{pmatrix}
+        = \begin{pmatrix}
+            0.66 & 0.34 \\
+            0.17 & 0.83
+        \end{pmatrix}
+        .
+    \]
+    Вычислим Жорданову форму матрицы:
+    \[
+        \Pi
+        = \underbrace{
+            \begin{pmatrix}
+                -2 & 1 \\
+                1  & 1
+            \end{pmatrix}
+        }_S
+        \underbrace{
+            \begin{pmatrix}
+                0.7 & 0 \\
+                0   & 1 \\
+            \end{pmatrix}
+        }_J
+        \underbrace{
+            \begin{pmatrix}
+                -\frac{1}{3} & \frac{1}{3} \\
+                \frac{1}{3}  & \frac{2}{3}
+            \end{pmatrix}
+        }_{S^{-1}}.
+    \]
+    Матрица переходных вероятностей за $k$
+    \[
+        \Pi^k
+        = \underbrace{
+            \begin{pmatrix}
+                -2 & 1 \\
+                1  & 1
+            \end{pmatrix}
+        }_S
+        \underbrace{
+            \begin{pmatrix}
+                0.7^k & 0   \\
+                0     & 1^k \\
+            \end{pmatrix}
+        }_{J^k}
+        \underbrace{
+            \begin{pmatrix}
+                -\frac{1}{3} & \frac{1}{3} \\
+                \frac{1}{3}  & \frac{2}{3}
+            \end{pmatrix}
+        }_{S^{-1}}.
+    \]
+\end{example}
+\subsection{Состояния}
+
+Пусть $E$ является множеством состояний цепи Маркова.
+
+Состояние $i$ называется \term{несущественным}, если из него с положительной вероятностью можно выйти за конечное число шагов, но нельзя в него вернуться,
+то есть существуют $m$ и $j$ такие, что $\pi_{ij}^{(m)} > 0$, но $\pi_{ji}(n) = 0$ для всех $n$ и всех $j$.
+
+Пусть $E_0$ --- множество всех несущественных состояний, тогда все остальные состояния $E \setminus E_0$ называются \term{существенными}. Если цепь
+оказалась в существенном состоянии, то уже никогда не вернётся ни в одно несущественное состояние, поэтому несущественные состояния иногда можно
+не рассматривать при исследовании предельных свойств цепи.
+
+Состояние $j$ достижимо из состояния $i$, обозначается $i \rightarrow j$, если из состояния $i$ можно с положительной вероятностью перейти в $j$
+за конечное число шагов, то есть существует $m \ge 0$ такое, что $p_{ij}^{m} > 0$, причём $p_{ii}^{(0)} = 1$ и $p_{ij}^{(0)} = 0$, при $i \neq j$.
+
+Состояния $i$ и $j$ сообщающиеся, если $i \rightarrow j$ и $j \rightarrow i$, обозначаются $i \leftrightarrow j$.
+
+Отношение $\leftrightarrow$ на множестве существенных состояний является рефлексивным, симметричным и транзитивным, поэтому $\leftrightarrow$ является
+отношением эквивалентности на множестве существенных $E \setminus E_0$ и разбивает это множество на конечное либо счётное количество классов
+эквивалентности $E_1$, $E_2$, \dots., которые называются \term{неразложимыми классами}
+\[
+    E \setminus E_0
+    = E_1 \cup E_2 \cup \dots .
+\]
+
+Если у цепи множество состояний $E$ представляет один неразложимый класс, то цепь называется \term{неразложимой}.
+
+Каждый неразложимый класс, разбивается на \term{циклические подклассы} $C_0$, $C_1$, \dots $C_d$. Из любого состояния $i \in C_k$ обязательно выполняется
+переход в некоторое состояние $j \in C_{k+1}$ следующего класса. Таким образом, все $C_k$ проходятся по очереди.
+
+Состояние $i$ имеет период $d$, если возврат в $i$ с положительной вероятностью $p_{ii}^{(n)} > 0$, возможен только при количестве переходов кратных
+$d$, то есть $n = d m$. В этом случае $d$ --- наибольший общий делитель всех $n$ таких, что $p_{ii}^{(n)} > 0$.
+
+Оказывается, что все состояния одного неразложимого класса $E$ имеют один и тот же период $d$, поэтому можно ввести определение для периода
+неразложимого класса $d(E)$.
+
+Если период $d(E) = d$, тогда $E$ разбивается на $d(E)$ циклических подкласса $C_k$
+\begin{gather*}
+    E = C_0 \cup \dots \cup C_{d-1}, \\
+    %
+    C_k = \set{i \in E: p_{i_0 i}^{(n)} > 0 \Rightarrow n = k \mod d} , \\
+    %
+    i_0 \in C_0.
+\end{gather*}
+
+Cостояние $i \in E_k$ с периодом $d(i) = 1$ и неразложимые классы $E$ с периодом $d(E) = 1$ называются \term{апериодическим}.
+
+\begin{example}
+    Пусть у цепи Маркова матрица переходных вероятностей:
+    \[
+        \Pi
+        =
+        \begin{pmatrix}
+            0.1 & 0.3 & 0.2 & 0 & 0 & 0.1 & 0.3 & 0   \\
+            0.4 & 0   & 0   & 0 & 0 & 0.3 & 0.3 &     \\
+            0   & 0   & 0   & 1 & 0 & 0   & 0   & 0   \\
+            0   & 0   & 0   & 0 & 1 & 0   & 0   & 0   \\
+            0   & 0   & 1   & 0 & 0 & 0   & 0   & 0   \\
+            0   & 0   & 0   & 0 & 0 & 1   & 0   & 0   \\
+            0   & 0   & 0   & 0 & 0 & 0   & 0.6 & 0.4 \\
+            0   & 0   & 0   & 0 & 0 & 0   & 0   & 1   \\
+        \end{pmatrix}
+    \]
+    \begin{enumerate}
+        \item $E_0 = \set{1, 2}$ --- несущественные,
+        \item $E_1 = \set{3} \cup \set{4} \cup \set{5}$ --- три циклических подкласса, период состояний и класса 2,
+        \item $E_2 = \set{6}$ --- поглащающее,
+        \item $E_3 = \set{7,8}$ --- апериодический.
+    \end{enumerate}
+\end{example}
+
+Для каждого состояния $i$ определим вероятность первого возвращения в состояние $i$ через $n$ шагов:
+\[
+    f_{ii}^{(k)}
+    = \cprobability{\xi_k = i, \xi_{k-1} \neq i, \dots, \xi_1 \neq i}{\xi_0 = i}.
+\]
+Определим вероятность того, что, выходя из состояния $i$, цепь когда-либо вообще в него вернётся:
+\[
+    f_{ii}
+    = \sum \limits_{k=1}^\infty f_{ii}^{(k)}.
+\]
+Состояние $i$ называется \term{невозвратным}, если
+\[
+    f_{ii} < 1.
+\]
+Состояние $i$ называется \term{возвратным}, если
+\[
+    f_{ii} = 1.
+\]
+Для возвратных состояний определим среднее время возвращения --- среднее количество шагов до возвращения:
+\[
+    \mu_i = \sum \limits_{k=1}^\infty k f_{ii}^{(k)}.
+\]
+Среднее время $\mu_i$ может быть конечным или бесконечным.
+
+Состояние $i$ называется \term{положительным}, если
+\[
+    \mu_i < \infty \Leftrightarrow \frac{1}{\mu_i} > 0.
+\]
+
+Состояние $i$ называется \term{нулевым}, если
+\[
+    \mu_i = \infty \Leftrightarrow \frac{1}{\mu_i} = 0.
+\]
+
+Нахождение вероятностей первого возвращения $f_{ii}^{(n)}$ может быть сложным, поэтому пользуются более простым критерием. Оказывается, что
+состояние $i$ возвратно тогда и только тогда, когда
+\[
+    \sum \limits_{k=1}^\infty \pi_{ii}^{(k)} = \infty .
+\]
+
+Состояние цепи, входящие в один неразложимый класс одновременно являются возвратными либо невозвратными, положительными либо нулевыми,
+поэтому понятия возвратности и положительности распространяется на неразложимые классы.
+
+\subsection{Распределения}
+
+Обозначим элементы матрицы $\Pi^n$:
+\[
+    \pi_{ij}^{(n)} = \matrixelement{\Pi^n}{ij}.
+\]
+
+Если существует предел распределений $p_n$:
+\[
+    p
+    = \lim \limits_{n \rightarrow \infty} p_n
+    = p_0 \lim \limits_{n \rightarrow \infty} \Pi^n,
+\]
+то такое распределение $p$ называется \term{предельным распределением}. Вопрос предельного распределения связан с вопросом существования
+предела переходных вероятностей:
+\[
+    \pi_j
+    = \lim \limits_{n \rightarrow \infty} \pi_{ij}^{(n)} ,
+\]
+который бы не зависел от $i$. Предел вероятностей $\pi_{ij}^{(n)}$ показывает вероятность перехода из состояния $i$ в состояние $j$ при бесконечно
+большом числе переходов, если существует предел $\pi_j$ не зависящий от $i$, то это означает, что цепь забывает исходное состояние $i$, из которого
+началось движение, и при любом начальном состоянии $i$ цепь оказывается в состоянии $j$ с одной и той же вероятностью. В некоторых случаях набор
+вероятностей $(\pi_1, \pi_2, \dots)$ образует распределение.
+
+Представим себе изменение распределения за один шаг:
+\[
+    p_{n+1} = p_n \Pi.
+\]
+Предположим, что за один шаг распределение не изменилось, так что
+\[
+    p_{n+1} = p_n = s,
+\]
+в это случае распределение $s$ удовлетворяет системе:
+\[
+    s = s \Pi
+\]
+и называется \term{стационарным распределением}.
+
+Для конечной цепи Маркова всегда существует хотя бы одно стационарное распределение. Если в цепи один неразложимый класс, то стационарное распределение
+единственное, если классов несколько, то для каждого можно найти стационарной распределение, а стационарное распределение для всей цепи можно получить
+линейной комбинацией, поэтому количество стационарных распределений для цепи бесконечно много.
+
+Для конечной цепи Маркова, которая является неразложимой и апериодической, существует единственное предельное распределение. Поскольку цепи неразложимая,
+то и стационарное распределение тоже единственное и совпадает с предельным распределением.
+
+Для счётной цепи Маркова, которая является неразложимой, апериодической и возвратной, существует единственное предельное распределение, которое
+совпадает со стационарным распределением.
+
+\begin{example}
+    Пусть матрица переходных вероятностей цепи Маркова имеет вид:
+    \[
+        \Pi
+        = \begin{pmatrix}
+            0.8 & 0.2 \\
+            0.1 & 0.9
+        \end{pmatrix} .
+    \]
+    Для нахождения стационарного распределения $s = (s_1, s_2)$ запишем систему:
+    \[
+        s \Pi = s
+    \]
+    или в привычном виде:
+    \begin{gather*}
+        \Pi^T s^T = s^T , \\
+        %
+        (\Pi^T - I) s^T = 0 , \\
+        %
+        \left\{
+        \begin{array}{ccccc}
+            (0.8 - 1) s_1 & + & 0.1 s_2       & = & 0 \\
+            0.2 s_1       & + & (0.9 - 1) s_2 & = & 0 \\
+        \end{array}
+        \right. \\
+        %
+        \left\{
+        \begin{array}{ccccc}
+            - 0.2 s_1 & + & 0.1 s_2 & = & 0 \\
+            0.2 s_1   & - & 0.1 s_2 & = & 0 \\
+        \end{array}
+        \right.
+    \end{gather*}
+    Система всегда вырождена, поэтому одно уравнение заменяем условием нормировки:
+    \begin{gather*}
+        \left\{
+        \begin{array}{ccccc}
+            s_1   & + & s_2 & = & 1   \\
+            2 s_1 & - & s_2 & = & 0 .
+        \end{array}
+        \right. \\
+        %
+        \left\{
+        \begin{array}{ccccc}
+            s_1 = \frac{1}{3} \\
+            s_2 = \frac{2}{2}
+        \end{array}
+        \right.
+    \end{gather*}
+    Таким образом, стационарное распределение
+    \[
+        s = \begin{pmatrix}
+            \frac{1}{3} & \frac{2}{3}
+        \end{pmatrix}
+    \]
+    Возьмём начальное распределение $p_0 = \begin{pmatrix} 0.3 & 0.7 \end{pmatrix}$, вычислим распределения после нескольких шагов:
+    \begin{align*}
+        p_1    & = p_0 \Pi = \begin{pmatrix} 0.31 & 0.69 \end{pmatrix} ,     \\
+        %
+        p_2    & = p_1 \Pi = \begin{pmatrix} 0.317 & 0.693 \end{pmatrix} ,   \\
+        %
+        p_3    & = p_2 \Pi = \begin{pmatrix} 0.3219 & 0.6781 \end{pmatrix} , \\
+        %
+        p_4    & = p_4 \Pi = \begin{pmatrix} 0.3253 & 0.6747 \end{pmatrix} , \\
+        %
+        p_5    & = p_5 \Pi = \begin{pmatrix} 0.3288 & 0.6723 \end{pmatrix} , \\
+        %
+        \dots                                                                \\
+        %
+        p_{10} & = p_9 \Pi = \begin{pmatrix} 0.3324 & 0.6676 \end{pmatrix}
+    \end{align*}
+    Сходится к стационарному распределение $s = \begin{pmatrix} \frac{1}{3} & \frac{2}{3} \end{pmatrix}$.
+\end{example}
+
+\subsection{Блуждания}
+
+Блуждания являются цепями Маркова, поскольку случайные величины в последующие моменты времени $m \ge n$
+\[
+    \xi_{m}
+    = \xi_n + \eta_{n+1} + \dots + \eta_m
+\]
+определяются состоянием $\xi_n$ в текущий момент времени и величинами шагов $\eta_{n+1}$, \dots, $\eta_m$, которые являются независимыми от $\eta_1$,
+\dots, $\eta_{n-1}$ и $\xi_0$, определяющими прошлые состояния $\xi_1$, \dots, $\xi_{n-1}$.
+
+В случае простого блуждания все состояния сообщающиеся и относятся к одному неразложимому классу $E_1$, который разделён на два циклических
+подкласса чётных и нечётных состояний
+\begin{gather*}
+    C_0 = \set{0, \pm 2, \pm 4, \dots}, \\
+    C_1 = \set{\pm 1, \pm 3, \dots}.
+\end{gather*}
+В симметричном блуждании все состояния возвратные и нулевые. В несимметричном блуждании все состояния невозвратные.
+Стационарных и предельных распределений нет.
+
+При наличии двух поглащающих экранов в точках $-a \le 0 \le b$, состояния $-a$ и $b$ оказываются существенными, но образуют два различных неразложимых класса,
+остальные состояния являются несущественными. Предельных распределений нет, а стационарных распределений бесконечно много. Вероятности достижения поглощающих
+экранов и среднее количество шагов можно получить из рекуррентных соотношений или представляя блуждание мартингалом.
+
+
+\section{Мартингалы}
+
+Рассмотрим частный случай мартингалов с дискретным временем, представляющих собой последовательность случайных величин.
+
+Пусть $\left( \Omega, \mathcal{F}, \mu \right)$ --- вероятностное пространство.
+
+\begin{definition}
+    \term{Фильтрация (поток)} --- это последовательность вложенных $\sigma$-алгебр $\sequence{\mathcal{F}}{n}{0}{\infty}$:
+    \[
+        \mathcal{F}_0 \subseteq \mathcal{F}_1 \subseteq \dots \subseteq \mathcal{F} .
+    \]
+\end{definition}
+
+Каждая $\sigma$-алгебра $\mathcal{F}_k$ содержит все события, которые можно наблюдать к моменту времени $k$ включительно.
+
+\begin{example}
+    Эксперимент заключается в подбрасывании моменты $n = 3$ раза. Исходы эксперимента представляем тремя цифрами из множества $\set{0,1}$, где
+    1 обозначает выпадение герба:
+    \[
+        \Omega = \set{
+            000, 001, 010, 011, 100, 101, 110, 111
+        }.
+    \]
+
+    В самом начале эксперимента при $k=0$, пока мы ещё ни разу не подбросили монету наблюдаемым является только достоверное событие --- "что-нибудь
+    обязательно выпадет"{}:
+    \[
+        \mathcal{F}_0
+        = \set{\varnothing, \Omega}.
+    \]
+
+    После первого броска $k=1$ мы сможем наблюдать только его результат, но не будем знать что выпадет при втором и третьем броске, поэтому алгебра
+    наблюдаемых событий --- это все события, которые можно получить из двух событий --- выпадения 0 и выпадения 1 при первом броске:
+    \[
+        \mathcal{F}_1
+        = \algebra{\set{000, 001, 010, 011}, \set{100, 101, 110, 111}}.
+    \]
+    Событие выпадения герба при втором броске:
+    \[
+        A = \set{010, 110, 011, 111} \notin \mathcal{F}_1.
+    \]
+    не является наблюдаемым, потому что его нельзя получить из множеств алгебры $\mathcal{F}_1$.
+
+    Зато после второго броска $k = 2$ алгебра наблюдаемых событий расширяется и включает в себя события, различающиеся первой и второй цифрой:
+    \[
+        \mathcal{F}_2
+        = \algebra{\set{000, 001}, \set{010, 011}, \set{100, 101}, \set{110, 111}}
+    \]
+    и она уже будет содержать событие $A$:
+    \[
+        A = \set{010, 011} \cup \set{110, 111},
+    \]
+    и событие $A$ станет наблюдаемым.
+
+    Наконец при третьем подбрасывании $k = 3$ система множеств содержит все события:
+    \[
+        \mathcal{F}_3
+        = \algebra{\set{000}, \set{001}, \set{010}, \set{011}, \set{100}, \set{101}, \set{110}, \set{111}}
+        = \mathcal{F}
+    \]
+    и совпадает с алгеброй из вероятностного пространства $\mathcal{F}$.
+\end{example}
+
+Пусть $\sequence{\xi}{n}{0}{\infty}$ --- последовательность случайных величин и $\sequence{\mathcal{F}}{n}{0}{\infty}$ --- фильтрация:
+
+\begin{definition}
+    \term{Стохастическая последовательность} $\ssequence{\xi}{F}{n}{0}{\infty}$ --- это последовательность,
+    в которой случайная величина $\xi_n$ является $\mathcal{F}_n$-измеримой.
+\end{definition}
+
+\begin{example}
+    Монетку опять подбрасывают $n = 3$ раза, набор вложенных $\sigma$-алгебр $\mathcal{F}_0 \subseteq \mathcal{F}_1 \subseteq \mathcal{F}_2 \subseteq \mathcal{F}_3$ мы уже
+    построили. Пусть теперь $\xi_k$ --- количество гербов, выпавших не позднее $k$-го броска:
+    \[
+        \begin{tabular}{c|cccc}
+            $\omega$ & $\xi_0(\omega)$ & $\xi_1(\omega)$ & $\xi_2(\omega)$ & $\xi_3(\omega)$ \\
+            \hline
+            000      & 0               & 0               & 0               & 0               \\
+            001      & 0               & 0               & 0               & 1               \\
+            010      & 0               & 0               & 1               & 1               \\
+            011      & 0               & 0               & 1               & 2               \\
+            100      & 0               & 1               & 1               & 1               \\
+            101      & 0               & 1               & 1               & 2               \\
+            110      & 0               & 1               & 2               & 2               \\
+            111      & 0               & 1               & 2               & 3               \\
+        \end{tabular}
+    \]
+    Легко видеть, что $\xi_k$ является $\mathcal{F}_k$-измеримой.
+\end{example}
+
+Пусть $\sequence{\xi}{n}{0}{\infty}$ --- последовательность случайных величин, тогда можно легко построить вариант фильтрации
+$\sequence{\mathcal{A}}{n}{0}{\infty}$:
+\[
+    \mathcal{A}_n = \algebra{\xi_0, \dots, \xi_n},
+\]
+используя $\sigma$-алгебры, порождённые наборами случайных величин, такая фильтрация называется \term{естественной}.
+
+Используя понятие стохастической последовательности, мы можем дать более общее понятие цепи Маркова.
+
+\begin{definition}
+    \term{Цепь Маркова} --- стохастическая последовательность $\ssequence{\xi}{F}{n}{0}{\infty}$, в которой для любых $m \ge n \ge 0$
+    и любого борелевского множества $B \in \borel{\real}$:
+    \[
+        \cprobability{\xi_m \in B}{\mathcal{F}_n}
+        = \cprobability{\xi_m \in B}{\algebra{\xi_n}}
+    \]
+\end{definition}
+Условные распределения всех случайных величин $\xi_m$ в будущем относительно известного прошлого и настоящего $\mathcal{F}_n$ будут совпадать
+с условными распределениями только относительно известного настоящего $\algebra{\xi_n}$.
+
+Пусть в стохастической последовательности $\ssequence{\xi}{F}{n}{0}{\infty}$ случайные величины интегрируемы, $\xi_n \in \mathcal{L}_1$, тогда существуют
+условные математические ожидания $\cexpectation{\xi_{n+1}}{\mathcal{F}_n}$ и мы cможем определить три варианта последовательностей:
+\begin{align*}
+    \term{субмартингал}   & : \xi_n \lealmost \cexpectation{\xi_{n+1}}{\mathcal{F}_n} , \\
+    \term{мартингал}      & : \xi_n \eqalmost \cexpectation{\xi_{n+1}}{\mathcal{F}_n} , \\
+    \term{супермартингал} & : \xi_n \gealmost \cexpectation{\xi_{n+1}}{\mathcal{F}_n} .
+\end{align*}
+Мартингал из каждого момента времени $n$ "разбрасывает"{} свои значения так, что сохраняется среднее значение, в субмартингале среднее не уменьшается,
+а в супермартингале среднее не увеличивается.
+
+\begin{example}
+    Пусть $\sequence{\xi}{n}{0}{\infty}$ --- простое блуждание:
+    \begin{gather*}
+        \xi_0 = 0, \\
+        \xi_n = \eta_1 + \dots + \eta_n ,
+    \end{gather*}
+    где $\sequence{\eta}{n}{0}{\infty}$ --- последовательность независимых случайных величин с распределением:
+    \begin{center}
+        \begin{tabular}{c|cc}
+            $\eta_n$ & $-1$ & $1$ \\
+            \hline
+                     & $q$  & $p$
+        \end{tabular}
+    \end{center}
+    Случайная величина $\xi_0$ и случайные величины последовательности $\sequence{\eta}{n}{0}{\infty}$ независимы.
+
+    Пусть $\sequence{\mathcal{A}}{n}{0}{\infty}$ --- естественная фильтрация:
+    \[
+        \mathcal{A}_n
+        = \algebra{\xi_0, \xi_1, \dots, \xi_n}
+        = \algebra{\xi_0, \eta_1, \dots, \eta_n},
+    \]
+    тогда:
+    \[
+        \cexpectation{\xi_{n+1}}{\mathcal{A}_n}
+        = \cexpectation{\xi_n + \eta_{n+1}}{\mathcal{A}_n}
+        = \xi_n + \cexpectation{\eta_{n+1}}{\mathcal{A}_n}
+        = \xi_n + \expectation{\eta_{n+1}} ,
+    \]
+    поскольку $\xi_n$ является $\mathcal{A}_n$-измеримой, а $\eta_{n+1}$ и $\mathcal{A}_n$ независимы, причём
+    \[
+        \expectation{\eta_{n+1}}
+        = (-1) \cdot q + 1 \cdot p
+        = p - q,
+    \]
+    тогда
+    \[
+        \cexpectation{\xi_{n+1}}{\mathcal{A}_n}
+        = \xi_n + (p - q)
+        = \left\{
+        \begin{array}{cc}
+            \text{субмартингал},   & p - q \ge 0 , \\
+            \text{мартингал},      & p - q = 0 ,   \\
+            \text{супермартингал}, & p - q \le 0 .
+        \end{array}
+        \right.
+    \]
+\end{example}
+
+Далее рассмотрим свойство остановки мартингала, в котором равенство можно заменить на любое нестрогое неравенство и получить аналогичное свойство
+для субмартингалов и супермартингалов.
+
+Итак, пусть $\ssequence{\xi}{F}{n}{0}{\infty}$ --- мартингал
+\[
+    \cexpectation{\xi_{n+1}}{\mathcal{F}_n}
+    \eqalmost \xi_n.
+\]
+Пусть мы остановили мартингал в некоторый заранее выбранный и зафиксированный момент времени $m$, тогда мы получили случайную величину $\xi_m$,
+а её проекции дают все предыдущие величины.
+
+\begin{statement}{проекции мартингала}
+    Пусть $\ssequence{\xi}{F}{n}{0}{\infty}$ --- мартингал, тогда для любых $m \ge n \ge 0$:
+    \[
+        \cexpectation{\xi_m}{\mathcal{F}_n} \eqalmost \xi_n .
+    \]
+    \proof
+    Если $m = n$, тогда равенство выполняется, поскольку $\xi_n$ является $\mathcal{F}_n$-измеримой случайной величиной:
+    \[
+        \cexpectation{\xi_n}{\mathcal{F}_n}
+        \eqalmost \xi_n .
+    \]
+    Если $m = n+1$, то равенство следует из определения мартингала:
+    \[
+        \cexpectation{\xi_{n+1}}{\mathcal{F}_n}
+        \eqalmost \xi_n .
+    \]
+
+    Далее по индукции, предположим, что равенство выполняется при некотором $m \ge n+1$. Из определения мартингала следует, что
+    \[
+        \cexpectation{\xi_{m+1}}{\mathcal{F}_{m}} \eqalmost \xi_m ,
+    \]
+    тогда в силу вложенности
+    \[
+        \mathcal{F}_n \subseteq \mathcal{F}_{m} ,
+    \]
+    используя свойства условного математического ожидания, получим:
+    \[
+        \cexpectation{\xi_{m+1}}{\mathcal{F}_n}
+        \eqalmost \cexpectation{\cexpectation{\xi_{m+1}}{\mathcal{F}_m}}{\mathcal{F}_n}
+        \eqalmost \cexpectation{\xi_m}{\mathcal{F}_n}
+        \eqalmost \xi_n .
+    \]
+\end{statement}
+\begin{corollary}{}
+    В равенстве
+    \[
+        \cexpectation{\xi_{m}}{\mathcal{F}_n}
+        \eqalmost \xi_n
+    \]
+    возьмём математическое ожидание от левой и правой частей, тогда
+    \begin{gather*}
+        \expectation{\cexpectation{\xi_{n+1}}{\mathcal{F}_n}}
+        = \expectation{\xi_n} , \\
+        %
+        \expectation{\xi_{m}} = \expectation{\xi_n} .
+    \end{gather*}
+\end{corollary}
+
+Доказанные равенства справедливы для некоторого фиксированного момента $m$, но оказывается, эти равенства сохраняются даже в том случае, когда
+$m$ заменяется на некоторый специальный случайный момент времени.
+
+Пусть
+\[
+    \zordinal
+    = \set{0, 1, 2, \dots}
+\]
+--- множество натуральный чисел и ноль.
+
+\begin{definition}
+    \term{Марковский момент относительно последовательности $\sigma$-алгебр $\sequence{\mathcal{F}}{n}{0}{\infty}$} --- это случайная величина $\tau(\omega)$,
+    которая принимает целые и неотрицательные значения и события $\tau \le n$ наблюдаемы в $\sigma$-алгебре $\mathcal{F}_n$:
+    \begin{gather*}
+        \tau \in \zordinal, \\
+        (\tau(\omega) \le n) \in \mathcal{F}_n .
+    \end{gather*}
+\end{definition}
+Из определения следует, что узнать о наступилении события $(\tau \le n)$ можно по событиям $\sigma$-алгебры $\mathcal{F}_n$.
+
+\begin{definition}
+    \term{Момент остановки относительно последовательности $\sigma$-алгебр $\sequence{\mathcal{F}}{n}{0}{\infty}$} --- это марковский момент
+    относительно последовательности $\sigma$-алгебр $\sequence{\mathcal{F}}{n}{0}{\infty}$, который является конечным "почти наверное"{}:
+    \[
+        \probability{\tau < + \infty}
+        = \lim \limits_{n \rightarrow + \infty} \probability{\tau \le n}
+        = 1
+    \]
+\end{definition}
+
+\begin{example}
+    Пусть $\ssequence{\xi}{F}{n}{0}{\infty}$ --- стохастическая последовательность и $B \in \borel{\real}$ --- произвольное борелевское множество,
+    случайная величина:
+    \[
+        \tau(\omega)
+        = \min \set{k: \xi_k(\omega) \in B}
+    \]
+    равная первому моменту времени достижения множества $B$ является марковским моментом, действительно:
+    \[
+        \tau \le n
+        = \bigcup \limits_{k=0}^n (\tau = k)
+        = \set{\omega: \xi_0 \in B} \cup \bigcup \limits_{k=1}^n \set{\omega: \xi_0 \notin B, \dots, \xi_{k-1} \notin B, \xi_k \in B},
+    \]
+    где
+    \begin{align*}
+        \set{\omega: \xi_0 \in B}                                            & \in \mathcal{F}_0 \subseteq \mathcal{F}_n , \\
+        \set{\omega: \xi_0 \notin B, \dots, \xi_{k-1} \notin B, \xi_k \in B} & \in \mathcal{F}_k \subseteq \mathcal{F}_n.
+    \end{align*}
+    Таким образом,
+    \[
+        (\tau \le n) \in \mathcal{F}_n .
+    \]
+\end{example}
+
+Теперь определим функцию $\xi_\tau$, которая является мартингалом, остановленным в марковский момент $\tau$:
+\[
+    \xi_\tau(\omega)
+    = \sum_{n=0}^\infty \xi_n(\omega) I[\tau = n](\omega),
+\]
+где $I[\tau = n](\omega)$ --- индикаторная функция события $(\tau = n)$:
+\[
+    I[\tau = n](\omega)
+    = \left\{
+    \begin{array}{ll}
+        1, & \omega \in (\tau = n),    \\
+        0  & \omega \notin (\tau = n).
+    \end{array}
+    \right .
+\]
+Функция $\xi_\tau$ принимает значение одной из величин последовательности $\sequence{\xi}{n}{0}{\infty}$, причём выбор величины является "случайным"{} и определяется случайной
+величиной $\tau$:
+\[
+    \xi_\tau(\omega)
+    = \left\{
+    \begin{array}{ll}
+        \xi_0(\omega), & \omega \in (\tau = 0), \\
+        \xi_1(\omega), & \omega \in (\tau = 1), \\
+        \xi_2(\omega), & \omega \in (\tau = 2), \\
+        \dots          &
+    \end{array}
+    \right .
+\]
+то есть, для тех исходов $\omega$, для которых $\tau(\omega) = k$, мартингал останавливается и функция $\xi_\tau(\omega) = \xi_k(\omega)$.
+
+Покажем, что функция $\xi_\tau(\omega)$ является случаной величиной, то есть является $\mathcal{F}$-измеримой. Заметим, что для любого борелевского множества
+$B \in \borel{\complex}$:
+\[
+    \set{\omega: \xi_\tau(\omega) \in B}
+    = \bigcup \limits_{n=0}^\infty \set{\omega: \xi_n(\omega) \in B} \cap \set{\omega: \tau(\omega) = n} \in \mathcal{F}
+\]
+потому что $\xi_n$ и $\tau$ являются случайным величинами, являются $\mathcal{F}$-измеримыми:
+\begin{gather*}
+    \set{\omega: \xi_n(\omega) \in B} \in \mathcal{F} , \\
+    \set{\omega: \tau(\omega) = n} \in \mathcal{F},
+\end{gather*}
+их пересечение принадлежит $\mathcal{F}$
+\[
+    \set{\omega: \xi_n(\omega) \in B} \cap \set{\omega: \tau(\omega) = n} \in \mathcal{F},
+\]
+и счётное объединение тоже принадлежит $\mathcal{F}$.
+
+\begin{statement}{об остановке мартингала в марковский момент}
+    Пусть $\ssequence{\xi}{F}{n}{0}{\infty}$ --- мартингал, $\tau$ --- марковский момент относительно $\sequence{\mathcal{F}}{n}{0}{\infty}$ и
+    $\xi_\tau$ --- остановленный мартингал:
+    \[
+        \xi_\tau(\omega)
+        = \sum_{n=0}^\infty \xi_n(\omega) I[\tau = n](\omega).
+    \]
+    Если
+    \begin{gather*}
+        \expectation{\xi_\tau} < \infty, \\
+        %
+        \lim \limits_{m \rightarrow \infty} \int \limits_{\tau \ge m} \modulus{\xi_m} d \mu = 0 ,
+    \end{gather*}
+    тогда для любого $n$:
+    \[
+        \cexpectation{\xi_\tau}{\mathcal{F}_n \cap (\tau \ge n)} \eqalmost \xi_n ,
+    \]
+    где $\mathcal{F}_n \cap (\tau \ge n)$ обозначает $\sigma$-алгебру множеств $\mathcal{F}_n$ пересечённых с $(\tau \ge n)$.
+    \proof
+    Достаточно показать, что для всякого $A \in \mathcal{F}_n$ выполняется равенство:
+    \[
+        \int \limits_{A \cap (\tau \ge n)} \xi_\tau d \mu
+        = \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu .
+    \]
+    Разложим правую часть в силу аддитивности интеграла:
+    \[
+        \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu
+        = \int \limits_{A \cap (\tau = n)} \xi_n d \mu + \int \limits_{A \cap (\tau \ge n+1)} \xi_n d \mu .
+    \]
+    В правой части в первом интеграле случайные величины $\xi_\tau$ и $\xi_n$ совпадают:
+    \[
+        \omega \in A \cap (\tau = n): \xi_\tau(\omega) = \xi_n(\omega),
+    \]
+    тогда заменив $\xi_n$ на $\xi_\tau$ получим:
+    \[
+        \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu
+        = \int \limits_{A \cap (\tau = n)} \xi_\tau d \mu + \int \limits_{A \cap (\tau \ge n+1)} \xi_n d \mu .
+    \]
+
+    Поскольку $\tau$ является марковским моментом и в силу вложенности $\sigma$-алгебр
+    $\mathcal{F}_1 \subseteq \mathcal{F}_2 \subseteq \dots \subseteq \mathcal{F}_n$:
+    \begin{align*}
+        (\tau = 0) \in \mathcal{F}_0       & \subseteq \mathcal{F}_n , \\
+        (\tau = 1) \in \mathcal{F}_1       & \subseteq \mathcal{F}_n , \\
+        (\tau = 2) \in \mathcal{F}_2       & \subseteq \mathcal{F}_n , \\
+        \dots                                                          \\
+        (\tau = n-1) \in \mathcal{F}_{n-1} & \subseteq \mathcal{F}_n , \\
+        (\tau = n)                         & \in \mathcal{F}_n ,
+    \end{align*}
+    тогда
+    \[
+        \tau \le n = \bigcup \limits_{k=0}^n (\tau = k) \in \mathcal{F}_n,
+    \]
+    тогда противоположное событие:
+    \[
+        \tau \ge n+1 = \overline{\tau \le n} \in \mathcal{F}_n ,
+    \]
+    поскольку $\mathcal{F}_n$ является алгеброй и для любого множества $A \in \mathcal{F}_n$ пересечение:
+    \[
+        A \cap (\tau \ge n+1) \in \mathcal{F}_n .
+    \]
+    Поскольку $\ssequence{\xi}{F}{n}{0}{\infty}$ является мартингалом, то:
+    \[
+        \cexpectation{\xi_{n+1}}{\mathcal{F}_n} \eqalmost \xi_n ,
+    \]
+    и в силу определения условного математического ожидания для всех множеств из $\mathcal{F}_n$ в том числе и для $A \cap (\tau \ge n+1)$ должно выполняться
+    равенство:
+    \[
+        \int \limits_{A \cap (\tau \ge n+1)} \xi_{n+1} d \mu = \int \limits_{A \cap (\tau \ge n+1)} \xi_n d \mu ,
+    \]
+    тогда во втором интеграле можно заменить $\xi_n$ на $\xi_{n+1}$:
+    \[
+        \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu
+        = \int \limits_{A \cap (\tau = n)} \xi_\tau d \mu + \int \limits_{A \cap (\tau \ge n+1)} \xi_{n+1} d \mu .
+    \]
+
+    Повторяя аналогичным образом рассуждения для второго интеграла в правой части получим:
+    \begin{multline*}
+        \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu = \\
+        %
+        = \int \limits_{A \cap (\tau = n)} \xi_\tau d \mu
+        + \int \limits_{A \cap (\tau = n+1)} \xi_{n+1} d \mu
+        + \int \limits_{A \cap (\tau \ge n+2)} \xi_{n+1} d \mu = \\
+        %
+        = \int \limits_{A \cap (\tau = n)} \xi_\tau d \mu
+        + \int \limits_{A \cap (\tau = n+1)} \xi_\tau d \mu
+        + \int \limits_{A \cap (\tau \ge n+2)} \xi_{n+2} d \mu = \\
+        %
+        = \int \limits_{A \cap (n \le \tau \le n+1)} \xi_\tau d \mu
+        + \int \limits_{A \cap (\tau \ge n+2)} \xi_{n+2} d \mu.
+    \end{multline*}
+    Продолжая подобным образом, для произвольного $m > n$ получим:
+    \[
+        \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu
+        = \int \limits_{A \cap (n \le \tau \le m-1)} \xi_\tau d \mu
+        + \int \limits_{A \cap (\tau \ge m)} \xi_m d \mu .
+    \]
+    Второй интеграл в правой части уменьшается до нуля с ростом $m$, поскольку:
+    \begin{gather*}
+        \modulus{\int \limits_{A \cap (\tau \ge m)} \xi_{m} d \mu}
+        \le \int \limits_{A \cap (\tau \ge m)} \modulus{\xi_{m}} d \mu
+        \le \int \limits_{\tau \ge m} \modulus{\xi_{m}} d \mu , \\
+        %
+        \lim \limits_{m \rightarrow \infty} \modulus{\int \limits_{A \cap (\tau \ge m)} \xi_{m}} d \mu
+        \le \lim \limits_{m \rightarrow \infty} \modulus{\int \limits_{(\tau \ge m)} \xi_{m}} d \mu
+        = 0 .
+    \end{gather*}
+    Таким образом, переходя к пределу, получим:
+    \[
+        \int \limits_{A \cap (\tau \ge n)} \xi_n d \mu
+        = \lim \limits_{m \rightarrow \infty} \int \limits_{A \cap (n \le \tau \le m-1)} \xi_\tau d \mu
+        + \lim \limits_{m \rightarrow \infty} \int \limits_{A \cap (\tau \ge m)} \xi_m d \mu
+        = \int \limits_{A \cap (\tau \ge n)} \xi_\tau d \mu .
+    \]
+\end{statement}
+\begin{corollary}{}
+    При $n = 0$ событие $\tau \ge 0 = \Omega$ является достоверным, тогда
+    \[
+        \mathcal{F}_0 \cap (\tau \ge 0)
+        = \mathcal{F}_0 \cap \Omega
+        = \mathcal{F}_0
+    \]
+    откуда
+    \[
+        \cexpectation{\xi_\tau}{\mathcal{F}_0} = \xi_0,
+    \]
+    тогда по свойсву условного математического ожидания:
+    \begin{align*}
+        \expectation{\cexpectation{\xi_\tau}{\mathcal{F}_0}} & = \expectation{\xi_0} , \\
+        \expectation{\xi_\tau}                               & = \expectation{\xi_0} .
+    \end{align*}
+\end{corollary}
+
+Выполнение условий теоремы об остановке следют, в частности, из одного из следующих условий.
+\begin{itemize}
+    \item Марковский момент $\tau$ является ограниченным с вероятностью 1, то есть
+          \[
+              \exists N: \probability{\tau < N} = 1,
+          \]
+          в этом случае, очевидно, для всех $m \ge N$ событие $\tau \ge m = \varnothing$ является невозможным, поэтому
+          \[
+              \int \limits_{\tau \ge m} \modulus{\xi_m} d \mu = 0 .
+          \]
+
+    \item Марковский момент является моментом остановки, то есть $\tau$ является конечным с вероятностью 1:
+          \[
+              \probability{\tau < \infty} = 1,
+          \]
+          а величины последовательности $\sequence{\xi}{n}{0}{\infty}$ являются равномерно интегрируемыми:
+          \[
+              \forall \varepsilon > 0 \exists C \forall n: \int \limits_{\modulus{\xi_n} > C} \modulus{\xi_n} d \mu < \varepsilon ,
+          \]
+          тогда
+          \begin{multline*}
+              \int \limits_{\tau \ge m} \modulus{\xi_m} d \mu = \\
+              %
+              = \int \limits_{(\tau \ge m) \cap (\modulus{\xi_m} \le C)} \modulus{\xi_m} d \mu
+              + \int \limits_{(\tau \ge m) \cap (\modulus{\xi_m} > C)} \modulus{\xi_m} d \mu \le \\
+              %
+              \le C \int \limits_{\tau \ge m}  d \mu + \varepsilon
+              = C \probability{\tau \ge m} + \varepsilon
+          \end{multline*}
+
+    \item У марковского момента конечное математическое ожидание:
+          \[
+              \expectation{\tau} < \infty,
+          \]
+          а для величин последовательности существует постоянная $C$:
+          \[
+              \cexpectation{\modulus{\xi_{n+1} - \xi_n}}{\mathcal{F}_n} \lealmost C
+          \]
+\end{itemize}
+
+\begin{statement}{тождества Вальда}
+    Пусть $\sequence{\eta}{n}{1}{\infty}$ --- последовательность независимых случайных величин, $\tau$ --- марковский момент относительно фильтрации
+    $\sequence{\mathcal{A}}{n}{0}{\infty}$, $A_n = \algebra{\eta_1, \dots, \eta_n}$,
+    \begin{gather*}
+        \tau \ge 1, \\
+        \expectation{\tau} < \infty .
+    \end{gather*}
+
+    Если $\expectation{\modulus{\eta_n}} \le C$ и $\expectation{\eta_n} = \expectation{\eta_1}$, тогда:
+    \[
+        \expectation{\sum_{k=1}^\tau \eta_k} = \expectation{\tau} \expectation{\eta_1}.
+    \]
+
+    Если $\expectation{\modulus{\eta_n}} \le D$ и $\expectation{\eta_n} = \expectation{\eta_1}$, $\variance{\eta_n} = \variance{\eta_1}$, тогда:
+    \[
+        \expectation{\left( \sum_{k=1}^\tau \xi_k - \tau \expectation{\eta_1} \right)^2} = \expectation{\tau} \variance{\xi_1} .
+    \]
+    \proof
+    \begin{enumerate}
+        \item Определим последовательность $\sequence{\zeta}{n}{1}{\infty}$:
+              \[
+                  \zeta = \sum_{k=1}^n \eta_k - n \cdot \expectation{\eta_1}
+              \]
+              и вычислим условные математические ожидания:
+              \begin{multline*}
+                  \cexpectation{\zeta_{n+1}}{\mathcal{A}_n}
+                  = \cexpectation{\sum_{k=0}^{n+1} \eta_k - (n+1) \cdot \expectation{\eta_1}}{\mathcal{A}_n} = \\
+                  %
+                  = \sum_{k=0}^n \cexpectation{\eta_k}{\mathcal{A}_n} + \cexpectation{\eta_{n+1}}{\mathcal{A}_n} - (n+1) \cdot \expectation{\eta_1} .
+              \end{multline*}
+              Поскольку $\mathcal{A}_n = \mathcal{A}(\eta_1, \dots, \eta_n)$, то случайные величины $\eta_k$ при $k \le n$ являются $\mathcal{A}_n$-измеримыми, тогда
+              условные математические ожидания совпадают с исходными величинами:
+              \[
+                  k \le n: \cexpectation{\eta_k}{\mathcal{A}_n} \eqalmost \eta_k .
+              \]
+              В силу независимости $\eta_1$, \dots, $\eta_n$, $\eta_{n+1}$ случайная величина $\eta_{n+1}$ и $\sigma$-алгебра $\mathcal{A}_n$ являются независимыми, поэтому
+              условное математическое ожидание совпадает с безусловным:
+              \[
+                  \cexpectation{\eta_{n+1}}{\mathcal{A}_n}
+                  \eqalmost \expectation{\eta_{n+1}}
+                  = \expectation{\eta_1} ,
+              \]
+              где последнее равенство следует из одинакового математического ожидания у всех величин $\eta_k$.
+              Таким образом,
+              \[
+                  \cexpectation{\zeta_{n+1}}{\mathcal{A}_n}
+                  \eqalmost \sum_{k=0}^n \eta_k + \expectation{\eta_1} - (n+1) \cdot \expectation{\eta_1}
+                  = \sum_{k=0}^n \eta_k - n \cdot \expectation{\eta_1}
+                  = \zeta_n
+              \]
+              и стохастическая последовательность $\ssequence{\zeta}{A}{n}{1}{\infty}$ является мартингалом.
+
+              Проверим выполнение условия
+              \begin{multline*}
+                  \cexpectation{\modulus{\zeta_{n+1} - \zeta_n}}{\mathcal{A}_n}
+                  = \cexpectation{\modulus{\sum \limits_{k=1}^{n+1} \eta_k - (n+1) \expectation{\eta_1} - \sum \limits_{k=1}^n \eta_k + n \expectation{\eta_1}}}{\mathcal{A}_n} = \\
+                  %
+                  = \cexpectation{\modulus{\eta_{n+1} - \expectation{\eta_1}}}{\mathcal{A}_n}
+                  = \expectation{\modulus{\eta_{n+1} - \expectation{\eta_1}}} \le \\
+                  %
+                  \le \expectation{\modulus{\eta_{n+1}} + \modulus{\expectation{\eta_1}}}
+                  = \expectation{\modulus{\eta_{n+1}}} + \expectation{\modulus{\expectation{\eta_1}}}
+                  \le 2 C.
+              \end{multline*}
+
+              В силу утверждения об остановке мартингала в марковский момент для $n=1$, получим:
+              \[
+                  \cexpectation{\zeta_\tau}{\mathcal{F}_1 \cap (\tau \ge 1)} = s_1 ,
+              \]
+              где
+              \begin{gather*}
+                  \tau \ge 1 = \Omega , \\
+                  \mathcal{F}_1 \cap (\tau \ge 1) = \mathcal{F}_1 ,
+              \end{gather*}
+              тогда
+              \[
+                  \cexpectation{\zeta_\tau}{\mathcal{F}_1} = \zeta_1 ,
+              \]
+              и математическое ожидание
+              \begin{gather*}
+                  \expectation{\zeta_\tau}
+                  = \expectation{\cexpectation{\zeta_\tau}{\mathcal{F}_1}}
+                  = \expectation{\zeta_1}
+                  = \expectation{\eta_1 - \expectation{\eta_1}}
+                  = 0 , \\
+                  %
+                  \expectation{\sum_{k=1}^\tau \xi_k - \tau \expectation{\eta_1}} = 0 , \\
+                  %
+                  \expectation{\sum_{k=1}^\tau \xi_k} - \expectation{\tau} \expectation{\eta_1} = 0 , \\
+                  %
+                  \expectation{\sum_{k=1}^\tau \xi_k} = \expectation{\tau} \expectation{\eta_1} .
+              \end{gather*}
+    \end{enumerate}
+\end{statement}
+
+\begin{example}
+    Пусть $\sequence{\xi}{n}{0}{\infty}$ --- простое симметричное блуждание
+    \begin{gather*}
+        \xi_0 = 0 , \\
+        \xi_n = \sum \limits_{k=1}^n \eta_k,
+    \end{gather*}
+    где $\sequence{\eta}{n}{1}{\infty}$ --- последовательность независимых случайных величин с расределением:
+    \begin{center}
+        \begin{tabular}{c|cc}
+            $\eta_k$ & $-1$          & $1$           \\
+            \hline
+                     & $\frac{1}{2}$ & $\frac{1}{2}$
+        \end{tabular}
+    \end{center}
+
+    В точках $-a$ и $b$, $-a \le 0 \le b$, установлены поглощающие экраны.
+
+    Пусть $\sequence{\mathcal{A}}{n}{0}{\infty}$ --- естественная фильтрация последовательности $\sequence{\xi}{n}{0}{\infty}$, тогда момент первого
+    достижения одного из поглощающих экранов:
+    \[
+        \tau = \min \set{k: \xi_k \in \set{-a, b}}
+    \]
+    является марковским моментом относительно фильтрации $\sequence{\mathcal{A}}{n}{0}{\infty}$.
+
+    Пусть
+    \[
+        \xi_\tau = \sum \limits_{k=1}^\tau \eta_k,
+    \]
+    --- блуждания, остановленные в момент достижения одного из экранов.
+
+    Тождества Вальда:
+    \[
+        \left\{
+        \begin{array}{c}
+            \expectation{\xi_\tau} = \expectation{\tau} \expectation{\eta_1} , \\
+            \expectation{\left( \xi_\tau - \tau \expectation{\eta_1} \right)^2} = \expectation{\tau} \variance{\xi_1} ,
+        \end{array}
+        \right.
+    \]
+    где
+    \begin{gather*}
+        \expectation{\eta_1} = (-1) \cdot \frac{1}{2} + 1 \cdot \frac{1}{2} = 0 , \\
+        \expectation{\eta_1^2} = (-1)^2 \cdot \frac{1}{2} + 1^2 \cdot \frac{1}{2} = 1 , \\
+        \variance{\eta_1} = \expectation{\eta_1^2} - \left( \expectation{\eta_1} \right)^2 = 1,
+    \end{gather*}
+    поэтому тождества Вальда принимают вид:
+    \[
+        \left\{
+        \begin{array}{c}
+            \expectation{\xi_\tau} = 0 , \\
+            \expectation{\xi_\tau^2} = \expectation{\tau},
+        \end{array}
+        \right.
+    \]
+    В момент $\tau$ случайная величина $\xi_\tau$ принимает всего два значения --- $-a$ и $b$, пусть:
+    \begin{align*}
+        \alpha & = \probability{\xi_\tau = -a}, \\
+        \beta  & = \probability{\xi_\tau = b},
+    \end{align*}
+    тогда
+    \[
+        \xi_\tau
+        = \left\{
+        \begin{array}{cc}
+            -a, & \text{с вероятностью } \alpha \\
+            b,  & \text{с вероятностью } \beta
+        \end{array}
+        \right.
+    \]
+    поэтому
+    \begin{gather*}
+        \expectation{\xi_\tau}
+        = -a \cdot \alpha + b \cdot \beta , \\
+        %
+        \expectation{\xi_\tau^2}
+        = (-a)^2 \cdot \alpha + b^2 \cdot \beta .
+    \end{gather*}
+    Подставляя в тождества Вальда, получим:
+    \[
+        \left\{
+        \begin{array}{c}
+            -a \cdot \alpha + b \cdot \beta = 0 , \\
+            a^2 \cdot \alpha + b^2 \cdot \beta = \expectation{\tau},
+        \end{array}
+        \right.
+    \]
+    Неизвстных три --- $\alpha$, $\beta$ и $\expectation{\tau}$, а уравнений --- два, не хватает ещё одного уравнения. Добавим условие нормировки:
+    \[
+        \alpha + \beta = 1,
+    \]
+    тогда
+    \[
+        \left\{
+        \begin{array}{c}
+            \alpha + \beta = 1 ,                  \\
+            -a \cdot \alpha + b \cdot \beta = 0 , \\
+            a^2 \cdot \alpha + b^2 \cdot \beta = \expectation{\tau},
+        \end{array}
+        \right.
+    \]
+    Из первых двух уравнений получим вероятность достижения уровня $-a$:
+    \begin{align*}
+        -a \cdot \alpha + b \cdot ( 1 - \alpha ) & = 0,               \\
+        -a \cdot \alpha + b - b \cdot \alpha     & = 0,               \\
+        (-a - b ) \alpha                         & = -b ,             \\
+        \alpha                                   & = \frac{b}{b + a},
+    \end{align*}
+    тогда вероятность достижения уровня $b$:
+    \[
+        \beta = 1 - \alpha = \frac{a}{b + a},
+    \]
+    а среднее количество шагов:
+    \[
+        \expectation{\tau}
+        = a^2 \frac{b}{a + b} + b^2 \frac{a}{a+b}
+        = \frac{ab (a + b)}{a + b}
+        = a b .
+    \]
+
+    Блуждание, которое начинается не в нуле, а в некоторой точке $x$, можно представить как блуждание из нуля и поглощающими экранами на уровнях $-a-x$
+    и $b-x$, тогда вероятности достижения экранов:
+    \begin{gather*}
+        \alpha(x)
+        = \frac{b - x}{b - x - (-a - x)}
+        = \frac{b - x}{b + a} , \\
+        %
+        \beta(x)
+        = \frac{-(-a - x)}{b - x - (-a - x)}
+        = \frac{x + a}{b + a} , \\
+        %
+        \expectation{\tau}
+        = -(-a-x)(b-x)
+        = (a+x)(b-x).
+    \end{gather*}
+\end{example}
+
+\begin{example}
+    Пусть $\sequence{\xi}{n}{0}{\infty}$ --- простое несимметричное блуждание
+    \begin{gather*}
+        \xi_0 = 0 , \\
+        \xi_n = \sum \limits_{k=1}^n \eta_k,
+    \end{gather*}
+    где $\sequence{\eta}{n}{1}{\infty}$ --- последовательность независимых случайных величин с расределением:
+    \begin{center}
+        \begin{tabular}{c|cc}
+            $\eta_k$ & $-1$ & $1$ \\
+            \hline
+                     & $q$  & $p$
+        \end{tabular}
+
+        $p \neq q$
+    \end{center}
+
+    В точках $-a$ и $b$, $-a \le 0 \le b$, установлены поглощающие экраны.
+
+    Пусть $\sequence{\mathcal{A}}{n}{0}{\infty}$ --- естественная фильтрация последовательности $\sequence{\xi}{n}{0}{\infty}$, тогда момент первого
+    достижения одного из поглощающих экранов:
+    \[
+        \tau = \min \set{k: \xi_k \in \set{-a, b}}
+    \]
+    является марковским моментом относительно фильтрации $\sequence{\mathcal{A}}{n}{0}{\infty}$.
+
+    Рассмотрим последовательность случайных величин
+    \[
+        \zeta_n
+        = \left( \frac{q}{p} \right)^{\xi_n}
+    \]
+    Вычислим условное математическое ожидание:
+    \begin{multline*}
+        \cexpectation{\zeta_{n+1}}{\mathcal{A}_n}
+        = \cexpectation{\left( \frac{q}{p} \right)^{\xi_{n+1}}}{\mathcal{A}_n}
+        = \cexpectation{\left( \frac{q}{p} \right)^{\xi_n + \eta_{n+1}}}{\mathcal{A}_n} = \\
+        %
+        = \cexpectation{\left( \frac{q}{p} \right)^{\xi_n} \cdot \left( \frac{q}{p} \right)^{\eta_{n+1}}}{\mathcal{A}_n}
+        = \left( \frac{q}{p} \right)^{\xi_n} \expectation{\left( \frac{q}{p} \right)^{\eta_{n+1}}},
+    \end{multline*}
+    поскольку $\xi_n$ является $\mathcal{A}_n$-измеримой, а $\eta_{n+1}$ и $\mathcal{A}_n$ независимы, причём:
+    \[
+        \expectation{\left( \frac{q}{p} \right)^{\eta_{n+1}}}
+        = \left( \frac{q}{p} \right)^{-1} \cdot q + \left( \frac{q}{p} \right)^1 \cdot p
+        = \frac{p}{q} \cdot q + \frac{q}{p} \cdot p
+        = p + q
+        = 1,
+    \]
+    тогда
+    \[
+        \cexpectation{\zeta_{n+1}}{\mathcal{A}_n}
+        = \left( \frac{q}{p} \right)^{\xi_n} \cdot 1
+        = \zeta_n,
+    \]
+    поэтому $\ssequence{\zeta}{A}{n}{0}{\infty}$ является мартингалом.
+
+    Остановленный в момент $\tau$ мартингал
+    \[
+        \zeta_\tau
+        = \left( \frac{q}{p} \right)^{\xi_\tau},
+    \]
+    принимает два значения
+    \[
+        \zeta_\tau
+        = \left\{
+        \begin{array}{cc}
+            \left( \frac{q}{p} \right)^{-a}, & \text{с вероятностью } \alpha \\
+            \left( \frac{q}{p} \right)^b,    & \text{с вероятностью } \beta  \\
+        \end{array}
+        \right.
+    \]
+    где вероятности:
+    \begin{align*}
+        \alpha & = \probability{\xi_\tau = -a}, \\
+        \beta  & = \probability{\xi_\tau = b},
+    \end{align*}
+    поэтому
+    \[
+        \expectation{\zeta_\tau}
+        = \left( \frac{q}{p} \right)^{-a} \alpha + \left( \frac{q}{p} \right)^b \beta .
+    \]
+    С другой стороны, из свойств мартингалов:
+    \[
+        \expectation{\zeta_\tau}
+        = \expectation{\zeta_0}
+        = \expectation{\left( \frac{q}{p} \right)^{\xi_0}}
+        = \expectation{\left( \frac{q}{p} \right)^0}
+        = \expectation{1}
+        = 1,
+    \]
+    поэтому
+    \begin{gather*}
+        \left( \frac{q}{p} \right)^{-a} \alpha + \left( \frac{q}{p} \right)^b \beta = 1,
+    \end{gather*}
+    добавим условие нормировки для вероятностей и получим систему:
+    \[
+        \left\{
+        \begin{array}{c}
+            \alpha + \beta = 1 \\
+            \left( \frac{q}{p} \right)^{-a} \alpha + \left( \frac{q}{p} \right)^b \beta = 1
+        \end{array}
+        \right.
+    \]
+    откуда вероятность достижения уровня $-a$:
+    \begin{gather*}
+        \left( \frac{q}{p} \right)^{-a} \alpha + \left( \frac{q}{p} \right)^b (1 - \alpha) = 1 , \\
+        \left( \frac{q}{p} \right)^{-a} \alpha + \left( \frac{q}{p} \right)^b - \left( \frac{q}{p} \right)^b \alpha = 1 , \\
+        \left[ \left( \frac{q}{p} \right)^{-a} - \left( \frac{q}{p} \right)^b \right] \alpha = 1 - \left( \frac{q}{p} \right)^b , \\
+        \alpha = \frac{1 - \left( \frac{q}{p} \right)^b}{\left( \frac{q}{p} \right)^{-a} - \left( \frac{q}{p} \right)^b}
+    \end{gather*}
+    и вероятность достижения уровня $b$:
+    \[
+        \beta
+        = 1 - \alpha
+        = \frac{\left( \frac{q}{p} \right)^{-a} - 1}{\left( \frac{q}{p} \right)^{-a} - \left( \frac{q}{p} \right)^b} .
+    \]
+
+    Если блуждание начинается из точки $x$, $-a \le x \le b$, то можно сдвинуть вертикальную ось на $-x$ и получить блуждание, которое начинается в нуле,
+    с поглощающими экранами в точках $-a - x$ и $b - x$, тогда вероятности:
+    \begin{align*}
+        \alpha(x)
+         & = \frac{1 - \left( \frac{q}{p} \right)^{b-x}}{\left( \frac{q}{p} \right)^{-a-x} - \left( \frac{q}{p} \right)^{b-x}}
+        = \frac{\left( \frac{q}{p} \right)^x - \left( \frac{q}{p} \right)^b}{\left( \frac{q}{p} \right)^{-a} - \left( \frac{q}{p} \right)^b}, \\
+        %
+        \beta(x)
+         & = \frac{\left( \frac{q}{p} \right)^{-a-x} - 1}{\left( \frac{q}{p} \right)^{-a-x} - \left( \frac{q}{p} \right)^{b-x}}
+        = \frac{\left( \frac{q}{p} \right)^{-a} - \left( \frac{q}{p} \right)^x}{\left( \frac{q}{p} \right)^{-a} - \left( \frac{q}{p} \right)^b}
+    \end{align*}
+
+    Для определения $\expectation{\tau}$ воспользуемся тождеством Вальда:
+    \begin{gather*}
+        \expectation{\xi_\tau} = \expectation{\tau} \expectation{\eta_1},
+    \end{gather*}
+    где
+    \[
+        \expectation{\eta_1}
+        = (-1) \cdot q + 1 \cdot p
+        = p - q,
+    \]
+    тогда
+    \begin{align*}
+        \expectation{\xi_\tau}
+         & = \expectation{\tau} (p-q) , \\
+        %
+        \frac{\expectation{\xi_\tau}}{p-q}
+         & = \expectation{\tau},
+    \end{align*}
+    где остановленное блуждание $\xi_\tau$ принимает два значения:
+    \[
+        \zeta_\tau
+        = \left\{
+        \begin{array}{cc}
+            -a, & \text{с вероятностью } \alpha \\
+            b,  & \text{с вероятностью } \beta  \\
+        \end{array}
+        \right.
+        ,
+    \]
+    поэтому
+    \[
+        \expectation{\xi_\tau}
+        = (-a) \cdot \alpha + b \cdot \beta,
+    \]
+    тогда
+    \[
+        \expectation{\tau}
+        = \frac{-a \cdot \alpha + b \cdot \beta}{p-q} .
+    \]
+    Если блуждание начинается из точки $x$, тогда
+    \begin{multline*}
+        \expectation{\tau}(x)
+        = \frac{(-a-x) \cdot \alpha(x) + (b-x) \cdot \beta(x)}{p-q} = \\
+        %
+        = \frac{-a \cdot \alpha(x) + b \cdot \beta(x)}{p-q} - \frac{x (\alpha(x) + \beta(x))}{p-q} = \\
+        %
+        = \frac{-a \cdot \alpha(x) + b \cdot \beta(x)}{p-q} - \frac{x}{p-q} .
+    \end{multline*}
+\end{example}

@@ -6,8 +6,20 @@
 \usepackage{amsmath}
 \usepackage{psamath}
 
+\newif\iffinal
+\finalfalse
+
 \newif\ifexam
 \examfalse
+
+\newif\ifsimple
+\simpletrue
+
+\newif\ifcomplex
+\complextrue
+
+\newif\ifproblems
+\problemstrue
 
 \newif\ifsolutions
 \solutionsfalse
@@ -18,8 +30,7 @@
 \newcommand{\examination}[1]
 {
     \ifexam
-        \pagebreak
-        \section{КМ-#1}
+        \refstepcounter{section}
     \else
         \section{КМ-#1}
     \fi
@@ -59,46 +70,98 @@
     \fi
 }
 
-\newcommand{\question}[2]
+\newcommand{\question}[3]
 {
-    \par
-    \ifx#1S
-        \def\H{3cm}
-        \def\L{П}
-    \else
-        \def\H{2cm}
-        \def\L{С}
+    \def\output{}
+
+    % если нужно выводить сложные вопросы
+    \ifcomplex
+        \if C#1
+            \def\output{y}
+        \fi
     \fi
 
-    \ifexam
-        \noindent\begin{minipage}[t][\H]{17cm}
-        \hrule
-        \vspace{0.2cm}
+    % если нужно выводить простые вопросы
+    \ifsimple
+        \if S#1
+            \def\output{y}
+        \fi
     \fi
-    \textbf{\refstepcounter{task}\thetask(\L)}
-    #2
-    \ifexam
-        \end{minipage}
-        \hrule
+
+    \if y\output
+        % если нужно выводить только вопросы зачёта
+        \iffinal
+            % если входит в состав зачёта
+            \if F#2
+                \def\output{y}
+            \else
+                \def\output{}
+            \fi
+        \fi
     \fi
-    \par
+
+    \refstepcounter{task}
+
+    \if y\output
+        % если простой вопрос
+        \if S#1
+            \def\H{3cm}
+            \def\L{П}
+        % если сложный вопрос
+        \else
+            \def\H{2cm}
+            \def\L{С}
+        \fi
+
+        \par
+        \ifexam
+            \noindent\begin{minipage}[t][\H]{17cm}
+            \hrule
+            \vspace{0.2cm}
+        \fi
+        \textbf{\thetask(\L)}
+        #3
+        \ifexam
+            \end{minipage}
+            \hrule
+        \fi
+        \par
+    \fi
 }
 
-\newcommand{\problem}[1]
+\newcommand{\problem}[2]
 {
-    \par
-    \ifexam
-        \noindent\begin{minipage}[t][3cm]{17cm}
-        \hrule
-        \vspace{0.2cm}
+    \ifproblems
+        % если нужно выводить только задачи зачёта
+        \iffinal
+            % если входит в состав зачёта
+            \if F#1
+                \def\output{y}
+            \else
+                \def\output{}
+            \fi
+        \else
+            \def\output{y}
+        \fi
+
+        \refstepcounter{task}
+
+        \if y\output
+            \par
+            \ifexam
+                \noindent\begin{minipage}[t][3cm]{17cm}
+                \hrule
+                \vspace{0.2cm}
+            \fi
+            \textbf{\thetask}
+            #2
+            \ifexam
+                \end{minipage}
+                \hrule
+            \fi
+            \par
+        \fi
     \fi
-    \textbf{\refstepcounter{task}\thetask}
-    #1
-    \ifexam
-        \end{minipage}
-        \hrule
-    \fi
-    \par
 }
 
 \newcommand{\solution}[1]
@@ -107,6 +170,7 @@
         $\star$
         \par
         #1
+        \par
         $\diamond$
         \par
         \fi
@@ -115,7 +179,11 @@
 \begin{document}
 
 \ifexam\else
-    \title{Теория вероятностей: программа курса.}
+    \iffinal
+        \title{Теория вероятностей: программа зачёта.}
+    \else
+        \title{Теория вероятностей: программа курса.}
+    \fi
     \author{Шевченко Ольга Васильевна,\\Тигетов Давид Георгиевич}
     \maketitle
 \fi
@@ -148,14 +216,16 @@
 \input{course/multiple/problems}
 
 \examination{5}
+\questions
+\input{course/sequence/questions}
 \problems
-\input{course/limits/problems}
+\input{course/sequence/problems}
 
 \begin{thebibliography}{1}
     \bibitem{Gnedenko} Гнеденко Б. В. Курс теории вероятностей / М.: Наука. Глав. ред. физ.-мат. лит., 1988. -- 447 с.
     \bibitem{Efimov} Ефимов А.В., Поспелов А.С. Сборник задач по математике, часть 4 / М.: Издательство Физико-математической литературы, 2003. -- 432 с.
     \bibitem{Zaharov} Захаров В. К., Севастьянов Б. А., Чистяков В. П. - Теория вероятностей / М.: Наука, 1983. -- 160 с .
-    \bibitem{Zelentsov} Зеленцов Б. П., Тутынина О. И. Теория вероятностей в познавательных и забавных задачах / М.: Ленанд, 2019. -- 128 с. 
+    \bibitem{Zelentsov} Зеленцов Б. П., Тутынина О. И. Теория вероятностей в познавательных и забавных задачах / М.: Ленанд, 2019. -- 128 с.
     \bibitem{Korshunov} Коршунов Д. А., Фосс С. Г. - Сборник задач и упражнений по теории вероятностей / Н.: НГУ, 2003. -- 119 с.
     \bibitem{Sevastyanov} Севастьянов Б. А. Курс теории вероятностей и математической статистики / М.: Наука, 1982. -- 256 с.
 \end{thebibliography}

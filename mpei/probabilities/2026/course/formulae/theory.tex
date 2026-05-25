@@ -409,7 +409,7 @@
     Пусть $A$ --- событие с $\mu(A) > 0$, и $H_1$, \dots, $H_n$ --- полная группа событий, в которой $\mu(H_i) > 0$, тогда
     \begin{gather*}
         \mu(H_k | A)
-        = \frac{\mu(H_k) \mu(A | H_k)}{\sum \limits_{i=1}^k P(H_i) P(A | H_i)} , \\
+        = \frac{\mu(H_k) \mu(A | H_k)}{\sum \limits_{i=1}^n \probability{H_i} \cprobability{A}{H_i}} , \\
         k = 1, \dots, n.
     \end{gather*}
     \proof
