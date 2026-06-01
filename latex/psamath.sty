@@ -1,0 +1,138 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{psamath}[Commands and environments for probabilities and statistics]
+\RequirePackage{amsmath}
+
+\newcommand{\centered}[1]{\widetilde{#1}}
+\newcommand{\ecentered}[1]{#1 - \expectation{#1}}
+\newcommand{\pecentered}[1]{\left( \ecentered{#1} \right)}
+
+\newcommand{\conj}[1]{{#1}^*}
+\newcommand{\pconj}[1]{\left( {#1} \right)^*}
+
+\newcommand{\eqalmost}{\stackrel{\text{п.н.}}{=}}
+\newcommand{\lealmost}{\stackrel{\text{п.н.}}{\le}}
+\newcommand{\gealmost}{\stackrel{\text{п.н.}}{\ge}}
+
+\newcommand{\cardinality}[1]{\left| #1 \right|}
+\newcommand{\matrixelement}[2]{\left\{ #1 \right\}_{#2}}
+\newcommand{\modulus}[1]{\left| #1 \right|}
+\newcommand{\pvector}[3]{\left( {#1}_{#2}, \dots, {#1}_{#3} \right)}
+\newcommand{\set}[1]{\left\{ #1 \right\}}
+\newcommand{\sequence}[4]{\left \{ #1_{#2} \right\}_{#2=#3}^{#4}}
+\newcommand{\ssequence}[5]{\left \{ #1_{#3}, \mathcal{#2}_{#3} \right\}_{#3=#4}^{#5}}
+\newcommand{\substitution}[1]{\left| #1 \right|}
+\newcommand{\valueof}[1]{\left. #1 \right|}
+
+% производные
+\newcommand{\fd}[1]{\frac{d}{d#1}}
+\newcommand{\derivative}[2]{#1^{(#2)}}
+\newcommand{\pderivative}[2]{\left( #1 \right)^{(#2)}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2 }}
+\newcommand{\pda}[2]{\frac{\partial \left( #1 \right)}{\partial \left( #2 \right)}}
+
+% распределения
+\newcommand{\bernulli}[1]{Be \left( #1 \right)}
+\newcommand{\binomial}[2]{B \left( #1, #2 \right)}
+\newcommand{\cauchy}[2]{C \left( #1 , #2 \right)}
+\newcommand{\chisq}[1]{\chi^2 \left( #1 \right)}
+\newcommand{\erlang}[2]{Er \left( #1, #2 \right)}
+\newcommand{\exponential}[1]{E \left( #1 \right)}
+\newcommand{\gammad}[2]{\varGamma \left( #1, #2 \right)}
+\newcommand{\gaussian}[2]{\mathcal{N} \left( #1, #2 \right)}
+\newcommand{\geometrical}[1]{G \left( #1 \right)}
+\newcommand{\hypergeometrical}[2]{HG \left( #1, #2 \right)}
+\newcommand{\laplace}[2]{L \left( #1, #2 \right)}
+\newcommand{\multihypergeometrical}[2]{MHG \left( #1, #2 \right)}
+\newcommand{\multinomial}[2]{MN \left( #1, #2 \right)}
+\newcommand{\negativebinomial}[2]{NB \left( #1, #2 \right)}
+\newcommand{\poisson}[1]{\mathcal{P} \left( #1 \right)}
+\newcommand{\rayleigh}[1]{Re \left( #1 \right)}
+\newcommand{\uniform}[2]{\mathcal{R} \left( #1, #2 \right)}
+
+% вероятности
+\newcommand{\probability}[1]{\mu \left( #1 \right)}
+\newcommand{\cprobability}[2]{\mu \left( #1 | #2 \right)}
+% распределение
+\newcommand{\distribution}[1]{\lambda \left( #1 \right)}
+\newcommand{\cdistribution}[2]{\lambda \left( #1 | #2 \right)}
+% функция распределения
+\newcommand{\cumulative}[1]{F \left( #1 \right)}
+\newcommand{\ccumulative}[2]{F \left( #1 | #2 \right)}
+% плотность вероятности
+\newcommand{\density}[2][]{f_{#1}\left( #2 \right)}
+\newcommand{\cdensity}[3][]{f_{#1} \left( #2 | #3 \right)}
+
+% математические ожидания
+\newcommand{\expectation}[1]{\mathtt{M} \left[ #1 \right]}
+\newcommand{\cexpectation}[2]{\expectation{ #1 | #2 }}
+% дисперсии
+\newcommand{\variance}[1]{\mathtt{D} \left[ #1 \right]}
+\newcommand{\cvariance}[2]{\variance{#1 | #2}}
+% ковариация
+\newcommand{\covariance}[2]{\mathtt{cov} \left( #1, #2 \right)}
+% корреляция
+\newcommand{\corelation}[2]{\mathtt{cor} \left( #1, #2 \right)}
+% начальный момент
+\newcommand{\imoment}[1]{m_{#1}}
+% центральный момент
+\newcommand{\cmoment}[1]{\mu_{#1}}
+% кумулянт
+\newcommand{\cumulant}[1]{\nu_{#1}}
+
+% пространства
+\newcommand{\complex}[1][]{%
+\ifx #1%
+\mathbb{C}%
+\else%
+\mathbb{C}^{#1}%
+\fi%
+}
+\newcommand{\integer}{\mathbb{Z}}
+\newcommand{\ordinal}{\mathbb{N}}
+\newcommand{\zordinal}{\ordinal_0}
+\newcommand{\real}[1][]{%
+\ifx #1%
+\mathbb{R}%
+\else%
+\mathbb{R}^{#1}%
+\fi%
+}
+
+% линейная оболочка
+\newcommand{\lspace}[1]{\mathcal{L} \left( #1 \right)}
+
+% сигма-алгебра
+\newcommand{\algebra}[1]{\mathcal{A} \left( #1 \right)}
+
+% системы множеств
+\newcommand{\borel}[1]{\mathcal{B} \left( #1 \right)}
+
+% сходимость
+\newcommand{\aconverge}[1]{\xrightarrow[#1 \rightarrow \infty]{\text{п.н.}}}
+\newcommand{\dconverge}[1]{\xrightarrow[#1 \rightarrow \infty]{d}}
+\newcommand{\lpconverge}[2]{\xrightarrow[#2 \rightarrow \infty]{\mathcal{L}^{#1}}}
+\newcommand{\pconverge}[1]{\xrightarrow[#1 \rightarrow \infty]{P}}
+
+% алгебра
+% скалярное произведение
+\newcommand{\dotp}[2]{\left< #1, #2 \right>}
+% норма
+\newcommand{\norm}[1]{\left\| #1 \right\|}
+% метрика
+\newcommand{\metric}[2]{\left | #1 , #2 \right |}
+% внутренне произведение
+\newcommand{\iproduct}[2]{\left< #1, #2 \right>}
+% внешнее произведение
+\newcommand{\oproduct}[2]{\left[ #1, #2 \right]}
+% проекция
+\newcommand{\projection}[2]{\left[ #1 | #2 \right]}
+% обратная матрица
+\newcommand{\inverse}[1]{{#1}^{-1}}
+\newcommand{\pinverse}[1]{\left( #1 \right)^{-1}}
+
+% анализ
+\newcommand{\imaginarypart}[1]{\mathtt{Im} \left( #1 \right)}
+\newcommand{\realpart}[1]{\mathtt{Re} \left( #1 \right)}
+\newcommand{\residue}[2]{\mathtt{Res}_{#1} \left[ #2 \right]}
+
+\newcommand{\argmin}[1]{\arg \min_{#1}}

@@ -1,0 +1,50 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage{cmap}
+\usepackage{mmap}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{cancel}
+\usepackage{enumitem}
+\usepackage{psalec}
+\usepackage{psamath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{cd}
+
+% \includeonly{sequence/theory}
+
+\begin{document}
+
+\title{Теория вероятностей: лекции.}
+\author{Тигетов Давид Георгиевич}
+\maketitle
+
+\begin{flushright}
+    \textit{Да после скучного обеда\\Ко мне забредшего соседа,\\Поймав нежданно за полу,\\Душу трагедией в углу.\\("Евгений Онегин"{},\\А. С. Пушкин)}
+\end{flushright}
+
+\tableofcontents
+
+\chapter{}
+\include{events/theory}
+\include{combinatorics/theory}
+
+\chapter{}
+\include{series/theory}
+\include{formulae/theory}
+
+\chapter{Величины}
+\include{single/theory}
+
+\chapter{Векторы}
+\include{multiple/theory}
+
+\chapter{Последовательности}
+\include{sequence/theory}
+
+\end{document}

@@ -3,13 +3,13 @@
 \section*{Введение}
 
 Геометрическое определение вероятности является обощение классического определения на случай несчетных множеств элементарных исходов $\Omega$. Предполагается наличие некоторой
-"геометрической"{} меры $\mu$, определенной для всех событий $A \in S$ алгебры событий $S$ (в том числе и для $\Omega \in S$). С помощью меры $\mu$ вводится вероятностная мера
+"геометрической"{} меры $g$, определенной для всех событий $A \in S$ алгебры событий $S$ (в том числе и для $\Omega \in S$). С помощью меры $g$ вводится вероятностная мера
 $P$:
 \begin{equation}
-    P \left ( A \right ) = \frac{\mu \left ( A \right )}{\mu \left ( \Omega \right )}.
+    P \left ( A \right ) = \frac{g \left ( A \right )}{g \left ( \Omega \right )}.
 \end{equation}
 
-Как правило, в качестве меры $\mu$ на практике выступает понятия длины, площади, объёма.
+Как правило, в качестве меры $g$ на практике выступает понятия длины, площади, объёма.
 
 \section*{Задача 18.140}
 
@@ -22,9 +22,9 @@ $P$:
     \Omega = \left \{ (x, y) : 0 \le x, y \le 1 \right \}.
 \end{equation}
 
-В качестве "геометрической"{} меры $\mu$ используется площадь, поэтому
+В качестве "геометрической"{} меры $g$ используется площадь, поэтому
 \begin{equation}
-    \mu \left ( \Omega \right ) = 1.
+    g \left ( \Omega \right ) = 1.
 \end{equation}
 
 Форма события $B$ зависит от значения параметра $a$.
@@ -37,8 +37,8 @@ $P$:
     и вероятность события $B$:
     \begin{equation}
         \probability{B}
-        = \frac{\mu \left ( B \right )}{\mu \left ( \Omega \right )}
-        = \frac{\mu \left ( \Omega \right )}{\mu \left ( \Omega \right )}
+        = \frac{g \left ( B \right )}{g \left ( \Omega \right )}
+        = \frac{g \left ( \Omega \right )}{g \left ( \Omega \right )}
         = 1 .
     \end{equation}
 
@@ -76,14 +76,14 @@ $P$:
 
     Мера множества $B_1$ легко вычисляется --- это площадь прямоугольника:
     \begin{equation}
-        \mu \left ( B_1 \right )
+        g \left ( B_1 \right )
         = 1 \cdot a
         = a .
     \end{equation}
 
     Мера множества $B_2$ --- площадь под гиперболой $y = \frac{a}{x}$:
     \begin{equation}
-        \mu \left ( B_2 \right )
+        g \left ( B_2 \right )
         = \int \limits_{a}^1 \frac{a}{x} dx
         = \left . a \ln x \right |_a^1
         = a \left ( \ln 1 - \ln a \right )
@@ -93,9 +93,9 @@ $P$:
     Вероятность события $B$:
     \begin{equation}
         \probability{B}
-        = \frac{\mu \left ( B \right )}{\mu \left ( \Omega \right )}
-        = \frac{\mu \left ( B_1 + B_2 \right )}{\mu \left ( \Omega \right )}
-        = \frac{\mu \left ( B_1 \right ) + \mu \left ( B_2 \right )}{\mu \left ( \Omega \right )}
+        = \frac{g \left ( B \right )}{g \left ( \Omega \right )}
+        = \frac{g \left ( B_1 + B_2 \right )}{g \left ( \Omega \right )}
+        = \frac{g \left ( B_1 \right ) + g \left ( B_2 \right )}{g \left ( \Omega \right )}
         = \frac{a - a \ln a}{1}
         = a \left ( 1 - \ln a \right ).
     \end{equation}
@@ -125,9 +125,9 @@ $
 \end{equation}
 представляет собой куб с длиной ребра равной $l$.
 
-В качестве геометрической меры $\mu$ возьмем объём. При таком определении геометрическая мера $\Omega$:
+В качестве геометрической меры $g$ возьмем объём. При таком определении геометрическая мера $\Omega$:
 \begin{equation}
-    \mu \left ( \Omega \right ) = l^3.
+    g \left ( \Omega \right ) = l^3.
 \end{equation}
 
 Пусть $A$ обозначает событие, при котором сумма длин отрезков больше $l$. В терминах принятых элементарных исходов:
@@ -138,9 +138,9 @@ $
 Для вычисления геометрической меры $A$ удобно использовать дополнительное событие --- $\overline{A}$:
 \begin{gather}
     A + \overline{A} = \Omega , \\
-    \mu \left ( A + \overline{A} \right ) = \mu \left ( \Omega \right ), \\
-    \mu \left ( A \right ) + \mu \left ( \overline{A} \right ) = \mu \left ( \Omega \right ), \\
-    \mu \left ( A \right ) = \mu \left ( \Omega \right ) - \mu \left ( \overline{A} \right ) .
+    g \left ( A + \overline{A} \right ) = g \left ( \Omega \right ), \\
+    g \left ( A \right ) + g \left ( \overline{A} \right ) = g \left ( \Omega \right ), \\
+    g \left ( A \right ) = g \left ( \Omega \right ) - g \left ( \overline{A} \right ) .
 \end{gather}
 
 Событие $\overline{A}$:
@@ -191,12 +191,12 @@ $
     \label{figure:lesson_3:143:cube}
 \end{figure}
 
-Геометрическая мера $\mu \left ( \overline{A} \right )$ представляет собой объём пирамиды $OABC$ (рисунок \ref{figure:lesson_3:143:pyramid}):
+Геометрическая мера $g \left ( \overline{A} \right )$ представляет собой объём пирамиды $OABC$ (рисунок \ref{figure:lesson_3:143:pyramid}):
 \begin{equation}
-    \mu \left ( \overline{A} \right )
-    = \frac{1}{3} \cdot S_{ABC} \cdot \modulus{OH} ,
+    g \left ( \overline{A} \right )
+    = \frac{1}{3} \cdot S_{AOB} \cdot \modulus{OC} ,
 \end{equation}
-где $S_{ABC}$ --- площадь основания пирамиды (треугольника $\triangle ABC$) и $OH$ --- её высота.
+где $S_{AOB} = \frac{1}{2} l^2$ --- площадь основания пирамиды --- прямоугольного треугольника $\triangle AOB$ с катетами $l$ и $OC = l$ --- высота пирамиды.
 
 \begin{figure}
     \centering
@@ -207,13 +207,8 @@ $
         \def \By {0.2};
         \def \Cx {0};
         \def \Cy {1};
-        \def \Dx {0.5*\Ax + 0.5*\Bx};
-        \def \Dy {0.5*\Ay+ 0.5*\By};
-        \def \Hx {0.44};
-        \def \Hy {0.18};
-
-        % грань
-        \path [fill=gray!20] ( \Ax, \Ay ) -- ( \Bx, \By ) -- ( \Cx, \Cy );
+        \def \Ox {0};
+        \def \Oy {0};
 
         % оси
         \draw [->] ( 0, 0 ) -- ( 0.5, -1 ) node [left] at ( 0.5, -1 ) {$X$};
@@ -221,71 +216,35 @@ $
         \draw [->] ( \Bx, \By ) -- ( 1.3, 0.26 ) node [below left] at ( 1.3, 0.23 ) {$Y$};
         \draw [->] ( 0, 0 ) -- ( 0, 1.2 ) node [left] at ( 0, 1.2 ) {$Z$};
 
-        % основание
-        \draw ( \Ax, \Ay ) -- ( \Bx, \By ) -- ( \Cx, \Cy ) -- ( \Ax, \Ay );
+        % грань
+        \draw ( \Ax, \Ay ) -- ( \Cx, \Cy ) -- ( \Bx, \By ) -- ( \Ax, \Ay );
 
-        % образующая
-        \node [left] at ( 0.15, -0.4 ) {$l$};
+        % катеты
+        \node [left] at ( 0.5*\Ax, 0.5*\Ay ) {$l$};
+        \node [above] at ( 0.5*\Bx, 0.5*\By ) {$l$};
         % сторона основания
-        \node [right] at ( 0.45, -0.55 ) {$\sqrt{2} l$};
+        \node [left] at ( 0, 0.5*\Cy ) {$l$};
 
         % точки
         \draw [fill] ( 0, 0 ) circle [ radius = 0.01 ] node [ left ] at ( 0, 0 ) {$O$};
         \draw [fill] ( \Ax, \Ay ) circle [ radius = 0.01 ] node [ left ] at ( \Ax, \Ay ) {$A$};
         \draw [fill] ( \Bx, \By ) circle [ radius = 0.01 ] node [ above ] at ( \Bx, \By ) {$B$};
         \draw [fill] ( \Cx, \Cy ) circle [ radius = 0.01 ] node [ left ] at ( \Cx, \Cy ) {$C$};
-        \draw [fill] ( \Dx, \Dy ) circle [ radius = 0.01 ] node [ right ] at ( \Dx, \Dy ) {$D$};
-        \draw [fill] ( \Hx, \Hy ) circle [ radius = 0.01 ] node [ right ] at ( \Hx, \Hy ) {$H$};
-
-        % высота в основании
-        \draw ( \Cx, \Cy ) -- ( \Dx, \Dy );
-        % высота в пирамиде
-        \draw ( 0, 0 ) -- ( \Hx, \Hy );
     \end{tikzpicture}
     \caption{Пирамида $\overline{A}$.}
     \label{figure:lesson_3:143:pyramid}
 \end{figure}
 
-Основание пирамиды --- равносторонний треугольник $\triangle ABC$, длину стороны можно вычислить из прямоугольного треугольника $\triangle AOB$,
-в котором катеты $AO$ и $BO$ имеют длину $l$, а искомая гипотенуза $AB$ имеет длину:
-\begin{equation}
-    \modulus{AB} = \sqrt{ \modulus{AO}^2 + \modulus{BO}^2 } = \sqrt{2} l.
-\end{equation}
-Высота $CD$ в равностороннем треугольнике $\triangle ABC$ имеет длину:
-\begin{equation}
-    \modulus{CD}
-    = \frac{\sqrt{3}}{2} \cdot \modulus{AB}
-    = \frac{\sqrt{3}}{2} \cdot \sqrt{2} l .
-\end{equation}
-Таким образом, площадь основания:
-\begin{equation}
-    S_{ABC}
-    = \frac{1}{2} \cdot \modulus{AB} \cdot \modulus{CD}
-    = \frac{1}{2} \cdot \sqrt{2} l \cdot \frac{\sqrt{3}}{2} \sqrt{2} l
-    = \frac{\sqrt{3}}{2} l^2 .
-\end{equation}
-Длина высоты $OH$ пирамиды определяется из прямоугольного треугольника $\triangle CHO$, в котором гипотенуза $OC$ имеет длину $l$ и катет $CH$
-имеет длину $\frac{2}{3} \cdot \modulus{CD}$:
-\begin{equation}
-    \modulus{OH}
-    = \sqrt{l^2 - \left ( \frac{2}{3} \frac{\sqrt{3}}{2} \sqrt{2} l  \right )^2}
-    = \sqrt{l^2 - \frac{4}{9} \frac{3}{4} 2 l^2}
-    = l \sqrt{1 - \frac{6}{9}}
-    = l \sqrt{1 - \frac{2}{3}}
-    = l \sqrt{\frac{1}{3}}
-    = \frac{l}{\sqrt{3}} .
-\end{equation}
-
 Таким образом, объём пирамиды:
 \begin{equation}
-    \mu \left( \overline{A} \right)
-    = \frac{1}{3} \cdot \frac{\sqrt{3}}{2} l^2 \cdot \frac{l}{\sqrt{3}}
-    = \frac{1}{6} l^3 ,
+    g \left ( \overline{A} \right )
+    = \frac{1}{3} \cdot \frac{1}{2} l^2 \cdot l
+    = \frac{1}{6} l^3
 \end{equation}
 и объём множества $A$:
 \begin{equation}
-    \mu \left ( A \right )
-    = \mu \left ( \Omega \right ) - \mu \left ( \overline{A} \right )
+    g \left ( A \right )
+    = g \left ( \Omega \right ) - g \left ( \overline{A} \right )
     = l^3 - \frac{1}{6} l^3
     = \frac{5}{6} l^3 .
 \end{equation}
@@ -293,7 +252,7 @@ $
 Вероятность события $A$:
 \begin{equation}
     \probability{A}
-    = \frac{\mu \left ( A \right )}{\mu \left ( \Omega \right )}
+    = \frac{g \left ( A \right )}{g \left ( \Omega \right )}
     = \frac{\frac{5}{6} l^3}{l^3}
     = \frac{5}{6} .
 \end{equation}
@@ -308,5 +267,3 @@ $\frac{5}{6}$.
     \item На занятии: 144, 151, 158.
     \item Дома: 139, 145, 147, 154, 157.
 \end{enumerate}
-
-Из сборника задач типового расчёта Чудесенко: 5, 6, 7.

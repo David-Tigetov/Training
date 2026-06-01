@@ -1,0 +1,235 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage{cmap}
+\usepackage{mmap}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{psamath}
+
+\newif\iffinal
+\finalfalse
+
+\newif\ifexam
+\examfalse
+
+\newif\ifsimple
+\simpletrue
+
+\newif\ifcomplex
+\complextrue
+
+\newif\ifproblems
+\problemstrue
+
+\newif\ifsolutions
+\solutionsfalse
+
+\newcounter{task}
+\renewcommand{\thetask}{\thesection.\themesymbol.\arabic{task}}
+
+\newcommand{\examination}[1]
+{
+    \ifexam
+        \refstepcounter{section}
+    \else
+        \section{КМ-#1}
+    \fi
+}
+
+\newcommand{\questions}
+{
+    \ifexam
+    \else
+        \begin{center}
+            ВОПРОСЫ
+        \end{center}
+    \fi
+}
+
+\newcommand{\problems}
+{
+    \ifexam
+    \else
+        \begin{center}
+        ЗАДАЧИ
+        \end{center}
+    \fi
+}
+
+\newcommand{\theme}[2]
+{
+    \def\themesymbol{#1}
+    \setcounter{task}{0}
+    \ifexam
+    \else
+    \par
+    \begin{center}
+        #2
+    \end{center}
+    \par
+    \fi
+}
+
+\newcommand{\question}[3]
+{
+    \def\output{}
+
+    % если нужно выводить сложные вопросы
+    \ifcomplex
+        \if C#1
+            \def\output{y}
+        \fi
+    \fi
+
+    % если нужно выводить простые вопросы
+    \ifsimple
+        \if S#1
+            \def\output{y}
+        \fi
+    \fi
+
+    \if y\output
+        % если нужно выводить только вопросы зачёта
+        \iffinal
+            % если входит в состав зачёта
+            \if F#2
+                \def\output{y}
+            \else
+                \def\output{}
+            \fi
+        \fi
+    \fi
+
+    \refstepcounter{task}
+
+    \if y\output
+        % если простой вопрос
+        \if S#1
+            \def\H{3cm}
+            \def\L{П}
+        % если сложный вопрос
+        \else
+            \def\H{2cm}
+            \def\L{С}
+        \fi
+
+        \par
+        \ifexam
+            \noindent\begin{minipage}[t][\H]{17cm}
+            \hrule
+            \vspace{0.2cm}
+        \fi
+        \textbf{\thetask(\L)}
+        #3
+        \ifexam
+            \end{minipage}
+            \hrule
+        \fi
+        \par
+    \fi
+}
+
+\newcommand{\problem}[2]
+{
+    \ifproblems
+        % если нужно выводить только задачи зачёта
+        \iffinal
+            % если входит в состав зачёта
+            \if F#1
+                \def\output{y}
+            \else
+                \def\output{}
+            \fi
+        \else
+            \def\output{y}
+        \fi
+
+        \refstepcounter{task}
+
+        \if y\output
+            \par
+            \ifexam
+                \noindent\begin{minipage}[t][3cm]{17cm}
+                \hrule
+                \vspace{0.2cm}
+            \fi
+            \textbf{\thetask}
+            #2
+            \ifexam
+                \end{minipage}
+                \hrule
+            \fi
+            \par
+        \fi
+    \fi
+}
+
+\newcommand{\solution}[1]
+{
+        \ifsolutions
+        $\star$
+        \par
+        #1
+        \par
+        $\diamond$
+        \par
+        \fi
+}
+
+\begin{document}
+
+\ifexam\else
+    \iffinal
+        \title{Теория вероятностей: программа зачёта.}
+    \else
+        \title{Теория вероятностей: программа курса.}
+    \fi
+    \author{Шевченко Ольга Васильевна,\\Тигетов Давид Георгиевич}
+    \maketitle
+\fi
+
+\examination{1}
+\questions
+\input{course/events/questions}
+\input{course/combinatorics/questions}
+\problems
+\input{course/events/problems}
+
+\examination{2}
+\questions
+\input{course/series/questions}
+\input{course/formulae/questions}
+\problems
+\input{course/series/problems}
+\input{course/formulae/problems}
+
+\examination{3}
+\questions
+\input{course/single/questions}
+\problems
+\input{course/single/problems}
+
+\examination{4}
+\questions
+\input{course/multiple/questions}
+\problems
+\input{course/multiple/problems}
+
+\examination{5}
+\questions
+\input{course/sequence/questions}
+\problems
+\input{course/sequence/problems}
+
+\begin{thebibliography}{1}
+    \bibitem{Gnedenko} Гнеденко Б. В. Курс теории вероятностей / М.: Наука. Глав. ред. физ.-мат. лит., 1988. -- 447 с.
+    \bibitem{Efimov} Ефимов А.В., Поспелов А.С. Сборник задач по математике, часть 4 / М.: Издательство Физико-математической литературы, 2003. -- 432 с.
+    \bibitem{Zaharov} Захаров В. К., Севастьянов Б. А., Чистяков В. П. - Теория вероятностей / М.: Наука, 1983. -- 160 с .
+    \bibitem{Zelentsov} Зеленцов Б. П., Тутынина О. И. Теория вероятностей в познавательных и забавных задачах / М.: Ленанд, 2019. -- 128 с.
+    \bibitem{Korshunov} Коршунов Д. А., Фосс С. Г. - Сборник задач и упражнений по теории вероятностей / Н.: НГУ, 2003. -- 119 с.
+    \bibitem{Sevastyanov} Севастьянов Б. А. Курс теории вероятностей и математической статистики / М.: Наука, 1982. -- 256 с.
+\end{thebibliography}
+
+\end{document}
